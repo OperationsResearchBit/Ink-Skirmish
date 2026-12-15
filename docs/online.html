@@ -41,7 +41,7 @@ if(native){
 
 const box=(x,y,w,h,cls,text,size,extra='')=>`<div class="p ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size}px;line-height:${size*1.15}px;${extra}">${text}</div>`;
 const SPOTS=[{n:'Ridge',x:170,y:350},{n:'Bridge',x:360,y:500},{n:'Village',x:550,y:350}],CALL=['Bravo','Charlie','Delta','Echo'];
-const SERVER=''; // for GitHub Pages, put your server here, e.g. 'wss://your-app.example.com'
+const SERVER='wss://ink-skirmish.onrender.com'; // for GitHub Pages, put your server here, e.g. 'wss://your-app.example.com'
 let state='home',time=0,strokes=[],allies={},tool='atk',log=[],team=[],side=0,me='Alpha',humans=1,dirty=true,gain,ws,token,sentAt=0;
 try{token=localStorage.getItem('gridToken')}catch(e){}
 const tx=m=>ws&&ws.readyState===1&&ws.send(JSON.stringify(m));

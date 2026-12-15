@@ -1,0 +1,119 @@
+const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
+const {WebSocketServer}=require('ws');
+const PORT=process.env.PORT||3000,LOBBY=+process.env.LOBBY||5,PLAN=+process.env.PLAN||40,STEP=+process.env.STEP||1600;
+const SPOTS=[['Ridge',170,350],['Bridge',360,500],['Village',550,350]];
+const NAMES=['Alpha','Bravo','Charlie','Delta','Echo','Foxtrot','Golf','Hotel','India','Juliett'];
+const DB=path.join(__dirname,'wallets.json');
+let wallets={};try{wallets=JSON.parse(fs.readFileSync(DB))}catch{}
+
+const server=http.createServer((req,res)=>{
+  if(req.url.split('?')[0]!=='/'){res.writeHead(404);return res.end()}
+  res.writeHead(200,{'content-type':'text/html; charset=utf-8'});
+  fs.createReadStream(path.join(__dirname,'docs/online.html')).pipe(res);
+});
+const wss=new WebSocketServer({server,maxPayload:8192});
+let open=null; // room still in the lobby
+const send=(p,m)=>p.ws&&p.ws.readyState===1&&p.ws.send(JSON.stringify(m));
+const all=(r,m)=>r.seats.forEach(s=>s&&send(s,m));
+const mates=(r,team,m,not)=>r.seats.forEach(s=>s&&s!==not&&s.team===team&&send(s,m));
+const rnd=()=>crypto.randomInt(3);
+const nearest=([x,y])=>SPOTS.map((o,i)=>[Math.hypot(o[1]-x,o[2]-y),i]).sort((a,b)=>a[0]-b[0])[0][1];
+
+function join(p){
+  if(p.room)return;
+  if(!open){
+    const r=open={seats:Array(10).fill(null),phase:'lobby',secs:LOBBY};
+    r.timer=setInterval(()=>tick(r),1000);
+  }
+  const r=open,size=t=>r.seats.filter(s=>s&&s.team===t).length;
+  const team=size(0)<=size(1)?0:1;
+  const i=r.seats.findIndex((s,n)=>!s&&(n<5?0:1)===team);
+  Object.assign(p,{room:r,team,name:NAMES[i],orders:{},ready:false});
+  r.seats[i]=p;
+  all(r,{t:'lobby',secs:r.secs,humans:r.seats.filter(Boolean).length});
+  if(r.seats.every(Boolean))start(r);
+}
+function tick(r){
+  if(--r.secs>0)return all(r,{t:'tick',secs:r.secs});
+  r.phase==='lobby'?start(r):resolve(r);
+}
+function start(r){
+  if(open===r)open=null;
+  r.phase='plan';r.secs=PLAN;
+  r.seats.forEach((s,i)=>{
+    if(!s)r.seats[i]={bot:true,team:i<5?0:1,name:NAMES[i],orders:{[rnd()<2?'atk':'def']:{i:rnd()}}};
+  });
+  for(const p of r.seats.filter(s=>!s.bot)){
+    const held=[0,0,0];
+    r.seats.forEach(s=>s.bot&&s.team!==p.team&&s.orders.def&&held[s.orders.def.i]++);
+    const spot=crypto.randomInt(10)<7?held.indexOf(Math.min(...held)):rnd();
+    send(p,{t:'plan',secs:r.secs,team:p.team,you:p.name,
+      hint:`Scout: “Looks thin at the ${SPOTS[spot][0]}. Not certain.”`,
+      bots:r.seats.filter(s=>s.bot&&s.team===p.team).map(s=>{const [k,o]=Object.entries(s.orders)[0];return{name:s.name,k,i:o.i}})});
+  }
+}
+// The server alone turns drawn points into orders. Enemy orders are never sent to a client.
+function order(p,m){
+  const r=p.room;
+  if(!r||r.phase!=='plan'||p.ready||!['atk','def'].includes(m.k)||!Array.isArray(m.pts))return;
+  const pts=m.pts.slice(0,200).filter(q=>Array.isArray(q)&&q.length===2&&q.every(Number.isFinite))
+    .map(([x,y])=>[Math.round(Math.min(690,Math.max(30,x))),Math.round(Math.min(745,Math.max(245,y)))]);
+  if(pts.length<2)return;
+  p.orders[m.k]={i:nearest(m.k==='atk'?pts.at(-1):pts[pts.length>>1]),pts};
+  mates(r,p.team,{t:'stroke',name:p.name,k:m.k,pts},p);
+}
+function ready(p){
+  const r=p.room;
+  if(!r||r.phase!=='plan')return;
+  p.ready=true;
+  if(r.seats.every(s=>s.bot||s.ready))resolve(r);
+}
+function resolve(r){
+  if(r.phase!=='plan')return;
+  r.phase='radio';clearInterval(r.timer);
+  const n=(t,k,i)=>r.seats.filter(s=>s.team===t&&s.orders[k]?.i===i).length;
+  const took=[0,1].map(t=>SPOTS.map((_,i)=>n(t,'atk',i)>n(1-t,'def',i)));
+  const score=took.map(a=>a.filter(Boolean).length);
+  all(r,{t:'radio',line:'HQ: “Orders received. All squads moving.”'});
+  SPOTS.forEach((o,i)=>setTimeout(()=>[0,1].forEach(t=>mates(r,t,{t:'radio',
+    line:`${o[0]}: ${took[t][i]?'“We took their position.”':'“No breakthrough.”'} ${took[1-t][i]?'“They overran our line!”':'“Our line is quiet.”'}`})),STEP*(i+1)));
+  setTimeout(()=>finish(r,score),STEP*4);
+}
+function finish(r,score){
+  for(const p of r.seats.filter(s=>!s.bot)){
+    const a=score[p.team],b=score[1-p.team];
+    const [word,c,x]=a>b?['Victory',50,40]:a===b?['Stalemate',25,20]:['Defeat',10,10];
+    const sent=Object.keys(p.orders).length>0,w=wallets[p.token];
+    if(sent){w.coins+=c;w.xp+=x}
+    send(p,{t:'end',title:`${word}: ${a} taken, ${b} lost`,c:sent?c:0,x:sent?x:0,...w});
+    p.room=null;
+  }
+  fs.writeFile(DB,JSON.stringify(wallets),e=>e&&console.error(e));
+}
+wss.on('connection',ws=>{
+  const p={ws};let budget=40;
+  const refill=setInterval(()=>budget=40,1000);
+  ws.on('error',()=>{});
+  ws.on('message',raw=>{
+    if(--budget<0)return;
+    let m;try{m=JSON.parse(raw)}catch{return}
+    if(!m)return;
+    if(m.t==='hello'&&!p.token){
+      p.token=typeof m.token==='string'&&Object.hasOwn(wallets,m.token)?m.token:crypto.randomUUID();
+      wallets[p.token]??={coins:0,xp:0};
+      send(p,{t:'hello',token:p.token,...wallets[p.token]});
+    }else if(!p.token)return;
+    else if(m.t==='join')join(p);
+    else if(m.t==='order')order(p,m);
+    else if(m.t==='ready')ready(p);
+  });
+  ws.on('close',()=>{
+    clearInterval(refill);p.ws=null;
+    const r=p.room;if(!r)return;
+    if(r.phase==='lobby'){
+      r.seats[r.seats.indexOf(p)]=null;
+      if(!r.seats.some(Boolean)){clearInterval(r.timer);if(open===r)open=null}
+    }else if(r.phase==='plan')ready(p); // don't make others wait
+  });
+});
+server.listen(PORT,()=>console.log(`Grid Command on http://localhost:${PORT}`));

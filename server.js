@@ -116,4 +116,4 @@ wss.on('connection',ws=>{
     }else if(r.phase==='plan')ready(p); // don't make others wait
   });
 });
-server.listen(PORT,()=>console.log(`Grid Command on http://localhost:${PORT}`));
+server.listen(PORT,()=>console.log(`Ink Skirmish on http://localhost:${PORT}`));

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Grid Command: 5v5 battle plan game</title>
+<title>Ink Skirmish: 5v5 battle plan game</title>
 <meta name="claude:search" content="A 5v5 tactics game on a field map that flows in the wind, built with HTML-in-Canvas. Draw an attack arrow and a defense line, transmit orders, and follow the battle through radio reports. Bot squads fill both teams and wins earn coins and XP.">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;900&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ const src=$('src'),view=$('view'),ctx=src.getContext('2d');
 let wallet={coins:0,xp:0};
 try{wallet=JSON.parse(localStorage.getItem('scrum'))||wallet}catch(e){}
 const sheet=document.createElement('div');sheet.id='sheet';sheet.setAttribute('drawable','');
-let native=typeof ctx.drawElementImage==='function';
+let native=location.search.includes('hic')&&typeof ctx.drawElementImage==='function'; // experimental: add ?hic=1
 if(native){
   if('content' in HTMLCanvasElement.prototype)src.setAttribute('content','drawable');else src.setAttribute('layoutsubtree','');
   src.appendChild(sheet);
@@ -51,10 +51,10 @@ function render(){
   let h=box(30,26,200,44,'soft',`● ${wallet.coins} coins`,20,'border-radius:22px;padding-top:10px')
    +box(490,26,200,44,'soft',`Level ${1+Math.floor(wallet.xp/100)}, ${wallet.xp%100}/100 XP`,18,'border-radius:22px;padding-top:11px');
   if(state==='home'){
-    h+=box(20,110,680,200,'big','Grid\nCommand',100,'line-height:100px')
+    h+=box(20,110,680,200,'big','Ink\nSkirmish',100,'line-height:100px')
      +box(40,325,640,40,'','Draw your attack. Draw your defense.',28)
-     +box(40,395,290,230,'red','Red force\n\nYou (Alpha)\nBravo\nCharlie\nDelta\nEcho',26,'border-radius:12px;padding-top:18px;line-height:32px')
-     +box(390,395,290,230,'blue','Blue force\n\nFoxtrot\nGolf\nHotel\nIndia\nJuliett',26,'border-radius:12px;padding-top:18px;line-height:32px')
+     +box(40,390,290,258,'red','Red force\n\nYou (Alpha)\nBravo\nCharlie\nDelta\nEcho',26,'border-radius:12px;padding-top:18px;line-height:32px')
+     +box(390,390,290,258,'blue','Blue force\n\nFoxtrot\nGolf\nHotel\nIndia\nJuliett',26,'border-radius:12px;padding-top:18px;line-height:32px')
      +box(100,660,520,116,'sun big','Play now',58,'border-radius:58px;padding-top:25px')
      +box(60,802,600,70,'','Win: 50 coins and 40 XP. Draw: 25 and 20.\nLoss: 10 coins and 10 XP.',21,'line-height:32px');
   }else{

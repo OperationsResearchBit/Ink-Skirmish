@@ -1,4 +1,4 @@
-# Grid Command
+# Ink Skirmish
 
 ## GitHub Pages (solo vs bots, works right away)
 1. Push this folder to a GitHub repository.

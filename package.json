@@ -1,1 +1,1 @@
-{"name":"grid-command","private":true,"scripts":{"start":"node server.js"},"dependencies":{"ws":"^8.18.0"}}
+{"name":"ink-skirmish","private":true,"scripts":{"start":"node server.js"},"dependencies":{"ws":"^8.18.0"}}

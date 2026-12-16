@@ -29,8 +29,11 @@ button{font:inherit}
 </footer>
 <canvas id="src" width="1440" height="1800"></canvas>
 <div id="park"></div>
+<script src="ink-tides/ink-tides.js"></script>
+<script src="recovery/recovery.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+const tides=InkTides.create();
 const src=$('src'),view=$('view'),ctx=src.getContext('2d');
 let wallet={coins:0,xp:0};
 const sheet=document.createElement('div');sheet.id='sheet';sheet.setAttribute('drawable','');
@@ -52,7 +55,8 @@ function connect(){
   ws.onclose=()=>{state='home';render();setTimeout(connect,2000)};
   ws.onmessage=e=>{
     const m=JSON.parse(e.data);
-    if(m.t==='hello'){token=m.token;wallet=m;try{localStorage.setItem('gridToken',token)}catch(e){}}
+    if(m.t==='hello'){token=m.token;wallet=m;Recovery.set(m.code);if(m.recovered)Recovery.restored();try{localStorage.setItem('gridToken',token)}catch(e){}}
+    else if(m.t==='badcode')Recovery.error(m.why==='locked'?'Too many wrong tries. Reload the page and try again.':m.why==='busy'?'Try again after your match.':'That code was not found. Check it and try again.');
     else if(m.t==='lobby'){state='lobby';time=m.secs;humans=m.humans}
     else if(m.t==='tick')time=m.secs;
     else if(m.t==='plan'){state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;log=[m.hint];strokes=[];allies={};tool='atk';pen=null}
@@ -126,6 +130,7 @@ function render(){
       if(state==='done')h+=box(150,825,420,60,'sun big',`+${gain.c} coins, +${gain.x} XP. Play again`,26,'border-radius:30px;padding-top:15px');
     }
   }
+  tides.set(state==='lobby'?.5+.25*Math.min(1,(typeof room!=='undefined'&&room?room.seats.filter(Boolean).length:humans)/10):ws&&ws.readyState===1?.38:.28);
   sheet.innerHTML=h;$('kb').disabled=state==='plan'||state==='radio';refresh();
 }
 function refresh(){ if(native)src.requestPaint?.(); else dirty='paint'; }
@@ -147,7 +152,8 @@ function drawStrokes(){
 }
 /* Fallback: repaint the same DOM layout with 2D calls */
 function paintFallback(){
-  ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle='#fffdf4';ctx.fillRect(0,0,720,900);
+  ctx.setTransform(2,0,0,2,0,0);
+  if(state==='home'||state==='lobby')tides.paint(ctx,720,900);else{ctx.fillStyle='#fffdf4';ctx.fillRect(0,0,720,900)}
   for(const e of sheet.children){
     const s=getComputedStyle(e),x=e.offsetLeft,y=e.offsetTop,w=e.offsetWidth,h=e.offsetHeight;
     ctx.fillStyle=s.backgroundColor;ctx.beginPath();
@@ -194,6 +200,7 @@ function frame(now){
   if(view.width!==W*d|0||view.height!==H*d|0){view.width=W*d;view.height=H*d;gl.viewport(0,0,view.width,view.height)}
   const s=Math.min(W/820,H/980),ox=(W-720*s)/2,oy=(H-900*s)/2;
   if(battle&&(state==='radio'||state==='done')&&now-battle.start<battle.step*4+500)refresh();
+  if((state==='home'||state==='lobby')&&(!calm||tides.moving())&&now-(frame.t||0)>33){frame.t=now;tides.frame(now);dirty='paint'}
   if(dirty){
     if(dirty==='paint')paintFallback();
     gl.texImage2D(3553,0,6408,6408,5121,src);dirty=false;
@@ -240,6 +247,7 @@ view.onpointermove=e=>{
   const p=pick(e);if(p){pen.push(p);refresh();if(Date.now()-sentAt>100){sentAt=Date.now();sendOrder(pen)}}
 };
 view.onpointerup=view.onpointercancel=()=>{if(pen){sendOrder(pen);pen=null;if(state==='plan'){tool=pen===null&&strokes.length<2?(strokes[0].k==='atk'?'def':'atk'):tool;render()}}};
+Recovery.mount(document.querySelector('footer'),{restore:code=>tx({t:'recover',code})});
 render();connect();
 document.fonts.ready.then(refresh);
 requestAnimationFrame(frame);

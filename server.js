@@ -5,8 +5,26 @@ const SPOTS=[['Ridge',170,350],['Bridge',360,500],['Village',550,350]];
 const NAMES=['Alpha','Bravo','Charlie','Delta','Echo','Foxtrot','Golf','Hotel','India','Juliett'];
 // Banner shop: [coins, XP needed]. Index 0 of each list is free. The server is the only judge of ownership.
 const CAT={color:[[0,0],[80,0],[80,20],[150,60],[200,100],[250,150]],pattern:[[0,0],[0,0],[60,0],[100,40],[150,100]],emblem:[[0,0],[50,0],[100,40],[100,60],[150,100]]};
-const fix=w=>{w.owned??={color:[0],pattern:[0,1],emblem:[0]};w.banner??={color:0,pattern:1,emblem:0};return w};
-const pub=w=>({coins:w.coins,xp:w.xp,owned:w.owned,banner:w.banner,shop:CAT});
+const PAINTERS=['Monet','Frida','Picasso','Dali','Klimt','Manet','Goya','Turner','Vermeer','Hokusai','Matisse','Cezanne','Warhol','Rothko','Seurat','Munch','Degas','Mondrian','Basquiat','Kandinsky'];
+const newNick=()=>PAINTERS[crypto.randomInt(PAINTERS.length)]+crypto.randomInt(10,100);
+// Achievements: coins are small on purpose (a win pays 50).
+const CH=[
+ {id:'first',n:'First Splat',d:'Finish your first match',coins:20,goal:1,stat:'games'},
+ {id:'win',n:'Top Brush',d:'Win a match',coins:30,goal:1,stat:'wins'},
+ {id:'buy',n:'Fresh Paint',d:'Buy a banner item',coins:15,goal:1,stat:'buys'},
+ {id:'g10',n:'Studio Regular',d:'Play 10 matches',coins:40,goal:10,stat:'games'},
+ {id:'w5',n:'Gallery Wall',d:'Win 5 matches',coins:60,goal:5,stat:'wins'},
+ {id:'xp150',n:'Old Master',d:'Reach 150 XP',coins:50,goal:150,stat:'xp'}];
+function award(w){
+  const got=[];
+  for(const c of CH){
+    const have=c.stat==='xp'?w.xp:w.stats[c.stat];
+    if(!w.ach[c.id]&&have>=c.goal){w.ach[c.id]=1;w.coins+=c.coins;got.push({n:c.n,coins:c.coins})}
+  }
+  return got;
+}
+const fix=w=>{w.nick??=newNick();w.stats??={games:0,wins:0,buys:0};w.ach??={};w.owned??={color:[0],pattern:[0,1],emblem:[0]};w.banner??={color:0,pattern:1,emblem:0};return w};
+const pub=w=>({coins:w.coins,xp:w.xp,owned:w.owned,banner:w.banner,shop:CAT,nick:w.nick,stats:w.stats,ach:w.ach,cheevos:CH});
 const DB=process.env.WALLETS||path.join(__dirname,'wallets.json'); // point WALLETS at a persistent disk to keep wallets across deploys
 let wallets={};try{wallets=JSON.parse(fs.readFileSync(DB))}catch{}
 
@@ -32,17 +50,17 @@ function recover(p,m){
   const code=m.code.trim().toUpperCase(),t=/^[A-Z2-9]{4}(-[A-Z2-9]{4}){2}$/.test(code)&&tokenFor(code);
   if(!t){p.misses=(p.misses||0)+1;misses++;return send(p,{t:'badcode',why:p.misses>=5?'locked':'unknown'})}
   const old=wallets[p.token];if(p.token!==t&&old&&!old.coins&&!old.xp)delete wallets[p.token]; // drop the empty throwaway wallet
-  p.token=t;fix(wallets[t]);save();send(p,{t:'hello',recovered:true,token:t,...wallets[t],shop:CAT});
+  p.token=t;fix(wallets[t]);save();send(p,{t:'hello',recovered:true,token:t,...wallets[t],shop:CAT,cheevos:CH});
 }
 function shopOp(p,m){
   const w=wallets[p.token];if(!w||!Object.hasOwn(CAT,m.k)||!Number.isInteger(m.i))return;
   const c=CAT[m.k][m.i];if(!c)return;fix(w);
-  const has=w.owned[m.k].includes(m.i);
+  const has=w.owned[m.k].includes(m.i);let earned=[];
   if(m.t==='buy'&&!has){
     if(w.xp<c[1]||w.coins<c[0])return send(p,{t:'wallet',...pub(w)});
-    w.coins-=c[0];w.owned[m.k].push(m.i);
+    w.coins-=c[0];w.owned[m.k].push(m.i);w.stats.buys++;earned=award(w);
   }else if(!has)return;
-  w.banner[m.k]=m.i;save();send(p,{t:'wallet',...pub(w)});
+  w.banner[m.k]=m.i;save();send(p,{t:'wallet',...pub(w),earned});
 }
 const save=()=>fs.writeFile(DB,JSON.stringify(wallets),e=>e&&console.error(e));
 const nearest=([x,y])=>SPOTS.map((o,i)=>[Math.hypot(o[1]-x,o[2]-y),i]).sort((a,b)=>a[0]-b[0])[0][1];
@@ -145,8 +163,9 @@ function finish(r,score){
     const a=score[p.team],b=score[1-p.team];
     const [word,c,x]=a>b?['Victory',50,40]:a===b?['Stalemate',25,20]:['Defeat',10,10];
     const sent=Object.keys(p.orders).length>0,w=wallets[p.token];
-    if(sent){w.coins+=c;w.xp+=x}
-    send(p,{t:'end',title:`${word}: ${a} taken, ${b} lost`,c:sent?c:0,x:sent?x:0,coins:w.coins,xp:w.xp});
+    fix(w);let earned=[];
+    if(sent){w.coins+=c;w.xp+=x;w.stats.games++;if(a>b)w.stats.wins++;earned=award(w)}
+    send(p,{t:'end',title:`${word}: ${a} taken, ${b} lost`,c:sent?c:0,x:sent?x:0,...pub(w),earned});
     p.room=null;
   }
   save();
@@ -163,7 +182,7 @@ wss.on('connection',ws=>{
       p.token=typeof m.token==='string'&&Object.hasOwn(wallets,m.token)?m.token:crypto.randomUUID();
       wallets[p.token]??={coins:0,xp:0};fix(wallets[p.token]);
       if(!wallets[p.token].code){wallets[p.token].code=newCode();save()}
-      send(p,{t:'hello',token:p.token,...wallets[p.token],shop:CAT});
+      send(p,{t:'hello',token:p.token,...wallets[p.token],shop:CAT,cheevos:CH});
     }else if(!p.token)return;
     else if(m.t==='recover')recover(p,m);
     else if(m.t==='buy'||m.t==='equip')shopOp(p,m);

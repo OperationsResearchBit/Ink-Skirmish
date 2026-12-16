@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ink Skirmish: 5v5 battle plan game</title>
-<meta name="claude:search" content="A 5v5 tactics game on a field map that flows in the wind, built with HTML-in-Canvas. Draw an attack arrow and a defense line, transmit orders, and follow the battle through radio reports. Bot squads fill both teams and wins earn coins and XP.">
+<meta name="claude:search" content="A 5v5 tactics game played on a customizable banner that waves in the wind. Draw an attack arrow and a defense line, send orders, and follow the battle through radio reports. Bot squads fill empty seats and wins earn coins and XP.">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;900&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#8fd0f5;--ink:#16224a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -13,7 +13,7 @@ body{display:flex;flex-direction:column}
 #view{flex:1;min-height:0;width:100%;touch-action:none;position:relative;z-index:1;cursor:crosshair;background:var(--sky)}
 footer{display:flex;gap:12px;justify-content:center;align-items:center;padding:6px 10px;flex-wrap:wrap;position:relative;z-index:1;background:var(--sky)}
 button{font:inherit}
-#src{position:fixed;left:0;top:0;width:720px;height:900px;z-index:-1;pointer-events:none}
+#src{position:fixed;left:0;top:0;width:800px;height:1070px;z-index:-1;pointer-events:none}
 #park{position:fixed;left:-9999px;top:0}
 #sheet{width:720px;height:900px;position:relative;background:#fffdf4;color:#16224a;font-family:Nunito,sans-serif;overflow:hidden}
 .p{position:absolute;box-sizing:border-box;margin:0;border:0;padding:0;text-align:center;white-space:pre-line;font-weight:900;color:#16224a}
@@ -27,9 +27,10 @@ button{font:inherit}
 
 <a href="5v5/" style="color:inherit">5v5 with friends</a><a href="https://github.com/OperationsResearchBit/Ink-Skirmish" style="color:inherit">Source code</a>
 </footer>
-<canvas id="src" width="1440" height="1800"></canvas>
+<canvas id="src" width="1600" height="2140"></canvas>
 <div id="park"></div>
 <script src="ink-tides/ink-tides.js"></script>
+<script src="banner/banner.js"></script>
 <script src="recovery/recovery.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -37,11 +38,7 @@ const tides=InkTides.create();
 const src=$('src'),view=$('view'),ctx=src.getContext('2d');
 let wallet={coins:0,xp:0};
 const sheet=document.createElement('div');sheet.id='sheet';sheet.setAttribute('drawable','');
-let native=location.search.includes('hic')&&typeof ctx.drawElementImage==='function';
-if(native){
-  if('content' in HTMLCanvasElement.prototype)src.setAttribute('content','drawable');else src.setAttribute('layoutsubtree','');
-  src.appendChild(sheet);
-}else $('park').appendChild(sheet);
+$('park').appendChild(sheet);
 
 const box=(x,y,w,h,cls,text,size,extra='')=>`<div class="p ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size}px;line-height:${size*1.15}px;${extra}">${text}</div>`;
 const SPOTS=[{n:'Ridge',x:170,y:350},{n:'Bridge',x:360,y:500},{n:'Village',x:550,y:350}],CALL=['Bravo','Charlie','Delta','Echo'];
@@ -79,7 +76,7 @@ function along(path,f){ // point a fraction f of the way along a drawn line
 function drawBattle(){
   if(!battle)return;
   const t=performance.now()-battle.start,step=battle.step,col=['#d92d20','#2f5bea'];
-  ctx.save();ctx.setTransform(2,0,0,2,0,0);ctx.setLineDash([]);
+  ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
   battle.orders.forEach((o,n)=>{
     const spot=SPOTS[o.i],ours=o.team===side,home=[360,ours?690:275],side_x=(n%5-2)*14;
     const path=ours&&o.pts?[home,...o.pts,[spot.x,spot.y]]:[home,[spot.x,spot.y]];
@@ -133,10 +130,10 @@ function render(){
   tides.set(state==='lobby'?.5+.25*Math.min(1,(typeof room!=='undefined'&&room?room.seats.filter(Boolean).length:humans)/10):ws&&ws.readyState===1?.38:.28);
   sheet.innerHTML=h;$('kb').disabled=state==='plan'||state==='radio';refresh();
 }
-function refresh(){ if(native)src.requestPaint?.(); else dirty='paint'; }
+function refresh(){ dirty='paint'; }
 function drawStrokes(){
   if(state==='home'||state==='lobby')return;
-  ctx.save();ctx.setTransform(2,0,0,2,0,0);ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();
+  ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();
   ctx.lineCap=ctx.lineJoin='round';
   for(const t of [...Object.values(allies),...strokes]){
     ctx.globalAlpha=strokes.includes(t)?1:.4;
@@ -152,7 +149,8 @@ function drawStrokes(){
 }
 /* Fallback: repaint the same DOM layout with 2D calls */
 function paintFallback(){
-  ctx.setTransform(2,0,0,2,0,0);
+  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,Banner.W,Banner.H);Banner.paint(ctx);
+  ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);
   if(state==='home'||state==='lobby')tides.paint(ctx,720,900);else{ctx.fillStyle='#fffdf4';ctx.fillRect(0,0,720,900)}
   for(const e of sheet.children){
     const s=getComputedStyle(e),x=e.offsetLeft,y=e.offsetTop,w=e.offsetWidth,h=e.offsetHeight;
@@ -165,11 +163,6 @@ function paintFallback(){
   }
   drawStrokes();
 }
-src.onpaint=()=>{
-  try{
-    ctx.reset();ctx.drawElementImage(sheet,0,0,1440,1800);drawStrokes();dirty=true;
-  }catch(e){ console.warn(e); }
-};
 
 function play(){tx({t:'join'})}
 $('kb').onclick=play;
@@ -179,7 +172,7 @@ const gl=view.getContext('webgl',{alpha:true,antialias:true});
 const sh=(t,c)=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);return s};
 const pr=gl.createProgram();
 gl.attachShader(pr,sh(35633,'attribute vec2 p,t;attribute float l;varying vec2 v;varying float s;void main(){gl_Position=vec4(p,0,1);v=t;s=l;}'));
-gl.attachShader(pr,sh(35632,'precision mediump float;uniform sampler2D u;varying vec2 v;varying float s;void main(){gl_FragColor=vec4(texture2D(u,v).rgb*s,1);}'));
+gl.attachShader(pr,sh(35632,'precision mediump float;uniform sampler2D u;varying vec2 v;varying float s;void main(){vec4 c=texture2D(u,v);gl_FragColor=vec4(c.rgb*s*c.a,c.a);}'));
 gl.linkProgram(pr);gl.useProgram(pr);
 const N=30,M=36,data=new Float32Array((N+1)*(M+1)*5),idx=[];
 for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;idx.push(a,a+1,b,a+1,b+1,b)}
@@ -198,7 +191,7 @@ function frame(now){
   phase+=dt*(1.5+wind*4);
   const d=Math.min(devicePixelRatio,2),W=view.clientWidth,H=view.clientHeight;
   if(view.width!==W*d|0||view.height!==H*d|0){view.width=W*d;view.height=H*d;gl.viewport(0,0,view.width,view.height)}
-  const s=Math.min(W/820,H/980),ox=(W-720*s)/2,oy=(H-900*s)/2;
+  const s=Math.min(W/(Banner.W+100),H/(Banner.H+80)),ox=(W-Banner.W*s)/2,oy=(H-Banner.H*s)/2;
   if(battle&&(state==='radio'||state==='done')&&now-battle.start<battle.step*4+500)refresh();
   if((state==='home'||state==='lobby')&&(!calm||tides.moving())&&now-(frame.t||0)>33){frame.t=now;tides.frame(now);dirty='paint'}
   if(dirty){
@@ -210,8 +203,8 @@ function frame(now){
     const u=i/N,v=j/M,f=v*amp;
     const a=u*7+v*3-phase,b=u*3-v*6-phase*1.4;
     const z=(Math.sin(a)+.5*Math.sin(b))*f;
-    const x=ox+s*(u*720+z*22+f*f*30*(1+Math.sin(phase*.6)));
-    const y=oy+s*(v*900+Math.cos(a)*f*16-f*v*25+Math.sin(u*Math.PI*4)**2*(1-v)*8);
+    const x=ox+s*(u*Banner.W+z*22+f*f*30*(1+Math.sin(phase*.6)));
+    const y=oy+s*(v*Banner.H+Math.cos(a)*f*16-f*v*25+Math.sin(u*Math.PI*4)**2*(1-v)*Math.min(1,v*12)*8);
     pos[j*(N+1)+i]=[x,y];
     const light=Math.min(1.05,1+(Math.cos(a)*.13+Math.cos(b)*.07)*amp*Math.min(1,v*3));
     data.set([x/W*2-1,1-y/H*2,u,v,light],k);k+=5;
@@ -226,7 +219,7 @@ function pick(e){
     const q=[idx[t],idx[t+1],idx[t+2]],[A,B,C]=q.map(i=>pos[i]);
     const den=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);
     const a=((B[1]-C[1])*(x-C[0])+(C[0]-B[0])*(y-C[1]))/den,b=((C[1]-A[1])*(x-C[0])+(A[0]-C[0])*(y-C[1]))/den,c=1-a-b;
-    if(a>=0&&b>=0&&c>=0)return [0,1].map(n=>q.reduce((m,i,w)=>m+[a,b,c][w]*(n?(i/(N+1)|0)/M*900:i%(N+1)/N*720),0));
+    if(a>=0&&b>=0&&c>=0)return [0,1].map(n=>q.reduce((m,i,w)=>m+[a,b,c][w]*(n?(i/(N+1)|0)/M*Banner.H-Banner.Y:i%(N+1)/N*Banner.W-Banner.X),0));
   }
 }
 const inside=(p,x,y,w,h)=>p&&p[0]>=x&&p[0]<=x+w&&p[1]>=y&&p[1]<=y+h;
@@ -248,7 +241,8 @@ view.onpointermove=e=>{
 };
 view.onpointerup=view.onpointercancel=()=>{if(pen){sendOrder(pen);pen=null;if(state==='plan'){tool=pen===null&&strokes.length<2?(strokes[0].k==='atk'?'def':'atk'):tool;render()}}};
 Recovery.mount(document.querySelector('footer'),{restore:code=>tx({t:'recover',code})});
+Banner.mount(document.querySelector('footer'),()=>refresh());
 render();connect();
-document.fonts.ready.then(refresh);
+document.fonts.ready.then(()=>{Banner.invalidate();refresh()});
 requestAnimationFrame(frame);
 </script></body></html>

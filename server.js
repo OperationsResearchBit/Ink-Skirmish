@@ -1,6 +1,6 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const {WebSocketServer}=require('ws');
-const PORT=process.env.PORT||3000,LOBBY=+process.env.LOBBY||5,PLAN=+process.env.PLAN||40,STEP=+process.env.STEP||1600;
+const PORT=process.env.PORT||3000,LOBBY=+process.env.LOBBY||5,PLAN=+process.env.PLAN||40,STEP=+process.env.STEP||2600;
 const SPOTS=[['Ridge',170,350],['Bridge',360,500],['Village',550,350]];
 const NAMES=['Alpha','Bravo','Charlie','Delta','Echo','Foxtrot','Golf','Hotel','India','Juliett'];
 const DB=path.join(__dirname,'wallets.json');
@@ -74,6 +74,8 @@ function resolve(r){
   const n=(t,k,i)=>r.seats.filter(s=>s.team===t&&s.orders[k]?.i===i).length;
   const took=[0,1].map(t=>SPOTS.map((_,i)=>n(t,'atk',i)>n(1-t,'def',i)));
   const score=took.map(a=>a.filter(Boolean).length);
+  // Orders are locked now, so revealing them cannot be used to cheat.
+  [0,1].forEach(t=>mates(r,t,{t:'battle',step:STEP,took,orders:r.seats.flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,i:o.i,pts:s.team===t?o.pts:undefined})))}));
   all(r,{t:'radio',line:'HQ: “Orders received. All squads moving.”'});
   SPOTS.forEach((o,i)=>setTimeout(()=>[0,1].forEach(t=>mates(r,t,{t:'radio',
     line:`${o[0]}: ${took[t][i]?'“We took their position.”':'“No breakthrough.”'} ${took[1-t][i]?'“They overran our line!”':'“Our line is quiet.”'}`})),STEP*(i+1)));

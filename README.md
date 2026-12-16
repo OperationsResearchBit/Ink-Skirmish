@@ -1,60 +1,12 @@
-agpl3
-
 # Ink Skirmish
 
-A 5v5 battle game where you draw your orders. Sketch an attack arrow and a defense line on a map that flows in the wind, then watch the battle play out.
+## GitHub Pages (the game page; it needs the server below)
+1. Push this folder to a GitHub repository.
+2. Settings > Pages > Deploy from a branch > `main`, folder `/docs`.
+3. Open https://USERNAME.github.io/REPO/
 
-**Play:** https://operationsresearchbit.github.io/Ink-Skirmish/
+## Online multiplayer
+GitHub Pages only serves static files, so `server.js` must run on a Node host with WebSockets (`npm install`, `npm start`).
+Set `SERVER` in `docs/index.html` to its `wss://` address.
 
-## How to play
-
-1. Tap **Play now**. Bots fill any empty seats.
-2. Read the scout's tip. It is often right, but not always.
-3. Draw one attack arrow and one defense line, then tap **Ready**.
-4. Watch the battle at the Ridge, Bridge and Village.
-
-A spot is captured when its attackers outnumber its defenders. Capture more spots than the other team to win.
-
-| Result | Coins | XP |
-| --- | --- | --- |
-| Win | 50 | 40 |
-| Draw | 25 | 20 |
-| Loss | 10 | 10 |
-
-You must draw at least one order to earn rewards.
-
-## How it works
-
-- `docs/index.html`: the game, hosted on GitHub Pages
-- `server.js`: matchmaking, bots, scoring and rewards, hosted on a Node server such as Render
-
-Teammates see each other's strokes live. Enemy orders stay hidden until orders lock, and the server decides the results.
-
-The game can draw with the experimental HTML-in-Canvas API: add `?hic=1` to the address in a browser that supports it.
-
-## Run locally
-
-Requires Node 18 or newer.
-
-```
-npm install
-npm start
-```
-
-In `docs/index.html`, set `const SERVER=''`, then open http://localhost:3000. Restore your server address before committing.
-
-## Deploy
-
-- **Page:** Settings > Pages > Deploy from a branch > `main`, `/docs`
-- **Server:** create a Render web service with build command `npm install` and start command `npm start`
-- **Connect:** set `SERVER` in `docs/index.html` to `wss://your-app.onrender.com`
-
-On Render's free plan the server sleeps when idle, so the first visit can take about a minute. Coins and XP are stored in a local file and reset when the server restarts, redeploys or sleeps.
-
-## Roadmap
-
-- Arrow paths and defense lines that affect the battle
-- A second wave of orders
-- Practice round and private rooms
-- A color war theme with unlockable cosmetics
-- Accounts, a database and connection limits
+Before a public launch: add real accounts, a database and connection limits.

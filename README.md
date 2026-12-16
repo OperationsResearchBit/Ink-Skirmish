@@ -2,7 +2,9 @@
 
 A 5v5 battle game where you draw your orders. Sketch an attack arrow and a defense line on a map that flows in the wind, then watch the battle play out.
 
-**Play:** https://operationsresearchbit.github.io/Ink-Skirmish/
+**Play Classic:** https://operationsresearchbit.github.io/Ink-Skirmish/
+
+**Play 5v5:** https://operationsresearchbit.github.io/Ink-Skirmish/5v5/
 
 ## How to play
 

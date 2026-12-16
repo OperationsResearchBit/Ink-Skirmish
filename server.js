@@ -26,7 +26,8 @@ function award(w){
 const fix=w=>{w.nick??=newNick();w.stats??={games:0,wins:0,buys:0};w.ach??={};w.owned??={color:[0],pattern:[0,1],emblem:[0]};w.banner??={color:0,pattern:1,emblem:0};return w};
 const pub=w=>({coins:w.coins,xp:w.xp,owned:w.owned,banner:w.banner,shop:CAT,nick:w.nick,stats:w.stats,ach:w.ach,cheevos:CH});
 const DB=process.env.WALLETS||path.join(__dirname,'wallets.json'); // point WALLETS at a persistent disk to keep wallets across deploys
-let wallets={};try{wallets=JSON.parse(fs.readFileSync(DB))}catch{}
+const store=require('./store')({file:DB,url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SERVICE_KEY});
+let wallets={};
 
 const server=http.createServer((req,res)=>{
   if(req.url.split('?')[0]!=='/'){res.writeHead(404);return res.end()}
@@ -62,7 +63,7 @@ function shopOp(p,m){
   }else if(!has)return;
   w.banner[m.k]=m.i;save();send(p,{t:'wallet',...pub(w),earned});
 }
-const save=()=>fs.writeFile(DB,JSON.stringify(wallets),e=>e&&console.error(e));
+const save=()=>store.save(wallets);
 const nearest=([x,y])=>SPOTS.map((o,i)=>[Math.hypot(o[1]-x,o[2]-y),i]).sort((a,b)=>a[0]-b[0])[0][1];
 
 // 5v5 mode: friends share a room code, pick teams, and the host starts.
@@ -179,10 +180,11 @@ wss.on('connection',ws=>{
     let m;try{m=JSON.parse(raw)}catch{return}
     if(!m)return;
     if(m.t==='hello'&&!p.token){
-      p.token=typeof m.token==='string'&&Object.hasOwn(wallets,m.token)?m.token:crypto.randomUUID();
+      const known=typeof m.token==='string'&&Object.hasOwn(wallets,m.token);
+      p.token=known?m.token:crypto.randomUUID();
       wallets[p.token]??={coins:0,xp:0};fix(wallets[p.token]);
       if(!wallets[p.token].code){wallets[p.token].code=newCode();save()}
-      send(p,{t:'hello',token:p.token,...wallets[p.token],shop:CAT,cheevos:CH});
+      send(p,{t:'hello',token:p.token,lost:typeof m.token==='string'&&!known,...wallets[p.token],shop:CAT,cheevos:CH});
     }else if(!p.token)return;
     else if(m.t==='recover')recover(p,m);
     else if(m.t==='buy'||m.t==='equip')shopOp(p,m);
@@ -207,4 +209,8 @@ wss.on('connection',ws=>{
     }else if(r.phase==='plan')ready(p); // don't make others wait
   });
 });
-server.listen(PORT,()=>console.log(`Ink Skirmish on http://localhost:${PORT}`));
+store.load().then(w=>{
+  wallets=w;
+  server.listen(PORT,()=>console.log(`Ink Skirmish on http://localhost:${PORT} (${Object.keys(w).length} wallets, storage: ${store.remote?'Supabase':'file'})`));
+}).catch(e=>{console.error('Could not load wallets:',e.message);process.exit(1)});
+for(const sig of ['SIGTERM','SIGINT'])process.on(sig,()=>store.flush().finally(()=>process.exit(0))); // save pending changes when Render stops the server

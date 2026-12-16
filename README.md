@@ -35,6 +35,7 @@ Open `/5v5/`, join a room and send the invite link. Up to ten players pick teams
 - `docs/banner/`: the banner (pole, trim, emblem), the small name icon and the Options panel pieces
 - `docs/recovery/`: the recovery code dialog
 - `server.js`: matchmaking, bots, scoring and rewards, hosted on a Node server such as Render
+- `store.js` and `supabase.sql`: wallet storage in Supabase
 
 Teammates see each other's strokes live. Enemy orders stay hidden until orders lock, and the server decides the results.
 
@@ -62,11 +63,11 @@ Everyone gets a painter name such as Matisse15 or Frida42. Choices are fixed lis
 5. Test inside itch's frame before going public: touch drawing on a phone, the recovery code Copy button, and the links.
 6. Suggested page text: no account needed, your progress is kept by a recovery code, no personal data is collected. Add a cover image (630 x 500) and a GIF of the banner waving.
 
-Before a public launch, move wallets off the temporary disk (see the backlog), or players will lose progress when the server restarts.
+Set up Supabase wallet storage first (see Wallet storage), or players will lose progress when the server restarts.
 
 ## Recovery code
 
-Open **Options > Account** and tap **Show recovery code**. Enter it in another browser to get your painter name, coins, XP, banner and awards back there. Keep it private, because anyone with it can use your wallet. Wallets live in `wallets.json` on the server, so a redeploy on a free Render plan clears them. To keep them, add a persistent disk on Render and set the `WALLETS` environment variable to a file on it, such as `/data/wallets.json`.
+Open **Options > Account** and tap **Show recovery code**. Enter it in another browser to get your painter name, coins, XP, banner and awards back there. Keep it private, because anyone with it can use your wallet. Wallets are stored in Supabase (see Wallet storage below). If the server doesn't recognise your saved wallet, the game says so and you can restore it with your code.
 
 ## Run locally
 
@@ -79,13 +80,23 @@ npm start
 
 In `docs/index.html`, set `const SERVER=''`, then open http://localhost:3000. Restore your server address before committing.
 
+## Wallet storage
+
+Wallets (coins, XP, banner, awards, recovery code) are kept in memory and saved to a Supabase table about a second after each change.
+
+1. Create a Supabase project and run `supabase.sql` in its SQL Editor. It creates the `wallets` table and locks it so the public key cannot read it.
+2. In Render, set two environment variables on the web service: `SUPABASE_URL` (the project URL) and `SUPABASE_SERVICE_KEY` (the `service_role` key). Keep the key secret. Never put it in the repo or in `docs/`.
+3. Redeploy. The server log should say `storage: Supabase`.
+
+Without those variables the server falls back to `wallets.json` (or the file named by `WALLETS`), which a free Render plan wipes on every redeploy. If the variables are set but wrong, the server refuses to start rather than running with empty wallets.
+
 ## Deploy
 
 - **Page:** Settings > Pages > Deploy from a branch > `main`, `/docs`
-- **Server:** create a Render web service with build command `npm install` and start command `npm start`
-- **Connect:** set `SERVER` in `docs/index.html` to `wss://your-app.onrender.com`
+- **Server:** create a Render web service with build command `npm install` and start command `npm start`, plus the two Supabase variables above
+- **Connect:** set `SERVER` in `docs/index.html` and `docs/5v5/index.html` to `wss://your-app.onrender.com`
 
-On Render's free plan the server sleeps when idle, so the first visit can take about a minute. Coins and XP are stored in a local file and reset when the server restarts, redeploys or sleeps.
+On Render's free plan the server sleeps when idle, so the first visit can take about a minute. Wallets are not affected by sleeping or redeploys once Supabase is set up.
 
 ## Roadmap
 
@@ -94,6 +105,6 @@ On Render's free plan the server sleeps when idle, so the first visit can take a
 - Practice round
 - Teammates see each other's banners and painter names
 - Skins for crayon, pencil and powder
-- A database for wallets, accounts and connection limits
+- Accounts and connection limits
 
 See `BACKLOG.md` for the full list.

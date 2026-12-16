@@ -12,13 +12,45 @@ const server=http.createServer((req,res)=>{
   fs.createReadStream(path.join(__dirname,'docs/online.html')).pipe(res);
 });
 const wss=new WebSocketServer({server,maxPayload:8192});
-let open=null; // room still in the lobby
+let open=null; // quick-play room still in the lobby
+const rooms=new Map(); // 5v5 invite rooms still in the lobby
 const send=(p,m)=>p.ws&&p.ws.readyState===1&&p.ws.send(JSON.stringify(m));
 const all=(r,m)=>r.seats.forEach(s=>s&&send(s,m));
 const mates=(r,team,m,not)=>r.seats.forEach(s=>s&&s!==not&&s.team===team&&send(s,m));
 const rnd=()=>crypto.randomInt(3);
 const nearest=([x,y])=>SPOTS.map((o,i)=>[Math.hypot(o[1]-x,o[2]-y),i]).sort((a,b)=>a[0]-b[0])[0][1];
 
+// 5v5 mode: friends share a room code, pick teams, and the host starts.
+function roster(r){
+  r.seats.forEach(s=>s&&send(s,{t:'room',code:r.code,you:s.name,host:s===r.host,team:s.team,seats:r.seats.map(x=>x&&x.name)}));
+}
+function seat(p,r,team){
+  const free=t=>r.seats.findIndex((s,n)=>!s&&(n<5?0:1)===t);
+  let i=free(team);if(i<0)i=free(1-team);
+  if(i<0)return false;
+  Object.assign(p,{room:r,team:i<5?0:1,name:NAMES[i],orders:{},ready:false});
+  r.seats[i]=p;return true;
+}
+function joinRoom(p,code){
+  if(p.room||typeof code!=='string'||!/^[A-Z0-9]{5,8}$/.test(code))return;
+  let r=rooms.get(code);
+  if(!r)rooms.set(code,r={code,seats:Array(10).fill(null),phase:'lobby',host:p});
+  const size=t=>r.seats.filter(s=>s&&s.team===t).length;
+  if(!seat(p,r,size(0)<=size(1)?0:1))return send(p,{t:'full'});
+  roster(r);
+}
+function swap(p){
+  const r=p.room;
+  if(!r||!r.code||r.phase!=='lobby')return;
+  if(!r.seats.some((s,n)=>!s&&(n<5?0:1)!==p.team))return;
+  r.seats[r.seats.indexOf(p)]=null;seat(p,r,1-p.team);roster(r);
+}
+function begin(p){
+  const r=p.room;
+  if(!r||!r.code||r.phase!=='lobby'||r.host!==p)return;
+  rooms.delete(r.code);start(r);
+  r.timer=setInterval(()=>tick(r),1000);
+}
 function join(p){
   if(p.room)return;
   if(!open){
@@ -105,7 +137,9 @@ wss.on('connection',ws=>{
       wallets[p.token]??={coins:0,xp:0};
       send(p,{t:'hello',token:p.token,...wallets[p.token]});
     }else if(!p.token)return;
-    else if(m.t==='join')join(p);
+    else if(m.t==='join')m.code===undefined?join(p):joinRoom(p,m.code);
+    else if(m.t==='swap')swap(p);
+    else if(m.t==='begin')begin(p);
     else if(m.t==='order')order(p,m);
     else if(m.t==='ready')ready(p);
   });
@@ -113,7 +147,13 @@ wss.on('connection',ws=>{
     clearInterval(refill);p.ws=null;
     const r=p.room;if(!r)return;
     if(r.phase==='lobby'){
-      r.seats[r.seats.indexOf(p)]=null;
+      r.seats[r.seats.indexOf(p)]=null;p.room=null;
+      if(r.code){
+        const next=r.seats.find(Boolean);
+        if(!next)return rooms.delete(r.code);
+        if(r.host===p)r.host=next;
+        return roster(r);
+      }
       if(!r.seats.some(Boolean)){clearInterval(r.timer);if(open===r)open=null}
     }else if(r.phase==='plan')ready(p); // don't make others wait
   });

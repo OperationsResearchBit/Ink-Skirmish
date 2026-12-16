@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ink Skirmish 5v5: 5v5 battle plan game</title>
+<meta name="claude:search" content="A 5v5 tactics game on a field map that flows in the wind, built with HTML-in-Canvas. Draw an attack arrow and a defense line, transmit orders, and follow the battle through radio reports. Bot squads fill both teams and wins earn coins and XP.">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#8fd0f5;--ink:#16224a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#1d2b57;--ink:#eef2ff}}
+:root[data-theme=dark]{--sky:#1d2b57;--ink:#eef2ff}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--sky);color:var(--ink);font:600 13px Nunito,sans-serif}
+body{display:flex;flex-direction:column}
+#view{flex:1;min-height:0;width:100%;touch-action:none;position:relative;z-index:1;cursor:crosshair;background:var(--sky)}
+footer{display:flex;gap:12px;justify-content:center;align-items:center;padding:6px 10px;flex-wrap:wrap;position:relative;z-index:1;background:var(--sky)}
+button{font:inherit}
+#src{position:fixed;left:0;top:0;width:720px;height:900px;z-index:-1;pointer-events:none}
+#park{position:fixed;left:-9999px;top:0}
+#sheet{width:720px;height:900px;position:relative;background:#fffdf4;color:#16224a;font-family:Nunito,sans-serif;overflow:hidden}
+.p{position:absolute;box-sizing:border-box;margin:0;border:0;padding:0;text-align:center;white-space:pre-line;font-weight:900;color:#16224a}
+.big{font-family:'Bagel Fat One',cursive;font-weight:400}
+.red{background:#ff5a4e;color:#fff}.blue{background:#2f5bea;color:#fff}.sun{background:#ffd23f}.soft{background:#e9ecf8}
+</style></head><body>
+<canvas id="view" aria-label="Game sheet blowing in the wind"></canvas>
+<footer>
+<label>Wind <input id="wind" type="range" min="0" max="100" value="55"></label>
+<button id="kb">Join room</button>
+
+<button id="invite">Copy invite link</button><a href="../" style="color:inherit">Quick play</a><a href="https://github.com/OperationsResearchBit/Ink-Skirmish" style="color:inherit">Source code</a>
+</footer>
+<canvas id="src" width="1440" height="1800"></canvas>
+<div id="park"></div>
+<script>
+const $=id=>document.getElementById(id);
+const src=$('src'),view=$('view'),ctx=src.getContext('2d');
+let wallet={coins:0,xp:0};
+const sheet=document.createElement('div');sheet.id='sheet';sheet.setAttribute('drawable','');
+let native=location.search.includes('hic')&&typeof ctx.drawElementImage==='function';
+if(native){
+  if('content' in HTMLCanvasElement.prototype)src.setAttribute('content','drawable');else src.setAttribute('layoutsubtree','');
+  src.appendChild(sheet);
+}else $('park').appendChild(sheet);
+
+const box=(x,y,w,h,cls,text,size,extra='')=>`<div class="p ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size}px;line-height:${size*1.15}px;${extra}">${text}</div>`;
+const SPOTS=[{n:'Ridge',x:170,y:350},{n:'Bridge',x:360,y:500},{n:'Village',x:550,y:350}],CALL=['Bravo','Charlie','Delta','Echo'];
+const SERVER='wss://ink-skirmish.onrender.com'; // for GitHub Pages, put your server here, e.g. 'wss://your-app.example.com'
+let state='home',time=0,strokes=[],allies={},tool='atk',log=[],team=[],side=0,me='Alpha',humans=1,dirty=true,gain,ws,token,sentAt=0;
+try{token=localStorage.getItem('gridToken')}catch(e){}
+const tx=m=>ws&&ws.readyState===1&&ws.send(JSON.stringify(m));
+function connect(){
+  ws=new WebSocket(SERVER||location.origin.replace(/^http/,'ws'));
+  ws.onopen=()=>{tx({t:'hello',token});render()};
+  ws.onclose=()=>{state='home';render();setTimeout(connect,2000)};
+  ws.onmessage=e=>{
+    const m=JSON.parse(e.data);
+    if(m.t==='hello'){token=m.token;wallet=m;try{localStorage.setItem('gridToken',token)}catch(e){}}
+    else if(m.t==='lobby'){state='lobby';time=m.secs;humans=m.humans}
+    else if(m.t==='room'){state='lobby';room=m}
+    else if(m.t==='full'){log=['full'];state='home'}
+    else if(m.t==='tick')time=m.secs;
+    else if(m.t==='plan'){state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;log=[m.hint];strokes=[];allies={};tool='atk';pen=null}
+    else if(m.t==='stroke'){const t=m.pts;t.k=m.k;allies[m.name+m.k]=t}
+    else if(m.t==='battle'){battle={...m,start:performance.now()};state='radio';pen=null}
+    else if(m.t==='radio'){state='radio';pen=null;log.push(m.line)}
+    else if(m.t==='end'){state='done';gain=m;wallet=m}
+    render();
+  };
+}
+const sendOrder=t=>tx({t:'order',k:t.k,pts:t.filter((_,i)=>i%Math.ceil(t.length/200)===0||i===t.length-1).slice(-200)});
+let battle=null;
+function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke()}
+function along(path,f){ // point a fraction f of the way along a drawn line
+  const d=path.slice(1).map((p,i)=>Math.hypot(p[0]-path[i][0],p[1]-path[i][1]));
+  let left=d.reduce((a,b)=>a+b,0)*f;
+  for(let i=0;i<d.length;i++){if(left<=d[i]){const t=left/(d[i]||1);return [0,1].map(n=>path[i][n]+(path[i+1][n]-path[i][n])*t)}left-=d[i]}
+  return path.at(-1);
+}
+function drawBattle(){
+  if(!battle)return;
+  const t=performance.now()-battle.start,step=battle.step,col=['#d92d20','#2f5bea'];
+  ctx.save();ctx.setTransform(2,0,0,2,0,0);ctx.setLineDash([]);
+  battle.orders.forEach((o,n)=>{
+    const spot=SPOTS[o.i],ours=o.team===side,home=[360,ours?690:275],side_x=(n%5-2)*14;
+    const path=ours&&o.pts?[home,...o.pts,[spot.x,spot.y]]:[home,[spot.x,spot.y]];
+    for(let u=0;u<4;u++){
+      const f=Math.max(0,Math.min(1,t/step-u*.07));
+      const [x,y]=o.k==='atk'?along(path,f):[spot.x+(u-1.5)*16,spot.y+(ours?38:-38)];
+      dot(x+(o.k==='atk'?side_x*(1-f)+(u-1.5)*14*f:side_x),y+(o.k==='atk'?(ours?24:-24)*f:0)+Math.sin(t/90+u+n)*(f<1?3:1),o.k==='atk'?7:9,col[o.team]);
+    }
+  });
+  SPOTS.forEach((spot,i)=>{
+    const local=t-step*(i+1);
+    if(local>-900&&local<0)for(let k=0;k<10;k++){const a=k*.63+t/120,r=18+(k*7+t/12)%40;dot(spot.x+Math.cos(a)*r,spot.y+Math.sin(a)*r,4,k%2?'#ffd23f':'#ff8a1f')}
+    if(local>=0){
+      const w=battle.took.findIndex(a=>a[i]),both=battle.took[0][i]&&battle.took[1][i];
+      const label=both?'Contested':w<0?'Held':w===side?'Captured':'Lost';
+      ctx.fillStyle=both||w<0?'#16224a':col[w];ctx.fillRect(spot.x-62,spot.y-70,124,30);
+      ctx.fillStyle='#fff';ctx.font='900 19px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,spot.x,spot.y-55);
+    }
+  });
+  ctx.restore();
+}
+function render(){
+  let h=box(30,26,200,44,'soft',`● ${wallet.coins} coins`,20,'border-radius:22px;padding-top:10px')
+   +box(490,26,200,44,'soft',`Level ${1+Math.floor(wallet.xp/100)}, ${wallet.xp%100}/100 XP`,18,'border-radius:22px;padding-top:11px');
+  if(state==='lobby'){
+    const list=t=>room.seats.slice(t*5,t*5+5).map(n=>n?n+(n===room.you?' (you)':''):'open seat').join('\n');
+    h+=box(30,110,660,70,'big',`Room ${room.code}`,54)
+     +box(30,200,660,40,'','Send the invite link. Bots take any open seats.',24)
+     +box(40,270,290,258,'red','Red force\n\n'+list(0),24,'border-radius:12px;padding-top:18px;line-height:32px')
+     +box(390,270,290,258,'blue','Blue force\n\n'+list(1),24,'border-radius:12px;padding-top:18px;line-height:32px')
+     +box(160,570,400,70,'soft','Switch team',32,'border-radius:35px;padding-top:17px')
+     +box(100,680,520,110,'sun big',room.host?'Start match':'Waiting for host',48,'border-radius:55px;padding-top:28px');
+  }
+  else if(state==='home'){
+    h+=box(20,110,680,200,'big','Ink\nSkirmish',100,'line-height:100px')
+     +box(40,325,640,40,'','Draw your attack. Draw your defense.',28)
+     +box(40,390,290,258,'red','Red force\n\nYou (Alpha)\nBravo\nCharlie\nDelta\nEcho',26,'border-radius:12px;padding-top:18px;line-height:32px')
+     +box(390,390,290,258,'blue','Blue force\n\nFoxtrot\nGolf\nHotel\nIndia\nJuliett',26,'border-radius:12px;padding-top:18px;line-height:32px')
+     +box(100,660,520,116,'sun big',ws&&ws.readyState===1?'Join room':'Waking server',58,'border-radius:58px;padding-top:25px')
+     +box(60,802,600,70,'','Win: 50 coins and 40 XP. Draw: 25 and 20.\nLoss: 10 coins and 10 XP.',21,'line-height:32px');
+  }else{
+    h+=box(30,100,660,55,'big',state==='plan'?`${me}, ${side?'Blue':'Red'} force: ${time}s`:state==='radio'?'Radio traffic':gain.title,40)
+     +box(30,180,660,50,'',state==='plan'?log[0]:'Orders are in. Watch the battle.',21)
+     +box(30,245,660,500,'soft','',20,'border-radius:12px')
+     +box(300,690,120,40,'red','HQ',22,'padding-top:8px');
+    SPOTS.forEach((o,i)=>{
+      const who=team.map(t=>t.i===i?t.name+(t.k==='atk'?' attacks':' holds'):'').filter(Boolean).join('\n');
+      h+=box(o.x-70,o.y-25,140,50,'sun',o.n,24,'border-radius:25px;padding-top:11px')+box(o.x-90,o.y+32,180,96,'',who,18,'line-height:22px');
+    });
+    if(state==='plan')h+=box(30,755,660,50,'',strokes.length<2?'Drag to draw one attack arrow and one defense line':'Orders ready. Transmit when you are.',21)
+      +box(40,820,200,58,tool==='atk'?'red':'soft','Attack',26,'border-radius:12px;padding-top:14px')
+      +box(260,820,200,58,tool==='def'?'blue':'soft','Defend',26,'border-radius:12px;padding-top:14px')
+      +box(480,820,200,58,'sun','Ready',26,'border-radius:12px;padding-top:14px');
+    else{
+      h+=box(30,752,660,66,'',log.slice(-2).join('\n'),20,'line-height:30px');
+      if(state==='done')h+=box(150,825,420,60,'sun big',`+${gain.c} coins, +${gain.x} XP. Play again`,26,'border-radius:30px;padding-top:15px');
+    }
+  }
+  sheet.innerHTML=h;$('kb').disabled=state!=='home'&&state!=='done';refresh();
+}
+function refresh(){ if(native)src.requestPaint?.(); else dirty='paint'; }
+function drawStrokes(){
+  if(state==='home'||state==='lobby')return;
+  ctx.save();ctx.setTransform(2,0,0,2,0,0);ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();
+  ctx.lineCap=ctx.lineJoin='round';
+  for(const t of [...Object.values(allies),...strokes]){
+    ctx.globalAlpha=strokes.includes(t)?1:.4;
+    ctx.strokeStyle=t.k==='atk'?'#d92d20':'#2f5bea';ctx.lineWidth=t.k==='atk'?8:16;ctx.setLineDash(t.k==='atk'?[]:[4,22]);
+    ctx.beginPath();ctx.moveTo(...t[0]);for(const p of t)ctx.lineTo(...p);ctx.stroke();
+    if(t.k==='atk'&&t.length>2){
+      const [x,y]=t.at(-1),[u,v]=t[Math.max(0,t.length-6)],a=Math.atan2(y-v,x-u);
+      ctx.beginPath();for(const d of[-.55,.55]){ctx.moveTo(x,y);ctx.lineTo(x-28*Math.cos(a+d),y-28*Math.sin(a+d))}ctx.stroke();
+    }
+  }
+  ctx.restore();
+  drawBattle();
+}
+/* Fallback: repaint the same DOM layout with 2D calls */
+function paintFallback(){
+  ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle='#fffdf4';ctx.fillRect(0,0,720,900);
+  for(const e of sheet.children){
+    const s=getComputedStyle(e),x=e.offsetLeft,y=e.offsetTop,w=e.offsetWidth,h=e.offsetHeight;
+    ctx.fillStyle=s.backgroundColor;ctx.beginPath();
+    const r=Math.min(parseFloat(s.borderRadius)||0,h/2);
+    ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);ctx.fill();
+    ctx.fillStyle=s.color;ctx.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;ctx.textAlign='center';ctx.textBaseline='middle';
+    const lh=parseFloat(s.lineHeight),top=y+(parseFloat(s.paddingTop)||0);
+    e.textContent.split('\n').forEach((t,i)=>ctx.fillText(t,x+w/2,top+lh*(i+.5)));
+  }
+  drawStrokes();
+}
+src.onpaint=()=>{
+  try{
+    ctx.reset();ctx.drawElementImage(sheet,0,0,1440,1800);drawStrokes();dirty=true;
+  }catch(e){ console.warn(e); }
+};
+
+let code=(new URLSearchParams(location.search).get('room')||'').toUpperCase(),room=null;
+if(!/^[A-Z0-9]{5,8}$/.test(code))code=Math.random().toString(36).slice(2,7).toUpperCase().padEnd(5,'X');
+const url=new URL(location.href);url.searchParams.set('room',code);history.replaceState(null,'',url);
+function play(){tx({t:'join',code})}
+$('invite').onclick=()=>navigator.clipboard.writeText(location.href).then(()=>$('invite').textContent='Link copied',()=>prompt('Copy this link',location.href));
+$('kb').onclick=play;
+
+/* Cloth */
+const gl=view.getContext('webgl',{alpha:true,antialias:true});
+const sh=(t,c)=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);return s};
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(35633,'attribute vec2 p,t;attribute float l;varying vec2 v;varying float s;void main(){gl_Position=vec4(p,0,1);v=t;s=l;}'));
+gl.attachShader(pr,sh(35632,'precision mediump float;uniform sampler2D u;varying vec2 v;varying float s;void main(){gl_FragColor=vec4(texture2D(u,v).rgb*s,1);}'));
+gl.linkProgram(pr);gl.useProgram(pr);
+const N=30,M=36,data=new Float32Array((N+1)*(M+1)*5),idx=[];
+for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;idx.push(a,a+1,b,a+1,b+1,b)}
+const vb=gl.createBuffer();gl.bindBuffer(34962,vb);
+gl.bindBuffer(34963,gl.createBuffer());gl.bufferData(34963,new Uint16Array(idx),35044);
+[['p',2,0],['t',2,8],['l',1,16]].forEach(([n,c,o])=>{const a=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,c,5126,false,20,o)});
+gl.bindTexture(3553,gl.createTexture());
+for(const k of [10242,10243])gl.texParameteri(3553,k,33071);
+gl.texParameteri(3553,10241,9729);
+const pos=[];let phase=0,last=0,amp=.5;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  const wind=calm?0:$('wind').value/100;
+  amp+=((state==='plan'||state==='radio'?wind*.25:wind)-amp)*.05;
+  phase+=dt*(1.5+wind*4);
+  const d=Math.min(devicePixelRatio,2),W=view.clientWidth,H=view.clientHeight;
+  if(view.width!==W*d|0||view.height!==H*d|0){view.width=W*d;view.height=H*d;gl.viewport(0,0,view.width,view.height)}
+  const s=Math.min(W/820,H/980),ox=(W-720*s)/2,oy=(H-900*s)/2;
+  if(battle&&(state==='radio'||state==='done')&&now-battle.start<battle.step*4+500)refresh();
+  if(dirty){
+    if(dirty==='paint')paintFallback();
+    gl.texImage2D(3553,0,6408,6408,5121,src);dirty=false;
+  }
+  let k=0;
+  for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
+    const u=i/N,v=j/M,f=v*amp;
+    const a=u*7+v*3-phase,b=u*3-v*6-phase*1.4;
+    const z=(Math.sin(a)+.5*Math.sin(b))*f;
+    const x=ox+s*(u*720+z*22+f*f*30*(1+Math.sin(phase*.6)));
+    const y=oy+s*(v*900+Math.cos(a)*f*16-f*v*25+Math.sin(u*Math.PI*4)**2*(1-v)*8);
+    pos[j*(N+1)+i]=[x,y];
+    const light=Math.min(1.05,1+(Math.cos(a)*.13+Math.cos(b)*.07)*amp*Math.min(1,v*3));
+    data.set([x/W*2-1,1-y/H*2,u,v,light],k);k+=5;
+  }
+  gl.clear(16384);gl.bufferData(34962,data,35048);gl.drawElements(4,idx.length,5123,0);
+  requestAnimationFrame(frame);
+}
+/* Screen point -> sheet coordinates through the waving mesh */
+function pick(e){
+  const r=view.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  for(let t=0;t<idx.length;t+=3){
+    const q=[idx[t],idx[t+1],idx[t+2]],[A,B,C]=q.map(i=>pos[i]);
+    const den=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);
+    const a=((B[1]-C[1])*(x-C[0])+(C[0]-B[0])*(y-C[1]))/den,b=((C[1]-A[1])*(x-C[0])+(A[0]-C[0])*(y-C[1]))/den,c=1-a-b;
+    if(a>=0&&b>=0&&c>=0)return [0,1].map(n=>q.reduce((m,i,w)=>m+[a,b,c][w]*(n?(i/(N+1)|0)/M*900:i%(N+1)/N*720),0));
+  }
+}
+const inside=(p,x,y,w,h)=>p&&p[0]>=x&&p[0]<=x+w&&p[1]>=y&&p[1]<=y+h;
+let pen=null;
+view.onpointerdown=e=>{
+  const p=pick(e);
+  if(state==='home'&&inside(p,100,660,520,116))play();
+  else if(state==='lobby'){
+    if(inside(p,160,570,400,70))tx({t:'swap'});
+    else if(room.host&&inside(p,100,680,520,110))tx({t:'begin'});
+  }
+  else if(state==='done'&&inside(p,150,825,420,60))play();
+  else if(state==='plan'){
+    if(inside(p,40,820,200,58)){tool='atk';render()}
+    else if(inside(p,260,820,200,58)){tool='def';render()}
+    else if(inside(p,480,820,200,58))tx({t:'ready'});
+    else if(inside(p,30,245,660,500)){strokes=strokes.filter(t=>t.k!==tool);pen=[p];pen.k=tool;strokes.push(pen);view.setPointerCapture(e.pointerId);refresh()}
+  }
+};
+view.onpointermove=e=>{
+  if(!pen||state!=='plan')return;
+  const p=pick(e);if(p){pen.push(p);refresh();if(Date.now()-sentAt>100){sentAt=Date.now();sendOrder(pen)}}
+};
+view.onpointerup=view.onpointercancel=()=>{if(pen){sendOrder(pen);pen=null;if(state==='plan'){tool=pen===null&&strokes.length<2?(strokes[0].k==='atk'?'def':'atk'):tool;render()}}};
+render();connect();
+document.fonts.ready.then(refresh);
+requestAnimationFrame(frame);
+</script></body></html>

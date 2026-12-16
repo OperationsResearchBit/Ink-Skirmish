@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ink Skirmish 5v5: 5v5 battle plan game</title>
-<meta name="claude:search" content="A 5v5 tactics game played on a customizable banner that waves in the wind. Draw an attack arrow and a defense line, send orders, and follow the battle through radio reports. Invite friends with a room link. Bot squads fill empty seats and wins earn coins and XP.">
+<meta name="description" content="A 5v5 tactics game played on a customizable banner that waves in the wind. Draw an attack arrow and a defense line, send orders, and follow the battle through radio reports. Invite friends with a room link. Bot squads fill empty seats and wins earn coins and XP.">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;900&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#8fd0f5;--ink:#16224a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -24,10 +24,16 @@ button{font:inherit}
 <canvas id="view" aria-label="Game sheet blowing in the wind"></canvas>
 <button id="gear" aria-label="Options">⚙ Options</button>
 <div id="opts" hidden>
+<div class="tabs" role="tablist"><button role="tab" data-p="play" aria-selected="true">Play</button><button role="tab" data-p="banner" aria-selected="false">Banner</button><button role="tab" data-p="awards" aria-selected="false">Awards</button><button role="tab" data-p="account" aria-selected="false">Account</button></div>
+<div class="pane" id="p-play">
+<button id="kb" class="cta">Join room</button>
 <label>Wind <input id="wind" type="range" min="0" max="100" value="55"></label>
-<button id="kb">Join room</button>
-
-<button id="invite">Copy invite link</button><a href="../" style="color:inherit">Quick play</a><a href="https://github.com/OperationsResearchBit/Ink-Skirmish" style="color:inherit">Source code</a>
+<button id="invite">Copy invite link</button>
+<div class="links"><a href="../" style="color:inherit">Quick play</a><a href="https://github.com/OperationsResearchBit/Ink-Skirmish" target="_blank" rel="noopener" style="color:inherit">Source code</a></div>
+</div>
+<div class="pane" id="p-banner" hidden></div>
+<div class="pane" id="p-awards" hidden></div>
+<div class="pane" id="p-account" hidden><div id="acct"></div></div>
 </div>
 <canvas id="src" width="1600" height="2140"></canvas>
 <div id="park"></div>
@@ -121,7 +127,7 @@ function render(){
      +box(40,390,290,258,'red','Red force\n\nYou ('+(wallet.nick||'Alpha')+')\nBravo\nCharlie\nDelta\nEcho',26,'border-radius:12px;padding-top:18px;line-height:32px')
      +box(390,390,290,258,'blue','Blue force\n\nFoxtrot\nGolf\nHotel\nIndia\nJuliett',26,'border-radius:12px;padding-top:18px;line-height:32px')
      +box(100,660,520,116,'sun big',ws&&ws.readyState===1?'Join room':'Waking server',58,'border-radius:58px;padding-top:25px')
-     +box(60,802,600,70,'','Win: 50 coins and 40 XP. Draw: 25 and 20.\nLoss: 10 coins and 10 XP.',21,'line-height:32px');
+     +box(60,802,600,70,'',(ws&&ws.readyState===1?'Win: 50 coins and 40 XP. Draw: 25 and 20.\nLoss: 10 coins and 10 XP.':'Waking the studio. The free server can take up to a minute.\nThe ink is on its way.'),21,'line-height:32px');
   }else{
     h+=box(30,100,660,55,'big',state==='plan'?`${me}, ${side?'Blue':'Red'} force: ${time}s`:state==='radio'?'Radio traffic':gain.title,40)
      +box(30,180,660,50,'',state==='plan'?log[0]:'Orders are in. Watch the battle.',21)
@@ -175,8 +181,8 @@ function paintFallback(){
     e.textContent.split('\n').forEach((t,i)=>ctx.fillText(t,x+w/2,top+lh*(i+.5)));
   }
   const NM=['Alpha','Bravo','Charlie','Delta','Echo','Foxtrot','Golf','Hotel','India','Juliett'];
-  if(state==='home')Banner.icon(ctx,84,488,30);
-  else if(state==='lobby'&&typeof room!=='undefined'&&room){const i=NM.indexOf(room.you);if(i>=0)Banner.icon(ctx,i<5?90:440,270+18+32*(2+i%5)+16,30)}
+  if(state==='home')Banner.nameIcon(ctx,'You ('+(wallet.nick||'Alpha')+')',185,488,26,30);
+  else if(state==='lobby'&&typeof room!=='undefined'&&room){const i=NM.indexOf(room.you);if(i>=0)Banner.nameIcon(ctx,room.you+' (you)',i<5?185:535,270+18+32*(2+i%5)+16,24,30)}
   else if(state==='plan'||state==='radio'||state==='done')Banner.icon(ctx,278,710,28);
   drawStrokes();
 }
@@ -265,7 +271,7 @@ view.onpointermove=e=>{
   const p=pick(e);if(p){pen.push(p);refresh();if(Date.now()-sentAt>100){sentAt=Date.now();sendOrder(pen)}}
 };
 view.onpointerup=view.onpointercancel=()=>{if(pen){sendOrder(pen);pen=null;if(state==='plan'){tool=pen===null&&strokes.length<2?(strokes[0].k==='atk'?'def':'atk'):tool;render()}}};
-Recovery.mount($('opts'),{restore:code=>tx({t:'recover',code})});
+Recovery.mount($('p-account'),{restore:code=>tx({t:'recover',code})});
 Banner.mount($('opts'),{send:tx,onchange:refresh});$('gear').onclick=()=>{$('opts').hidden=!$('opts').hidden};
 render();connect();
 document.fonts.ready.then(()=>{Banner.invalidate();refresh()});

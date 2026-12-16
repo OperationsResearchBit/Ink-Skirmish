@@ -5,7 +5,7 @@
   let dlg, shown, input, msg;
   R.mount = (parent, api) => {
     const b = document.createElement('button');
-    b.textContent = 'Recovery code'; b.onclick = () => { shown.textContent = R.code || 'Connecting...'; msg.textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); };
+    b.textContent = 'Show recovery code'; b.style.cssText = 'border:2px solid currentColor;border-radius:12px;background:transparent;color:inherit;padding:10px;font-weight:900;cursor:pointer'; b.onclick = () => { shown.textContent = R.code || 'Connecting...'; msg.textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); };
     parent.appendChild(b);
     dlg = document.createElement('dialog');
     dlg.style.cssText = 'max-width:380px;border:3px solid #16224a;border-radius:16px;background:#fffdf4;color:#16224a;font:600 14px Nunito,sans-serif';
@@ -19,7 +19,12 @@
     document.body.appendChild(dlg);
     shown = dlg.querySelector('#rc-code'); input = dlg.querySelector('#rc-in'); msg = dlg.querySelector('#rc-msg');
     dlg.querySelector('#rc-x').onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
-    dlg.querySelector('#rc-copy').onclick = () => R.code && navigator.clipboard.writeText(R.code).then(() => msg.textContent = 'Copied.', () => msg.textContent = 'Select the code and copy it.');
+    dlg.querySelector('#rc-copy').onclick = () => {
+      if (!R.code) return;
+      const pick = () => { const r = document.createRange(); r.selectNodeContents(shown); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      const fail = () => { pick(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} msg.textContent = ok ? 'Copied.' : 'Code selected. Press Ctrl+C to copy.'; };
+      navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(R.code).then(() => msg.textContent = 'Copied.', fail) : fail();
+    };
     dlg.querySelector('#rc-go').onclick = () => { msg.textContent = 'Restoring...'; api.restore(input.value.trim().toUpperCase()); };
   };
   R.set = code => { R.code = code || ''; if (shown && dlg.open) shown.textContent = R.code; };

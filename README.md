@@ -32,20 +32,41 @@ Open `/5v5/`, join a room and send the invite link. Up to ten players pick teams
 - `docs/index.html`: the game, hosted on GitHub Pages
 - `docs/5v5/index.html`: 5v5 invite rooms
 - `docs/ink-tides/`: the Ink Tides theme and its preview page
+- `docs/banner/`: the banner (pole, trim, emblem), the small name icon and the Options panel pieces
 - `docs/recovery/`: the recovery code dialog
 - `server.js`: matchmaking, bots, scoring and rewards, hosted on a Node server such as Render
 
 Teammates see each other's strokes live. Enemy orders stay hidden until orders lock, and the server decides the results.
 
-The game can draw with the experimental HTML-in-Canvas API: add `?hic=1` to the address in a browser that supports it.
-
 ## Ink Tides theme
 
 `docs/ink-tides/` holds the Ink Tides look: red and blue ink spreading across wet paper. It plays as the startup bloom, while the server wakes, and in both lobbies, where the tides move toward each other as players join and swirl where they meet. Open `/ink-tides/` to preview it. It respects reduced-motion settings.
 
+## Banner, painter names and awards
+
+The map hangs on a banner that waves in the wind. Open **Options** (bottom right):
+
+- **Play:** a big Play button, the wind slider and links.
+- **Banner:** pick a color, pattern and emblem. Locked items show a coin price or an XP requirement, and the server checks every purchase. The same banner appears as a small icon next to your name and your HQ.
+- **Awards:** small coin rewards with progress bars: First Splat, Fresh Paint, Top Brush, Studio Regular, Gallery Wall, Old Master.
+- **Account:** your painter name, level and the recovery code.
+
+Everyone gets a painter name such as Matisse15 or Frida42. Choices are fixed lists, so there is no free text to moderate.
+
+## Publish on itch.io
+
+1. Zip the contents of `docs/` so that `index.html` sits at the top of the zip, not inside a `docs` folder. Leave out any `*.local.html` test copies.
+2. On itch.io choose **Create new project > Kind of project: HTML** and upload the zip. Tick **This file will be played in the browser**.
+3. Set the viewport to about 960 x 640 and enable the fullscreen button.
+4. Make sure `SERVER` in `docs/index.html` and `docs/5v5/index.html` points at your live `wss://` server. The server accepts connections from any origin, so itch's game frame works.
+5. Test inside itch's frame before going public: touch drawing on a phone, the recovery code Copy button, and the links.
+6. Suggested page text: no account needed, your progress is kept by a recovery code, no personal data is collected. Add a cover image (630 x 500) and a GIF of the banner waving.
+
+Before a public launch, move wallets off the temporary disk (see the backlog), or players will lose progress when the server restarts.
+
 ## Recovery code
 
-Tap **Recovery code** under the game to see your code. Enter it in another browser to get your coins and XP back there. Keep it private, because anyone with it can use your wallet. Wallets live in `wallets.json` on the server, so a redeploy on a free Render plan clears them. To keep them, add a persistent disk on Render and set the `WALLETS` environment variable to a file on it, such as `/data/wallets.json`.
+Open **Options > Account** and tap **Show recovery code**. Enter it in another browser to get your painter name, coins, XP, banner and awards back there. Keep it private, because anyone with it can use your wallet. Wallets live in `wallets.json` on the server, so a redeploy on a free Render plan clears them. To keep them, add a persistent disk on Render and set the `WALLETS` environment variable to a file on it, such as `/data/wallets.json`.
 
 ## Run locally
 
@@ -71,5 +92,8 @@ On Render's free plan the server sleeps when idle, so the first visit can take a
 - Arrow paths and defense lines that affect the battle
 - A second wave of orders
 - Practice round
-- A color war theme with unlockable cosmetics
-- Accounts, a database and connection limits
+- Teammates see each other's banners and painter names
+- Skins for crayon, pencil and powder
+- A database for wallets, accounts and connection limits
+
+See `BACKLOG.md` for the full list.

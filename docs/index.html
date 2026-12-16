@@ -19,14 +19,16 @@ button{font:inherit}
 .p{position:absolute;box-sizing:border-box;margin:0;border:0;padding:0;text-align:center;white-space:pre-line;font-weight:900;color:#16224a}
 .big{font-family:'Bagel Fat One',cursive;font-weight:400}
 .red{background:#ff5a4e;color:#fff}.blue{background:#2f5bea;color:#fff}.sun{background:#ffd23f}.soft{background:#e9ecf8}
+#gear{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;border:2px solid currentColor;border-radius:20px;background:var(--sky);color:var(--ink);padding:6px 12px;font-weight:900}#opts{position:fixed;right:10px;bottom:56px;z-index:6;max-height:72vh;overflow:auto;max-width:min(92vw,380px);background:var(--sky);color:var(--ink);border:2px solid currentColor;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:10px}#opts[hidden]{display:none}
 </style></head><body>
 <canvas id="view" aria-label="Game sheet blowing in the wind"></canvas>
-<footer>
+<button id="gear" aria-label="Options">⚙ Options</button>
+<div id="opts" hidden>
 <label>Wind <input id="wind" type="range" min="0" max="100" value="55"></label>
 <button id="kb">Play now</button>
 
 <a href="5v5/" style="color:inherit">5v5 with friends</a><a href="https://github.com/OperationsResearchBit/Ink-Skirmish" style="color:inherit">Source code</a>
-</footer>
+</div>
 <canvas id="src" width="1600" height="2140"></canvas>
 <div id="park"></div>
 <script src="ink-tides/ink-tides.js"></script>
@@ -52,15 +54,16 @@ function connect(){
   ws.onclose=()=>{state='home';render();setTimeout(connect,2000)};
   ws.onmessage=e=>{
     const m=JSON.parse(e.data);
-    if(m.t==='hello'){token=m.token;wallet=m;Recovery.set(m.code);if(m.recovered)Recovery.restored();try{localStorage.setItem('gridToken',token)}catch(e){}}
+    if(m.t==='hello'){token=m.token;wallet=m;Banner.setWallet(m);Recovery.set(m.code);if(m.recovered)Recovery.restored();try{localStorage.setItem('gridToken',token)}catch(e){}}
     else if(m.t==='badcode')Recovery.error(m.why==='locked'?'Too many wrong tries. Reload the page and try again.':m.why==='busy'?'Try again after your match.':'That code was not found. Check it and try again.');
+    else if(m.t==='wallet'){wallet={...wallet,...m};Banner.setWallet(m)}
     else if(m.t==='lobby'){state='lobby';time=m.secs;humans=m.humans}
     else if(m.t==='tick')time=m.secs;
     else if(m.t==='plan'){state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;log=[m.hint];strokes=[];allies={};tool='atk';pen=null}
     else if(m.t==='stroke'){const t=m.pts;t.k=m.k;allies[m.name+m.k]=t}
     else if(m.t==='battle'){battle={...m,start:performance.now()};state='radio';pen=null}
     else if(m.t==='radio'){state='radio';pen=null;log.push(m.line)}
-    else if(m.t==='end'){state='done';gain=m;wallet=m}
+    else if(m.t==='end'){state='done';gain=m;wallet={...wallet,...m};Banner.setWallet(wallet)}
     render();
   };
 }
@@ -161,6 +164,10 @@ function paintFallback(){
     const lh=parseFloat(s.lineHeight),top=y+(parseFloat(s.paddingTop)||0);
     e.textContent.split('\n').forEach((t,i)=>ctx.fillText(t,x+w/2,top+lh*(i+.5)));
   }
+  const NM=['Alpha','Bravo','Charlie','Delta','Echo','Foxtrot','Golf','Hotel','India','Juliett'];
+  if(state==='home')Banner.icon(ctx,92,488,30);
+  else if(state==='lobby'&&typeof room!=='undefined'&&room){const i=NM.indexOf(room.you);if(i>=0)Banner.icon(ctx,i<5?90:440,270+18+32*(2+i%5)+16,30)}
+  else if(state==='plan'||state==='radio'||state==='done')Banner.icon(ctx,278,710,28);
   drawStrokes();
 }
 
@@ -240,8 +247,8 @@ view.onpointermove=e=>{
   const p=pick(e);if(p){pen.push(p);refresh();if(Date.now()-sentAt>100){sentAt=Date.now();sendOrder(pen)}}
 };
 view.onpointerup=view.onpointercancel=()=>{if(pen){sendOrder(pen);pen=null;if(state==='plan'){tool=pen===null&&strokes.length<2?(strokes[0].k==='atk'?'def':'atk'):tool;render()}}};
-Recovery.mount(document.querySelector('footer'),{restore:code=>tx({t:'recover',code})});
-Banner.mount(document.querySelector('footer'),()=>refresh());
+Recovery.mount($('opts'),{restore:code=>tx({t:'recover',code})});
+Banner.mount($('opts'),{send:tx,onchange:refresh});$('gear').onclick=()=>{$('opts').hidden=!$('opts').hidden};
 render();connect();
 document.fonts.ready.then(()=>{Banner.invalidate();refresh()});
 requestAnimationFrame(frame);

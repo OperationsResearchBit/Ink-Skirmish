@@ -1,6 +1,6 @@
-/* Ink Skirmish banner: the waving cloth is a banner hung from a pole.
-   The map sits in the middle (X,Y offset); the margins hold the pole, rings,
-   trim, logo and a swallowtail hem. Player choices are fixed lists, no free text. */
+/* Ink Skirmish banner: the waving cloth hangs from a pole. The map sits in the middle
+   (X,Y offset); the margins hold pole, rings, trim and a swallowtail hem.
+   Choices are fixed lists. Ownership, prices and XP gates are enforced by the server. */
 (function(root){
 const W=800,H=1070,X=40,Y=100;
 const PAL=[
@@ -11,7 +11,9 @@ const PAL=[
 {n:'Sun',c:'#ffd23f',t:'#16224a',i:'#16224a',p:'rgba(0,0,0,.09)'},
 {n:'Slate',c:'#3b4252',t:'#8fd0f5',i:'#eef2ff',p:'rgba(255,255,255,.12)'}];
 const PATS=['None','Stripes','Dots','Waves','Checks'],EMBS=['Drop','Star','Crown','Bolt','Leaf'];
+const LIST={color:PAL.map(x=>x.n),pattern:PATS,emblem:EMBS};
 let cfg={color:0,pattern:1,emblem:0},layer=null,stale=true;
+let wal={coins:0,xp:0,owned:null,shop:null},sendFn=null,onch=null,draw=()=>{};
 try{const s=JSON.parse(localStorage.getItem('ink-banner'));if(s&&PAL[s.color]&&PATS[s.pattern]&&EMBS[s.emblem])cfg={color:s.color|0,pattern:s.pattern|0,emblem:s.emblem|0}}catch(e){}
 function shape(c){c.beginPath();c.moveTo(8,44);c.lineTo(W-8,44);c.lineTo(W-8,H-6);c.lineTo(W/2,H-56);c.lineTo(8,H-6);c.closePath()}
 function emblem(c,k,r){
@@ -34,17 +36,20 @@ function build(){
   else if(cfg.pattern===2){for(let y=60;y<H;y+=40)for(let x=20;x<W;x+=40){c.beginPath();c.arc(x,y,5,0,7);c.fill()}}
   else if(cfg.pattern===3){c.lineWidth=5;for(let y=70;y<H;y+=44){c.beginPath();for(let x=0;x<=W;x+=10)c.lineTo(x,y+Math.sin(x/28)*8);c.stroke()}}
   else if(cfg.pattern===4){for(let j=0;j*40<H;j++)for(let i=0;i*40<W;i++)if((i+j)%2)c.fillRect(i*40,j*40,40,40)}
-  shape(c);c.lineWidth=20;c.strokeStyle=P.t;c.stroke();   // trim (half falls outside the clip)
-  c.setLineDash([8,7]);c.lineWidth=2;c.strokeStyle=P.i;c.strokeRect(20,52,W-40,40);c.setLineDash([]);
+  // soft light and shade so it reads as cloth
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.22)');
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  const g2=c.createLinearGradient(0,0,W,0);g2.addColorStop(0,'rgba(0,0,0,.16)');g2.addColorStop(.08,'rgba(0,0,0,0)');g2.addColorStop(.92,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,.16)');
+  c.fillStyle=g2;c.fillRect(0,0,W,H);
+  shape(c);c.lineWidth=20;c.strokeStyle=P.t;c.stroke();
+  c.fillStyle=P.t;c.fillRect(8,94,W-16,4);
   c.restore();
-  // logo band: ink drop + wordmark, player's emblem on the right
-  c.fillStyle=P.i;c.font='400 38px "Bagel Fat One",cursive';c.textAlign='center';c.textBaseline='middle';
-  c.fillText('INK SKIRMISH',W/2,74);
-  c.fillStyle=P.t;c.save();c.translate(W/2-195,74);emblem(c,0,16);c.restore();
-  c.save();c.translate(W/2+195,74);emblem(c,cfg.emblem,16);c.restore();
-  c.save();c.translate(150,1024);emblem(c,cfg.emblem,16);c.restore();
-  c.save();c.translate(650,1024);emblem(c,cfg.emblem,16);c.restore();
-  // pole, cloth loops and rings
+  // header: the player's emblem between two ink drops, bottom corners repeat it
+  c.fillStyle=P.t;
+  c.save();c.translate(W/2,72);emblem(c,cfg.emblem,24);c.restore();
+  for(const dx of [-80,80]){c.save();c.translate(W/2+dx,72);emblem(c,0,10);c.restore()}
+  for(const x of [150,650]){c.save();c.translate(x,1024);emblem(c,cfg.emblem,15);c.restore()}
+  // pole, loops and rings
   c.fillStyle=P.t;for(let i=0;i<6;i++){const x=W*(i+.5)/6;c.fillRect(x-9,33,18,23)}
   c.lineCap='round';c.strokeStyle='#6b4a2b';c.lineWidth=14;c.beginPath();c.moveTo(10,26);c.lineTo(W-10,26);c.stroke();
   c.strokeStyle='#9a7048';c.lineWidth=4;c.beginPath();c.moveTo(14,23);c.lineTo(W-14,23);c.stroke();
@@ -52,23 +57,54 @@ function build(){
   for(let i=0;i<6;i++){c.beginPath();c.arc(W*(i+.5)/6,34,11,0,7);c.stroke()}
   for(const x of [10,W-10]){c.beginPath();c.arc(x,26,9,0,7);c.fill()}
 }
-function mount(parent,onchange){
-  const st=document.createElement('style');st.textContent='button[aria-pressed=true]{outline:3px solid #ffd23f;outline-offset:1px}';document.head.append(st);
-  const b=document.createElement('button');b.textContent='Banner';b.setAttribute('aria-expanded','false');
-  const p=document.createElement('div');p.hidden=true;
-  p.style.cssText='position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:5;background:var(--sky);color:var(--ink);border:2px solid currentColor;border-radius:14px;padding:10px 12px;max-width:94vw;display:grid;gap:8px;font:700 13px Nunito,sans-serif';
-  const sync=()=>p.querySelectorAll('button[data-k]').forEach(x=>x.setAttribute('aria-pressed',String(cfg[x.dataset.k]==x.dataset.i)));
-  [['Color',PAL.map(x=>x.n),'color'],['Pattern',PATS,'pattern'],['Emblem',EMBS,'emblem']].forEach(([label,names,k])=>{
-    const r=document.createElement('div');r.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center';r.append(label+': ');
-    names.forEach((n,i)=>{
-      const o=document.createElement('button');o.textContent=n;o.dataset.k=k;o.dataset.i=i;
-      if(k==='color')o.style.cssText='border:2px solid currentColor;border-radius:8px;background:'+PAL[i].c+';color:'+PAL[i].i;
-      o.onclick=()=>{cfg[k]=i;try{localStorage.setItem('ink-banner',JSON.stringify(cfg))}catch(e){}stale=true;sync();onchange&&onchange()};
-      r.append(o)});
-    p.append(r)});
-  b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))};
-  parent.append(b);document.body.append(p);sync();
+/* Small banner icon: shown next to a player's name and on their HQ. Centered at x,y. */
+function icon(c,x,y,s){
+  const P=PAL[cfg.color],h=s,w=s*.8;
+  c.save();c.translate(x,y);c.lineCap='round';
+  c.strokeStyle='#6b4a2b';c.lineWidth=s*.1;c.beginPath();c.moveTo(-w*.6,-h*.55);c.lineTo(w*.6,-h*.55);c.stroke();
+  c.fillStyle=P.c;c.beginPath();c.moveTo(-w*.5,-h*.5);c.lineTo(w*.5,-h*.5);c.lineTo(w*.5,h*.55);c.lineTo(0,h*.35);c.lineTo(-w*.5,h*.55);c.closePath();c.fill();
+  c.lineWidth=s*.07;c.strokeStyle=P.t;c.stroke();
+  c.fillStyle=P.t;c.translate(0,-h*.05);emblem(c,cfg.emblem,w*.28);c.restore();
 }
-root.Banner={W,H,X,Y,mount,invalidate(){stale=true},
+function setWallet(w){
+  if(!w)return;
+  if(typeof w.coins==='number')wal.coins=w.coins;
+  if(typeof w.xp==='number')wal.xp=w.xp;
+  if(w.owned)wal.owned=w.owned;
+  if(w.shop)wal.shop=w.shop;
+  const b=w.banner;
+  if(b&&PAL[b.color]&&PATS[b.pattern]&&EMBS[b.emblem]){cfg={color:b.color,pattern:b.pattern,emblem:b.emblem};stale=true;try{localStorage.setItem('ink-banner',JSON.stringify(cfg))}catch(e){}}
+  draw();onch&&onch();
+}
+function mount(parent,o){
+  sendFn=o&&o.send;onch=o&&o.onchange;
+  const st=document.createElement('style');
+  st.textContent='.bn button{border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit;padding:3px 8px;margin:2px;font-weight:700}.bn button[aria-pressed=true]{outline:3px solid #ffd23f;outline-offset:1px}.bn button:disabled{opacity:.55}.bn h4{margin:0 0 4px;font:900 14px Nunito,sans-serif}.bn small{display:block;opacity:.8}';
+  document.head.append(st);
+  const sec=document.createElement('div');sec.className='bn';parent.append(sec);
+  draw=()=>{
+    sec.textContent='';
+    const h=document.createElement('h4');h.textContent='Banner';sec.append(h);
+    const info=document.createElement('small');
+    info.textContent=wal.shop?`Coins ${wal.coins} · XP ${wal.xp}. Tap an unlocked item to buy it.`:'Connect to the server to unlock more.';
+    sec.append(info);
+    for(const k of ['color','pattern','emblem']){
+      const r=document.createElement('div');r.append(k[0].toUpperCase()+k.slice(1)+': ');
+      LIST[k].forEach((n,i)=>{
+        const b=document.createElement('button'),own=!wal.shop||!wal.owned||wal.owned[k].includes(i),p=wal.shop&&wal.shop[k][i];
+        b.textContent=own?n:p&&wal.xp<p[1]?`${n} · needs ${p[1]} XP`:`${n} · ${p[0]} coins`;
+        b.setAttribute('aria-pressed',String(cfg[k]===i));
+        if(k==='color'){b.style.background=PAL[i].c;b.style.color=PAL[i].i}
+        if(!own&&p&&(wal.xp<p[1]||wal.coins<p[0]))b.disabled=true;
+        b.onclick=()=>{
+          if(!wal.shop){cfg[k]=i;stale=true;try{localStorage.setItem('ink-banner',JSON.stringify(cfg))}catch(e){}draw();onch&&onch();return}
+          sendFn&&sendFn({t:own?'equip':'buy',k,i});
+        };
+        r.append(b)});
+      sec.append(r)}
+  };
+  draw();
+}
+root.Banner={W,H,X,Y,mount,setWallet,icon:(c,x,y,s)=>icon(c,x,y,s),invalidate(){stale=true},
   paint(ctx){if(stale){build();stale=false}ctx.drawImage(layer,0,0,W,H)}};
 })(window);

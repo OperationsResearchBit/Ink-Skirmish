@@ -3,6 +3,10 @@ const {WebSocketServer}=require('ws');
 const PORT=process.env.PORT||3000,LOBBY=+process.env.LOBBY||5,PLAN=+process.env.PLAN||40,STEP=+process.env.STEP||2600;
 const SPOTS=[['Ridge',170,350],['Bridge',360,500],['Village',550,350]];
 const NAMES=['Alpha','Bravo','Charlie','Delta','Echo','Foxtrot','Golf','Hotel','India','Juliett'];
+// Banner shop: [coins, XP needed]. Index 0 of each list is free. The server is the only judge of ownership.
+const CAT={color:[[0,0],[80,0],[80,20],[150,60],[200,100],[250,150]],pattern:[[0,0],[0,0],[60,0],[100,40],[150,100]],emblem:[[0,0],[50,0],[100,40],[100,60],[150,100]]};
+const fix=w=>{w.owned??={color:[0],pattern:[0,1],emblem:[0]};w.banner??={color:0,pattern:1,emblem:0};return w};
+const pub=w=>({coins:w.coins,xp:w.xp,owned:w.owned,banner:w.banner,shop:CAT});
 const DB=process.env.WALLETS||path.join(__dirname,'wallets.json'); // point WALLETS at a persistent disk to keep wallets across deploys
 let wallets={};try{wallets=JSON.parse(fs.readFileSync(DB))}catch{}
 
@@ -28,7 +32,17 @@ function recover(p,m){
   const code=m.code.trim().toUpperCase(),t=/^[A-Z2-9]{4}(-[A-Z2-9]{4}){2}$/.test(code)&&tokenFor(code);
   if(!t){p.misses=(p.misses||0)+1;misses++;return send(p,{t:'badcode',why:p.misses>=5?'locked':'unknown'})}
   const old=wallets[p.token];if(p.token!==t&&old&&!old.coins&&!old.xp)delete wallets[p.token]; // drop the empty throwaway wallet
-  p.token=t;save();send(p,{t:'hello',recovered:true,token:t,...wallets[t]});
+  p.token=t;fix(wallets[t]);save();send(p,{t:'hello',recovered:true,token:t,...wallets[t],shop:CAT});
+}
+function shopOp(p,m){
+  const w=wallets[p.token];if(!w||!Object.hasOwn(CAT,m.k)||!Number.isInteger(m.i))return;
+  const c=CAT[m.k][m.i];if(!c)return;fix(w);
+  const has=w.owned[m.k].includes(m.i);
+  if(m.t==='buy'&&!has){
+    if(w.xp<c[1]||w.coins<c[0])return send(p,{t:'wallet',...pub(w)});
+    w.coins-=c[0];w.owned[m.k].push(m.i);
+  }else if(!has)return;
+  w.banner[m.k]=m.i;save();send(p,{t:'wallet',...pub(w)});
 }
 const save=()=>fs.writeFile(DB,JSON.stringify(wallets),e=>e&&console.error(e));
 const nearest=([x,y])=>SPOTS.map((o,i)=>[Math.hypot(o[1]-x,o[2]-y),i]).sort((a,b)=>a[0]-b[0])[0][1];
@@ -147,11 +161,12 @@ wss.on('connection',ws=>{
     if(!m)return;
     if(m.t==='hello'&&!p.token){
       p.token=typeof m.token==='string'&&Object.hasOwn(wallets,m.token)?m.token:crypto.randomUUID();
-      wallets[p.token]??={coins:0,xp:0};
+      wallets[p.token]??={coins:0,xp:0};fix(wallets[p.token]);
       if(!wallets[p.token].code){wallets[p.token].code=newCode();save()}
-      send(p,{t:'hello',token:p.token,...wallets[p.token]});
+      send(p,{t:'hello',token:p.token,...wallets[p.token],shop:CAT});
     }else if(!p.token)return;
     else if(m.t==='recover')recover(p,m);
+    else if(m.t==='buy'||m.t==='equip')shopOp(p,m);
     else if(m.t==='join')m.code===undefined?join(p):joinRoom(p,m.code);
     else if(m.t==='swap')swap(p);
     else if(m.t==='begin')begin(p);

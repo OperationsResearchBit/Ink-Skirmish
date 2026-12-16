@@ -3,7 +3,7 @@ const {WebSocketServer}=require('ws');
 const PORT=process.env.PORT||3000,LOBBY=+process.env.LOBBY||5,PLAN=+process.env.PLAN||40,STEP=+process.env.STEP||2600;
 const SPOTS=[['Ridge',170,350],['Bridge',360,500],['Village',550,350]];
 const NAMES=['Alpha','Bravo','Charlie','Delta','Echo','Foxtrot','Golf','Hotel','India','Juliett'];
-const DB=path.join(__dirname,'wallets.json');
+const DB=process.env.WALLETS||path.join(__dirname,'wallets.json'); // point WALLETS at a persistent disk to keep wallets across deploys
 let wallets={};try{wallets=JSON.parse(fs.readFileSync(DB))}catch{}
 
 const server=http.createServer((req,res)=>{
@@ -18,6 +18,19 @@ const send=(p,m)=>p.ws&&p.ws.readyState===1&&p.ws.send(JSON.stringify(m));
 const all=(r,m)=>r.seats.forEach(s=>s&&send(s,m));
 const mates=(r,team,m,not)=>r.seats.forEach(s=>s&&s!==not&&s.team===team&&send(s,m));
 const rnd=()=>crypto.randomInt(3);
+// Recovery codes: 12 characters from a 32-letter alphabet (60 bits), shown as XXXX-XXXX-XXXX.
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode=()=>Array.from({length:12},()=>ABC[crypto.randomInt(32)]).join('').replace(/(.{4})(?=.)/g,'$1-');
+const tokenFor=code=>Object.keys(wallets).find(t=>wallets[t].code===code);
+let misses=0;setInterval(()=>misses=0,60000); // global cap on wrong guesses per minute
+function recover(p,m){
+  if(p.room||p.misses>=5||misses>=60||typeof m.code!=='string')return send(p,{t:'badcode',why:'busy'});
+  const code=m.code.trim().toUpperCase(),t=/^[A-Z2-9]{4}(-[A-Z2-9]{4}){2}$/.test(code)&&tokenFor(code);
+  if(!t){p.misses=(p.misses||0)+1;misses++;return send(p,{t:'badcode',why:p.misses>=5?'locked':'unknown'})}
+  const old=wallets[p.token];if(p.token!==t&&old&&!old.coins&&!old.xp)delete wallets[p.token]; // drop the empty throwaway wallet
+  p.token=t;save();send(p,{t:'hello',recovered:true,token:t,...wallets[t]});
+}
+const save=()=>fs.writeFile(DB,JSON.stringify(wallets),e=>e&&console.error(e));
 const nearest=([x,y])=>SPOTS.map((o,i)=>[Math.hypot(o[1]-x,o[2]-y),i]).sort((a,b)=>a[0]-b[0])[0][1];
 
 // 5v5 mode: friends share a room code, pick teams, and the host starts.
@@ -119,10 +132,10 @@ function finish(r,score){
     const [word,c,x]=a>b?['Victory',50,40]:a===b?['Stalemate',25,20]:['Defeat',10,10];
     const sent=Object.keys(p.orders).length>0,w=wallets[p.token];
     if(sent){w.coins+=c;w.xp+=x}
-    send(p,{t:'end',title:`${word}: ${a} taken, ${b} lost`,c:sent?c:0,x:sent?x:0,...w});
+    send(p,{t:'end',title:`${word}: ${a} taken, ${b} lost`,c:sent?c:0,x:sent?x:0,coins:w.coins,xp:w.xp});
     p.room=null;
   }
-  fs.writeFile(DB,JSON.stringify(wallets),e=>e&&console.error(e));
+  save();
 }
 wss.on('connection',ws=>{
   const p={ws};let budget=40;
@@ -135,8 +148,10 @@ wss.on('connection',ws=>{
     if(m.t==='hello'&&!p.token){
       p.token=typeof m.token==='string'&&Object.hasOwn(wallets,m.token)?m.token:crypto.randomUUID();
       wallets[p.token]??={coins:0,xp:0};
+      if(!wallets[p.token].code){wallets[p.token].code=newCode();save()}
       send(p,{t:'hello',token:p.token,...wallets[p.token]});
     }else if(!p.token)return;
+    else if(m.t==='recover')recover(p,m);
     else if(m.t==='join')m.code===undefined?join(p):joinRoom(p,m.code);
     else if(m.t==='swap')swap(p);
     else if(m.t==='begin')begin(p);

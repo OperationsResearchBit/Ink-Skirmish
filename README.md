@@ -31,11 +31,21 @@ Open `/5v5/`, join a room and send the invite link. Up to ten players pick teams
 
 - `docs/index.html`: the game, hosted on GitHub Pages
 - `docs/5v5/index.html`: 5v5 invite rooms
+- `docs/ink-tides/`: the Ink Tides theme and its preview page
+- `docs/recovery/`: the recovery code dialog
 - `server.js`: matchmaking, bots, scoring and rewards, hosted on a Node server such as Render
 
 Teammates see each other's strokes live. Enemy orders stay hidden until orders lock, and the server decides the results.
 
 The game can draw with the experimental HTML-in-Canvas API: add `?hic=1` to the address in a browser that supports it.
+
+## Ink Tides theme
+
+`docs/ink-tides/` holds the Ink Tides look: red and blue ink spreading across wet paper. It plays as the startup bloom, while the server wakes, and in both lobbies, where the tides move toward each other as players join and swirl where they meet. Open `/ink-tides/` to preview it. It respects reduced-motion settings.
+
+## Recovery code
+
+Tap **Recovery code** under the game to see your code. Enter it in another browser to get your coins and XP back there. Keep it private, because anyone with it can use your wallet. Wallets live in `wallets.json` on the server, so a redeploy on a free Render plan clears them. To keep them, add a persistent disk on Render and set the `WALLETS` environment variable to a file on it, such as `/data/wallets.json`.
 
 ## Run locally
 

@@ -3,7 +3,7 @@
   const pk=(d,a)=>a.map(n=>d+'/'+n+'.js');
   const lib=[...pk('ink-tides',['noise','pixel','ink-tides']),...pk('skins',['skins','crayon','pencil','powder']),
     ...pk('banner',['data','emblem','pattern','body','pole','icon','ui','wallet','css-a','css-b','chip','who','pane-acct','pane-chips','pane-next','pane-awards','mount','banner']),
-    ...pk('recovery',['dialog','copy','recovery']),...pk('sound',['core','pen','fx','battle','sound'])];
+    ...pk('recovery',['dialog','copy','recovery']),...pk('sound',['core','pen','fx','battle','sound']),...pk('ink-flow',['grid','advect','project','splat','step','hand','glue'])];
   const game=['dom','state','net','msgs','flags','spots','recap','tutor','paths','battle','spotfx','home','play','render','strokes','preview','fallback','cloth-gl','mesh','frame','pick','tap','ink','init'].map(n=>'game/'+n+'.js');
   const list=[INK.mode,...(INK.extra||[]),'game/shell.js','game/opts.js',...lib,...game];
   list.forEach(s=>document.write('<script src="'+INK.base+s+'"><\/script>'));

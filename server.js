@@ -165,8 +165,9 @@ function finish(r,score){
     const [word,c,x]=a>b?['Victory',50,40]:a===b?['Stalemate',25,20]:['Defeat',10,10];
     const sent=Object.keys(p.orders).length>0,w=wallets[p.token];
     fix(w);let earned=[];
-    if(sent){w.coins+=c;w.xp+=x;w.stats.games++;if(a>b)w.stats.wins++;earned=award(w)}
-    send(p,{t:'end',title:`${word}: ${a} taken, ${b} lost`,c:sent?c:0,x:sent?x:0,...pub(w),earned});
+    let bonus=0;const today=new Date().toISOString().slice(0,10);
+    if(sent){w.coins+=c;w.xp+=x;w.stats.games++;if(a>b){w.stats.wins++;if(w.daily!==today){w.daily=today;bonus=25;w.coins+=bonus}}earned=award(w)}
+    send(p,{t:'end',title:`${word}: ${a} taken, ${b} lost`,c:sent?c:0,x:sent?x:0,bonus,...pub(w),earned});
     p.room=null;
   }
   save();

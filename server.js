@@ -4,7 +4,8 @@ const PORT=process.env.PORT||3000,LOBBY=+process.env.LOBBY||5,PLAN=+process.env.
 const SPOTS=[['Ridge',170,350],['Bridge',360,500],['Village',550,350]];
 const NAMES=['Alpha','Bravo','Charlie','Delta','Echo','Foxtrot','Golf','Hotel','India','Juliett'];
 // Banner shop: [coins, XP needed]. Index 0 of each list is free. The server is the only judge of ownership.
-const CAT={color:[[0,0],[80,0],[80,20],[150,60],[200,100],[250,150]],pattern:[[0,0],[0,0],[60,0],[100,40],[150,100]],emblem:[[0,0],[50,0],[100,40],[100,60],[150,100]]};
+const CAT={color:[[0,0],[80,0],[80,20],[150,60],[200,100],[250,150]],pattern:[[0,0],[0,0],[60,0],[100,40],[150,100]],emblem:[[0,0],[50,0],[100,40],[100,60],[150,100]],
+  skin:[[0,0],[60,0],[60,0],[120,30]]}; // line skins: Ink, Crayon, Pencil, Powder. Prices are a starting guess.
 const PAINTERS=['Monet','Frida','Picasso','Dali','Klimt','Manet','Goya','Turner','Vermeer','Hokusai','Matisse','Cezanne','Warhol','Rothko','Seurat','Munch','Degas','Mondrian','Basquiat','Kandinsky'];
 const newNick=()=>PAINTERS[crypto.randomInt(PAINTERS.length)]+crypto.randomInt(10,100);
 // Achievements: coins are small on purpose (a win pays 50).
@@ -23,7 +24,7 @@ function award(w){
   }
   return got;
 }
-const fix=w=>{w.nick??=newNick();w.stats??={games:0,wins:0,buys:0};w.ach??={};w.owned??={color:[0],pattern:[0,1],emblem:[0]};w.banner??={color:0,pattern:1,emblem:0};return w};
+const fix=w=>{w.nick??=newNick();w.stats??={games:0,wins:0,buys:0};w.ach??={};w.owned??={color:[0],pattern:[0,1],emblem:[0]};w.banner??={color:0,pattern:1,emblem:0};w.owned.skin??=[0];w.banner.skin??=0;return w};
 const pub=w=>({coins:w.coins,xp:w.xp,owned:w.owned,banner:w.banner,shop:CAT,nick:w.nick,stats:w.stats,ach:w.ach,cheevos:CH});
 const DB=process.env.WALLETS||path.join(__dirname,'wallets.json'); // point WALLETS at a persistent disk to keep wallets across deploys
 const store=require('./store')({file:DB,url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SERVICE_KEY});
@@ -138,7 +139,7 @@ function order(p,m){
     .map(([x,y])=>[Math.round(Math.min(690,Math.max(30,x))),Math.round(Math.min(745,Math.max(245,y)))]);
   if(pts.length<2)return;
   p.orders[m.k]={i:nearest(m.k==='atk'?pts.at(-1):pts[pts.length>>1]),pts};
-  mates(r,p.team,{t:'stroke',name:p.name,k:m.k,pts},p);
+  mates(r,p.team,{t:'stroke',name:p.name,k:m.k,skin:wallets[p.token]?.banner?.skin|0,pts},p);
 }
 function ready(p){
   const r=p.room;

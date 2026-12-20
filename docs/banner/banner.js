@@ -11,10 +11,11 @@ const PAL=[
 {n:'Sun',c:'#ffd23f',t:'#16224a',i:'#16224a',p:'rgba(0,0,0,.09)'},
 {n:'Slate',c:'#3b4252',t:'#8fd0f5',i:'#eef2ff',p:'rgba(255,255,255,.12)'}];
 const PATS=['None','Stripes','Dots','Waves','Checks'],EMBS=['Drop','Star','Crown','Bolt','Leaf'];
-const LIST={color:PAL.map(x=>x.n),pattern:PATS,emblem:EMBS};
-let cfg={color:0,pattern:1,emblem:0},layer=null,stale=true;
+const SKN=['Ink','Crayon','Pencil','Powder'];
+const LIST={color:PAL.map(x=>x.n),pattern:PATS,emblem:EMBS,skin:SKN};
+let cfg={color:0,pattern:1,emblem:0,skin:0},layer=null,stale=true;
 let wal={coins:0,xp:0,owned:null,shop:null,nick:'',stats:null,ach:{},cheevos:null},sendFn=null,onch=null,draw=()=>{};
-try{const s=JSON.parse(localStorage.getItem('ink-banner'));if(s&&PAL[s.color]&&PATS[s.pattern]&&EMBS[s.emblem])cfg={color:s.color|0,pattern:s.pattern|0,emblem:s.emblem|0}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('ink-banner'));if(s&&PAL[s.color]&&PATS[s.pattern]&&EMBS[s.emblem])cfg={color:s.color|0,pattern:s.pattern|0,emblem:s.emblem|0,skin:SKN[s.skin]?s.skin:0}}catch(e){}
 function shape(c){c.beginPath();c.moveTo(8,44);c.lineTo(W-8,44);c.lineTo(W-8,H-6);c.lineTo(W/2,H-56);c.lineTo(8,H-6);c.closePath()}
 function emblem(c,k,r){
   c.beginPath();
@@ -92,7 +93,7 @@ function setWallet(w){
   for(const k of ['nick','stats','ach','cheevos'])if(w[k])wal[k]=w[k];
   if(w.earned&&w.earned.length)toast(w.earned);
   const b=w.banner;
-  if(b&&PAL[b.color]&&PATS[b.pattern]&&EMBS[b.emblem]){cfg={color:b.color,pattern:b.pattern,emblem:b.emblem};stale=true;try{localStorage.setItem('ink-banner',JSON.stringify(cfg))}catch(e){}}
+  if(b&&PAL[b.color]&&PATS[b.pattern]&&EMBS[b.emblem]){cfg={color:b.color,pattern:b.pattern,emblem:b.emblem,skin:SKN[b.skin]?b.skin:0};stale=true;try{localStorage.setItem('ink-banner',JSON.stringify(cfg))}catch(e){}}
   draw();onch&&onch();
 }
 const CSS=`#opts{width:min(92vw,360px);box-sizing:border-box}
@@ -122,6 +123,7 @@ function chip(k,i,own,p){
   b.className='chip'+(own?'':' lock');b.title=LIST[k][i];
   b.append(mini(40,40,x=>{
     if(k==='color'){x.fillStyle=PAL[i].c;x.fillRect(0,0,40,40);x.fillStyle=PAL[i].t;x.fillRect(0,0,40,5);x.fillRect(0,35,40,5)}
+    else if(k==='skin'){x.fillStyle='#f4e8c8';x.fillRect(0,0,40,40);x.strokeStyle='#d92d20';x.lineWidth=7;x.lineCap=x.lineJoin='round';root.Skins&&Skins.line(x,[[6,32],[14,14],[24,28],[34,8]],i,7)}
     else{x.fillStyle=P.c;x.fillRect(0,0,40,40);
       if(k==='pattern'){x.fillStyle=x.strokeStyle=P.p.replace(/[\d.]+\)$/,'.45)');drawPat(x,i,40,40,.45)}
       else{x.fillStyle=P.t;x.translate(20,20);emblem(x,i,13)}}}));
@@ -149,7 +151,7 @@ function mount(parent,o){
     const w2=who.cloneNode(false);w2.className='who';w2.append(mini(40,44,x=>icon(x,20,22,38)));
     const n2=document.createElement('div');n2.innerHTML='<b></b><small></small>';n2.firstChild.textContent=wal.nick||'Painter';
     n2.lastChild.textContent=wal.shop?`${wal.coins} coins · ${wal.xp} XP. Tap to buy or equip.`:'Connect to the server to unlock more.';w2.append(n2);sec.append(w2);
-    for(const k of ['color','pattern','emblem']){
+    for(const k of ['color','pattern','emblem','skin']){
       const r=document.createElement('div');r.append(Object.assign(document.createElement('h4'),{textContent:k}));
       const cs=document.createElement('div');cs.className='chips';
       LIST[k].forEach((n,i)=>{
@@ -165,7 +167,7 @@ function mount(parent,o){
       r.append(cs);sec.append(r)}
     if(wal.shop&&wal.owned){
       let nx=null;
-      for(const k of ['color','pattern','emblem'])LIST[k].forEach((n,i)=>{
+      for(const k of ['color','pattern','emblem','skin'])LIST[k].forEach((n,i)=>{
         const p=wal.shop[k][i];
         if(p&&!wal.owned[k].includes(i)){const need=Math.max(p[1]-wal.xp,0)*1000+Math.max(p[0]-wal.coins,0);if(!nx||need<nx.need)nx={n:k+' '+n,p,need}}});
       if(nx){
@@ -192,6 +194,6 @@ function mount(parent,o){
   };
   draw();
 }
-root.Banner={W,H,X,Y,mount,setWallet,icon:(c,x,y,s)=>icon(c,x,y,s),nameIcon,say:text=>toast(null,text),invalidate(){stale=true},
+root.Banner={W,H,X,Y,mount,setWallet,skin:()=>cfg.skin|0,icon:(c,x,y,s)=>icon(c,x,y,s),nameIcon,say:text=>toast(null,text),invalidate(){stale=true},
   paint(ctx){if(stale){build();stale=false}ctx.drawImage(layer,0,0,W,H)}};
 })(window);

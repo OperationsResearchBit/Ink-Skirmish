@@ -39,6 +39,7 @@ button{font:inherit}
 <canvas id="src" width="1600" height="2140"></canvas>
 <div id="park"></div>
 <script src="ink-tides/ink-tides.js"></script>
+<script src="skins/skins.js"></script>
 <script src="banner/banner.js"></script>
 <script src="recovery/recovery.js"></script>
 <script src="sound/sound.js"></script>
@@ -68,7 +69,7 @@ function connect(){
     else if(m.t==='lobby'){state='lobby';time=m.secs;humans=m.humans}
     else if(m.t==='tick')time=m.secs;
     else if(m.t==='plan'){Sound.plan();state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;log=[m.hint];strokes=[];allies={};tool='atk';pen=null}
-    else if(m.t==='stroke'){const t=m.pts;t.k=m.k;allies[m.name+m.k]=t}
+    else if(m.t==='stroke'){const t=m.pts;t.k=m.k;t.skin=m.skin|0;allies[m.name+m.k]=t}
     else if(m.t==='battle'){Sound.battle(m,side);battle={...m,start:performance.now()};state='radio';pen=null}
     else if(m.t==='radio'){Sound.radio();state='radio';pen=null;log.push(m.line)}
     else if(m.t==='end'){Sound.result(m.title);state='done';gain=m;nudge=flag('inkSaved')?'Invite a friend: Options > '+(document.getElementById('invite')?'Copy invite link':'Play > 5v5 with friends'):'Save your recovery code: Options > Account';setFlag('inkSaved');wallet={...wallet,...m};Banner.setWallet(m)}
@@ -193,10 +194,10 @@ function drawStrokes(){
   for(const t of [...Object.values(allies),...strokes]){
     ctx.globalAlpha=strokes.includes(t)?1:.4;
     ctx.strokeStyle=t.k==='atk'?'#d92d20':'#2f5bea';ctx.lineWidth=t.k==='atk'?8:16;ctx.setLineDash(t.k==='atk'?[]:[4,22]);
-    ctx.beginPath();ctx.moveTo(...t[0]);for(const p of t)ctx.lineTo(...p);ctx.stroke();
+    const sk=strokes.includes(t)?Banner.skin():t.skin|0;Skins.line(ctx,t,sk,t.k==='atk'?8:16);
     if(t.k==='atk'&&t.length>2){
       const [x,y]=t.at(-1),[u,v]=t[Math.max(0,t.length-6)],a=Math.atan2(y-v,x-u);
-      ctx.beginPath();for(const d of[-.55,.55]){ctx.moveTo(x,y);ctx.lineTo(x-28*Math.cos(a+d),y-28*Math.sin(a+d))}ctx.stroke();
+      for(const d of[-.55,.55])Skins.line(ctx,[[x,y],[x-28*Math.cos(a+d),y-28*Math.sin(a+d)]],sk,8);
     }
   }
   if(state==='plan'){

@@ -16,6 +16,7 @@
     if (ac) return ac;
     const A = root.AudioContext || root.webkitAudioContext;
     if (!A) return null;
+    try { if (root.navigator.audioSession) root.navigator.audioSession.type = 'playback'; } catch (e) {} // iPhone: play even with the silent switch on
     ac = new A();
     master = ac.createGain();
     master.gain.value = muted ? 0 : 0.35;
@@ -44,7 +45,9 @@
   const arp = (notes, step, type, vol) => { const t = ac.currentTime + 0.05; notes.forEach((f, i) => tone(f, t + i * step, 0.4, type, vol)); };
 
   const Sound = {
-    unlock() { if (boot() && ac.state === 'suspended') ac.resume(); },
+    // Phones only allow audio after a finished tap, so keep trying on every kind of touch until it is running.
+    unlock() { if (boot() && ac.state !== 'running') ac.resume().catch(() => {}); },
+    state: () => (ac ? ac.state : 'none'),
     tap() { if (ready()) tone(520, ac.currentTime, 0.08, 'sine', 0.25, 380); },
     inkStart() {
       if (!ready() || pen) return;
@@ -97,7 +100,7 @@
     isMuted: () => muted,
   };
   root.Sound = Sound;
-  root.addEventListener('pointerdown', Sound.unlock, { passive: true });
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(ev => root.addEventListener(ev, Sound.unlock, { passive: true, capture: true }));
   const btn = root.document.getElementById('mute');
   if (btn) {
     const show = () => { btn.textContent = 'Sound: ' + (muted ? 'off' : 'on'); btn.setAttribute('aria-pressed', String(!muted)); };

@@ -13,7 +13,7 @@ function frame(now){
     if(dirty==='paint')paintFallback();
     gl.texImage2D(3553,0,6408,6408,5121,src);dirty=false;
   }
-  FLOW.frame(dt,state==='done');
+  FLOW.watch();FLOW.frame(dt,state==='radio'||state==='done');
   mesh(W,H,s,ox,oy);
   gl.clear(16384);gl.bufferData(34962,data,35048);gl.drawElements(4,idx.length,5123,0);
   requestAnimationFrame(frame);

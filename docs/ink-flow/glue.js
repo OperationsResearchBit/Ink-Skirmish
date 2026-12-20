@@ -1,5 +1,5 @@
-/* Connects the ink to the game: uploads the page map as a small texture for the cloth shader (unit 1), swirls
-   it once when the result arrives. The hand (pointer) and unwarp (clicks) live in hand.js. */
+/* Connects the ink to the game: uploads the page map as a small texture for the cloth shader (unit 1), runs
+   the simulation during the reveal and result. The hand and unwarp (clicks) are in hand.js, the swirl and splashes in reveal.js. */
 FLOW.mount=()=>{
   const F=FLOW;if(calm)return;
   const bytes=new Uint8Array(F.S*4),uk=gl.getUniformLocation(pr,'k'),tex=gl.createTexture();
@@ -10,7 +10,6 @@ FLOW.mount=()=>{
   gl.uniform1i(gl.getUniformLocation(pr,'m'),1);
   F.hand();let was=false;
   F.frame=(dt,on)=>{
-    if(on&&!was)F.kick();
     if(!on&&was){F.dx.fill(0);F.dy.fill(0);F.u.fill(0);F.v.fill(0);F.awake=false}
     was=on;
     if(F.awake){

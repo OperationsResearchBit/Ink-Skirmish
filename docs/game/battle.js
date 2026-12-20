@@ -2,6 +2,7 @@ function drawBattle(){
   if(!battle)return;
   const t=performance.now()-battle.start,step=battle.step,col=['#d92d20','#2f5bea'];
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
+  inkBlots(t,step,col);
   battle.orders.forEach((o,n)=>{
     const spot=SPOTS[o.i],ours=o.team===side,home=[360,ours?690:275],side_x=(n%5-2)*14;
     const path=ours&&o.pts?[home,...o.pts,[spot.x,spot.y]]:[home,[spot.x,spot.y]];

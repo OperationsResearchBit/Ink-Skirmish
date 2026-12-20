@@ -8,7 +8,7 @@ function recover(p,m){
   if(p.room||p.misses>=5||misses>=60||typeof m.code!=='string')return send(p,{t:'badcode',why:'busy'});
   const code=m.code.trim().toUpperCase(),t=/^[A-Z2-9]{4}(-[A-Z2-9]{4}){2}$/.test(code)&&tokenFor(code);
   if(!t){p.misses=(p.misses||0)+1;misses++;return send(p,{t:'badcode',why:p.misses>=5?'locked':'unknown'})}
-  const W=G.wallets,old=W[p.token];if(p.token!==t&&old&&!old.coins&&!old.xp)delete W[p.token]; // drop the empty throwaway wallet
-  p.token=t;fix(W[t]);G.save();send(p,{t:'hello',recovered:true,token:t,...W[t],shop:CAT,cheevos:CH});
+  const W=G.wallets,was=p.token,old=W[was];if(was!==t&&old&&!old.coins&&!old.xp)delete W[was]; // drop the empty throwaway wallet
+  p.token=t;fix(W[t]);G.save([t,was]);send(p,{t:'hello',recovered:true,token:t,...W[t],shop:CAT,cheevos:CH});
 }
 module.exports={newCode,recover};

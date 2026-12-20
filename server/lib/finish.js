@@ -11,5 +11,5 @@ module.exports=function finish(r,score){
     send(p,{t:'end',title:`${word}: ${a} taken, ${b} lost`,c:sent?c:0,x:sent?x:0,bonus,...pub(w),earned});
     p.room=null;
   }
-  G.save();
+  G.save(r.seats.filter(s=>!s.bot).map(s=>s.token));
 };

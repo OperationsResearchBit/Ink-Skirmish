@@ -34,6 +34,8 @@ Open `/5v5/`, join a room and send the invite link. Up to ten players pick teams
 - `docs/ink-tides/`: the Ink Tides theme and its preview page
 - `docs/banner/`: the banner (pole, trim, emblem), the small name icon and the Options panel pieces
 - `docs/recovery/`: the recovery code dialog
+- `docs/game/`: the game itself, split into small files (2 KB each at most). `boot.js` loads them in order; `mode-quick.js` holds what is specific to Quick play.
+- `docs/5v5/`: the 5v5 page plus its own files (`mode.js`, `lobby.js`, `lobbyicon.js`). Anything 5v5-only goes here.
 - `server.js`: matchmaking, bots, scoring and rewards, hosted on a Node server such as Render
 - `store.js` and `supabase.sql`: wallet storage in Supabase
 

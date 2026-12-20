@@ -1,0 +1,25 @@
+/* Match clock and start: tick each second, fill empty seats with bots, send each human the plan screen. */
+const crypto=require('crypto'),Bots=require('../bots'),G=require('./state'),{PLAN,SPOTS,NAMES}=require('./config');
+const {send,all}=require('./net'),resolve=require('./resolve');
+function tick(r){
+  if(--r.secs>0)return all(r,{t:'tick',secs:r.secs});
+  r.phase==='lobby'?start(r):resolve(r);
+}
+function start(r){
+  if(G.open===r)G.open=null;
+  r.phase='plan';r.secs=PLAN;
+  r.seats.forEach((s,i)=>{
+    if(!s)r.seats[i]={bot:true,team:i<5?0:1,name:NAMES[i],orders:{}};
+  });
+  const dice=()=>crypto.randomInt(1000)/1000;
+  Bots.plan(r.seats,0,dice);Bots.plan(r.seats,1,dice);
+  for(const p of r.seats.filter(s=>!s.bot)){
+    const held=[0,0,0];
+    r.seats.forEach(s=>s.bot&&s.team!==p.team&&s.orders.def&&held[s.orders.def.i]++);
+    const spot=crypto.randomInt(10)<7?held.indexOf(Math.min(...held)):crypto.randomInt(3);
+    send(p,{t:'plan',secs:r.secs,team:p.team,you:p.name,
+      hint:`Scout: “Looks thin at the ${SPOTS[spot][0]}. Not certain.”`,
+      bots:r.seats.filter(s=>s.bot&&s.team===p.team).map(s=>{const [k,o]=Object.entries(s.orders)[0];return{name:s.name,k,i:o.i}})});
+  }
+}
+module.exports={tick,start};

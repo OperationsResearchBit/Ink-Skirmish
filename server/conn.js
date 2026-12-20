@@ -1,0 +1,36 @@
+/* One WebSocket connection: rate limit, route each message type, clean up on close. */
+const G=require('./state'),hello=require('./hello'),{recover}=require('./recover'),shopOp=require('./shopop'),joinQuick=require('./quick');
+const {roster,joinRoom,swap,begin}=require('./room5'),{order,ready}=require('./orders');
+function onClose(p){
+  const r=p.room;if(!r)return;
+  if(r.phase==='lobby'){
+    r.seats[r.seats.indexOf(p)]=null;p.room=null;
+    if(r.code){
+      const next=r.seats.find(Boolean);
+      if(!next)return G.rooms.delete(r.code);
+      if(r.host===p)r.host=next;
+      return roster(r);
+    }
+    if(!r.seats.some(Boolean)){clearInterval(r.timer);if(G.open===r)G.open=null}
+  }else if(r.phase==='plan')ready(p); // don't make others wait
+}
+module.exports=function conn(ws){
+  const p={ws};let budget=40;
+  const refill=setInterval(()=>budget=40,1000);
+  ws.on('error',()=>{});
+  ws.on('message',raw=>{
+    if(--budget<0)return;
+    let m;try{m=JSON.parse(raw)}catch{return}
+    if(!m)return;
+    if(m.t==='hello'&&!p.token)hello(p,m);
+    else if(!p.token)return;
+    else if(m.t==='recover')recover(p,m);
+    else if(m.t==='buy'||m.t==='equip')shopOp(p,m);
+    else if(m.t==='join')m.code===undefined?joinQuick(p):joinRoom(p,m.code);
+    else if(m.t==='swap')swap(p);
+    else if(m.t==='begin')begin(p);
+    else if(m.t==='order')order(p,m);
+    else if(m.t==='ready')ready(p);
+  });
+  ws.on('close',()=>{clearInterval(refill);p.ws=null;onClose(p)});
+};

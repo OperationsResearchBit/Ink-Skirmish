@@ -31,13 +31,15 @@ Open `/5v5/`, join a room and send the invite link. Up to ten players pick teams
 
 - `docs/index.html`: the game, hosted on GitHub Pages
 - `docs/5v5/index.html`: 5v5 invite rooms
-- `docs/ink-tides/`: the Ink Tides theme and its preview page
-- `docs/banner/`: the banner (pole, trim, emblem), the small name icon and the Options panel pieces
-- `docs/recovery/`: the recovery code dialog
+- `docs/ink-tides/`: the Ink Tides theme (`noise.js`, `pixel.js`, `ink-tides.js`) and its preview page
+- `docs/banner/`: the banner, split by job: `data.js` (lists and shared state), `body.js`/`pole.js` (cloth), `icon.js`, `chip.js`, `pane-*.js` (Options panes), `mount.js`; `banner.js` is the public API
+- `docs/skins/`: line skins, one file each (`crayon.js`, `pencil.js`, `powder.js`) on top of `skins.js`
+- `docs/sound/`: synthesized sound (`core.js`, `pen.js`, `fx.js`, `battle.js`, `sound.js`)
+- `docs/recovery/`: the recovery code dialog (`dialog.js`, `copy.js`, `recovery.js`)
 - `docs/game/`: the game itself, split into small files (2 KB each at most). `boot.js` loads them in order; `mode-quick.js` holds what is specific to Quick play.
 - `docs/5v5/`: the 5v5 page plus its own files (`mode.js`, `lobby.js`, `lobbyicon.js`). Anything 5v5-only goes here.
-- `server.js`: matchmaking, bots, scoring and rewards, hosted on a Node server such as Render
-- `store.js` and `supabase.sql`: wallet storage in Supabase
+- `server.js`: starts the HTTP and WebSocket server, hosted on a Node server such as Render. The rest is in `server/`: `rules.js` (pure capture and payout rules, no network), `conn.js` (message routing), `quick.js` and `room5.js` (lobbies), `match.js`, `orders.js`, `resolve.js`, `finish.js` (a match), `wallet.js`, `shop.js`, `shopop.js`, `recover.js`, `hello.js`, `sweep.js`, `config.js`, `state.js`, `net.js`
+- `store/` and `supabase.sql`: wallet storage (`file.js` local file, `remote.js` Supabase)
 
 Teammates see each other's strokes live. Enemy orders stay hidden until orders lock, and the server decides the results.
 

@@ -38,8 +38,7 @@ Open `/5v5/`, join a room and send the invite link. Up to ten players pick teams
 - `docs/recovery/`: the recovery code dialog (`dialog.js`, `copy.js`, `recovery.js`)
 - `docs/game/`: the game itself, split into small files (2 KB each at most). `boot.js` loads them in order; `mode-quick.js` holds what is specific to Quick play.
 - `docs/5v5/`: the 5v5 page plus its own files (`mode.js`, `lobby.js`, `lobbyicon.js`). Anything 5v5-only goes here.
-- `server.js`: starts the HTTP and WebSocket server, hosted on a Node server such as Render. The rest is in `server/`: `rules.js` (pure capture and payout rules, no network), `conn.js` (message routing), `quick.js` and `room5.js` (lobbies), `match.js`, `orders.js`, `resolve.js`, `finish.js` (a match), `wallet.js`, `shop.js`, `shopop.js`, `recover.js`, `hello.js`, `sweep.js`, `config.js`, `state.js`, `net.js`
-- `store/` and `supabase.sql`: wallet storage (`file.js` local file, `remote.js` Supabase)
+- `server/`: everything for the Node server (the repo root holds only this README, the license and `.gitignore`). `server.js` starts it; `lib/` has the pieces: `rules.js` (pure capture and payout rules, no network), `conn.js` (message routing), `quick.js` and `room5.js` (lobbies), `match.js`, `orders.js`, `resolve.js`, `finish.js` (a match), `wallet.js`, `shop.js`, `shopop.js`, `recover.js`, `hello.js`, `sweep.js`, `config.js`, `state.js`, `net.js`. Also `bots.js`, `package.json`, `store/` (`file.js` local file, `remote.js` Supabase) and `supabase.sql`.
 
 Teammates see each other's strokes live. Enemy orders stay hidden until orders lock, and the server decides the results.
 
@@ -78,17 +77,18 @@ Open **Options > Account** and tap **Show recovery code**. Enter it in another b
 Requires Node 18 or newer.
 
 ```
+cd server
 npm install
 npm start
 ```
 
-In `docs/index.html`, set `const SERVER=''`, then open http://localhost:3000. Restore your server address before committing.
+In `docs/game/state.js`, set `const SERVER=''`, then open http://localhost:3000. Restore your server address before committing.
 
 ## Wallet storage
 
 Wallets (coins, XP, banner, awards, recovery code) are kept in memory and saved to a Supabase table about a second after each change.
 
-1. Create a Supabase project and run `supabase.sql` in its SQL Editor. It creates the `wallets` table and locks it so the public key cannot read it.
+1. Create a Supabase project and run `server/supabase.sql` in its SQL Editor. It creates the `wallets` table and locks it so the public key cannot read it.
 2. In Render, set two environment variables on the web service: `SUPABASE_URL` (the project URL) and `SUPABASE_SERVICE_KEY` (the `service_role` key). Keep the key secret. Never put it in the repo or in `docs/`.
 3. Redeploy. The server log should say `storage: Supabase`.
 
@@ -99,7 +99,7 @@ Without those variables the server falls back to `wallets.json` (or the file nam
 ## Deploy
 
 - **Page:** Settings > Pages > Deploy from a branch > `main`, `/docs`
-- **Server:** create a Render web service with build command `npm install` and start command `npm start`, plus the two Supabase variables above
+- **Server:** create a Render web service with **Root Directory** `server`, build command `npm install` and start command `npm start`, plus the two Supabase variables above
 - **Connect:** set `SERVER` in `docs/index.html` and `docs/5v5/index.html` to `wss://your-app.onrender.com`
 
 On Render's free plan the server sleeps when idle, so the first visit can take about a minute. Wallets are not affected by sleeping or redeploys once Supabase is set up.

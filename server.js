@@ -1,4 +1,5 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
+const Bots=require('./bots');
 const {WebSocketServer}=require('ws');
 const PORT=process.env.PORT||3000,LOBBY=+process.env.LOBBY||5,PLAN=+process.env.PLAN||40,STEP=+process.env.STEP||2600;
 const SPOTS=[['Ridge',170,350],['Bridge',360,500],['Village',550,350]];
@@ -120,8 +121,10 @@ function start(r){
   if(open===r)open=null;
   r.phase='plan';r.secs=PLAN;
   r.seats.forEach((s,i)=>{
-    if(!s)r.seats[i]={bot:true,team:i<5?0:1,name:NAMES[i],orders:{[rnd()<2?'atk':'def']:{i:rnd()}}};
+    if(!s)r.seats[i]={bot:true,team:i<5?0:1,name:NAMES[i],orders:{}};
   });
+  const dice=()=>crypto.randomInt(1000)/1000;
+  Bots.plan(r.seats,0,dice);Bots.plan(r.seats,1,dice);
   for(const p of r.seats.filter(s=>!s.bot)){
     const held=[0,0,0];
     r.seats.forEach(s=>s.bot&&s.team!==p.team&&s.orders.def&&held[s.orders.def.i]++);

@@ -2,8 +2,9 @@ let pen=null;
 view.onpointerdown=e=>{
   const p=pick(e);
   if(state==='home'&&inside(p,100,660,520,116)){Sound.tap();play()}
-  else if(state==='home'&&inside(p,40,792,310,50)){Sound.tap();goMode()}
-  else if(state==='home'&&inside(p,370,792,310,50)){Sound.tap();lessons()}
+  else if(state==='home'&&inside(p,20,792,210,50)){Sound.tap();goMode()}
+  else if(state==='home'&&inside(p,255,792,210,50)){Sound.tap();campMenu()}
+  else if(state==='home'&&inside(p,490,792,210,50)){Sound.tap();lessons()}
   else if(state==='home'&&inside(p,20,390,680,258)){Sound.tap();if(armyOpen())armyBuilder();else if(typeof Banner==='object')Banner.say(`Play ${armyLeft()} more ${armyLeft()>1?'matches':'match'} to build your army.`)}
   else if(state==='done'&&inside(p,150,825,420,60)){Sound.tap();play()}
   else if(state==='done'&&inside(p,150,895,420,50)){Sound.tap();cardShare()}

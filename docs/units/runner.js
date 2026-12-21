@@ -1,7 +1,7 @@
 /* Draws one painter in loose pen lines. The base is always the team colour. */
-const LOOK=[ // line, coat, hat, skin
-  ['#8a3b26','#cbb48d','#cbb48d','#cbb48d'],['#2b1a10','#d8c4a0','#d8c4a0','#d8c4a0'],
-  ['#2b1a10','#8f8778','#6f675b','#d9b995'],['#2b1a10','#4a6280','#b98a2e','#e0ab7c']];
+const LOOK=[ // line, coat, hat, skin: greys only, so the team colour is the one splash
+  ['#77736c','#d8d5cf','#d8d5cf','#e6e3de'],['#222','#c4c2be','#aaa8a4','#e6e3de'],
+  ['#1c1c1c','#8c8b88','#6e6d6a','#d2cfca'],['#111','#4e4d4b','#33322f','#ddd9d3']];
 function runner(x,y,k,color,tier,unit,seed){
   const [line,coat,hat,skin]=LOOK[tier];
   const draw=(pts,fill,closed=true,w=1.8)=>{
@@ -15,6 +15,7 @@ function runner(x,y,k,color,tier,unit,seed){
   draw([[-4,-9],[-6,-4],[-10,0]],null,false,2.4);draw([[4,-9],[5,-4],[10,0]],null,false,2.4);
   if(unit.hat){draw(SHAPE.body,coat);draw(SHAPE.head,skin);draw(SHAPE[unit.hat],hat)}
   else draw(SHAPE.blot,coat);
+  draw([[-7,-23],[0,-20],[8,-23],[7,-18],[-3,-17],[-15,-9],[-11,-19]],color);
   for(const f of [[[-5,-33],[-2,-32]],[[2,-32],[5,-33]],[[-3,-31],[-3,-29]],[[3,-31],[3,-29]],[[0,-30],[1,-27],[0,-27]],[[-3,-25],[0,-24],[3,-25]]])draw(f,null,false,1.1);
   if(k==='atk'){draw(SHAPE.brush,null,false,2.6);draw(SHAPE.tip,color)}else draw(SHAPE.shield,color);
   // life-class shading: hatch the shadow side, touch the lit side with white chalk

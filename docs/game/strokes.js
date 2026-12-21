@@ -13,5 +13,5 @@ function drawStrokes(){
   }
   if(state==='plan')drawPreview();
   ctx.restore();
-  drawBattle();
+  drawScribe();drawBattle();
 }

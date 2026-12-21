@@ -1,7 +1,7 @@
 /* Draws one painter in loose pen lines. The base is always the team colour. */
 const LOOK=[ // line, coat, hat, skin
-  ['#77736c','#fffdf4','#fffdf4','#fffdf4'],['#16224a','#fff','#fff','#fff'],
-  ['#16224a','#c9ccd1','#aeb3bb','#f1e6d8'],['#3a2410','#3f6f9f','#e0ad2f','#f4c99a']];
+  ['#8a3b26','#cbb48d','#cbb48d','#cbb48d'],['#2b1a10','#d8c4a0','#d8c4a0','#d8c4a0'],
+  ['#2b1a10','#8f8778','#6f675b','#d9b995'],['#2b1a10','#4a6280','#b98a2e','#e0ab7c']];
 function runner(x,y,k,color,tier,unit,seed){
   const [line,coat,hat,skin]=LOOK[tier];
   const draw=(pts,fill,closed=true,w=1.8)=>{
@@ -17,5 +17,9 @@ function runner(x,y,k,color,tier,unit,seed){
   else draw(SHAPE.blot,coat);
   for(const f of [[[-5,-33],[-2,-32]],[[2,-32],[5,-33]],[[-3,-31],[-3,-29]],[[3,-31],[3,-29]],[[0,-30],[1,-27],[0,-27]],[[-3,-25],[0,-24],[3,-25]]])draw(f,null,false,1.1);
   if(k==='atk'){draw(SHAPE.brush,null,false,2.6);draw(SHAPE.tip,color)}else draw(SHAPE.shield,color);
+  // life-class shading: hatch the shadow side, touch the lit side with white chalk
+  const marks=(c,w,list)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();for(const [a,b,d,e] of list){ctx.moveTo(a,b);ctx.lineTo(d,e)}ctx.stroke()};
+  marks(line,.7,[[2,-12,7,-18],[3,-9,9,-16],[5,-8,9,-13],[3,-26,6,-30]]);
+  marks('#fff6e0',1.6,[[-5,-19,-6,-13],[-4,-30,-5,-27],[-7,-40,-3,-42]]);
   ctx.restore();
 }

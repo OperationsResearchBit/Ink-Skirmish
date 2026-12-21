@@ -14,6 +14,7 @@ function playHtml(){
     else{
       h+=box(30,752,660,66,'',(state==='done'?[gain.bonus?`Daily first-win bonus: +${gain.bonus} coins`:log.at(-1),nudge]:log.slice(-2)).join('\n'),20,'line-height:30px');
       if(state==='done')h+=box(150,825,420,60,'sun big',`+${gain.c} coins, +${gain.x} XP. Play again`,26,'border-radius:30px;padding-top:15px');
+      if(state==='done')h+=box(150,895,420,50,'soft','Share card',24,'border-radius:25px;padding-top:11px');
     }
   return h;
 }

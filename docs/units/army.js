@@ -1,15 +1,13 @@
-/* Your army: pick a unit for attack and for defense. Unlocked by XP, looks only. */
+/* Army tab: the ladder, and which unit you field to attack and defend. Looks only. */
 const UNITS=[{n:'Runner',xp:0,hat:'helm'},{n:'Pushpin Knight',xp:60,hat:'pin'},{n:'Inkblot Brute',xp:150},{n:'Quill Lancer',xp:400,hat:'quill'}];
 const army={atk:0,def:0};
 try{Object.assign(army,JSON.parse(localStorage.getItem('inkArmy')))}catch(e){}
 const unitFor=k=>{const u=UNITS[army[k]];return u&&wallet.xp>=u.xp?u:UNITS[0]};
-document.body.insertAdjacentHTML('beforeend',`<details id="army" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--sky);color:var(--ink);border:2px solid;border-radius:14px 4px 16px 5px;padding:6px 12px;font-weight:900"><summary>My army</summary></details>`);
 function armyMenu(){
-  const d=document.getElementById('army');
-  d.querySelectorAll('label').forEach(e=>e.remove());
-  for(const [k,n] of [['atk','Attackers'],['def','Defenders']]){
-    d.insertAdjacentHTML('beforeend',`<label style="display:block;margin:6px 0">${n} <select>${UNITS.map((u,i)=>`<option value="${i}" ${wallet.xp<u.xp?'disabled':''} ${army[k]===i?'selected':''}>${u.n}${wallet.xp<u.xp?` (${u.xp} XP)`:''}</option>`).join('')}</select></label>`);
-    d.lastElementChild.firstElementChild.onchange=e=>{army[k]=+e.target.value;try{localStorage.setItem('inkArmy',JSON.stringify(army))}catch(x){}};
-  }
+  const pane=document.getElementById('p-army'),xp=wallet.xp,next=UNITS.find(u=>u.xp>xp);
+  pane.innerHTML=(next?`<b>${next.xp-xp} XP to ${next.n}</b><progress max="${next.xp}" value="${xp}" style="width:100%"></progress>`:'<b>Every unit unlocked</b>')
+    +UNITS.map((u,i)=>`<div style="margin:6px 0">${xp>=u.xp?'✓':'🔒'} ${u.n} · ${TIERS[i].n} look <small>${u.xp} XP</small></div>`).join('')
+    +[['atk','Attackers'],['def','Defenders']].map(([k,n])=>`<label style="display:block;margin:6px 0">${n} <select data-k="${k}">${UNITS.map((u,i)=>`<option value="${i}" ${xp<u.xp?'disabled':''} ${unitFor(k)===u?'selected':''}>${u.n}</option>`).join('')}</select></label>`).join('');
+  pane.querySelectorAll('select').forEach(s=>s.onchange=()=>{army[s.dataset.k]=+s.value;try{localStorage.setItem('inkArmy',JSON.stringify(army))}catch(e){}});
 }
-document.getElementById('army').ontoggle=e=>{if(e.target.open)armyMenu()};
+document.querySelector('[data-p=army]').addEventListener('click',armyMenu);

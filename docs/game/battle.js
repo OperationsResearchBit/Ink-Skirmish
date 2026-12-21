@@ -18,6 +18,6 @@ function drawBattle(){
   SPOTS.forEach((spot,i)=>{
     spotBars(spot,i,t-step*(i+1),col);spotLabel(spot,i,t-step*(i+1),col);
   });
-  drawLadder();
+  state==='done'?drawNext():drawLadder();
   ctx.restore();
 }

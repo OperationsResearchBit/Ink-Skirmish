@@ -6,7 +6,7 @@ function runner(x,y,k,color,tier,unit,seed){
   const [line,coat,hat,skin]=LOOK[tier];
   const draw=(pts,fill,closed=true,w=1.8)=>{
     const face=w<1.5;
-    ink(pts,closed,seed,face?.4:1.8);if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.lineWidth=w;ctx.stroke();
+    if(fill){ink(pts,closed,seed+13,3.5);ctx.fillStyle=fill;ctx.fill()}ink(pts,closed,seed,face?.4:2.2);ctx.lineWidth=w;ctx.stroke();
     if(!face){ink(pts,closed,seed+31,2.6);ctx.lineWidth=.6;ctx.stroke()}
   };
   ctx.save();ctx.translate(x,y);ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle=line;

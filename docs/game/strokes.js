@@ -3,7 +3,7 @@ function drawStrokes(){
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();
   ctx.lineCap=ctx.lineJoin='round';
   for(const t of [...Object.values(allies),...strokes]){
-    ctx.globalAlpha=strokes.includes(t)?1:.4;
+    ctx.globalAlpha=state!=='plan'?.1:strokes.includes(t)?1:.4;
     ctx.strokeStyle=t.k==='atk'?'#d92d20':'#2f5bea';ctx.lineWidth=t.k==='atk'?8:16;ctx.setLineDash(t.k==='atk'?[]:[4,22]);
     const sk=strokes.includes(t)?Banner.skin():t.skin|0;Skins.line(ctx,t,sk,t.k==='atk'?8:16);
     if(t.k==='atk'&&t.length>2){

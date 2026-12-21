@@ -11,6 +11,8 @@ function spotLabel(spot,i,local,col){
   if(local<0)return;
   const w=battle.took.findIndex(a=>a[i]),both=battle.took[0][i]&&battle.took[1][i];
   const label=both?'Contested':w<0?'Held':w===side?'Captured':'Lost';
-  ctx.fillStyle=both||w<0?'#16224a':col[w];inkBox(spot.x-66,spot.y-22,132,44,18);
-  ctx.fillStyle='#fff';ctx.font='900 21px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,spot.x,spot.y+1);
+  const c=both||w<0?'#2b2b2b':col[w];
+  ctx.fillStyle='#fbf8f1';inkBox(spot.x-66,spot.y-22,132,44,18);
+  ctx.strokeStyle=c;ctx.lineWidth=3;ink(ringPts(spot.x,spot.y,74,29,24),true,i*13+3,4);ctx.stroke();
+  ctx.fillStyle=c;ctx.font='900 21px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,spot.x,spot.y+1);
 }

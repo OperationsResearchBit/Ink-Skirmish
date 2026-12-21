@@ -2,7 +2,7 @@ function drawBattle(){
   if(!battle)return;
   const t=performance.now()-battle.start,step=battle.step,col=['#d92d20','#2f5bea'];
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
-  inkBlots(t,step,col);
+  inkTrails(t,step);inkBleed(t,step);inkBlots(t,step,col);
   const rank=myTier();
   const seen={},total={},key=o=>o.team+':'+o.i;
   battle.orders.forEach(o=>total[key(o)]=(total[key(o)]||0)+1);

@@ -2,7 +2,7 @@ function playHtml(){
     let h=box(30,100,660,55,'big',state==='plan'?`${me}, ${side?'Blue':'Red'} force: ${time}s`:state==='radio'?'Radio traffic':gain.title,40)
      +box(30,180,660,50,'',state==='plan'?(tutOn?tutMsg():log[0]):'Orders are in. Watch the battle.',21)
      +box(30,245,660,500,'soft','',20,'border-radius:12px')
-     +box(300,690,120,40,'red','HQ',22,'padding-top:8px');
+     +box(300,690,120,40,'ring','HQ',22,'padding-top:8px');
     SPOTS.forEach((o,i)=>{
       const who=state!=='plan'?'':team.map(t=>t.i===i?t.name+(t.k==='atk'?' attacks':' holds'):'').filter(Boolean).join('\n');
       h+=box(o.x-70,o.y-25,140,50,'ring',o.n,24,'border-radius:25px;padding-top:11px')+box(o.x-90,o.y+66,180,80,'',who,18,'line-height:22px');

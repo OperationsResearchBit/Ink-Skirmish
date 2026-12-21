@@ -5,5 +5,6 @@ function spotRings(){
     ctx.lineWidth=4-p;ctx.globalAlpha=p?.55:.9;
     ink(ringPts(s.x,s.y,86+p*5,56+p*4,24),true,i*7+p*31,3);ctx.stroke();
   }));
+  ctx.lineWidth=3.5;ctx.globalAlpha=.9;ink(ringPts(360,710,58,24,24),true,5,3);ctx.stroke();
   ctx.restore();
 }

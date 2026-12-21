@@ -12,7 +12,6 @@ function drawBattle(){
     const f=Math.min(1,t/step),atk=o.k==='atk',[x,y]=atk?along(path,f):[spot.x,spot.y];
     const lane=ours?74:-28,gap=Math.min(30,160/total[g]);
     ctx.save();ctx.translate(x+(j-(total[g]-1)/2)*gap*f,y+lane*(atk?f:1));ctx.scale(.8,.8);
-    if(ours)faceBadge(ctx,squad[n%5].f,col[o.team],rank,ACCENTS[squad[n%5].a]);
     runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||f===1?0:t/160|0));
     ctx.restore();
   });
@@ -20,5 +19,6 @@ function drawBattle(){
     spotBars(spot,i,t-step*(i+1),col);spotLabel(spot,i,t-step*(i+1),col);
   });
   state==='done'?drawNext():drawLadder();
+  drawMvp();
   ctx.restore();
 }

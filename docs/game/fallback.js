@@ -12,8 +12,7 @@ function paintFallback(){
     e.textContent.split('\n').forEach((t,i)=>ctx.fillText(t,x+w/2,top+lh*(i+.5)));
   }
   if(state!=='home'&&state!=='lobby')spotRings();
-  if(state==='home')homeLineup();
-  else if(state==='lobby')Mode.icon(ctx);
+  if(state==='lobby')Mode.icon(ctx);
   else if(state==='plan'||state==='radio'||state==='done')Banner.icon(ctx,278,710,28);
   drawStrokes();
 }

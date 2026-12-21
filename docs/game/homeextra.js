@@ -1,10 +1,13 @@
-/* Home extras: the other mode, the lessons and the painter ladder. */
+/* Home menu: four hand-lettered buttons and the painter ladder. Army stays locked until a few matches are played. */
 const FIVE=INK.mode.startsWith('5v5');
+const MENU=[[35,402,'Campaign','4 chapters, one map each'],[370,402,'Learn to play','4 short lessons'],[35,530,FIVE?'Quick play':'5v5 with friends','Play on a team'],[370,530,'Army','']];
+function menuBox([x,y,t,s],i){
+  const lock=i===3&&!armyOpen();if(i===3)s=lock?`Unlocks after ${ARMY_GAMES} matches (${gamesPlayed()} of ${ARMY_GAMES})`:'Build, buy and edit your painters';
+  return box(x,y,315,108,'soft','',20,`border-radius:14px;${lock?'background:#e8e1d2':''}`)
+    +box(x,y+20,315,38,'big',(lock?'🔒 ':'')+t,32,`color:${lock?'#8a8173':'#2b2b2b'}`)+box(x,y+68,315,22,'',s,15,`color:${lock?'#8a8173':'#5a5346'}`);
+}
 function homeExtra(){
   const up=ws&&ws.readyState===1,t=myTier();
-  return box(20,792,210,50,'soft big',FIVE?'Quick play':'5v5 friends',20,'border-radius:25px;padding-top:13px')
-    +box(255,792,210,50,'soft big','Campaign',20,'border-radius:25px;padding-top:13px')
-    +box(490,792,210,50,'soft big','Learn to play',20,'border-radius:25px;padding-top:13px')
-    +box(20,848,680,48,'',TIERS.map((r,i)=>(i<=t?'● ':'○ ')+r.n).join('   ')+'\n'+(up?ladderText():'Waking the studio, up to a minute.'),17,'line-height:23px');
+  return MENU.map(menuBox).join('')+box(20,800,680,60,'',TIERS.map((r,i)=>(i<=t?'● ':'○ ')+r.n).join('   ')+'\n'+(up?ladderText():'Waking the studio, up to a minute.'),17,'line-height:23px');
 }
 function goMode(){location.href=FIVE?'../':'5v5/'}

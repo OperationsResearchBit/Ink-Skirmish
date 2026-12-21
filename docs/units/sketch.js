@@ -12,5 +12,5 @@ function inkBox(x,y,w,h,r){
   const c=Math.min(r||6,h/2,w/2),s=x+y*3;
   const pts=[[x,y+c],[x,y],[x+c,y],[x+w/2,y-1],[x+w-c,y],[x+w,y],[x+w,y+c],[x+w+1,y+h/2],[x+w,y+h-c],[x+w,y+h],[x+w-c,y+h],[x+w/2,y+h+1],[x+c,y+h],[x,y+h],[x,y+h-c],[x-1,y+h/2]];
   ink(pts,true,s,4);ctx.fill();
-  ctx.save();ctx.strokeStyle='#16224a';ctx.lineWidth=1.6;ctx.globalAlpha=.7;ink(pts,true,s+9,5);ctx.stroke();ctx.restore();
+  ctx.save();ctx.strokeStyle='#2b2b2b';ctx.lineWidth=2.6;ctx.globalAlpha=.9;ink(pts,true,s+9,5);ctx.stroke();ctx.restore();
 }

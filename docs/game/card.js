@@ -5,7 +5,7 @@ function cardMake(){
   const g=c.getContext('2d'),M=p=>[p[0]*1.5,(p[1]-245)*1.5+250],INK='#3a3a3a',col=['#d92d20','#2f5bea'];
   g.fillStyle='#fbf8f1';g.fillRect(0,0,1080,1080);
   g.strokeStyle=g.fillStyle=INK;g.textAlign='center';
-  g.font="68px 'Bagel Fat One',cursive,sans-serif";g.fillText(gain.title,540,115);
+  g.font="68px 'Permanent Marker',cursive,sans-serif";g.fillText(gain.title,540,115);
   g.font="900 32px Nunito,sans-serif";
   g.fillText(`${battle.took[side].filter(Boolean).length} of 3 spots taken`,540,170);
   cardLine(g,[[45,250],[1035,250],[1035,1000],[45,1000],[45,250]],5,3);

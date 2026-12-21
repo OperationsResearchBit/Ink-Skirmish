@@ -17,7 +17,7 @@ function cardMake(){
       g.globalAlpha=.35;g.fillStyle=col[k];g.fill();g.globalAlpha=1;g.strokeStyle=col[k];cardLine(g,ring,5,i+k);
     });
     g.strokeStyle=g.fillStyle=INK;
-    cardLine(g,Array.from({length:25},(_,a)=>[x+Math.cos(a*.2618)*40,y+Math.sin(a*.2618)*32]),5,i);
+    cardLine(g,ringPts(x,y,40,32),5,i);
     g.font="900 34px Nunito,sans-serif";g.lineWidth=12;g.strokeStyle='#fbf8f1';g.strokeText(s.n,x,y+138);g.fillText(s.n,x,y+138);
   });
   cardOrders(g,M);

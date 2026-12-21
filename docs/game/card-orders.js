@@ -11,7 +11,7 @@ function cardOrders(g,M){
     }else{
       const [x,y]=M([s.x,s.y]);
       g.setLineDash([4,22]);
-      cardLine(g,Array.from({length:25},(_,a)=>[x+Math.cos(a*.2618)*(78+n*6),y+Math.sin(a*.2618)*(78+n*6)]),10,n);
+      cardLine(g,ringPts(x,y,78+n*6,78+n*6),10,n);
       g.setLineDash([]);
     }
   });

@@ -5,7 +5,7 @@ function frame(now){
   phase+=dt*(1.5+wind*4);
   const d=Math.min(devicePixelRatio,2),W=view.clientWidth,H=view.clientHeight;
   if(view.width!==W*d|0||view.height!==H*d|0){view.width=W*d;view.height=H*d;gl.viewport(0,0,view.width,view.height)}
-  const s=Math.min(W/(Banner.W+100),H/(Banner.H+80)),ox=(W-Banner.W*s)/2,oy=(H-Banner.H*s)/2;
+  const s=Math.min(W/(Banner.W+40),H/(Banner.H+24)),ox=(W-Banner.W*s)/2,oy=(H-Banner.H*s)/2;
   if(state==='plan'&&(tutOn||strokes.length)&&now-(frame.p||0)>50){frame.p=now;refresh()}
   if(battle&&(state==='radio'||state==='done')&&now-battle.start<battle.step*4+500)refresh();
   if((state==='home'||state==='lobby')&&(!calm||tides.moving())&&now-(frame.t||0)>33){frame.t=now;tides.frame(now);dirty='paint'}

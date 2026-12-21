@@ -8,5 +8,5 @@ module.exports=function shopOp(p,m){
     if(w.xp<c[1]||w.coins<c[0])return send(p,{t:'wallet',...pub(w)});
     w.coins-=c[0];w.owned[m.k].push(m.i);w.stats.buys++;earned=award(w);
   }else if(!has)return;
-  w.banner[m.k]=m.i;G.save([p.token]);send(p,{t:'wallet',...pub(w),earned});
+  if(m.k!=='cast')w.banner[m.k]=m.i;G.save([p.token]);send(p,{t:'wallet',...pub(w),earned});
 };

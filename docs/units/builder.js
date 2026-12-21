@@ -7,11 +7,16 @@ function armyBuilder(){
     const row=document.createElement('div'),c=document.createElement('canvas'),n=document.createElement('input'),a=document.createElement('select');
     row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';c.width=72;c.height=88;
     const draw=()=>{const g=c.getContext('2d');g.save();g.fillStyle='#cbb48d';g.fillRect(0,0,72,88);g.translate(36,35);g.scale(1.3,1.3);bust(g,s.f,ACCENTS[s.a],tier);g.restore()};
-    c.onclick=()=>{s.f=(s.f+1)%CAST.length;draw()};
+    c.onclick=()=>{let k=s.f;do k=(k+1)%CAST.length;while(!owns(k)&&k!==s.f);s.f=k;draw()};
     n.value=s.n;n.maxLength=10;n.size=10;n.setAttribute('aria-label','Name');n.oninput=()=>s.n=n.value;
     for(const k in ACCENTS)a.add(new Option(k,k,false,k===s.a));
     a.disabled=!tier;a.setAttribute('aria-label','Accent');a.onchange=()=>{s.a=a.value;draw()};
     draw();row.append(c,n,a);d.append(row);
+  });
+  CAST.forEach((p,i)=>{
+    if(owns(i))return;const [coins,xp]=cost(i),b=document.createElement('button'),ok=wallet.coins>=coins&&wallet.xp>=xp;
+    b.style.cssText='display:block;margin:6px 0;width:100%';b.textContent=`Unlock ${p.n}: ${coins} coins`+(xp?`, ${xp} XP`:'')+(ok?'':` (have ${wallet.coins})`);b.disabled=!ok;
+    b.onclick=()=>{tx({t:'buy',k:'cast',i});b.textContent='Unlocking...';d.onclose=()=>d.remove();d.close();setTimeout(armyBuilder,700)};d.append(b);
   });
   const done=document.createElement('button');done.textContent='Done';done.onclick=()=>d.close();
   d.append(done);d.onclose=()=>{saveSquad();d.remove();refresh()};

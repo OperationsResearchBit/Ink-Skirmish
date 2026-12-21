@@ -4,8 +4,7 @@ view.onpointerdown=e=>{
   if(state==='home'&&inside(p,100,660,520,116)){Sound.tap();play()}
   else if(state==='home'&&inside(p,40,792,310,50)){Sound.tap();goMode()}
   else if(state==='home'&&inside(p,370,792,310,50)){Sound.tap();lessons()}
-  else if(state==='home'&&inside(p,20,390,680,258)){Sound.tap();armyBuilder()}
-  else if(state==='done'&&battle&&inside(p,30,245,660,500)){battle.hide=!battle.hide;refresh()}
+  else if(state==='home'&&inside(p,20,390,680,258)){Sound.tap();if(armyOpen())armyBuilder();else if(typeof Banner==='object')Banner.say(`Play ${armyLeft()} more ${armyLeft()>1?'matches':'match'} to build your army.`)}
   else if(state==='done'&&inside(p,150,825,420,60)){Sound.tap();play()}
   else if(state==='done'&&inside(p,150,895,420,50)){Sound.tap();cardShare()}
   else if(state==='plan'){

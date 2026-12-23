@@ -3,11 +3,12 @@ const UNITS=[{n:'Runner',xp:0,hat:'helm'},{n:'Pushpin Knight',xp:60,hat:'pin'},{
 const army={atk:0,def:0};
 try{Object.assign(army,JSON.parse(localStorage.getItem('inkArmy')))}catch(e){}
 const unitFor=k=>{const u=UNITS[army[k]];return u&&wallet.xp>=u.xp?u:UNITS[0]};
+const isVet=k=>{const s=(wallet.squad||{})[k];return !!s&&s.r>=2&&!s.hurt};
 /* A unit's portrait, shown only in your Army screens. Drawn on the hidden game canvas, copied out, then the game repaints. */
-function portrait(u,k,size){
+function portrait(u,k,size,vet=isVet(k)){
   const c=document.createElement('canvas');c.width=c.height=size*2;c.style.cssText=`width:${size}px;height:${size}px;background:#efe4c8;border:2px solid #2b1a10;border-radius:10px`;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,160,160);ctx.translate(72,140);ctx.scale(2.15,2.15);
-  runner(0,0,k,side?'#2f5bea':'#d92d20',myTier(),u,7);ctx.restore();
+  runner(0,0,k,side?'#2f5bea':'#d92d20',myTier(),u,7,vet);ctx.restore();
   c.getContext('2d').drawImage(ctx.canvas,0,0,160,160,0,0,size*2,size*2);refresh();return c;
 }
 /* Your attacker and defender up large, then every dot. */
@@ -15,7 +16,7 @@ function unitPicker(grid=true){
   const box=document.createElement('div'),xp=wallet.xp,next=UNITS.find(u=>u.xp>xp);
   if(!armyOpen()){box.innerHTML=`<b>Command training: ${gamesPlayed()} of ${ARMY_GAMES} matches</b><p>Learn to send your dots first. Choosing units opens after ${armyLeft()} more ${armyLeft()>1?'matches':'match'}.</p>`;return box}
   box.innerHTML=(next?`<b>${next.xp-xp} XP to ${next.n}</b><progress max="${next.xp}" value="${xp}" style="width:100%"></progress>`:'<b>Every unit unlocked</b>')
-    +'<div class="duo" style="display:flex;gap:12px;justify-content:center;margin:8px 0"></div><div class="picks"></div><div class="all" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;text-align:center"></div>';
+    +'<div class="duo" style="display:flex;gap:12px;justify-content:center;margin:8px 0"></div><div class="picks"></div><div class="all" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px;text-align:center"></div>';
   const duo=box.querySelector('.duo'),all=box.querySelector('.all');
   const show=()=>{duo.textContent='';for(const [k,n] of [['atk','Attacker'],['def','Defender']]){
     const d=document.createElement('div');d.style.cssText='text-align:center';
@@ -40,8 +41,8 @@ function unitPicker(grid=true){
     box.querySelector('.picks').append(row);
   }
   if(grid)UNITS.forEach((u,i)=>{
-    const t=document.createElement('div'),c=portrait(u,i%2?'def':'atk',60);if(xp<u.xp){c.style.opacity=.35;c.style.filter='grayscale(1)'}
-    t.append(c);t.insertAdjacentHTML('beforeend',`<br><small>${u.n}<br>${xp>=u.xp?'✓':'🔒 '+u.xp+' XP'}</small>`);all.append(t);
+    const t=document.createElement('div'),k=i%2?'def':'atk',c=portrait(u,k,48,false),v=portrait(u,k,48,true);v.title='Veteran look';if(xp<u.xp){c.style.opacity=.35;c.style.filter='grayscale(1)';v.style.opacity=.6}
+    t.append(c,v);t.insertAdjacentHTML('beforeend',`<br><small>${u.n}<br>${xp>=u.xp?'✓':'🔒 '+u.xp+' XP'}</small>`);all.append(t);
   });
   return box;
 }

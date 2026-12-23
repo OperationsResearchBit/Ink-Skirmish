@@ -55,10 +55,47 @@ const LEVEL=[['#8b7350',1.4,.28],['#2b1a10',2.1,.6],['#2b1a10',2.3,.82],['#2b1a1
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 /* The body: one drop of ink with a curled tip. */
 const DROP=[[-2,-44],[5,-49],[8,-45],[5,-43],[12,-37],[16,-27],[16,-16],[10,-8],[0,-6],[-10,-8],[-16,-16],[-16,-27],[-11,-37]];
+/* Veteran signatures. Each fighter has its own pairing of a mark and a way of moving. */
+const BIT={flame:'M0-6Q6 0 3 4Q0 7-3 4Q-6 0 0-6Z',shard:'M0-7L3 0L0 7L-3 0Z',spark:'M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z',leaf:'M-6 4Q-4-6 6-4Q4 6-6 4Z',drop:'M0-6Q5 1 4 3A4 4 0 1 1-4 3Q-5 1 0-6Z',ring:'M-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M-2 0a2 2 0 1 1 4 0a2 2 0 1 1-4 0',dot:'M-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0',tri:'M0-6L6 5H-6Z',box:'M-4-4H4V4H-4Z',plus:'M-2-6H2V-2H6V2H2V6H-2V2H-6V-2H-2Z',dash:'M-7-1.5H7V1.5H-7Z',moon:'M3-6Q-8 0 3 6Q-3 0 3-6Z',fang:'M-5-5H5L0 7Z',bolt:'M2-7L-4 1H0L-2 7L5-2H1Z'};
+const SIG={'Ink':'drop fall','Solar':'spark burst','Turbo':'dash trail','Thorn':'fang ring','Extreme':'bolt burst','Align':'ring orbit','Flower':'leaf orbit','Fire':'flame rise','Ice':'shard ring','Terror':'fang rise','Summon':'tri orbit','Mimic':'fang orbit','Gear':'box orbit','Void':'ring fall','Poison':'ring rise','Greed':'dot fall','Wind':'leaf trail','Combo':'moon orbit','Sniper':'plus ring','Hex':'box rise','Saw':'tri burst','Alchemy':'drop rise','Execution':'dash fall','Switch':'moon trail','Predator':'fang burst','Decay':'dot rise','Laser':'dash burst','Metal':'shard orbit','Judgment':'plus fall','Mutation':'drop orbit','Seal':'box ring','Mine':'spark ring','Yin-Yang':'dot orbit','Light':'spark rise','Blessing':'plus rise','Bubble':'ring ring','Doom':'bolt fall'};
+function signature(name,c,seed){
+  const [bit,move]=(SIG[name]||'spark rise').split(' '),t=calm?0:performance.now()/1000,p=new Path2D(BIT[bit]);
+  ctx.save();
+  // colour wash bleeding into the paper
+  ctx.fillStyle=c;ctx.globalAlpha=.2;
+  for(const [x,y,r] of [[-9,-30,20],[10,-20,21],[0,-40,17],[0,-10,18]]){ctx.beginPath();ctx.arc(x+jit(seed+r,4),y,r,0,7);ctx.fill()}
+  ctx.globalAlpha=1;ctx.lineWidth=1;ctx.strokeStyle='#2b1a10';
+  for(let i=0;i<7;i++){
+    const u=(t*.6+i/7)%1,a=i*.898+t,side=i%2?1:-1;
+    let x,y,turn=0,size=1.15;
+    if(move==='rise'){x=side*(17+i*2)+Math.sin(u*6+i)*3;y=-2-u*54;size=1.4-u*.6}
+    else if(move==='fall'){x=-30+i*10;y=-58+u*56}
+    else if(move==='orbit'){x=Math.cos(a)*29;y=-26+Math.sin(a)*24;turn=a}
+    else if(move==='ring'){const g=i*.898;x=Math.cos(g)*30;y=-27+Math.sin(g)*28;turn=g+1.571;size=1.05+Math.sin(t*4+i)*.25}
+    else if(move==='burst'){const g=i*.898,r=23+u*13;x=Math.cos(g)*r;y=-27+Math.sin(g)*r;turn=g+1.571;size=1.35-u*.5}
+    else{x=-17-u*22;y=-44+i*6.5;size=1.3-u*.5}
+    ctx.save();ctx.translate(x,y);ctx.rotate(turn);ctx.scale(size,size);ctx.fill(p,'evenodd');ctx.stroke(p);ctx.restore();
+  }
+  ctx.restore();
+}
+/* Fighter figures cut from the codex sheets: 8 across, base rows then veteran rows. */
+const ART_NAMES='Ink Solar Turbo Thorn Extreme Align Flower Fire Ice Terror Summon Mimic Gear Void Poison Greed Wind Combo Sniper Hex Saw Alchemy Execution Switch Predator Decay Laser Metal Judgment Mutation Seal Bubble'.split(' ');
+const ART=new Image();ART.src=new URL('fighters.png',(document.currentScript&&document.currentScript.src)||location.href).href;
+/* The team ring says whose fighter it is; guards also carry a team shield. */
+function figure(x,y,k,color,name,seed,vet){
+  const i=ART_NAMES.indexOf(name);if(i<0||!ART.complete||!ART.naturalWidth)return false;
+  ctx.save();ctx.translate(x,y);ctx.setLineDash([]);
+  ctx.beginPath();ctx.ellipse(0,1,21,7,0,0,7);ctx.globalAlpha=.35;ctx.fillStyle=color;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
+  ctx.save();ctx.rotate(seed&1?.035:-.035);
+  ctx.drawImage(ART,i%8*124,((i/8|0)+(vet?4:0))*96,124,96,-39,-57,78,60);ctx.restore();
+  if(k!=='atk'){ctx.fillStyle=color;ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.6;const p=new Path2D('M8-22Q16-19 24-22Q25-9 16-3Q7-9 8-22Z');ctx.fill(p);ctx.stroke(p)}
+  ctx.restore();return true;
+}
 /* Origin is the ground under the dot. Red or blue is the team: ground ring and scarf. */
-function runner(x,y,k,color,tier,unit,seed){
+function runner(x,y,k,color,tier,unit,seed,vet){
+  if(figure(x,y,k,color,unit.n,seed,vet))return;
   const lv=Math.max(0,Math.min(3,tier|0)),[line,width,strength]=LEVEL[lv],atk=k==='atk';
-  const own=mix(unit.c||'#7a5c3e','#8b6b45',.12),skin=mix('#eadcb8',own,strength),dark=mix(own,'#1c100a',.55);
+  const ink0=unit.c||'#3a2a55',own=vet?ink0:mix(ink0,'#8b7350',.78),skin=mix('#eadcb8',own,vet?.92:Math.min(strength,.6)),dark=mix(own,'#1c100a',.55);
   const oval=(cx,cy,r,n,sq=1)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r*sq]});
   const stroke=(c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
   const fill=c=>{ctx.fillStyle=c;ctx.fill()};
@@ -67,6 +104,7 @@ function runner(x,y,k,color,tier,unit,seed){
   const disc=(cx,cy,r,c)=>{ctx.beginPath();ctx.arc(cx,cy,r,0,7);fill(c)};
   const svg=(d,paint,w=1.6)=>{const p=new Path2D(d);ctx.fillStyle=paint;ctx.fill(p);ctx.strokeStyle=line;ctx.lineWidth=w;ctx.stroke(p)};
   ctx.save();ctx.translate(x,y);ctx.lineCap=ctx.lineJoin='round';ctx.setLineDash([]);
+  if(vet)signature(unit.n,ink0,seed);
   // Masterpiece: a gold halo measured out like a notebook study
   if(lv===3){
     const q=ctx.createRadialGradient(0,-26,8,0,-26,36);q.addColorStop(0,'rgba(255,200,60,.65)');q.addColorStop(1,'rgba(255,200,60,0)');

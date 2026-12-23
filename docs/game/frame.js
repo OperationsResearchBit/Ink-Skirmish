@@ -1,7 +1,7 @@
 function frame(now){
   const dt=Math.min((now-last)/1000,.05);last=now;
   const wind=calm?0:$('wind').value/100;
-  amp+=((state==='plan'||state==='radio'?wind*.25:wind)-amp)*.05;
+  amp=0; // the scroll hangs flat on the desk
   phase+=dt*(1.5+wind*4);
   const d=Math.min(devicePixelRatio,2),W=view.clientWidth,H=view.clientHeight;
   if(view.width!==W*d|0||view.height!==H*d|0){view.width=W*d;view.height=H*d;gl.viewport(0,0,view.width,view.height)}

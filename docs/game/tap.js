@@ -17,9 +17,9 @@ view.onpointerdown=e=>{
   else if(state==='done'&&inside(p,150,895,205,50)){Sound.tap();cardShare()}
   else if(state==='done'&&inside(p,365,895,205,50)){Sound.tap();state='home';battle=null;strokes=[];allies={};render()}
   else if(state==='plan'){
-    if(inside(p,40,820,200,58)){Sound.tap();tool='atk';render()}
-    else if(inside(p,260,820,200,58)){Sound.tap();tool='def';render()}
-    else if(inside(p,480,820,200,58)){Sound.tap();if(tutOn){tutOn=false;setFlag('inkTut')}tx({t:'ready'})}
+    if(inside(p,40,826,200,66)){Sound.tap();tool='atk';render()}
+    else if(inside(p,480,826,200,66)){Sound.tap();tool='def';render()}
+    else if(inside(p,260,820,200,78)){Sound.tap();if(tutOn){tutOn=false;setFlag('inkTut')}tx({t:'ready'})}
     else if(inside(p,30,245,660,500)){strokes=strokes.filter(t=>t.k!==tool);pen=[p];pen.k=tool;pen.t0=performance.now();strokes.push(pen);Sound.inkStart();view.setPointerCapture(e.pointerId);refresh()}
   }
   else if(state==='lobby')Mode.lobbyTap(p);

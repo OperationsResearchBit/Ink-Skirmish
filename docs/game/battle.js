@@ -15,6 +15,7 @@ function drawBattle(){
     runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0));
     ctx.restore();
     if(o.cmd&&ours)bubble(ux,uy+26,o.cmd==='splash'?'Splash!':'Rally!');
+    const cry={charge:'Charge!',sneak:'Shh…',loop:'Around!'}[o.style];if(cry&&ours&&t<step*.6)bubble(ux,uy+26,cry);
     squadMark(ux-18,uy-30,o.vet,o.hurt);
     if(m.say&&(ours||j===0))bubble(ux+14,uy-64,m.say); // one enemy bubble per group keeps the map readable
   });
@@ -31,7 +32,8 @@ function behave(o,t,step){
   const foes=battle.orders.filter(e=>e.team!==o.team&&e.i===o.i&&e.k===(atk?'def':'atk')).length;
   const clamp=v=>Math.max(0,Math.min(1,v)),known=step*(o.i+1);
   if(atk){
-    const end=o.stop??1,a=clamp((t-step*.1)/(step*(foes&&o.stop===undefined?.45:.6)));
+    const end=o.stop??1,a=clamp((t-step*.1)/(step*(o.style==='charge'?.3:o.style==='sneak'?.8:foes&&o.stop===undefined?.45:.6)));
+    if(o.style==='sneak')m.squat=.84;
     if(foes&&o.stop===undefined){ // cautious: advance, stop and peek, then dash
       const dash=clamp((t-step*.72)/(step*.2));m.f=.68*a+.32*dash;
       if(a>=1&&!dash){m.say='?';m.squat=.86;m.dx=Math.sin(t/130)*4}

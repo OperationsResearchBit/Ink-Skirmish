@@ -13,7 +13,7 @@ view.onpointerdown=e=>{
     if(inside(p,40,820,200,58)){Sound.tap();tool='atk';render()}
     else if(inside(p,260,820,200,58)){Sound.tap();tool='def';render()}
     else if(inside(p,480,820,200,58)){Sound.tap();if(tutOn){tutOn=false;setFlag('inkTut')}tx({t:'ready'})}
-    else if(inside(p,30,245,660,500)){strokes=strokes.filter(t=>t.k!==tool);pen=[p];pen.k=tool;strokes.push(pen);Sound.inkStart();view.setPointerCapture(e.pointerId);refresh()}
+    else if(inside(p,30,245,660,500)){strokes=strokes.filter(t=>t.k!==tool);pen=[p];pen.k=tool;pen.t0=performance.now();strokes.push(pen);Sound.inkStart();view.setPointerCapture(e.pointerId);refresh()}
   }
   else if(state==='lobby')Mode.lobbyTap(p);
 };

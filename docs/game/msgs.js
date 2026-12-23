@@ -2,7 +2,7 @@ function handle(m){
   if(Mode.msg(m)){}
     else if(m.t==='hello'){if(m.lost)Banner.say('Your saved wallet was not found. Open Options > Account to restore it with your recovery code.');token=m.token;wallet=m;Banner.setWallet(m);Recovery.set(m.code);if(m.recovered)Recovery.restored();try{localStorage.setItem('gridToken',token)}catch(e){}}
     else if(m.t==='badcode')Recovery.error(m.why==='locked'?'Too many wrong tries. Reload the page and try again.':m.why==='busy'?'Try again after your match.':'That code was not found. Check it and try again.');
-    else if(m.t==='wallet'){wallet={...wallet,...m};Banner.setWallet(m)}
+    else if(m.t==='wallet'){wallet={...wallet,...m};Banner.setWallet(m);if(window.onSquad)window.onSquad()}
     else if(m.t==='lobby'){state='lobby';time=m.secs;humans=m.humans}
     else if(m.t==='tick')time=m.secs;
     else if(m.t==='plan'){Sound.plan();state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;battleMarch=null;fogs={};mySquad=m.squad;land=m.terrain||[];sendCmd();log=[m.hint];strokes=[];allies={};tool='atk';pen=null}

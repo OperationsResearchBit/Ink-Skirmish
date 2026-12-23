@@ -1,8 +1,8 @@
-/* Home menu: four hand-lettered buttons and the painter ladder. Army stays locked until a few matches are played. */
+/* Home menu: four hand-lettered buttons and the fighter ladder. Army stays locked until a few matches are played. */
 const FIVE=INK.mode.startsWith('5v5');
 const MENU=[[35,402,'Campaign','4 chapters, one map each'],[370,402,'Learn to play','4 short lessons'],[35,530,FIVE?'Quick play':'5v5 with friends','Play on a team'],[370,530,'Army','']];
 function menuBox([x,y,t,s],i){
-  const lock=i===3&&!armyOpen();if(i===3)s=lock?`Unlocks after ${ARMY_GAMES} matches (${gamesPlayed()} of ${ARMY_GAMES})`:'Build, buy and edit your painters';
+  const lock=i===3&&!armyOpen();if(i===3)s=lock?`Unlocks after ${ARMY_GAMES} matches (${gamesPlayed()} of ${ARMY_GAMES})`:'Build, buy and upgrade your dot fighters';
   return box(x,y,315,108,'soft','',20,`border-radius:14px;${lock?'background:#e8e1d2':''}`)
     +box(x,y+20,315,38,'big',(lock?'🔒 ':'')+t,32,`color:${lock?'#8a8173':'#2b2b2b'}`)+box(x,y+68,315,22,'',s,15,`color:${lock?'#8a8173':'#5a5346'}`);
 }

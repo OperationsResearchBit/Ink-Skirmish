@@ -223,3 +223,18 @@ function fxOver(o,x,y,t,step){
   }
   ctx.restore();
 }
+/* Dot upgrades, bought before battle on the Army screen. */
+function squadShop(){
+  const box=document.createElement('div');
+  const draw=()=>{
+    box.innerHTML=`<b style="font-family:'Permanent Marker',cursive;font-size:19px">Upgrade your dots</b><br><small>${wallet.coins|0} coins. Two ranks make veterans.</small>`;
+    for(const [k,n] of [['atk','Attack dots'],['def','Guard dots']]){
+      const s=(wallet.squad||{})[k]||{r:0,hurt:false},cost=s.hurt?30:40,full=!s.hurt&&s.r>=3,b=document.createElement('button');
+      b.style.cssText=INK_CARD+'display:block;width:100%;margin:6px 0;padding:8px 12px;text-align:left';
+      b.disabled=full||(wallet.coins|0)<cost;b.style.opacity=b.disabled?.5:1;
+      b.innerHTML=`<b>${n}</b> ${'★'.repeat(s.r)}${'☆'.repeat(3-s.r)}${s.hurt?' · wounded':s.r>=2?' · veterans':''}<br><small>${full?'Top rank':(s.hurt?'Heal':'Rank up')+' for '+cost+' coins'}</small>`;
+      b.onclick=()=>{b.disabled=true;tx({t:'upgrade',k})};box.append(b);
+    }
+  };
+  window.onSquad=()=>{if(box.isConnected)draw()};draw();return box;
+}

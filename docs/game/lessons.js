@@ -4,7 +4,7 @@ const LESSONS=[
   ['Draw style','Flick fast to charge, draw slowly to sneak, or loop near the tip to hit from the other side.'],
   ['2. Defend','Tap Defend and draw a line. It stops one enemy attack on that spot, only from the side (left, centre or right) where you draw its middle.'],
   ['3. Battle','Tap Ready. Orders play out and each taken spot fills with ink.'],
-  ['4. Rise','Win 40 XP, draw 20, lose 10. XP climbs the ladder and unlocks painters.']];
+  ['4. Rise','Win 40 XP, draw 20, lose 10. XP climbs the ladder and unlocks new fighters.']];
 function lessons(i=0){
   const d=document.createElement('dialog'),[h,p]=LESSONS[i],last=i===LESSONS.length-1;
   d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;max-width:320px;font-size:16px';

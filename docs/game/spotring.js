@@ -1,10 +1,11 @@
-/* Spot rings: each spot is a double charcoal marker ellipse, the same look as the share card. Called from paintFallback. */
+/* Spot landmarks and the pen, cut from the art production sheet. Called from paintFallback. */
+const ART={},ART_AT=document.currentScript&&document.currentScript.src||location.href;
+for(const n of ['bridge','ridge','village','hq','pen']){ART[n]=new Image();ART[n].onload=()=>{dirty='paint'};ART[n].src=new URL('art-'+n+'.png',ART_AT).href}
+function landmark(name,x,foot,w){
+  const m=ART[name.toLowerCase()];if(!m.complete||!m.naturalWidth)return;
+  const h=w*m.naturalHeight/m.naturalWidth;ctx.drawImage(m,x-w/2,foot-h,w,h);
+}
 function spotRings(){
-  ctx.save();ctx.strokeStyle='#2b2b2b';ctx.lineCap='round';
-  SPOTS.forEach((s,i)=>[0,1].forEach(p=>{
-    ctx.lineWidth=4-p;ctx.globalAlpha=p?.55:.9;
-    ink(ringPts(s.x,s.y,86+p*5,56+p*4,24),true,i*7+p*31,3);ctx.stroke();
-  }));
-  ctx.lineWidth=3.5;ctx.globalAlpha=.9;ink(ringPts(360,710,58,24,24),true,5,3);ctx.stroke();
-  ctx.restore();
+  SPOTS.forEach(s=>landmark(s.n,s.x,s.y-14,s.n==='Ridge'?115:135));
+  landmark('hq',360,694,90);
 }

@@ -30,13 +30,19 @@ function drawEnd(col){
   const age=calm?9999:performance.now()-gain.at,n=k=>battle.took[k].filter(Boolean).length,a=n(0),b=n(1),w=a===b?-1:a>b?0:1;
   const g=Math.min(1,age/1400),now=calm?0:performance.now()/1000;
   ctx.save();ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();
-  for(const k of w<0?[0,1]:[w]){ // from the winner's own edge; a draw meets in the middle
-    const own=k===side,base=own?745:245,dir=own?-1:1,h=(w<0?250:520)*g;
-    const crest=x=>base+dir*(h+16*Math.sin(x/60+now*3)+8*Math.sin(x/27-now*4));
-    ctx.fillStyle=col[k];ctx.globalAlpha=.9;ctx.beginPath();ctx.moveTo(30,base);
-    for(let x=30;x<=690;x+=12)ctx.lineTo(x,crest(x));
-    ctx.lineTo(690,base);ctx.fill();
-    for(let x=45;x<690;x+=34)flame(x,crest(x),24+14*Math.abs(Math.sin(now*5+x)),dir,'#ffc93c');
+  // organic paint bleed: each side soaks out from the spots it took, the winner from its HQ too
+  const blot=(x,y,r,c,seed)=>{
+    for(let layer=0;layer<3;layer++){
+      ctx.globalAlpha=.22;ctx.fillStyle=c;ctx.beginPath();
+      for(let i=0;i<=40;i++){const q=i*.157,d=r*(1-layer*.18)*(1+.16*Math.sin(q*5+seed+layer)+.11*Math.sin(q*11+seed*3));ctx.lineTo(x+Math.cos(q)*d*1.25,y+Math.sin(q)*d)}
+      ctx.fill();
+    }
+    for(let i=0;i<9;i++){const q=seed+i*2.4,d=r*(1.3+(i%3)*.18);ctx.globalAlpha=.4;ctx.beginPath();ctx.arc(x+Math.cos(q)*d,y+Math.sin(q)*d,r*(.03+(i%4)*.015),0,7);ctx.fill()}
+  };
+  const ease=1-(1-g)**3;
+  for(const k of [0,1]){
+    SPOTS.forEach((s,i)=>{if(battle.took[k][i])blot(s.x,s.y,(w===k?150:105)*ease,col[k],i*4+k)});
+    if(w===k)blot(360,k===side?700:290,130*ease,col[k],17);
   }
   ctx.globalAlpha=Math.max(0,Math.min(1,(age-900)/400));
   ctx.fillStyle='#fbf8f1';inkBox(120,370,480,220,18);

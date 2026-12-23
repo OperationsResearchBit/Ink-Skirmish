@@ -1,11 +1,8 @@
 /* Video-scribe hand: a marker in a hand, drawn at (x,y) in the current transform. Follows your newest line, then lifts away. */
-function markerHand(c,x,y,col,a=1){
-  c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(.9);c.lineWidth=2;c.lineJoin=c.lineCap='round';c.strokeStyle='#2b2b2b';
-  c.fillStyle='#f1d3bc';c.beginPath();c.roundRect(-17,-210,34,140,14);c.fill();c.stroke();
-  c.beginPath();c.ellipse(-17,-96,9,16,.3,0,7);c.fill();c.stroke();
-  c.fillStyle=col;c.beginPath();c.roundRect(-6,-82,12,68,3);c.fill();c.stroke();
-  c.fillStyle='#2b2b2b';c.beginPath();c.moveTo(-6,-14);c.lineTo(6,-14);c.lineTo(0,0);c.closePath();c.fill();
-  c.beginPath();for(const v of[-74,-86,-98]){c.moveTo(6,v);c.lineTo(16,v-3)}c.stroke();c.restore();
+function markerHand(c,x,y,col,a=1){ // the sheet's fountain pen; the nib tip sits on x,y
+  const m=ART.pen,s=1.2;c.save();c.globalAlpha=a;
+  if(m.complete&&m.naturalWidth)c.drawImage(m,x-31*s,y-132*s,m.naturalWidth*s,m.naturalHeight*s);
+  c.fillStyle=col;c.beginPath();c.arc(x,y,4,0,7);c.fill();c.restore();
 }
 let scribeAt=0,scribeN=0,scribeP=null;
 function drawScribe(){

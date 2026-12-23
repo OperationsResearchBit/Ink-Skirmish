@@ -13,6 +13,17 @@ function spotLabel(spot,i,local,col){
   const label=both?'Contested':w<0?'Held':w===side?'Captured':'Lost';
   const c=both||w<0?'#2b2b2b':col[w];
   ctx.fillStyle='#fbf8f1';inkBox(spot.x-66,spot.y-22,132,44,18);
-  ctx.strokeStyle=c;ctx.lineWidth=3;ink(ringPts(spot.x,spot.y,74,29,24),true,i*13+3,4);ctx.stroke();
+  if(both)swirl(spot,col,local);else{ctx.strokeStyle=c;ctx.lineWidth=3;ink(ringPts(spot.x,spot.y,74,29,24),true,i*13+3,4);ctx.stroke()}
   ctx.fillStyle=c;ctx.font='900 21px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,spot.x,spot.y+1);
+}
+/* Contested spot: red and blue ink chase each other round the ring. */
+function swirl(spot,col,local){
+  const turn=calm?0:local/600;ctx.save();ctx.lineCap='round';
+  [0,1].forEach(k=>{
+    const a=turn+k*Math.PI;ctx.strokeStyle=ctx.fillStyle=col[k];
+    for(let i=0;i<14;i++){ctx.lineWidth=1+i*.55;ctx.beginPath();ctx.ellipse(spot.x,spot.y,78,34,0,a+i*.21,a+(i+1)*.21);ctx.stroke()}
+    const hx=spot.x+Math.cos(a+2.95)*78,hy=spot.y+Math.sin(a+2.95)*34;
+    for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(hx+Math.cos(i*2.4+k)*(7+i*2),hy+Math.sin(i*2.4+k)*(5+i),4-i*.4,0,7);ctx.fill()}
+  });
+  ctx.restore();
 }

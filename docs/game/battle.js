@@ -39,14 +39,15 @@ function behave(o,t,step){
       if(a>=1&&!dash){m.say='?';m.squat=.86;m.dx=Math.sin(t/130)*4}
       m.moving=(a>0&&a<1)||(dash>0&&dash<1);
     }else{m.f=Math.min(a,end);m.moving=a>0&&m.f<end;if(o.stop!==undefined&&a>=end){m.say='!';m.tilt=-.22;m.squat=.9}}
-  }else if(foes&&t<known){m.squat=t>step*.5?.9:1;m.say=t>step*.5&&t<step?'!':''}
+  }else if(foes&&t<known){m.squat=t>step*.5?.9:1;const near=battle.orders.filter(e=>e.team!==o.team&&e.i===o.i&&e.k==='atk'),met=near.some(e=>e.side===o.side);
+    if(t>step*.5&&t<step){m.say=met?'Halt!':'Over there!';if(!met&&near[0])m.tilt=.22*Math.sign((near[0].side??1)-(o.side??1))}}
   if(!atk)m.dx+=((o.side??1)-1)*55*clamp(t/step); // guards take post on the side they guard
   if(calm){m.f=o.stop??1;m.moving=false}
   if(t<known)return m;
-  if(o.stop!==undefined){m.f=o.stop-.12*(calm?1:clamp((t-known)/500));m.say='…';m.squat=.86;m.tilt=.14;return m} // disengage
+  if(o.stop!==undefined){m.f=o.stop-.12*(calm?1:clamp((t-known)/500));m.say=battle.took[o.team][o.i]?'Go on!':'Fall back!';m.squat=.86;m.tilt=.14;return m} // disengage
   const won=atk?battle.took[o.team][o.i]:!battle.took[1-o.team][o.i]&&foes>0,lost=atk?!won:battle.took[1-o.team][o.i];
   m.say='';m.squat=1;
-  if(won){m.say='★';if(!calm&&t<known+1500)m.dy=-Math.abs(Math.sin((t-known)/150))*10}
+  if(won){m.say=o.vet?'★★':'★';if(!calm&&t<known+1500)m.dy=-Math.abs(Math.sin((t-known)/150))*(o.vet?18:10)}
   else if(lost){m.say='…';m.squat=.84;m.tilt=.14}
   return m;
 }

@@ -1,4 +1,4 @@
-/* Ink dot units: looks only, never strength. Replaces the painter runner.
+/* Ink dot units in a codex notebook style: looks only, never strength. Replaces the painter runner.
    Each row: name, ink colour, glyph (drawn in a -8..8 box). */
 const O=r=>`M${-r} 0a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
 const DOTS=[
@@ -44,20 +44,41 @@ UNITS.splice(0,UNITS.length,...DOTS.map(([n,c,g],i)=>({n,c,g,xp:Math.max(0,i-5)*
 /* The Army list names a look per unit, so give the new rows one without changing the rank ladder. */
 Object.setPrototypeOf(TIERS,Object.assign(Object.create(Array.prototype),Object.fromEntries(DOTS.map((d,i)=>[i,{n:'Dot'}]).slice(4))));
 
-/* Origin is the ground under the dot. Team colour is always the outer splash and ring. */
+/* The Army list has no per-unit look: the four levels apply to every dot. */
+document.querySelector('[data-p=army]').addEventListener('click',()=>{
+  document.querySelectorAll('#p-army div').forEach(d=>{for(const n of d.childNodes)if(n.nodeType===3)n.textContent=n.textContent.replace(/ · .* look/,'')});
+});
+
+/* Upgrade levels: Sketch, Ink line, Ink wash, Masterpiece. Each is [line, paper, tint strength]. */
+const LEVEL=[['#8b7350','#e9dfc4',.15],['#2b1a10','#e4d3ab',.3],['#2b1a10','#d9c293',.55],['#2b1a10','#e8c766',.45]];
+/* Origin is the ground under the dot. Red or blue is the team: ground splash and sash. */
 function runner(x,y,k,color,tier,unit,seed){
-  const pts=(r,cy,n,sq=1)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return [Math.cos(a)*r,cy+Math.sin(a)*r*sq]});
+  const lv=Math.max(0,Math.min(3,tier|0)),[line,paper,tint]=LEVEL[lv];
+  const oval=(r,cy,n,sq=1)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return [Math.cos(a)*r,cy+Math.sin(a)*r*sq]});
   const stroke=(c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
+  const path=(p,w,c=line,closed=false)=>{ink(p,closed,seed+5,1);stroke(c,w)};
+  const fill=c=>{ctx.fillStyle=c;ctx.fill()};
   ctx.save();ctx.translate(x,y);ctx.lineCap=ctx.lineJoin='round';
-  ctx.globalAlpha=.45;ctx.fillStyle=color;ink(pts(15,0,9,.3),true,seed,4);ctx.fill();ctx.globalAlpha=1;
-  ink(pts(16,-20,12),true,seed,2.4);ctx.fillStyle=unit.c||color;ctx.fill();stroke(color,4);
-  ink(pts(18.5,-20,12),true,seed+31,2);stroke('#2b1a10',1);
-  ctx.save();ctx.translate(0,-20);
-  if(unit.g){ctx.strokeStyle='#fff6e0';ctx.lineWidth=2;ctx.stroke(new Path2D(unit.g))}
-  else{ctx.fillStyle='#fff6e0';for(const ex of [-5,5]){ctx.beginPath();ctx.arc(ex,-2,2.4,0,7);ctx.fill()}}
+  if(lv===3){const q=ctx.createRadialGradient(0,-20,6,0,-20,34);q.addColorStop(0,'rgba(255,205,70,.6)');q.addColorStop(1,'rgba(255,205,70,0)');ctx.fillStyle=q;ctx.fillRect(-34,-54,68,68)}
+  path([[-22,2],[22,0]],.8,'#8b7350');for(let i=-14;i<14;i+=6)path([[i,3],[i+5,8]],.7,'#8b7350');
+  ctx.globalAlpha=lv?.85:.6;ink(oval(15,0,9,.28),true,seed,3);fill(color);ctx.globalAlpha=1;
+  path([[-5,-7],[-6,-1],[-10,0]],2.4);path([[5,-7],[6,-1],[10,0]],2.4);
+  // body: parchment, then a muted wash of the dot's own ink
+  const body=oval(16,-21,12);ink(body,true,seed,lv?1.6:3);fill(paper);
+  if(unit.c){ctx.globalAlpha=tint;fill(unit.c);ctx.globalAlpha=1}
+  stroke(line,lv?2.2:1.4);
+  if(lv<2){ink(body,true,seed+31,3);stroke(line,.7)}
+  else{for(const h of [[[5,-10],[13,-18]],[[8,-9],[14,-15]],[[2,-8],[10,-16]]])path(h,.8);path([[-11,-27],[-7,-32]],2.2,'#fff6e0')}
+  // symbol, or two eyes on the starter dot
+  ctx.save();ctx.translate(0,-23);ctx.scale(.95,.95);
+  if(unit.g){ctx.strokeStyle=lv?'#2b1a10':'#6d5638';ctx.lineWidth=lv?2:1.5;ctx.stroke(new Path2D(unit.g))}
+  else{ctx.fillStyle=line;for(const ex of [-5,5]){ctx.beginPath();ctx.arc(ex,-1,2.2,0,7);ctx.fill()}}
   ctx.restore();
-  // attackers carry a brush, defenders a shield
-  if(k==='atk'){ctx.beginPath();ctx.moveTo(14,-12);ctx.lineTo(23,-34);stroke('#2b1a10',2.4);ctx.fillStyle=color;ctx.beginPath();ctx.arc(24,-36,3.5,0,7);ctx.fill()}
-  else{const s=new Path2D('M12-18L19-22L26-18Q26-7 19-3Q12-7 12-18Z');ctx.fillStyle='#e8dcc0';ctx.fill(s);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke(s)}
+  if(lv)path([[-15,-15],[0,-10],[15,-16]],4.5,color);
+  if(lv>1){const hat=new Path2D(lv===2?'M-12-33Q-2-42 12-54L11-34Q0-39-12-33Z':'M-12-35L-9-48L-3-41L0-52L3-41L9-48L12-35Q0-40-12-35Z');ctx.fillStyle=lv===2?'#8b7350':'#d2a93f';ctx.fill(hat);ctx.strokeStyle=line;ctx.lineWidth=1.6;ctx.stroke(hat)}
+  // attackers carry a quill brush, defenders a shield
+  const gear=lv===3?'#d2a93f':'#b9a582';
+  if(k==='atk'){path([[13,-9],[23,-34]],2.4);ink(oval(4.5,-37,7,1.3),true,seed+9,1);fill(gear);stroke(line,1.6)}
+  else{ink([[13,-22],[21,-25],[27,-18],[24,-8],[18,-4],[13,-11]],true,seed+9,1);fill(gear);stroke(line,1.8)}
   ctx.restore();
 }

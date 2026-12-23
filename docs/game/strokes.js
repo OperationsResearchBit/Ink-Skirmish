@@ -11,7 +11,7 @@ function drawStrokes(){
       for(const d of[-.55,.55])Skins.line(ctx,[[x,y],[x-28*Math.cos(a+d),y-28*Math.sin(a+d)]],sk,8);
     }
   }
-  if(state==='plan')drawPreview();
+  if(state==='plan'){drawFog();drawPreview()}
   ctx.restore();
   drawScribe();drawBattle();
 }

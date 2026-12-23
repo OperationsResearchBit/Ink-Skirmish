@@ -89,3 +89,21 @@ function inkArrows(t,step,col){
     }
   });
 }
+/* Fog of war: enemy orders show only as ink soaking through the paper. Guards are much fainter. */
+var fogs={},mySquad=null;
+function drawFog(){
+  const k=1-side,now=calm?0:performance.now()/900;
+  for(const list of Object.values(fogs))list.forEach(([x,y,a],n)=>{
+    const r=30+5*Math.sin(now+n+x);
+    pool(x,y,r,k,.17*a);
+    for(let d=0;d<4;d++){const g=d*1.9+x;pool(x+Math.cos(g)*r*.8,y+Math.sin(g)*r*.6,5+d*2,k,.12*a)}
+  });
+}
+/* Squad marks, inked beside a dot: a gold star for a veteran, a bandage for a wounded squad. */
+function squadMark(x,y,vet,hurt){
+  if(!vet&&!hurt)return;
+  ctx.save();ctx.translate(x,y);ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.8;ctx.lineJoin=ctx.lineCap='round';
+  if(vet){ctx.fillStyle='#e0ac2b';ctx.beginPath();for(let i=0;i<10;i++){const g=i*Math.PI/5-Math.PI/2,r=i%2?4:9;ctx.lineTo(r*Math.cos(g),r*Math.sin(g))}ctx.closePath();ctx.fill();ctx.stroke()}
+  else{ctx.rotate(-.6);ctx.fillStyle='#fbf8f1';ctx.fillRect(-10,-4,20,8);ctx.strokeRect(-10,-4,20,8);ctx.beginPath();ctx.moveTo(-3,-4);ctx.lineTo(-3,4);ctx.moveTo(3,-4);ctx.lineTo(3,4);ctx.stroke()}
+  ctx.restore();
+}

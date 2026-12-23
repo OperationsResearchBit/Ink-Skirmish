@@ -14,6 +14,7 @@ function drawBattle(){
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.08,1.08*m.squat);
     runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0));
     ctx.restore();
+    squadMark(ux-18,uy-30,o.vet,o.hurt);
     if(m.say&&(ours||j===0))bubble(ux+14,uy-64,m.say); // one enemy bubble per group keeps the map readable
   });
   SPOTS.forEach((spot,i)=>{

@@ -3,10 +3,30 @@ const {SPOTS}=require('./config');
 const nearest=([x,y])=>SPOTS.map((o,i)=>[Math.hypot(o[1]-x,o[2]-y),i]).sort((a,b)=>a[0]-b[0])[0][1];
 // An attack counts at its tip, a defense at its middle point (by count).
 const spotOf=(k,pts)=>nearest(k==='atk'?pts.at(-1):pts[pts.length>>1]);
-// A team takes a spot when its attackers there outnumber the other team's defenders there.
-function capture(seats){
-  const n=(t,k,i)=>seats.filter(s=>s.team===t&&s.orders[k]?.i===i).length;
-  const took=[0,1].map(t=>SPOTS.map((_,i)=>n(t,'atk',i)>n(1-t,'def',i)));
+// Paths decide the fight. An attack comes at a spot from the left (0), centre (1) or right (2): where the drawn
+// path first gets close. A defense guards the side its middle is on. Each defender stops ONE attacker on its
+// own side; a team takes the spot when any of its attackers gets through.
+const HQ=[360,690],band=dx=>dx< -35?0:dx>35?2:1;
+function sideOf(k,i,pts){
+  const [,x,y]=SPOTS[i];
+  if(k==='def')return band(pts[pts.length>>1][0]-x);
+  let a=HQ;
+  for(const b of pts){
+    for(let n=1;n<=60;n++){const px=a[0]+(b[0]-a[0])*n/60,py=a[1]+(b[1]-a[1])*n/60;if(Math.hypot(px-x,py-y)<=90)return band(px-x)}
+    a=b;
+  }
+  return band(a[0]-x);
+}
+// Orders without a drawn path (bots) get a random side.
+function capture(seats,rand=Math.random){
+  const all=seats.flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,o})));
+  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;delete o.stop}
+  const busy=new Set();
+  for(const a of all.filter(x=>x.k==='atk')){
+    const d=all.find(x=>x.k==='def'&&x.team!==a.team&&x.o.i===a.o.i&&x.o.side===a.o.side&&!busy.has(x));
+    if(d){busy.add(d);a.o.stop=.76} // stop: how far along its path the attacker is halted
+  }
+  const took=[0,1].map(t=>SPOTS.map((_,i)=>all.some(x=>x.team===t&&x.k==='atk'&&x.o.i===i&&x.o.stop===undefined)));
   return {took,score:took.map(a=>a.filter(Boolean).length)};
 }
 // [title word, coins, XP] for a team that scored a against b.

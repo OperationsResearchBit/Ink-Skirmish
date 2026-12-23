@@ -5,10 +5,10 @@ function handle(m){
     else if(m.t==='wallet'){wallet={...wallet,...m};Banner.setWallet(m)}
     else if(m.t==='lobby'){state='lobby';time=m.secs;humans=m.humans}
     else if(m.t==='tick')time=m.secs;
-    else if(m.t==='plan'){Sound.plan();state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;fogs={};mySquad=m.squad;log=[m.hint];strokes=[];allies={};tool='atk';pen=null}
+    else if(m.t==='plan'){Sound.plan();state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;fogs={};mySquad=m.squad;land=m.terrain||[];sendCmd();log=[m.hint];strokes=[];allies={};tool='atk';pen=null}
     else if(m.t==='fog')fogs[m.id]=m.blots;
     else if(m.t==='stroke'){const t=m.pts;t.k=m.k;t.skin=m.skin|0;allies[m.name+m.k]=t}
     else if(m.t==='battle'){Sound.battle(m,side);battle={...m,start:performance.now()};state='radio';pen=null}
     else if(m.t==='radio'){Sound.radio();state='radio';pen=null;log.push(m.line)}
-    else if(m.t==='end'){Sound.result(m.title);state='done';gain=m;nudge=flag('inkSaved')?'Invite a friend: Options > '+(document.getElementById('invite')?'Copy invite link':'Play > 5v5 with friends'):'Save your recovery code: Options > Account';setFlag('inkSaved');wallet={...wallet,...m};Banner.setWallet(m)}
+    else if(m.t==='end'){Sound.result(m.title);state='done';gain=m;offerCmd();nudge=flag('inkSaved')?'Invite a friend: Options > '+(document.getElementById('invite')?'Copy invite link':'Play > 5v5 with friends'):'Save your recovery code: Options > Account';setFlag('inkSaved');wallet={...wallet,...m};Banner.setWallet(m)}
 }

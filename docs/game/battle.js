@@ -14,6 +14,7 @@ function drawBattle(){
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.08,1.08*m.squat);
     runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0));
     ctx.restore();
+    if(o.cmd&&ours)bubble(ux,uy+26,o.cmd==='splash'?'Splash!':'Rally!');
     squadMark(ux-18,uy-30,o.vet,o.hurt);
     if(m.say&&(ours||j===0))bubble(ux+14,uy-64,m.say); // one enemy bubble per group keeps the map readable
   });
@@ -57,7 +58,7 @@ function bubble(x,y,txt){
 /* Whiteboard storytelling: one spot at a time gets a marker circle and a plain sentence; each spot keeps its score. */
 const NAME=k=>k?'Blue':'Red';
 function facts(i,team){ // team attacking spot i
-  const all=battle.orders.filter(o=>o.i===i),atk=all.filter(o=>o.team===team&&o.k==='atk'),def=all.filter(o=>o.team!==team&&o.k==='def');
+  const all=battle.orders.filter(o=>o.i===i),atk=all.filter(o=>o.team===team&&o.k==='atk'),def=all.filter(o=>o.team!==team&&o.k==='def'&&!o.cmd);
   const sides=l=>[0,1,2].filter(n=>l.some(o=>(o.side??1)===n)).map(n=>SIDES[n]).join('+');
   return{a:atk.length,through:atk.filter(o=>o.stop===undefined).length,from:sides(atk),guard:sides(def),took:battle.took[team][i]};
 }

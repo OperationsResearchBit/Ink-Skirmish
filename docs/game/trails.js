@@ -107,3 +107,43 @@ function squadMark(x,y,vet,hurt){
   else{ctx.rotate(-.6);ctx.fillStyle='#fbf8f1';ctx.fillRect(-10,-4,20,8);ctx.strokeRect(-10,-4,20,8);ctx.beginPath();ctx.moveTo(-3,-4);ctx.lineTo(-3,4);ctx.moveTo(3,-4);ctx.lineTo(3,4);ctx.stroke()}
   ctx.restore();
 }
+/* Commander abilities: picked on ink cards, used in place of your defense line. */
+const CMDS=[['splash','Ink Splash','Washes out one enemy guard at your spot.'],['rally','Rally','Your team’s attackers at your spot fight as veterans.'],['','Keep guard','Your line defends as before.']];
+const cmdPick=()=>{try{return localStorage.getItem('inkCmd')}catch(e){return null}};
+const sendCmd=()=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'cmd',c:armyOpen()?cmdPick():null}))};
+const INK_CARD='background:#fbf8f1;color:#2b1a10;border:3px solid #2b1a10;border-radius:14px 10px 16px 9px;';
+function cmdPicker(done,tip){
+  const box=document.createElement('div');box.innerHTML="<b style=\"font-family:'Permanent Marker',cursive;font-size:19px\">Commander ability</b>";
+  for(const [id,name,text] of CMDS){
+    const b=document.createElement('button'),on=(cmdPick()||'')===id;
+    b.style.cssText=INK_CARD+'display:block;width:100%;margin:6px 0;padding:8px 12px;text-align:left;'+(on?'box-shadow:4px 4px 0 #2f5bea':'');
+    b.innerHTML=`<b>${name}</b>${tip===id?' <span style="color:#d92d20">★ Recommended</span>':''}<br><small>${text}</small>`;
+    b.onclick=()=>{try{localStorage.setItem('inkCmd',id)}catch(e){}sendCmd();done(box)};box.append(b);
+  }
+  return box;
+}
+function offerCmd(){ // once, after the match that unlocks the army
+  setTimeout(()=>{
+    if(!armyOpen()||cmdPick()!==null)return;
+    const d=document.createElement('dialog');d.style.cssText=INK_CARD+'width:min(90vw,380px)';
+    const stopped=battle&&battle.orders.some(o=>o.team===side&&o.stop!==undefined);
+    d.append(cmdPicker(()=>{d.close();d.remove()},stopped?'splash':'rally'));document.body.append(d);d.showModal();
+  },1500);
+}
+/* Terrain, washed and hatched beside its spot. */
+var land=[];
+function drawLand(){
+  ctx.save();ctx.setLineDash([]);ctx.globalAlpha=1;ctx.strokeStyle='#2b1a10';ctx.lineWidth=2.5;ctx.lineCap='round';
+  for(const {k,i} of land){
+    const x=SPOTS[i].x+(i===2?-100:100),y=SPOTS[i].y-35;
+    if(k==='hill'){
+      ctx.fillStyle='rgba(150,110,60,.3)';ctx.beginPath();ctx.moveTo(x-40,y+20);ctx.quadraticCurveTo(x,y-48,x+40,y+20);ctx.fill();ctx.stroke();
+      for(let n=0;n<5;n++){ctx.beginPath();ctx.moveTo(x+4+n*6,y-8+n*5);ctx.lineTo(x-2+n*6,y+4+n*4);ctx.stroke()}
+    }else for(const [a,b,r] of [[-20,4,15],[4,-10,19],[24,8,14]]){
+      ctx.beginPath();ctx.moveTo(x+a,y+b);ctx.lineTo(x+a,y+b+r+9);ctx.stroke();
+      ctx.fillStyle='rgba(60,105,65,.55)';ctx.beginPath();ctx.arc(x+a,y+b,r,0,7);ctx.fill();ctx.stroke();
+    }
+    ctx.fillStyle='#2b1a10';ctx.font="14px 'Permanent Marker',cursive";ctx.textAlign='center';ctx.fillText(k==='hill'?'Hill':'Forest',x,y+44);
+  }
+  ctx.restore();
+}

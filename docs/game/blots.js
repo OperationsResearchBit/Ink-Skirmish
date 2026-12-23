@@ -2,7 +2,7 @@
    Contested spots get both colours. Reduced motion: it just appears. */
 function inkBlots(t,step,col){
   SPOTS.forEach((s,i)=>{
-    const local=t-step*(i+1),w=[0,1].filter(k=>battle.took[k][i]);
+    const local=t-step,w=[0,1].filter(k=>battle.took[k][i]);
     if(local<0||!w.length)return;
     const g=calm?1:Math.min(1,local/1400);
     ctx.save();ctx.lineCap=ctx.lineJoin='round';

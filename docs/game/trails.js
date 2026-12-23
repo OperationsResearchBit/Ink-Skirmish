@@ -10,8 +10,8 @@ function inkTrails(t,step){
   pool(30,495,330,0,w);pool(690,495,330,1,w); // the banner's red and blue washes
   battle.orders.forEach((o,n)=>{
     const spot=SPOTS[o.i],ours=o.team===side,home=[360,ours?690:275];
-    const path=ours&&o.pts?[home,...o.pts,[spot.x,spot.y]]:[home,[spot.x,spot.y]];
-    if(o.k==='atk')for(let u=0;u<=f;u+=.03){const [x,y]=along(path,u);pool(x+Math.sin(u*40+n)*5,y+Math.cos(u*33+n)*5,14+u*8,o.team,.1)}
+    const path=pathOf(o);
+    if(o.k==='atk')for(let u=0;u<=Math.min(f,o.stop??1);u+=.03){const [x,y]=along(path,u);pool(x+Math.sin(u*40+n)*5,y+Math.cos(u*33+n)*5,14+u*8,o.team,.1)}
     else pool(spot.x+(n%5-2)*16,spot.y+(ours?74:-28),10+f*26,o.team,.24);
   });
 }
@@ -22,10 +22,10 @@ function inkDrips(t,step){
   battle.orders.forEach((o,n)=>{
     const g=key(o),j=seen[g]=(seen[g]??-1)+1;if(o.k!=='atk')return;
     const spot=SPOTS[o.i],ours=o.team===side,home=[360,ours?690:275];
-    const path=ours&&o.pts?[home,...o.pts,[spot.x,spot.y]]:[home,[spot.x,spot.y]];
+    const path=pathOf(o);
     const slot=(j-(total[g]-1)/2)*Math.min(38,170/total[g]),lane=ours?77:-27;
     for(let i=1;i<18;i++){
-      const u=i/18,age=calm?8000:t-u*step;if(age<0||(!calm&&u>t/step))break;
+      const u=i/18,age=calm?8000:t-u*step;if(age<0||(!calm&&u>t/step)||u>(o.stop??1))break;
       const [x,y]=along(path,u),soak=1-Math.exp(-age/2500),s=n*31+i;
       const px=x+slot*u+jit(s,9),py=y+lane*u+jit(s+5,9);
       pool(px,py,4+soak*(8+Math.abs(jit(s+2,8))),o.team,.34);
@@ -35,11 +35,45 @@ function inkDrips(t,step){
 }
 function inkBleed(t,step){
   SPOTS.forEach((s,i)=>{
-    const local=t-step*(i+1);if(local<0)return;
-    const g=calm?1:Math.min(1,local/1300),w=[0,1].filter(k=>battle.took[k][i]);
+    const local=t-step*.75;if(local<0)return;
+    const g=calm?1:Math.min(1,local/(1600+i*500)),w=[0,1].filter(k=>battle.took[k][i]);
     w.forEach((k,j)=>{
       const cx=s.x+(w.length>1?(j?30:-30):0);pool(cx,s.y,40+g*70,k,.4);
       for(let d=0;d<9;d++){const a=d*2.4+i+k,r=(60+d*37%50)*g;pool(cx+Math.cos(a)*r,s.y+Math.sin(a)*r*.8,5+d%3*3,k,.35)}
     });
+  });
+}
+/* Arrows are brushed: smoothed, thin at the tail, full at the head. Yours follow your stroke; theirs sweep in from the far HQ. */
+function smooth(t){
+  let p=t.reduce((a,q,i)=>{if(!i||i===t.length-1||Math.hypot(q[0]-a.at(-1)[0],q[1]-a.at(-1)[1])>18)a.push(q);return a},[]);
+  for(let n=0;n<3&&p.length>2;n++)p=[p[0],...p.slice(1).flatMap((b,i)=>{const a=p[i];return [[.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]]]}),p.at(-1)];
+  return p;
+}
+function march(i){const s=SPOTS[i],c=[(360+s.x)/2+40,(275+s.y)/2];
+  return Array.from({length:21},(_,n)=>{const u=n/20,v=1-u;return [v*v*360+2*u*v*c[0]+u*u*s.x,v*v*275+2*u*v*c[1]+u*u*s.y]})}
+function pathOf(o){const s=SPOTS[o.i];return o.team===side?smooth([[360,690],...(o.pts||[]),...(o.pts&&o.k==='atk'?[]:[[s.x,s.y]])]):march(o.i)}
+function brush(path,f,c,a){
+  if(f<=0)return;
+  const n=Math.max(2,Math.ceil(f*36)),p=Array.from({length:n},(_,i)=>along(path,f*i/(n-1)));
+  ctx.save();ctx.strokeStyle=c;ctx.lineCap=ctx.lineJoin='round';ctx.setLineDash([]);
+  for(let i=1;i<n;i++){ctx.globalAlpha=a*(.3+.7*i/n);ctx.lineWidth=2+6*i/n;ctx.beginPath();ctx.moveTo(...p[i-1]);ctx.lineTo(...p[i]);ctx.stroke()}
+  const [x,y]=p.at(-1),[u,v]=p[Math.max(0,n-4)],g=Math.atan2(y-v,x-u);
+  ctx.globalAlpha=a;ctx.lineWidth=5;ctx.beginPath();
+  for(const d of[-.55,.55]){ctx.moveTo(x,y);ctx.quadraticCurveTo(x-13*Math.cos(g+d*.6),y-13*Math.sin(g+d*.6),x-24*Math.cos(g+d),y-24*Math.sin(g+d))}
+  ctx.stroke();ctx.restore();
+}
+/* Draw order first (arrows), then counter order (your defense line). A blocked arrow halts with a cross. */
+function inkArrows(t,step,col){
+  battle.orders.forEach(o=>{
+    if(o.k==='atk'){
+      const f=calm?1:Math.min(1,t/(step*.7)),end=o.stop??1,path=pathOf(o);
+      brush(path,Math.min(f,end),col[o.team],.7);
+      if(o.stop!==undefined&&f>=end){const [x,y]=along(path,end);ctx.save();ctx.strokeStyle='#2b1a10';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-10,y-10);ctx.lineTo(x+10,y+10);ctx.moveTo(x+10,y-10);ctx.lineTo(x-10,y+10);ctx.stroke();ctx.restore()}
+    }else if(o.team===side&&o.pts){
+      const f=calm?1:Math.max(0,Math.min(1,(t-step*.4)/(step*.5)));if(!f)return;
+      const p=smooth(o.pts),n=Math.max(2,Math.ceil(p.length*f));
+      ctx.save();ctx.strokeStyle=col[o.team];ctx.lineCap=ctx.lineJoin='round';ctx.globalAlpha=.6;ctx.lineWidth=13;ctx.setLineDash([3,17]);
+      ctx.beginPath();p.slice(0,n).forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.stroke();ctx.restore();
+    }
   });
 }

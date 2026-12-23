@@ -1,7 +1,7 @@
 /* Lessons: four short chapters, then a first battle with coaching. */
 const LESSONS=[
   ['1. Attack','Drag an arrow onto a spot. It counts where the tip lands.'],
-  ['2. Defend','Tap Defend and draw a line. It counts at its middle.'],
+  ['2. Defend','Tap Defend and draw a line. It counts at its middle, and stops one arrow that crosses it.'],
   ['3. Battle','Tap Ready. Orders play out and each taken spot fills with ink.'],
   ['4. Rise','Win 40 XP, draw 20, lose 10. XP climbs the ladder and unlocks painters.']];
 function lessons(i=0){

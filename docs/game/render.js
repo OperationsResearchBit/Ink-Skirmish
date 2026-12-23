@@ -1,6 +1,7 @@
 function render(){
   let h=box(30,26,200,44,'soft',`● ${wallet.coins} coins`,20,'border-radius:22px;padding-top:10px')
    +box(490,26,200,44,'soft',`Level ${1+Math.floor(wallet.xp/100)}, ${wallet.xp%100}/100 XP`,18,'border-radius:22px;padding-top:11px');
+  h+=box(470,72,240,26,'',`Rank: ${ladderText()}`,13,'line-height:22px');
   if(state==='lobby')h+=Mode.lobby();
   else if(state==='home')h+=homeHtml();
   else h+=playHtml();

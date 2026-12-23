@@ -76,20 +76,52 @@ function signature(name,c,seed){
 /* Fighter figures cut from the codex sheets: 8 across, base rows then veteran rows. */
 const ART_NAMES='Ink Solar Turbo Thorn Extreme Align Flower Fire Ice Terror Summon Mimic Gear Void Poison Greed Wind Combo Sniper Hex Saw Alchemy Execution Switch Predator Decay Laser Metal Judgment Mutation Seal Bubble'.split(' ');
 const ART=new Image();ART.src=new URL('fighters.png',(document.currentScript&&document.currentScript.src)||location.href).href;
+/* Flipbook motion: poses change 12 times a second, like hand-traced frames. Still when reduced motion is on. */
+const flip=()=>calm?0:Math.floor(performance.now()*.012);
+const hopAt=n=>calm?0:Math.abs(Math.sin((flip()+n*3)*.785))*9;
+const boil=n=>calm?0:Math.sin((flip()*7+n)*12.9898)*43758.5%1; // -1..1, held for one frame
+/* Each figure is cut out once, with a cream paper rim, a pen edge and a small drop shadow, then reused. */
+const CUTS={},PAD=8;
+/* Some cells on the sheet keep thin slivers of the next drawing. Erase any loose piece 4px wide or less. */
+function trim(c){
+  const g=c.getContext('2d'),W=c.width,d=g.getImageData(0,0,W,c.height),a=d.data,seen=new Uint8Array(W*c.height);
+  for(let i=0;i<seen.length;i++){
+    if(seen[i]||a[i*4+3]<16)continue;
+    const part=[i];seen[i]=1;let lo=i%W,hi=lo;
+    for(let n=0;n<part.length;n++){const q=part[n],x=q%W;lo=Math.min(lo,x);hi=Math.max(hi,x);
+      for(const r of [q-1,q+1,q-W,q+W])if(r>=0&&r<seen.length&&!seen[r]&&a[r*4+3]>=16){seen[r]=1;part.push(r)}}
+    if(hi-lo<4)for(const q of part)a[q*4+3]=0;
+  }
+  g.putImageData(d,0,0);return c;
+}
+function cutout(col,row){
+  const key=col+':'+row;if(CUTS[key])return CUTS[key];
+  const make=()=>{const c=document.createElement('canvas');c.width=124+PAD*2;c.height=96+PAD*2;return c};
+  const art=make();art.getContext('2d').drawImage(ART,col*124,row*96,124,96,PAD,PAD,124,96);trim(art);
+  const silhouette=colour=>{const c=make(),g=c.getContext('2d');g.drawImage(art,0,0);
+    g.globalCompositeOperation='source-in';g.fillStyle=colour;g.fillRect(0,0,c.width,c.height);return c};
+  const out=make(),g=out.getContext('2d'),ring=(s,r)=>{for(let a=0;a<12;a++)g.drawImage(s,Math.cos(a*.5236)*r,Math.sin(a*.5236)*r)};
+  const edge=silhouette('#6b5335');
+  g.globalAlpha=.28;g.drawImage(edge,4,6);g.globalAlpha=1;
+  if(row<4){ring(edge,5);ring(silhouette('#fffaea'),3.5)} // veteran art has its own splash, which a rim would turn to clutter
+  g.drawImage(art,0,0);
+  return CUTS[key]=out;
+}
 /* The team ring says whose fighter it is; guards also carry a team shield. */
-function figure(x,y,k,color,name,seed,vet){
+function figure(x,y,k,color,name,seed,vet,hop=0){
   const i=ART_NAMES.indexOf(name);if(i<0||!ART.complete||!ART.naturalWidth)return false;
   ctx.save();ctx.translate(x,y);ctx.setLineDash([]);
   ctx.beginPath();ctx.ellipse(0,1,21,7,0,0,7);ctx.globalAlpha=.35;ctx.fillStyle=color;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
-  ctx.save();ctx.rotate(seed&1?.035:-.035);
-  ctx.drawImage(ART,i%8*124,((i/8|0)+(vet||i?4:0))*96,124,96,-39,-57,78,60);ctx.restore();
-  if(k!=='atk'){ctx.fillStyle=color;ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.6;const p=new Path2D('M8-22Q16-19 24-22Q25-9 16-3Q7-9 8-22Z');ctx.fill(p);ctx.stroke(p)}
+  ctx.save();ctx.translate(boil(seed)*.8,boil(seed+5)*.8-hop);ctx.rotate((seed&1?.035:-.035)+boil(seed+9)*.03);
+  const s=78/124,c=cutout(i%8,(i/8|0)+(vet||i?4:0));
+  ctx.drawImage(c,-39-PAD*s,-57-PAD*s,c.width*s,c.height*s);ctx.restore();
+  if(k!=='atk'){ctx.translate(0,-hop);ctx.fillStyle=color;ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.6;const p=new Path2D('M8-22Q16-19 24-22Q25-9 16-3Q7-9 8-22Z');ctx.fill(p);ctx.stroke(p)}
   ctx.restore();return true;
 }
 /* Origin is the ground under the dot. Red or blue is the team: ground ring and scarf. */
-function runner(x,y,k,color,tier,unit,seed,vet){
+function runner(x,y,k,color,tier,unit,seed,vet,hop){
   if(unit!==UNITS[0])aura(x,y,unit.c);
-  if(figure(x,y,k,color,unit.n,seed,vet))return;
+  if(figure(x,y,k,color,unit.n,seed,vet,hop))return;
   const lv=Math.max(0,Math.min(3,tier|0)),[line,width,strength]=LEVEL[lv],atk=k==='atk';
   const ink0=unit.c||'#3a2a55',own=vet?ink0:mix(ink0,'#8b7350',.78),skin=mix('#eadcb8',own,vet?.92:Math.min(strength,.6)),dark=mix(own,'#1c100a',.55);
   const oval=(cx,cy,r,n,sq=1)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r*sq]});

@@ -13,8 +13,9 @@ function drawBattle(){
     const lane=ours?77:-27,gap=Math.min(38,170/total[g]);
     const ux=x+(j-(total[g]-1)/2)*gap*(atk?m.f:Math.min(1,t/step))+m.dx,uy=y+lane*(atk?m.f:1)+m.dy;
     fxUnder(o,ux,uy,t,step);
+    if(m.fell!==undefined)inkFall(ux,uy,m.fell,n);
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.08,1.08*m.squat);
-    runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0),o.vet);
+    runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0),o.vet,m.moving?hopAt(n):0);
     ctx.restore();
     if(o.cmd&&ours)bubble(ux,uy+26,o.cmd==='splash'?'Splash!':'Rally!');
     if(o.boost&&t<step)bubble(ux,uy-64,atk?'Sprint!':'Brace!');
@@ -56,12 +57,25 @@ function behave(o,t,step){
     m.tilt=(o.team===side?1:-1)*lunge*.35;m.say='';m.moving=true;
   }
   if(t<known)return m;
-  if(o.stop!==undefined){m.f=o.stop-.12*(calm?1:clamp((t-known)/500));m.say=battle.took[o.team][o.i]?'Go on!':'Fall back!';m.squat=.86;m.tilt=.14;return m} // disengage
+  if(o.stop!==undefined){m.f=o.stop-.12*(calm?1:clamp((t-known)/500));m.say=battle.took[o.team][o.i]?'Go on!':'Fall back!';m.squat=.86;m.tilt=.14;crumple(m,t-known);return m} // disengage
   const won=atk?battle.took[o.team][o.i]:!battle.took[1-o.team][o.i]&&foes>0,lost=atk?!won:battle.took[1-o.team][o.i];
   m.say='';m.squat=1;
   if(won){m.say=o.vet?'★★':'★';if(!calm&&t<known+1500)m.dy=-Math.abs(Math.sin((t-known)/150))*(o.vet?18:10)}
   else if(lost){m.say='…';m.squat=.84;m.tilt=.14}
+  if(lost)crumple(m,t-known);
   return m;
+}
+/* A beaten fighter folds like a scrap of paper for under half a second, over a spreading blot, then stands slumped. */
+function crumple(m,age){
+  if(calm)return;
+  m.fell=age;if(age<450){const f=Math.sin(Math.floor(age*.012)/5.4*Math.PI);m.squat-=.45*f;m.tilt+=.3*f}
+}
+function inkFall(x,y,age,seed){
+  const g=Math.min(1,age/450);
+  ctx.save();ctx.fillStyle='#2b1a10';ctx.globalAlpha=.3;
+  ctx.beginPath();ctx.ellipse(x,y+2,8+14*g,3+5*g,0,0,7);ctx.fill();
+  for(let i=0;i<7;i++){const a=i*.9+seed,r=14+16*g;ctx.beginPath();ctx.arc(x+Math.cos(a)*r,y+2+Math.sin(a)*r*.4,1+(i%3),0,7);ctx.fill()}
+  ctx.restore();
 }
 function bubble(x,y,txt){
   ctx.save();ctx.font='900 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';

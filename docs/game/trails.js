@@ -91,20 +91,45 @@ function inkArrows(t,step,col){
 }
 /* Fog of war: enemy orders show only as ink soaking through the paper. Guards are much fainter. */
 var fogs={},mySquad=null;
-function drawFog(){
-  const k=1-side,now=calm?0:performance.now()/900;
-  for(const list of Object.values(fogs))list.forEach(([x,y,a],n)=>{
-    const r=30+5*Math.sin(now+n+x);
-    pool(x,y,r,k,.17*a);
-    for(let d=0;d<4;d++){const g=d*1.9+x;pool(x+Math.cos(g)*r*.8,y+Math.sin(g)*r*.6,5+d*2,k,.12*a)}
-  });
+/* Enemy ink soaking through from the back of the sheet: a blotchy stain with a darker tide line, paper fibres and
+   stipple dots (the dots tell it apart from your own lines without relying on colour). Drawn once per team, then reused. */
+const STAINS=[];
+function stain(k){
+  if(STAINS[k])return STAINS[k];
+  const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),rgb=BLEED[k];
+  const blob=r=>{g.beginPath();for(let i=0;i<=40;i++){const a=i/40*6.283,q=r*(1+.3*Skins.h(i%40+k*7)+.1*Math.sin(a*5));g.lineTo(64+Math.cos(a)*q,64+Math.sin(a)*q*.82)}g.closePath()};
+  const wash=g.createRadialGradient(64,64,4,64,64,58);wash.addColorStop(0,`rgba(${rgb},.55)`);wash.addColorStop(1,`rgba(${rgb},.12)`);
+  blob(46);g.fillStyle=wash;g.fill();
+  g.lineJoin='round';for(const [w,al] of [[9,.1],[3,.45]]){g.lineWidth=w;g.strokeStyle=`rgba(${rgb},${al})`;g.stroke()} // soft edge, tide line
+  g.strokeStyle=`rgba(${rgb},.3)`;g.lineWidth=1;
+  for(let i=0;i<26;i++){const a=i*2.4,r=34+(i*17%20),x=64+Math.cos(a)*r,y=64+Math.sin(a)*r*.82;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*9+Skins.h(i)*6,y+Math.sin(a)*7);g.stroke()}
+  g.fillStyle=`rgba(${rgb},.75)`;
+  for(let i=0;i<30;i++){const a=i*2.4,r=Math.sqrt(i/30)*38;g.beginPath();g.arc(64+Math.cos(a)*r,64+Math.sin(a)*r*.82,1.7,0,7);g.fill()}
+  return STAINS[k]=c;
 }
-/* Squad marks, inked beside a dot: a gold star for a veteran, a bandage for a wounded squad. */
-function squadMark(x,y,vet,hurt){
-  if(!vet&&!hurt)return;
-  ctx.save();ctx.translate(x,y);ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.8;ctx.lineJoin=ctx.lineCap='round';
-  if(vet){ctx.fillStyle='#e0ac2b';ctx.beginPath();for(let i=0;i<10;i++){const g=i*Math.PI/5-Math.PI/2,r=i%2?4:9;ctx.lineTo(r*Math.cos(g),r*Math.sin(g))}ctx.closePath();ctx.fill();ctx.stroke()}
-  else{ctx.rotate(-.6);ctx.fillStyle='#fbf8f1';ctx.fillRect(-10,-4,20,8);ctx.strokeRect(-10,-4,20,8);ctx.beginPath();ctx.moveTo(-3,-4);ctx.lineTo(-3,4);ctx.moveTo(3,-4);ctx.lineTo(3,4);ctx.stroke()}
+function drawFog(){
+  const k=1-side,now=calm?0:performance.now()/900,img=stain(k);
+  ctx.save();ctx.globalCompositeOperation='multiply';
+  for(const list of Object.values(fogs))list.forEach(([x,y,a],n)=>{
+    const w=92*(1+.04*Math.sin(now+n+x));
+    ctx.save();ctx.translate(x,y);ctx.rotate((x*7+y*3)%63/10);ctx.globalAlpha=Math.min(1,.62*a);
+    ctx.drawImage(img,-w/2,-w/2,w,w);ctx.restore();
+  });
+  ctx.restore();
+}
+/* Squad marks, inked beside a dot: gold-leaf chevrons for rank (up to three), a bandage for a wounded squad.
+   Without a rank, a veteran shows two. */
+function squadMark(x,y,vet,hurt,rank){
+  const n=hurt?0:Math.min(3,rank??(vet?2:0));
+  if(!n&&!hurt)return;
+  ctx.save();ctx.translate(x,y);ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.8;ctx.lineJoin=ctx.lineCap='round';ctx.setLineDash([]);
+  for(let i=0;i<n;i++){
+    const dy=4-i*7;
+    ctx.beginPath();ctx.moveTo(-9,dy+3);ctx.lineTo(0,dy-4);ctx.lineTo(9,dy+3);ctx.lineTo(7,dy+6);ctx.lineTo(0,dy+1);ctx.lineTo(-7,dy+6);ctx.closePath();
+    ctx.fillStyle='#d9a441';ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle='#2b1a10';ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-6,dy+2);ctx.lineTo(0,dy-2.4);ctx.lineWidth=1;ctx.strokeStyle='#fff6d6';ctx.stroke(); // gold-leaf glint
+  }
+  if(hurt){ctx.rotate(-.6);ctx.fillStyle='#fbf8f1';ctx.fillRect(-10,-4,20,8);ctx.strokeRect(-10,-4,20,8);ctx.beginPath();ctx.moveTo(-3,-4);ctx.lineTo(-3,4);ctx.moveTo(3,-4);ctx.lineTo(3,4);ctx.stroke()}
   ctx.restore();
 }
 /* Commander abilities: picked on ink cards, used in place of your defense line. */
@@ -158,7 +183,7 @@ function drawMarch(){
   battleMarch.orders.forEach((o,n)=>{
     const [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x+((o.side??1)-1)*55,SPOTS[o.i].y+(o.team===side?77:-27)];
     const mine=o.team===side&&battleMarch.tap===o.k;
-    runner(x,y,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0),o.vet);
+    runner(x,y,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0),o.vet,o.k==='atk'?hopAt(n):0);
     if(mine)bubble(x,y-44,o.k==='atk'?'Sprint!':'Brace!');
   });
   ctx.fillStyle='#fbf8f1';inkBox(100,604,520,60,10);ctx.fillStyle='#2b2b2b';ctx.textAlign='center';ctx.textBaseline='middle';

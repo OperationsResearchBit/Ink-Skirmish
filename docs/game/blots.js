@@ -5,15 +5,19 @@ function inkBlots(t,step,col){
     const fight=[0,1].some(k=>at.some(o=>o.team===k&&o.k==='atk')&&at.some(o=>o.team!==k));
     ctx.save();ctx.lineCap=ctx.lineJoin='round';
     if(fight&&!calm&&t>from&&t<known){ // clash: kicked-up dust, sparks and crossing quills
-      const p=(t-from)/260,hit=Math.abs(Math.sin(p*Math.PI));
+      const p=(Math.floor(t*.012)/.012-from)/260,hit=Math.abs(Math.sin(p*Math.PI));
       ctx.fillStyle='rgba(120,90,60,.22)';for(let d=0;d<8;d++){const a=d*.8+p*.3;ctx.beginPath();ctx.arc(s.x+Math.cos(a)*52,s.y+18+Math.sin(a)*20,13+d%3*5,0,7);ctx.fill()}
       for(const [d,k] of [[-1,0],[1,1]]){
         ctx.save();ctx.translate(s.x+d*(8+22*(1-hit)),s.y-12);ctx.rotate(d*(.3+.8*hit));
         ctx.strokeStyle='#2b1a10';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(0,20);ctx.lineTo(0,-34);ctx.stroke();
         ctx.strokeStyle=col[k];ctx.lineWidth=4;ctx.stroke();ctx.restore();
       }
-      if(hit<.35){ctx.fillStyle='#ffc93c';ctx.strokeStyle='#2b1a10';ctx.lineWidth=2;ctx.beginPath();
-        for(let n=0;n<16;n++){const a=n*Math.PI/8+p,r=n%2?9:30;ctx.lineTo(s.x+r*Math.cos(a),s.y-30+r*Math.sin(a))}ctx.closePath();ctx.fill();ctx.stroke()}
+      if(hit<.45){ // impact: a burst of quill strokes and thrown ink, redrawn a little differently each hit
+        const seed=Math.floor(p)*13+i*5,grow=1+hit;ctx.strokeStyle=ctx.fillStyle='#2b1a10';
+        for(let n=0;n<12;n++){const a=n*.5236+Skins.h(seed+n)*.35,r0=13*grow,r1=(32+Skins.h(seed+n+40)*22)*grow;
+          ctx.lineWidth=n%3?2:4;ctx.beginPath();ctx.moveTo(s.x+r0*Math.cos(a),s.y-30+r0*Math.sin(a));ctx.lineTo(s.x+r1*Math.cos(a),s.y-30+r1*Math.sin(a));ctx.stroke()}
+        for(let n=0;n<6;n++){const a=n*1.047+seed,r=(42+Skins.h(seed+n+7)*16)*grow;ctx.beginPath();ctx.arc(s.x+r*Math.cos(a),s.y-30+r*Math.sin(a),2+n%3,0,7);ctx.fill()}
+      }
     }
     if(t>=known)[0,1].filter(k=>battle.took[k][i]).forEach((k,n)=>{ // flag of the side that broke through
       const x=s.x+(n?-48:48),y=s.y+18,up=calm?1:Math.min(1,(t-known)/350),w=calm?0:Math.sin(t/160+k)*5;

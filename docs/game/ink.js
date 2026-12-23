@@ -1,5 +1,22 @@
+/* Drawing: only the finger that started a stroke can move or finish it. A stroke shorter than MIN_DRAW is a stray tap:
+   nothing is sent and the earlier order comes back. */
+const MIN_DRAW=20;
+const drawn=t=>t.reduce((n,q,i)=>i?n+Math.hypot(q[0]-t[i-1][0],q[1]-t[i-1][1]):0,0);
+// A short buzz when the order locks onto a spot.
+function buzz(t){
+  if(drawn(t)<MIN_DRAW)return;
+  const s=spotFor(t),at=s&&!s.far?s.i:-1;
+  if(at>=0&&at!==t.lock)navigator.vibrate?.(14);
+  t.lock=at;
+}
 view.onpointermove=e=>{
-  if(!pen||state!=='plan')return;
-  const p=pick(e);if(p){pen.push(p);Sound.ink(Math.hypot(p[0]-pen.at(-2)[0],p[1]-pen.at(-2)[1]));refresh();if(Date.now()-sentAt>100){sentAt=Date.now();sendOrder(pen)}}
+  if(!pen||e.pointerId!==pen.id||state!=='plan')return;
+  const p=pick(e);if(p){pen.push(p);buzz(pen);Sound.ink(Math.hypot(p[0]-pen.at(-2)[0],p[1]-pen.at(-2)[1]));refresh();if(Date.now()-sentAt>100&&drawn(pen)>=MIN_DRAW){sentAt=Date.now();sendOrder(pen)}}
 };
-view.onpointerup=view.onpointercancel=()=>{Sound.inkEnd();if(pen){sendOrder(pen);pen=null;if(state==='plan'){tool=pen===null&&strokes.length<2?(strokes[0].k==='atk'?'def':'atk'):tool;render()}}};
+view.onpointerup=view.onpointercancel=e=>{
+  if(!pen||e.pointerId!==pen.id)return;
+  Sound.inkEnd();const t=pen;pen=null;if(state!=='plan')return;
+  if(drawn(t)<MIN_DRAW){strokes=strokes.filter(s=>s!==t);if(t.prev)strokes.push(t.prev)}
+  else{delete t.prev;sendOrder(t);if(strokes.length<2)tool=t.k==='atk'?'def':'atk'}
+  render();
+};

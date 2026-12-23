@@ -28,10 +28,10 @@ function capture(seats,rand=Math.random,hill=-1){
     if(c.o.cmd==='splash'&&e.team!==c.team&&e.k==='def'&&!e.o.out){e.o.out=true;break}
   }
   // A veteran guard can stop two attackers; it takes two guard stops to halt a veteran attacker.
-  const left=new Map(all.filter(x=>x.k==='def'&&!x.o.cmd&&!x.o.out).map(d=>[d,d.o.vet||d.o.i===hill?2:1]));
+  const left=new Map(all.filter(x=>x.k==='def'&&!x.o.cmd&&!x.o.out).map(d=>[d,d.o.vet||d.o.boost||d.o.i===hill?2:1]));
   for(const a of all.filter(x=>x.k==='atk')){
     const ds=[...left.keys()].filter(d=>d.team!==a.team&&d.o.i===a.o.i&&d.o.side===a.o.side&&left.get(d)>0);
-    let need=a.o.vet?2:1;
+    let need=(a.o.vet?2:1)+(a.o.boost?1:0);
     if(ds.reduce((n,d)=>n+left.get(d),0)<need)continue;
     for(const d of ds){const n=Math.min(need,left.get(d));if(!n)break;left.set(d,left.get(d)-n);need-=n;d.o.did=true}
     a.o.stop=.76; // how far along its path the attacker is halted

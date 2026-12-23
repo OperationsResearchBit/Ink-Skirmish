@@ -1,0 +1,31 @@
+/* Fog of war and squad history (veterans and wounds). */
+const crypto=require('crypto'),G=require('./state'),{SPOTS}=require('./config'),{mates}=require('./net'),{sideOf}=require('./rules');
+const jit=n=>crypto.randomInt(2*n+1)-n;
+// The enemy only gets noisy ink blots, never the drawn points. Redrawing the same order repeats the same noise.
+function fog(r,p,k,o){
+  const id=r.seats.indexOf(p),[,x,y]=SPOTS[o.i],side=o.pts?sideOf(k,o.i,o.pts):o.side;
+  const key=k+o.i+side;p.fog??={};
+  if(!p.fog[key]){
+    if(k==='def')p.fog[key]=[[x+(side-1)*55+jit(60),y-40+jit(35),.4]];
+    else{const [cx,cy]=side===1?[(360+x)/2+40,(275+y)/2]:[x+(side-1)*170,y-40];
+      p.fog[key]=[.2,.35,.5,.65,.8].map(u=>{const v=1-u,n=Math.round(10+40*u);return[v*v*360+2*u*v*cx+u*u*x+jit(n),v*v*275+2*u*v*cy+u*u*y+jit(n),1]})}
+  }
+  mates(r,1-p.team,{t:'fog',id:id+k,blots:p.fog[key]});
+}
+const squad=w=>w.squad??={atk:{r:0,hurt:false},def:{r:0,hurt:false}};
+// Rank 2+ and unhurt is a veteran.
+function mark(seats){
+  for(const p of seats)if(!p.bot&&G.wallets[p.token])for(const k in p.orders){
+    const s=squad(G.wallets[p.token])[k];p.orders[k].vet=s.r>=2&&!s.hurt;p.orders[k].hurt=s.hurt;
+  }
+}
+// After the fight: success adds a rank, a beating removes one and wounds the squad for the next match.
+function settle(seats,took){
+  for(const p of seats)if(!p.bot&&G.wallets[p.token])for(const k in p.orders){
+    const o=p.orders[k],s=squad(G.wallets[p.token])[k];
+    const lost=k==='atk'?o.stop!==undefined:took[1-p.team][o.i],won=!lost&&(k==='atk'||o.did);
+    if(lost){s.r=Math.max(0,s.r-1);s.hurt=true}
+    else{if(won&&!s.hurt)s.r=Math.min(3,s.r+1);s.hurt=false}
+  }
+}
+module.exports={fog,mark,settle,squad};

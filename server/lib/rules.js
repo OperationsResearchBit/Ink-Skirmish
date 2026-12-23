@@ -20,15 +20,19 @@ function sideOf(k,i,pts){
 // Orders without a drawn path (bots) get a random side.
 function capture(seats,rand=Math.random){
   const all=seats.flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,o})));
-  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;delete o.stop}
-  const busy=new Set();
+  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;delete o.stop;delete o.did}
+  // A veteran guard can stop two attackers; it takes two guard stops to halt a veteran attacker.
+  const left=new Map(all.filter(x=>x.k==='def').map(d=>[d,d.o.vet?2:1]));
   for(const a of all.filter(x=>x.k==='atk')){
-    const d=all.find(x=>x.k==='def'&&x.team!==a.team&&x.o.i===a.o.i&&x.o.side===a.o.side&&!busy.has(x));
-    if(d){busy.add(d);a.o.stop=.76} // stop: how far along its path the attacker is halted
+    const ds=[...left.keys()].filter(d=>d.team!==a.team&&d.o.i===a.o.i&&d.o.side===a.o.side&&left.get(d)>0);
+    let need=a.o.vet?2:1;
+    if(ds.reduce((n,d)=>n+left.get(d),0)<need)continue;
+    for(const d of ds){const n=Math.min(need,left.get(d));if(!n)break;left.set(d,left.get(d)-n);need-=n;d.o.did=true}
+    a.o.stop=.76; // how far along its path the attacker is halted
   }
   const took=[0,1].map(t=>SPOTS.map((_,i)=>all.some(x=>x.team===t&&x.k==='atk'&&x.o.i===i&&x.o.stop===undefined)));
   return {took,score:took.map(a=>a.filter(Boolean).length)};
 }
 // [title word, coins, XP] for a team that scored a against b.
 const outcome=(a,b)=>a>b?['Victory',50,40]:a===b?['Stalemate',25,20]:['Defeat',10,10];
-module.exports={nearest,spotOf,capture,outcome};
+module.exports={sideOf,nearest,spotOf,capture,outcome};

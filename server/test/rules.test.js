@@ -12,3 +12,7 @@ const path=[{team:0,orders:{atk:{i:1,pts:[[200,520],[360,500]]}}},{team:1,orders
 a.deepEqual(capture(path).score,[0,0]);                                 // drawn paths meet on the left
 a.deepEqual(outcome(2,1),['Victory',50,40]);a.deepEqual(outcome(1,1),['Stalemate',25,20]);a.deepEqual(outcome(0,1),['Defeat',10,10]);
 console.log('rules ok');
+const g=(cmd)=>[s(0,'atk',1),s(1,'def',1),{team:0,orders:{def:{i:1,side:1,cmd}}}];
+a.deepEqual(capture(g('splash')).score,[1,0]);
+a.deepEqual(capture(g('rally')).score,[1,0]);
+a.deepEqual(capture([s(0,'atk',1),s(0,'atk',1),s(1,'def',1)],Math.random,1).score,[0,0]); // a hill guard stops two

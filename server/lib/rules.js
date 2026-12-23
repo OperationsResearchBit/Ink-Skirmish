@@ -20,7 +20,7 @@ function sideOf(k,i,pts){
 // Orders without a drawn path (bots) get a random side.
 function capture(seats,rand=Math.random,hill=-1){
   const all=seats.flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,o})));
-  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;delete o.stop;delete o.did;delete o.out}
+  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;if(k==='atk'&&o.style==='loop'&&o.pts)o.side=2-o.side;delete o.stop;delete o.did;delete o.out}
   // Commander abilities take the guard's place: splash washes out one enemy guard, rally makes your attackers there veterans.
   for(const c of all.filter(x=>x.o.cmd))for(const e of all){
     if(e.o.i!==c.o.i||e.o.cmd)continue;

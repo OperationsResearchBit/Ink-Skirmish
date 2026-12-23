@@ -5,11 +5,11 @@ const jit=n=>crypto.randomInt(2*n+1)-n;
 function fog(r,p,k,o){
   const id=r.seats.indexOf(p),[,x,y]=SPOTS[o.i],side=o.pts?sideOf(k,o.i,o.pts):o.side;
   if(k==='atk'&&r.terrain?.some(t=>t.k==='forest'&&t.i===o.i))return mates(r,1-p.team,{t:'fog',id:id+k,blots:[]});
-  const key=k+o.i+side;p.fog??={};
+  const key=k+o.i+side+o.style,loud=o.style==='charge',quiet=o.style==='sneak';p.fog??={};
   if(!p.fog[key]){
     if(k==='def')p.fog[key]=[[x+(side-1)*55+jit(60),y-40+jit(35),.4]];
     else{const [cx,cy]=side===1?[(360+x)/2+40,(275+y)/2]:[x+(side-1)*170,y-40];
-      p.fog[key]=[.2,.35,.5,.65,.8].map(u=>{const v=1-u,n=Math.round(10+40*u);return[v*v*360+2*u*v*cx+u*u*x+jit(n),v*v*275+2*u*v*cy+u*u*y+jit(n),1]})}
+      p.fog[key]=[.2,.35,.5,.65,.8].map(u=>{const v=1-u,n=Math.round((10+40*u)*(loud?.4:1));return[v*v*360+2*u*v*cx+u*u*x+jit(n),v*v*275+2*u*v*cy+u*u*y+jit(n),loud?1.7:quiet?.35:1]})}
   }
   mates(r,1-p.team,{t:'fog',id:id+k,blots:p.fog[key]});
 }
@@ -27,7 +27,7 @@ function settle(seats,took){
     const o=p.orders[k],s=squad(G.wallets[p.token])[k];if(o.cmd)continue;
     const lost=k==='atk'?o.stop!==undefined:took[1-p.team][o.i],won=!lost&&(k==='atk'||o.did);
     if(lost){s.r=Math.max(0,s.r-1);s.hurt=true}
-    else{if(won&&!s.hurt)s.r=Math.min(3,s.r+1);s.hurt=false}
+    else{if(won&&!s.hurt&&o.style!=='sneak')s.r=Math.min(3,s.r+(o.style==='charge'?2:1));s.hurt=false}
   }
 }
 // Terrain appears once someone in the match has the rank for it, on a different spot each time.

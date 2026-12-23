@@ -75,7 +75,7 @@ function runner(x,y,k,color,tier,unit,seed){
     for(let i=0;i<12;i++){const a=i*.5236;path([[Math.cos(a)*27,-28+Math.sin(a)*27],[Math.cos(a)*31,-28+Math.sin(a)*31]],.9,'#a67c1e')}
   }
   // Sketch: faint construction lines
-  if(!lv){ctx.globalAlpha=.55;path([[0,-55],[0,3]],.6);path([[-21,-22],[21,-22]],.6);ctx.beginPath();ctx.arc(0,-24,20,0,7);stroke('#8b7350',.6);ctx.globalAlpha=1}
+  if(!lv){ctx.globalAlpha=.55;path([[-20,-44],[20,-44],[20,-4],[-20,-4],[-20,-44]],.5);path([[0,-55],[0,3]],.6);path([[-21,-22],[21,-22]],.6);ctx.beginPath();ctx.arc(0,-24,20,0,7);stroke('#8b7350',.6);ctx.globalAlpha=1}
   // team ground: a splash and a firm ring, readable at any size
   ctx.globalAlpha=.38;ink(oval(0,1,20,12,.3),true,seed,3);fill(color);ctx.globalAlpha=1;
   ink(oval(0,1,18,14,.28),true,seed+3,.8);stroke(color,2.4);
@@ -89,8 +89,14 @@ function runner(x,y,k,color,tier,unit,seed){
   ctx.save();ctx.clip();
   if(lv){ctx.globalAlpha=lv>1?.4:.22;ctx.beginPath();ctx.arc(-6,-30,27,0,7);ctx.rect(30,-60,-70,70);fill(dark);ctx.globalAlpha=1}
   if(lv>1){ctx.globalAlpha=.55;for(let i=0;i<7;i++)path([[5+i*2,-6-i],[15+i*.5,-17-i*3]],.8,dark);ctx.globalAlpha=1}
+  if(lv>1)for(const [bx,by,br] of [[-8,-30,9],[6,-14,11],[-6,-9,7]]){ctx.globalAlpha=.16;ink(oval(bx,by,br,9),true,seed+br,3);fill(dark);ctx.globalAlpha=.1;stroke(dark,1)}
+  ctx.globalAlpha=lv?.4:.6;for(let i=0;i<(lv?6:9);i++)path([[7+i*1.6,-38+i*4],[16,-33+i*4]],.6,line,false,.4);
+  if(lv>1)for(let i=0;i<5;i++)path([[8+i*2,-20+i*3],[14+i,-6+i]],.6,line,false,.4);
+  ctx.globalAlpha=1;
+  if(lv===3)for(let i=0;i<14;i++)disc(jit(seed+i,13),-24+jit(seed+i+31,17),.9,'#ffe08a');
   ctx.restore();
   ink(DROP,true,seed,lv?.9:2);stroke(line,width);
+  ctx.globalAlpha=.45;ink(DROP,true,seed+17,2.2);stroke(line,.7);ctx.globalAlpha=1;
   if(!lv){ink(DROP,true,seed+31,2.4);stroke(line,.6)}
   else{ctx.globalAlpha=.75;path([[-12,-26],[-10,-33],[-6,-37]],2.2,'#fff6e0');ctx.globalAlpha=1}
   // face: determined brows to attack, steady ones to defend

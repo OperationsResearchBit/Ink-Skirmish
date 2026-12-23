@@ -32,6 +32,7 @@ module.exports=function conn(ws){
     else if(m.t==='order')order(p,m);
     else if(m.t==='cmd')p.cmd=['splash','rally'].includes(m.c)?m.c:null;
     else if(m.t==='tap'){if(p.room?.phase==='march'&&!p.tap&&p.orders[m.k]&&!p.orders[m.k].cmd)p.tap=m.k}
+    else if(m.t==='upgrade')require('./war').upgrade(p,m.k);
     else if(m.t==='ready')ready(p);
   });
   ws.on('close',()=>{clearInterval(refill);p.ws=null;onClose(p)});

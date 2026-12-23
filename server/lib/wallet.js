@@ -11,5 +11,5 @@ function award(w){
   return got;
 }
 const fix=w=>{w.nick??=newNick();w.stats??={games:0,wins:0,buys:0};w.ach??={};w.owned??={color:[0],pattern:[0,1],emblem:[0]};w.banner??={color:0,pattern:1,emblem:0};w.owned.skin??=[0];w.owned.cast??=[0];w.banner.skin??=0;return w};
-const pub=w=>({coins:w.coins,xp:w.xp,owned:w.owned,banner:w.banner,shop:CAT,nick:w.nick,stats:w.stats,ach:w.ach,cheevos:CH});
+const pub=w=>({coins:w.coins,xp:w.xp,owned:w.owned,banner:w.banner,shop:CAT,nick:w.nick,stats:w.stats,ach:w.ach,cheevos:CH,squad:w.squad});
 module.exports={award,fix,pub};

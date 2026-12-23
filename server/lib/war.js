@@ -1,5 +1,5 @@
 /* Fog of war and squad history (veterans and wounds). */
-const crypto=require('crypto'),G=require('./state'),{SPOTS}=require('./config'),{mates}=require('./net'),{sideOf}=require('./rules');
+const crypto=require('crypto'),G=require('./state'),{SPOTS}=require('./config'),{mates,send}=require('./net'),{fix,pub}=require('./wallet'),{sideOf}=require('./rules');
 const jit=n=>crypto.randomInt(2*n+1)-n;
 // The enemy only gets noisy ink blots, never the drawn points. Redrawing the same order repeats the same noise.
 function fog(r,p,k,o){
@@ -35,4 +35,11 @@ function terrain(seats){
   const xp=Math.max(0,...seats.filter(s=>!s.bot).map(s=>G.wallets[s.token]?.xp||0)),first=crypto.randomInt(3);
   return [['hill',200],['forest',500]].filter(t=>xp>=t[1]).map(([k],n)=>({k,i:(first+n)%3}));
 }
-module.exports={terrain,fog,mark,settle,squad};
+// Before battle: coins raise a dot squad one rank, or heal a wounded one. Opens with the army.
+function upgrade(p,k){
+  const w=G.wallets[p.token];if(!w||!['atk','def'].includes(k)||!(w.stats?.games>=3))return;
+  fix(w);const s=squad(w)[k],cost=s.hurt?30:40;
+  if(w.coins>=cost&&(s.hurt||s.r<3)){w.coins-=cost;if(s.hurt)s.hurt=false;else s.r++;G.save([p.token])}
+  send(p,{t:'wallet',...pub(w)});
+}
+module.exports={upgrade,terrain,fog,mark,settle,squad};

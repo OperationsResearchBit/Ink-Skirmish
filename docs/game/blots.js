@@ -32,12 +32,12 @@ function drawEnd(col){
   ctx.save();ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();
   // organic paint bleed: each side soaks out from the spots it took, the winner from its HQ too
   const blot=(x,y,r,c,seed)=>{
-    for(let layer=0;layer<3;layer++){
-      ctx.globalAlpha=.22;ctx.fillStyle=c;ctx.beginPath();
-      for(let i=0;i<=40;i++){const q=i*.157,d=r*(1-layer*.18)*(1+.16*Math.sin(q*5+seed+layer)+.11*Math.sin(q*11+seed*3));ctx.lineTo(x+Math.cos(q)*d*1.25,y+Math.sin(q)*d)}
-      ctx.fill();
+    const m=MAPART[c===col[0]?'splat-red':'splat-blue'];if(!m.complete||!m.naturalWidth||r<1)return;
+    ctx.save();ctx.translate(x,y);ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.75;
+    for(const [turn,size] of [[seed*1.3,1],[seed*1.3+2.6,.8]]){
+      ctx.rotate(turn);const w=r*2.7*size,h=w*m.naturalHeight/m.naturalWidth;ctx.drawImage(m,-w/2,-h/2,w,h);ctx.rotate(-turn);
     }
-    for(let i=0;i<9;i++){const q=seed+i*2.4,d=r*(1.3+(i%3)*.18);ctx.globalAlpha=.4;ctx.beginPath();ctx.arc(x+Math.cos(q)*d,y+Math.sin(q)*d,r*(.03+(i%4)*.015),0,7);ctx.fill()}
+    ctx.restore();
   };
   const ease=1-(1-g)**3;
   for(const k of [0,1]){

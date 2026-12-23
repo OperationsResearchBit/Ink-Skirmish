@@ -12,23 +12,55 @@ function spotLabel(spot,i,local,col){
   const w=battle.took.findIndex(a=>a[i]),both=battle.took[0][i]&&battle.took[1][i];
   const label=both?'Contested':w<0?'Held':w===side?'Captured':'Lost';
   const c=both||w<0?'#2b2b2b':col[w];
+  capture(spot,i,local,col,w,both);
   ctx.fillStyle='#fbf8f1';inkBox(spot.x-66,spot.y-22,132,44,18);
   if(both)swirl(spot,col,local);else{ctx.strokeStyle=c;ctx.lineWidth=3;ink(ringPts(spot.x,spot.y,74,29,24),true,i*13+3,4);ctx.stroke()}
   ctx.fillStyle=c;ctx.font='900 21px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,spot.x,spot.y+1);
 }
-/* Contested spot: red and blue ink chase each other round the ring. */
+/* Contested spot: the sheet's red and blue ring, spreading in and then breathing. */
 function swirl(spot,col,local){
-  const turn=calm?0:local/600;ctx.save();ctx.lineCap='round';
-  [0,1].forEach(k=>{ // two washes of ink circling inside the ring
-    ctx.fillStyle=col[k];
-    for(let i=0;i<4;i++){const q=turn+k*Math.PI+i*.55;ctx.globalAlpha=.2;ctx.beginPath();ctx.ellipse(spot.x+Math.cos(q)*34,spot.y+Math.sin(q)*11,36-i*4,19-i*2,q,0,7);ctx.fill()}
-  });
-  ctx.globalAlpha=1;
-  [0,1].forEach(k=>{
-    const a=turn+k*Math.PI;ctx.strokeStyle=ctx.fillStyle=col[k];
-    for(let i=0;i<14;i++){ctx.lineWidth=1+i*.55;ctx.beginPath();ctx.ellipse(spot.x,spot.y,78,34,0,a+i*.21,a+(i+1)*.21);ctx.stroke()}
-    const hx=spot.x+Math.cos(a+2.95)*78,hy=spot.y+Math.sin(a+2.95)*34;
-    for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(hx+Math.cos(i*2.4+k)*(7+i*2),hy+Math.sin(i*2.4+k)*(5+i),4-i*.4,0,7);ctx.fill()}
-  });
+  const m=MAPART.swirl;if(!m.complete||!m.naturalWidth)return;
+  const t=calm?5000:local,k=Math.min(1,t/500),s=(.6+.4*k)*(calm?1:1+.025*Math.sin(t/220)),w=196*s,h=w*m.naturalHeight/m.naturalWidth;
+  ctx.save();ctx.globalAlpha=k;ctx.globalCompositeOperation='multiply';
+  ctx.drawImage(m,spot.x-w/2,spot.y-14-h/2,w,h);ctx.restore();
+}
+/* Zone capture: ink drops fly in, burst over the landmark, soak in, then the winner's flag goes up. */
+function capture(spot,i,local,col,w,both){
+  const t=calm?5000:local,clamp=v=>Math.max(0,Math.min(1,v)),x=spot.x,y=spot.y-42;
+  const dot=(px,py,r)=>{ctx.beginPath();ctx.arc(px,py,Math.max(0,r),0,7);ctx.fill()};
+  ctx.save();
+  if(w<0){ // held: one quiet ripple, nothing changes hands
+    const p=clamp(t/800);ctx.globalAlpha=1-p;ctx.strokeStyle='#2b2b2b';ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(x,y+12,40+70*p,22+38*p,0,0,7);ctx.stroke();ctx.restore();return;
+  }
+  const fly=clamp(t/280),pop=clamp((t-280)/450),ease=1-(1-pop)**3;
+  for(const k of both?[0,1]:[w]){
+    const dir=both?(k?1:-1):0,cx=x+dir*26;ctx.fillStyle=ctx.strokeStyle=col[k];
+    if(fly<1){ // the drop and its tail, arcing in
+      for(let n=0;n<6;n++){const q=clamp(fly-n*.06);ctx.globalAlpha=.9-n*.13;dot(cx+(dir||(k===side?-.4:.4))*150*(1-q),y-90*Math.sin(q*3.14)+(k===side?110:-110)*(1-q),11-n*1.5)}
+      continue;
+    }
+    ctx.globalCompositeOperation='multiply';
+    ctx.globalAlpha=.42; // the stain that stays
+    ctx.beginPath();for(let n=0;n<=36;n++){const q=n*.1745,r=(both?36:50)*ease*(1+.2*Math.sin(q*5+i+k)+.14*Math.sin(q*9+i*3));ctx.lineTo(cx+Math.cos(q)*r*1.25,y+Math.sin(q)*r*.8)}ctx.fill();
+    ctx.globalAlpha=1-clamp((t-700)/600)*.75; // thrown drops and streaks, fading
+    for(let n=0;n<14;n++){
+      const q=n*.449+i+k,far=(48+(n*17%34))*ease,px=cx+Math.cos(q)*far*1.3,py=y+Math.sin(q)*far*.85;
+      dot(px,py,(2+n%4*1.4)*(1-pop*.35));
+      if(n%2){ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx+Math.cos(q)*far*.75,y+Math.sin(q)*far*.5);ctx.lineTo(px,py);ctx.stroke()}
+    }
+    ctx.globalCompositeOperation='source-over';
+  }
+  if(both&&t>280&&t<1100){ // sparks where the two colours meet
+    ctx.globalAlpha=1-clamp((t-700)/400);ctx.fillStyle='#ffc93c';ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.2;
+    for(const [dx,dy,r] of [[0,-34,11],[-14,-52,6],[16,-48,7]]){
+      ctx.beginPath();for(let n=0;n<10;n++){const q=n*.628-1.571,d=n%2?r*.45:r*(.6+.6*ease);ctx.lineTo(x+dx+Math.cos(q)*d,y+dy+Math.sin(q)*d)}ctx.closePath();ctx.fill();ctx.stroke();
+    }
+  }
+  if(!both){ // winner's flag rises beside the landmark
+    const up=clamp((t-600)/400),fx=x+62,base=y+26,top=base-58*up,wave=calm?0:Math.sin(performance.now()/160)*3;
+    if(up){ctx.globalAlpha=1;ctx.strokeStyle='#2b1a10';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(fx,base);ctx.lineTo(fx,top);ctx.stroke();
+      ctx.fillStyle=col[w];ctx.beginPath();ctx.moveTo(fx,top);ctx.quadraticCurveTo(fx+14,top+wave,fx+28,top+8);ctx.lineTo(fx,top+17);ctx.closePath();ctx.fill();ctx.stroke()}
+  }
   ctx.restore();
 }

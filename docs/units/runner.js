@@ -82,14 +82,13 @@ function figure(x,y,k,color,name,seed,vet){
   ctx.save();ctx.translate(x,y);ctx.setLineDash([]);
   ctx.beginPath();ctx.ellipse(0,1,21,7,0,0,7);ctx.globalAlpha=.35;ctx.fillStyle=color;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
   ctx.save();ctx.rotate(seed&1?.035:-.035);
-  ctx.drawImage(ART,i%8*124,((i/8|0)+(vet?4:0))*96,124,96,-39,-57,78,60);ctx.restore();
+  ctx.drawImage(ART,i%8*124,((i/8|0)+(vet||i?4:0))*96,124,96,-39,-57,78,60);ctx.restore();
   if(k!=='atk'){ctx.fillStyle=color;ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.6;const p=new Path2D('M8-22Q16-19 24-22Q25-9 16-3Q7-9 8-22Z');ctx.fill(p);ctx.stroke(p)}
   ctx.restore();return true;
 }
 /* Origin is the ground under the dot. Red or blue is the team: ground ring and scarf. */
 function runner(x,y,k,color,tier,unit,seed,vet){
   if(unit!==UNITS[0])aura(x,y,unit.c);
-  if(upgradeArt(x,y,color,unit.n))return;
   if(figure(x,y,k,color,unit.n,seed,vet))return;
   const lv=Math.max(0,Math.min(3,tier|0)),[line,width,strength]=LEVEL[lv],atk=k==='atk';
   const ink0=unit.c||'#3a2a55',own=vet?ink0:mix(ink0,'#8b7350',.78),skin=mix('#eadcb8',own,vet?.92:Math.min(strength,.6)),dark=mix(own,'#1c100a',.55);
@@ -168,15 +167,6 @@ function runner(x,y,k,color,tier,unit,seed,vet){
   ctx.restore();
 }
 
-/* Upgraded looks from the art sheet. The base Runner keeps its own drawing. */
-const LOOKS={Solar:'solar',Predator:'predator'},LOOK_IMG={},LOOK_AT=document.currentScript&&document.currentScript.src||location.href;
-for(const n of Object.values(LOOKS)){LOOK_IMG[n]=new Image();LOOK_IMG[n].onload=()=>{dirty='paint'};LOOK_IMG[n].src=new URL('art-'+n+'.png',LOOK_AT).href}
-function upgradeArt(x,y,color,name){
-  const m=LOOK_IMG[LOOKS[name]];if(!m||!m.complete||!m.naturalWidth)return false;
-  const h=58,w=h*m.naturalWidth/m.naturalHeight;
-  ctx.save();ctx.fillStyle=color;ctx.globalAlpha*=.4;ctx.beginPath();ctx.ellipse(x,y+1,19,6,0,0,7);ctx.fill();ctx.restore(); // team ground
-  ctx.drawImage(m,x-w/2,y+3-h,w,h);return true;
-}
 /* Splash of colour round an upgraded unit: a soft glow and three orbiting ink drops. */
 function aura(x,y,hex){
   const c=hex?[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join():'255,179,0',turn=calm?0:performance.now()/450;

@@ -3,6 +3,7 @@ function armyBuilder(){
   const d=document.createElement('dialog'),tier=myTier();
   d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;max-height:85vh';
   d.innerHTML='<b>Build your army</b><br><small>Tap a face to change it.'+(tier?'':' Accents unlock at 60 XP.')+'</small>';
+  d.append(unitPicker(false));
   squad.forEach(s=>{
     const row=document.createElement('div'),c=document.createElement('canvas'),n=document.createElement('input'),a=document.createElement('select');
     row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';c.width=72;c.height=88;

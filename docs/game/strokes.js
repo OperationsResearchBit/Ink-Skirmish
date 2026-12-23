@@ -11,9 +11,7 @@ function drawStrokes(){
       for(const d of[-.55,.55])Skins.line(ctx,[[x,y],[x-28*Math.cos(a+d),y-28*Math.sin(a+d)]],sk,8);
     }
   }
-  if(state==='plan'){ // faint enemy paths, so a defense line can be drawn across one
-    ctx.save();ctx.globalAlpha=.3;ctx.strokeStyle='#2b2b2b';ctx.lineWidth=3;ctx.setLineDash([2,12]);
-    SPOTS.forEach((s,i)=>{ctx.beginPath();march(i).forEach((q,j)=>j?ctx.lineTo(...q):ctx.moveTo(...q));ctx.stroke()});ctx.restore();drawPreview()}
+  if(state==='plan')drawPreview();
   ctx.restore();
   drawScribe();drawBattle();
 }

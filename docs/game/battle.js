@@ -26,7 +26,7 @@ function drawBattle(){
 /* How a dot carries out its order. It runs at open ground, creeps up on a defended spot, then reacts to the result. */
 function behave(o,t,step){
   const m={f:1,dx:0,dy:0,tilt:0,squat:1,say:'',moving:false},atk=o.k==='atk';
-  const foes=battle.orders.filter(e=>e.team!==o.team&&e.i===o.i&&e.k===(atk?'def':'atk')&&e.stop===undefined).length;
+  const foes=battle.orders.filter(e=>e.team!==o.team&&e.i===o.i&&e.k===(atk?'def':'atk')).length;
   const clamp=v=>Math.max(0,Math.min(1,v)),known=step*(o.i+1);
   if(atk){
     const end=o.stop??1,a=clamp((t-step*.1)/(step*(foes&&o.stop===undefined?.45:.6)));
@@ -36,10 +36,12 @@ function behave(o,t,step){
       m.moving=(a>0&&a<1)||(dash>0&&dash<1);
     }else{m.f=Math.min(a,end);m.moving=a>0&&m.f<end;if(o.stop!==undefined&&a>=end){m.say='!';m.tilt=-.22;m.squat=.9}}
   }else if(foes&&t<known){m.squat=t>step*.5?.9:1;m.say=t>step*.5&&t<step?'!':''}
-  if(calm){m.f=o.stop??1;m.moving=false;m.dx=0}
-  if(t<known||o.stop!==undefined)return m;
+  if(!atk)m.dx+=((o.side??1)-1)*55*clamp(t/step); // guards take post on the side they guard
+  if(calm){m.f=o.stop??1;m.moving=false}
+  if(t<known)return m;
+  if(o.stop!==undefined){m.f=o.stop-.12*(calm?1:clamp((t-known)/500));m.say='…';m.squat=.86;m.tilt=.14;return m} // disengage
   const won=atk?battle.took[o.team][o.i]:!battle.took[1-o.team][o.i]&&foes>0,lost=atk?!won:battle.took[1-o.team][o.i];
-  m.say='';m.squat=1;m.dx=0;
+  m.say='';m.squat=1;
   if(won){m.say='★';if(!calm&&t<known+1500)m.dy=-Math.abs(Math.sin((t-known)/150))*10}
   else if(lost){m.say='…';m.squat=.84;m.tilt=.14}
   return m;
@@ -54,23 +56,23 @@ function bubble(x,y,txt){
 /* Whiteboard storytelling: one spot at a time gets a marker circle and a plain sentence; each spot keeps its score. */
 const NAME=k=>k?'Blue':'Red';
 function facts(i,team){ // team attacking spot i
-  const all=battle.orders.filter(o=>o.i===i);
-  return{a:all.filter(o=>o.team===team&&o.k==='atk'&&o.stop===undefined).length,d:all.filter(o=>o.team!==team&&o.k==='def').length,
-    x:all.filter(o=>o.team===team&&o.k==='atk'&&o.stop!==undefined).length,took:battle.took[team][i]};
+  const all=battle.orders.filter(o=>o.i===i),atk=all.filter(o=>o.team===team&&o.k==='atk'),def=all.filter(o=>o.team!==team&&o.k==='def');
+  const sides=l=>[0,1,2].filter(n=>l.some(o=>(o.side??1)===n)).map(n=>SIDES[n]).join('+');
+  return{a:atk.length,through:atk.filter(o=>o.stop===undefined).length,from:sides(atk),guard:sides(def),took:battle.took[team][i]};
 }
 function spotTally(spot,i,local,col){
   if(local<0)return;
   ctx.save();ctx.font="15px 'Permanent Marker',cursive";ctx.textAlign='center';ctx.textBaseline='middle';
   [side,1-side].forEach((tm,row)=>{
-    const f=facts(i,tm),y=row?spot.y-88:spot.y+92,txt=f.a||f.x?`${NAME(tm)} ${f.a} v ${f.d} guard${f.d===1?'':'s'} ${f.took?'✓':'✗'}`:`no ${NAME(tm)} attack`;
+    const f=facts(i,tm),y=row?spot.y-88:spot.y+92,txt=f.a?`${NAME(tm)} ${f.through} of ${f.a} through ${f.took?'✓':'✗'}`:`no ${NAME(tm)} attack`;
     ctx.lineWidth=4;ctx.strokeStyle='#fbf8f1';ctx.strokeText(txt,spot.x,y);ctx.fillStyle=col[tm];ctx.fillText(txt,spot.x,y);
   });
   ctx.restore();
 }
 function sentence(i,team){
-  const f=facts(i,team),who=NAME(team),stopped=f.x?` (${f.x} stopped by a line)`:'';
-  if(!f.a)return f.x?`${who}'s attack was stopped by a line.`:`${who} did not attack.`;
-  return `${who} ${f.a} attack, ${f.d} guard: ${f.took?who+' takes it!':'it holds.'}${stopped}`;
+  const f=facts(i,team),who=NAME(team);
+  if(!f.a)return `${who} did not attack.`;
+  return `${who} came ${f.from}, guard ${f.guard||'none'}: ${f.took?who+' breaks through!':'stopped.'}`;
 }
 function drawStory(t,step,col){
   const n=Math.floor(t/step)-1,done=state==='done'||n>=SPOTS.length;

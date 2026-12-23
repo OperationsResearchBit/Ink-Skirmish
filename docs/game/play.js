@@ -22,5 +22,5 @@ function playHtml(){
 /* Command training: one skill per match until the army unlocks. */
 function training(){
   const i=Math.min(gamesPlayed(),ARMY_GAMES-1);
-  return `Training ${i+1} of ${ARMY_GAMES}: `+['send one arrow and one line.','guard where the scout says.','cross a dotted path to block.'][i];
+  return `Training ${i+1} of ${ARMY_GAMES}: `+['send one arrow and one line.','guard where the scout says.','guard one side of a spot to block.'][i];
 }

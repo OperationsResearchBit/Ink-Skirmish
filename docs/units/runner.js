@@ -88,6 +88,7 @@ function figure(x,y,k,color,name,seed,vet){
 }
 /* Origin is the ground under the dot. Red or blue is the team: ground ring and scarf. */
 function runner(x,y,k,color,tier,unit,seed,vet){
+  if(upgradeArt(x,y,color,unit.n))return;
   if(figure(x,y,k,color,unit.n,seed,vet))return;
   const lv=Math.max(0,Math.min(3,tier|0)),[line,width,strength]=LEVEL[lv],atk=k==='atk';
   const ink0=unit.c||'#3a2a55',own=vet?ink0:mix(ink0,'#8b7350',.78),skin=mix('#eadcb8',own,vet?.92:Math.min(strength,.6)),dark=mix(own,'#1c100a',.55);
@@ -164,4 +165,14 @@ function runner(x,y,k,color,tier,unit,seed,vet){
     disc(8,-17,3.4,skin);ctx.beginPath();ctx.arc(8,-17,3.4,0,7);stroke(line,1.4);
   }
   ctx.restore();
+}
+
+/* Upgraded looks from the art sheet. The base Runner keeps its own drawing. */
+const LOOKS={'Pushpin Knight':'solar','Quill Lancer':'predator'},LOOK_IMG={},LOOK_AT=document.currentScript&&document.currentScript.src||location.href;
+for(const n of Object.values(LOOKS)){LOOK_IMG[n]=new Image();LOOK_IMG[n].onload=()=>{dirty='paint'};LOOK_IMG[n].src=new URL('art-'+n+'.png',LOOK_AT).href}
+function upgradeArt(x,y,color,name){
+  const m=LOOK_IMG[LOOKS[name]];if(!m||!m.complete||!m.naturalWidth)return false;
+  const h=58,w=h*m.naturalWidth/m.naturalHeight;
+  ctx.save();ctx.fillStyle=color;ctx.globalAlpha*=.4;ctx.beginPath();ctx.ellipse(x,y+1,19,6,0,0,7);ctx.fill();ctx.restore(); // team ground
+  ctx.drawImage(m,x-w/2,y+3-h,w,h);return true;
 }

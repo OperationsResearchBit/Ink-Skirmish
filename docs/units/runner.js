@@ -34,12 +34,7 @@ const DOTS=[
 ['Judgment','#2f66b8','M-7-4Q0-9 7-4Q6 7 0 7Q-6 7-7-4M-6-1H6M-3-5V4M3-5V4'],
 ['Mutation','#557a10','M-3-8Q9-3-2 0T3 8M3-8Q-9-3 2 0T-3 8'],
 ['Seal','#177fa8','M-5 0H5V7H-5ZM-3 0V-4Q0-10 4-5'],
-['Mine','#23805a','M-7-3Q0-10 7-3M0-6V8'],
-['Yin-Yang','#c2303a',O(7)+'M0-7Q-7-3 0 0T0 7'],
-['Light','#7c74c9','M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8'],
-['Blessing','#c99a12','M-2-6L0-1L5 1L0 3L-2 8L-4 3L-8 1L-4-1ZM5-8V-3M2.5-5.5H7.5'],
-['Bubble','#5b62d6',O(7)+'M-4-1Q-4-4-1-4M4 3h.1'],
-['Doom','#4b1d5e','M0-8L2 0L7-5L5 6H-5L-7-5L-2 0Z']];
+['Bubble','#5b62d6',O(7)+'M-4-1Q-4-4-1-4M4 3h.1']];
 /* First six are free; each later dot costs 20 more XP. */
 UNITS.splice(0,UNITS.length,...DOTS.map(([n,c,g],i)=>({n,c,g,xp:Math.max(0,i-5)*20})));
 /* The Army list names a look per unit, so give the new rows one without changing the rank ladder. */

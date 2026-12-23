@@ -158,7 +158,7 @@ function drawMarch(){
   battleMarch.orders.forEach((o,n)=>{
     const [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x+((o.side??1)-1)*55,SPOTS[o.i].y+(o.team===side?77:-27)];
     const mine=o.team===side&&battleMarch.tap===o.k;
-    runner(x,y,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0));
+    runner(x,y,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0),o.vet);
     if(mine)bubble(x,y-44,o.k==='atk'?'Sprint!':'Brace!');
   });
   ctx.fillStyle='#fbf8f1';inkBox(100,604,520,60,10);ctx.fillStyle='#2b2b2b';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -189,11 +189,6 @@ function fxTide(push){
 }
 function fxUnder(o,x,y,t,step){
   const n=fxNow();ctx.save();ctx.lineCap='round';
-  if(o.vet){ // a turning gold sunburst
-    ctx.strokeStyle='rgba(224,172,43,.85)';ctx.lineWidth=3;
-    for(let i=0;i<10;i++){const a=i*.628+n,r=30+(i%2)*10;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*19,y+Math.sin(a)*19);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke()}
-    pool(x,y,34,o.team,.12);
-  }
   if(o.boost&&o.k==='atk'&&t<step){ // sprint streaks
     const d=o.team===side?1:-1;ctx.strokeStyle=`rgba(${FX_C[o.team]},.8)`;ctx.lineWidth=3;
     for(let i=-2;i<=2;i++){const l=22+14*Math.abs(Math.sin(n*9+i));ctx.beginPath();ctx.moveTo(x+i*7,y+d*18);ctx.lineTo(x+i*9,y+d*(18+l));ctx.stroke()}

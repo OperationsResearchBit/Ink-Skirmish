@@ -2,8 +2,8 @@
 function drawNext(){
   const xp=wallet.xp,before=xp-((gain&&gain.x)||0);
   const fresh=UNITS.find(u=>u.xp>before&&u.xp<=xp),u=fresh||UNITS.find(u=>u.xp>xp)||UNITS.at(-1);
-  const i=UNITS.indexOf(u),left=u.xp-xp;
-  runner(62,736,'atk',side?'#2f5bea':'#d92d20',i,u,7);
+  const left=u.xp-xp;
+  runner(62,736,'atk',side?'#2f5bea':'#d92d20',myTier(),u,7);
   ctx.font='900 15px Nunito,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#16224a';
   ctx.fillText(fresh?`Unlocked: ${u.n}!`:left>0?`Next: ${u.n}`:'Every unit unlocked',92,697);
   const was=gamesPlayed()-1;ctx.fillStyle=armyOpen()?'#d92d20':'#16224a';

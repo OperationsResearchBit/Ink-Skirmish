@@ -1,4 +1,5 @@
 /* Ink dot units in a codex notebook style: looks only, never strength. Replaces the painter runner.
+   Each dot is an ink drop with a face, its symbol on a seal, and gear for its order.
    Each row: name, ink colour, glyph (drawn in a -8..8 box). */
 const O=r=>`M${-r} 0a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
 const DOTS=[
@@ -49,36 +50,79 @@ document.querySelector('[data-p=army]').addEventListener('click',()=>{
   document.querySelectorAll('#p-army div').forEach(d=>{for(const n of d.childNodes)if(n.nodeType===3)n.textContent=n.textContent.replace(/ · .* look/,'')});
 });
 
-/* Upgrade levels: Sketch, Ink line, Ink wash, Masterpiece. Each is [line, paper, tint strength]. */
-const LEVEL=[['#8b7350','#e9dfc4',.15],['#2b1a10','#e4d3ab',.3],['#2b1a10','#d9c293',.55],['#2b1a10','#e8c766',.45]];
-/* Origin is the ground under the dot. Red or blue is the team: ground splash and sash. */
+/* Upgrade levels: Sketch, Ink line, Ink wash, Masterpiece. Each is [line, outline width, colour strength]. */
+const LEVEL=[['#8b7350',1.4,.28],['#2b1a10',2.1,.6],['#2b1a10',2.3,.82],['#2b1a10',2.5,.95]];
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+/* The body: one drop of ink with a curled tip. */
+const DROP=[[-2,-44],[5,-49],[8,-45],[5,-43],[12,-37],[16,-27],[16,-16],[10,-8],[0,-6],[-10,-8],[-16,-16],[-16,-27],[-11,-37]];
+/* Origin is the ground under the dot. Red or blue is the team: ground ring and scarf. */
 function runner(x,y,k,color,tier,unit,seed){
-  const lv=Math.max(0,Math.min(3,tier|0)),[line,paper,tint]=LEVEL[lv];
-  const oval=(r,cy,n,sq=1)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return [Math.cos(a)*r,cy+Math.sin(a)*r*sq]});
+  const lv=Math.max(0,Math.min(3,tier|0)),[line,width,strength]=LEVEL[lv],atk=k==='atk';
+  const own=mix(unit.c||'#7a5c3e','#8b6b45',.12),skin=mix('#eadcb8',own,strength),dark=mix(own,'#1c100a',.55);
+  const oval=(cx,cy,r,n,sq=1)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r*sq]});
   const stroke=(c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
-  const path=(p,w,c=line,closed=false)=>{ink(p,closed,seed+5,1);stroke(c,w)};
   const fill=c=>{ctx.fillStyle=c;ctx.fill()};
-  ctx.save();ctx.translate(x,y);ctx.lineCap=ctx.lineJoin='round';
-  if(lv===3){const q=ctx.createRadialGradient(0,-20,6,0,-20,34);q.addColorStop(0,'rgba(255,205,70,.6)');q.addColorStop(1,'rgba(255,205,70,0)');ctx.fillStyle=q;ctx.fillRect(-34,-54,68,68)}
-  path([[-22,2],[22,0]],.8,'#8b7350');for(let i=-14;i<14;i+=6)path([[i,3],[i+5,8]],.7,'#8b7350');
-  ctx.globalAlpha=lv?.85:.6;ink(oval(15,0,9,.28),true,seed,3);fill(color);ctx.globalAlpha=1;
-  path([[-5,-7],[-6,-1],[-10,0]],2.4);path([[5,-7],[6,-1],[10,0]],2.4);
-  // body: parchment, then a muted wash of the dot's own ink
-  const body=oval(16,-21,12);ink(body,true,seed,lv?1.6:3);fill(paper);
-  if(unit.c){ctx.globalAlpha=tint;fill(unit.c);ctx.globalAlpha=1}
-  stroke(line,lv?2.2:1.4);
-  if(lv<2){ink(body,true,seed+31,3);stroke(line,.7)}
-  else{for(const h of [[[5,-10],[13,-18]],[[8,-9],[14,-15]],[[2,-8],[10,-16]]])path(h,.8);path([[-11,-27],[-7,-32]],2.2,'#fff6e0')}
-  // symbol, or two eyes on the starter dot
-  ctx.save();ctx.translate(0,-23);ctx.scale(.95,.95);
-  if(unit.g){ctx.strokeStyle=lv?'#2b1a10':'#6d5638';ctx.lineWidth=lv?2:1.5;ctx.stroke(new Path2D(unit.g))}
-  else{ctx.fillStyle=line;for(const ex of [-5,5]){ctx.beginPath();ctx.arc(ex,-1,2.2,0,7);ctx.fill()}}
+  const path=(p,w,c=line,closed=false,wob=.7)=>{ink(p,closed,seed+5,wob);stroke(c,w)};
+  const shape=(p,paint,w=width,wob=.8)=>{ink(p,true,seed+9,wob);fill(paint);stroke(line,w)};
+  const disc=(cx,cy,r,c)=>{ctx.beginPath();ctx.arc(cx,cy,r,0,7);fill(c)};
+  const svg=(d,paint,w=1.6)=>{const p=new Path2D(d);ctx.fillStyle=paint;ctx.fill(p);ctx.strokeStyle=line;ctx.lineWidth=w;ctx.stroke(p)};
+  ctx.save();ctx.translate(x,y);ctx.lineCap=ctx.lineJoin='round';ctx.setLineDash([]);
+  // Masterpiece: a gold halo measured out like a notebook study
+  if(lv===3){
+    const q=ctx.createRadialGradient(0,-26,8,0,-26,36);q.addColorStop(0,'rgba(255,200,60,.65)');q.addColorStop(1,'rgba(255,200,60,0)');
+    disc(0,-26,36,q);
+    ctx.beginPath();ctx.arc(0,-28,27,0,7);stroke('#a67c1e',.9);
+    for(let i=0;i<12;i++){const a=i*.5236;path([[Math.cos(a)*27,-28+Math.sin(a)*27],[Math.cos(a)*31,-28+Math.sin(a)*31]],.9,'#a67c1e')}
+  }
+  // Sketch: faint construction lines
+  if(!lv){ctx.globalAlpha=.55;path([[0,-55],[0,3]],.6);path([[-21,-22],[21,-22]],.6);ctx.beginPath();ctx.arc(0,-24,20,0,7);stroke('#8b7350',.6);ctx.globalAlpha=1}
+  // team ground: a splash and a firm ring, readable at any size
+  ctx.globalAlpha=.38;ink(oval(0,1,20,12,.3),true,seed,3);fill(color);ctx.globalAlpha=1;
+  ink(oval(0,1,18,14,.28),true,seed+3,.8);stroke(color,2.4);
+  // cape, behind everything
+  if(lv===3)shape([[-9,-30],[-18,-18],[-23,-2],[-14,-6],[-7,-1],[0,-8],[9,-3],[18,-5],[14,-20],[9,-30]],mix(color,'#2b1a10',.25),1.8);
+  // legs and boots, mid-stride when attacking
+  const step=atk?(seed&1?3:-3):0;
+  for(const [a,b] of [[-6,-9-step],[6,9+step]]){path([[a,-9],[(a+b)/2,-4],[b,-1]],3.2);path([[b-1,0],[b+4,0]],3.6)}
+  // body, shading and highlight
+  ink(DROP,true,seed,lv?.9:2);fill(skin);
+  ctx.save();ctx.clip();
+  if(lv){ctx.globalAlpha=lv>1?.4:.22;ctx.beginPath();ctx.arc(-6,-30,27,0,7);ctx.rect(30,-60,-70,70);fill(dark);ctx.globalAlpha=1}
+  if(lv>1){ctx.globalAlpha=.55;for(let i=0;i<7;i++)path([[5+i*2,-6-i],[15+i*.5,-17-i*3]],.8,dark);ctx.globalAlpha=1}
   ctx.restore();
-  if(lv)path([[-15,-15],[0,-10],[15,-16]],4.5,color);
-  if(lv>1){const hat=new Path2D(lv===2?'M-12-33Q-2-42 12-54L11-34Q0-39-12-33Z':'M-12-35L-9-48L-3-41L0-52L3-41L9-48L12-35Q0-40-12-35Z');ctx.fillStyle=lv===2?'#8b7350':'#d2a93f';ctx.fill(hat);ctx.strokeStyle=line;ctx.lineWidth=1.6;ctx.stroke(hat)}
-  // attackers carry a quill brush, defenders a shield
-  const gear=lv===3?'#d2a93f':'#b9a582';
-  if(k==='atk'){path([[13,-9],[23,-34]],2.4);ink(oval(4.5,-37,7,1.3),true,seed+9,1);fill(gear);stroke(line,1.6)}
-  else{ink([[13,-22],[21,-25],[27,-18],[24,-8],[18,-4],[13,-11]],true,seed+9,1);fill(gear);stroke(line,1.8)}
+  ink(DROP,true,seed,lv?.9:2);stroke(line,width);
+  if(!lv){ink(DROP,true,seed+31,2.4);stroke(line,.6)}
+  else{ctx.globalAlpha=.75;path([[-12,-26],[-10,-33],[-6,-37]],2.2,'#fff6e0');ctx.globalAlpha=1}
+  // face: determined brows to attack, steady ones to defend
+  for(const e of [-5.5,5.5]){
+    disc(e,-31,3.8,'#fff6e0');ctx.beginPath();ctx.arc(e,-31,3.8,0,7);stroke(line,1);
+    disc(e+(atk?1:0),-30.6,2,'#1c100a');disc(e+(atk?1.7:.7),-31.4,.7,'#fff6e0');
+    if(lv)path([[e-4,atk?-37+(e<0?-1:1.5):-36.5],[e+4,atk?-37+(e<0?1.5:-1):-36.5]],1.9,'#1c100a',false,.3);
+  }
+  // symbol on a parchment seal, large enough to tell dots apart
+  disc(0,-16,9,lv===3?'#f6e3a1':'#f1e6c8');ctx.beginPath();ctx.arc(0,-16,9,0,7);stroke(lv===3?'#8a6512':line,lv?1.5:1);
+  ctx.save();ctx.translate(0,-16);ctx.scale(.82,.82);ctx.strokeStyle=lv?mix(own,'#1c100a',.3):'#6d5638';ctx.lineWidth=lv?2.3:1.6;
+  ctx.stroke(new Path2D(unit.g||'M0-7Q7 2 4 5Q0 9-4 5Q-7 2 0-7Z'));ctx.restore();
+  // team scarf from Ink line up
+  if(lv){
+    path([[-15,-24],[-8,-23],[0,-24.5],[8,-23],[15,-25]],4.2,color);
+    shape([[-13,-23],[-22,-21],[-27,-15],[-20,-17],[-21,-11],[-12,-20]],color,1.2);
+  }
+  // headgear: a drawn hood, then a gold crown
+  if(lv===2)shape([[-14,-35],[-9,-46],[1,-51],[11,-47],[21,-52],[15,-41],[14,-35],[6,-41],[-5,-41]],mix(own,'#2b1a10',.35),1.7);
+  if(lv===3)svg('M-11-40L-13-56L-6-49L0-59L6-49L13-56L11-40Q0-44-11-40Z','#e0b23c');
+  if(lv===3)for(const [a,b] of [[-13,-56],[0,-59],[13,-56]])disc(a,b,1.8,color);
+  // attackers carry a quill lance, defenders a shield
+  const gold=lv===3?'#e0b23c':lv?'#c9b48a':'#e0d3b0';
+  if(atk){
+    path([[9,-3],[25,-44]],2.4);
+    svg('M22-37Q18-51 31-60Q35-46 25-35Z',lv?'#f6efdc':'#e6dabb',1.4);path([[23,-38],[30,-55]],.8,line,false,.2);
+    if(lv>1)path([[21,-40],[27,-38]],3,color,false,.2);
+    disc(15,-18,3.6,skin);ctx.beginPath();ctx.arc(15,-18,3.6,0,7);stroke(line,1.4);
+  }else{
+    svg('M7-26Q17-23 26-27Q28-9 17-1Q6-9 7-26Z',gold,lv?2:1.3);
+    if(lv){svg('M11-22Q17-20 22-23Q23-11 17-6Q11-11 11-22Z',color,1);disc(16.7,-15,2.4,gold)}
+    disc(8,-17,3.4,skin);ctx.beginPath();ctx.arc(8,-17,3.4,0,7);stroke(line,1.4);
+  }
   ctx.restore();
 }

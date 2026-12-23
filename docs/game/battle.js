@@ -17,8 +17,9 @@ function drawBattle(){
     if(m.say&&(ours||j===0))bubble(ux+14,uy-64,m.say); // one enemy bubble per group keeps the map readable
   });
   SPOTS.forEach((spot,i)=>{
-    spotBars(spot,i,t-step*(i+1),col);spotLabel(spot,i,t-step*(i+1),col);
+    spotTally(spot,i,t-step*(i+1),col);spotLabel(spot,i,t-step*(i+1),col);
   });
+  drawStory(t,step,col);
   if(state==='done')drawNext();
   ctx.restore();
 }
@@ -26,15 +27,15 @@ function drawBattle(){
 function behave(o,t,step){
   const m={f:1,dx:0,dy:0,tilt:0,squat:1,say:'',moving:false},atk=o.k==='atk';
   const foes=battle.orders.filter(e=>e.team!==o.team&&e.i===o.i&&e.k===(atk?'def':'atk')&&e.stop===undefined).length;
-  const clamp=v=>Math.max(0,Math.min(1,v)),known=Math.max(step*(o.i+1),step*2);
+  const clamp=v=>Math.max(0,Math.min(1,v)),known=step*(o.i+1);
   if(atk){
-    const end=o.stop??1,a=clamp((t-step*.2)/step);
+    const end=o.stop??1,a=clamp((t-step*.1)/(step*(foes&&o.stop===undefined?.45:.6)));
     if(foes&&o.stop===undefined){ // cautious: advance, stop and peek, then dash
-      const dash=clamp((t-step*1.5)/(step*.35));m.f=.68*a+.32*dash;
+      const dash=clamp((t-step*.72)/(step*.2));m.f=.68*a+.32*dash;
       if(a>=1&&!dash){m.say='?';m.squat=.86;m.dx=Math.sin(t/130)*4}
       m.moving=(a>0&&a<1)||(dash>0&&dash<1);
     }else{m.f=Math.min(a,end);m.moving=a>0&&m.f<end;if(o.stop!==undefined&&a>=end){m.say='!';m.tilt=-.22;m.squat=.9}}
-  }else if(foes&&t<known){m.squat=t>step?.9:1;m.say=t>step&&t<step*1.6?'!':''}
+  }else if(foes&&t<known){m.squat=t>step*.5?.9:1;m.say=t>step*.5&&t<step?'!':''}
   if(calm){m.f=o.stop??1;m.moving=false;m.dx=0}
   if(t<known||o.stop!==undefined)return m;
   const won=atk?battle.took[o.team][o.i]:!battle.took[1-o.team][o.i]&&foes>0,lost=atk?!won:battle.took[1-o.team][o.i];
@@ -49,4 +50,45 @@ function bubble(x,y,txt){
   ctx.fillStyle='#fbf8f1';ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.6;
   ctx.beginPath();ctx.roundRect(x-w/2,y-10,w,20,10);ctx.fill();ctx.stroke();
   ctx.fillStyle='#2b1a10';ctx.fillText(txt,x,y+1);ctx.restore();
+}
+/* Whiteboard storytelling: one spot at a time gets a marker circle and a plain sentence; each spot keeps its score. */
+const NAME=k=>k?'Blue':'Red';
+function facts(i,team){ // team attacking spot i
+  const all=battle.orders.filter(o=>o.i===i);
+  return{a:all.filter(o=>o.team===team&&o.k==='atk'&&o.stop===undefined).length,d:all.filter(o=>o.team!==team&&o.k==='def').length,
+    x:all.filter(o=>o.team===team&&o.k==='atk'&&o.stop!==undefined).length,took:battle.took[team][i]};
+}
+function spotTally(spot,i,local,col){
+  if(local<0)return;
+  ctx.save();ctx.font="15px 'Permanent Marker',cursive";ctx.textAlign='center';ctx.textBaseline='middle';
+  [side,1-side].forEach((tm,row)=>{
+    const f=facts(i,tm),y=row?spot.y-88:spot.y+92,txt=f.a||f.x?`${NAME(tm)} ${f.a} v ${f.d} guard${f.d===1?'':'s'} ${f.took?'✓':'✗'}`:`no ${NAME(tm)} attack`;
+    ctx.lineWidth=4;ctx.strokeStyle='#fbf8f1';ctx.strokeText(txt,spot.x,y);ctx.fillStyle=col[tm];ctx.fillText(txt,spot.x,y);
+  });
+  ctx.restore();
+}
+function sentence(i,team){
+  const f=facts(i,team),who=NAME(team),stopped=f.x?` (${f.x} stopped by a line)`:'';
+  if(!f.a)return f.x?`${who}'s attack was stopped by a line.`:`${who} did not attack.`;
+  return `${who} ${f.a} attack, ${f.d} guard: ${f.took?who+' takes it!':'it holds.'}${stopped}`;
+}
+function drawStory(t,step,col){
+  const n=Math.floor(t/step)-1,done=state==='done'||n>=SPOTS.length;
+  let head,lines;
+  if(done){
+    const score=k=>battle.took[k].filter(Boolean).length,a=score(side),b=score(1-side);
+    head=a>b?'You win the field':a<b?'They win the field':'Even fight';
+    lines=[[`${NAME(side)} took ${a}`,col[side]],[`${NAME(1-side)} took ${b}`,col[1-side]]];
+  }else if(n<0){head='Arrows drawn, squads moving';lines=[['Watch Ridge, then Bridge, then Village.','#2b2b2b']]}
+  else{
+    head=`${n+1} of 3: ${SPOTS[n].n}`;lines=[side,1-side].map(k=>[sentence(n,k),col[k]]);
+    const g=calm?1:Math.min(1,(t-step*(n+1))/600);
+    ctx.save();ctx.strokeStyle='#2b2b2b';ctx.lineWidth=5;ctx.lineCap='round';
+    ink(ringPts(SPOTS[n].x,SPOTS[n].y,112,108,Math.max(2,Math.ceil(26*g))),false,n+41,4);ctx.stroke();ctx.restore();
+  }
+  ctx.save();ctx.fillStyle='#fbf8f1';inkBox(100,604,520,done||n>=0?78:60,10);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#2b2b2b';ctx.font="19px 'Permanent Marker',cursive";ctx.fillText(head,360,621);
+  ctx.font='900 15px Nunito,sans-serif';
+  lines.forEach(([s,c],i)=>{ctx.fillStyle=c;ctx.fillText(s,360,644+i*20)});
+  ctx.restore();
 }

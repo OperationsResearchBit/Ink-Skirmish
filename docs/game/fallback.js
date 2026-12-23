@@ -1,3 +1,14 @@
+/* The river under the bridge, in sheet coordinates. ink-flow/glue.js reads the same points to make it move. */
+const RIVER=[[30,522],[170,530],[270,500],[360,466],[450,494],[560,528],[690,512]];
+function drawRiver(){
+  const run=(dy,w,col,dash=[])=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(RIVER[0][0],RIVER[0][1]+dy);
+    for(let i=1;i<RIVER.length-1;i++){const [x,y]=RIVER[i],[u,v]=RIVER[i+1];ctx.quadraticCurveTo(x,y+dy,(x+u)/2,(y+v)/2+dy)}
+    const [x,y]=RIVER.at(-1);ctx.lineTo(x,y+dy);ctx.stroke()};
+  ctx.save();ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();ctx.lineCap='round';
+  run(0,36,'#6f6a5e');run(0,31,'#c3c6bb'); // banks, then water
+  run(-7,2.5,'#7d8079',[34,22]);run(3,2,'#7d8079',[18,30]);run(9,2.5,'#7d8079',[46,26]); // current lines
+  ctx.restore();
+}
 /* Fallback: repaint the same DOM layout with 2D calls */
 const FIELD=new Image();FIELD.onload=()=>{dirty='paint'};
 FIELD.src=new URL('battlefield.jpg',(document.currentScript&&document.currentScript.src)||location.href).href;
@@ -12,6 +23,7 @@ function paintFallback(){
     if(skinBox(e,x,y,w,h))continue;
     ctx.fillStyle=s.backgroundColor;
     if(!/, 0\)$/.test(s.backgroundColor))inkBox(x,y,w,h,parseFloat(s.borderRadius));
+    if(e.classList.contains('soft'))drawRiver();
     ctx.fillStyle=s.color;ctx.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;ctx.textAlign='center';ctx.textBaseline='middle';
     const lh=parseFloat(s.lineHeight),top=y+(parseFloat(s.paddingTop)||0);
     e.textContent.split('\n').forEach((t,i)=>ctx.fillText(t,x+w/2,top+lh*(i+.5)));

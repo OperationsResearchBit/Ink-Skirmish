@@ -1,6 +1,6 @@
 /* Video-scribe hand: a marker in a hand, drawn at (x,y) in the current transform. Follows your newest line, then lifts away. */
 function markerHand(c,x,y,col,a=1){ // the sheet's fountain pen; the nib tip sits on x,y
-  const m=ART.pen,s=1.2;c.save();c.globalAlpha=a;
+  const m=MAPART.pen,s=1.2;c.save();c.globalAlpha=a;
   if(m.complete&&m.naturalWidth)c.drawImage(m,x-31*s,y-132*s,m.naturalWidth*s,m.naturalHeight*s);
   c.fillStyle=col;c.beginPath();c.arc(x,y,4,0,7);c.fill();c.restore();
 }

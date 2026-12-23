@@ -1,8 +1,8 @@
 /* Spot landmarks and the pen, cut from the art production sheet. Called from paintFallback. */
-const ART={},ART_AT=document.currentScript&&document.currentScript.src||location.href;
-for(const n of ['bridge','ridge','village','hq','pen']){ART[n]=new Image();ART[n].onload=()=>{dirty='paint'};ART[n].src=new URL('art-'+n+'.png',ART_AT).href}
+const MAPART={},MAPART_AT=document.currentScript&&document.currentScript.src||location.href;
+for(const n of ['bridge','ridge','village','hq','pen']){MAPART[n]=new Image();MAPART[n].onload=()=>{dirty='paint'};MAPART[n].src=new URL('art-'+n+'.png',MAPART_AT).href}
 function landmark(name,x,foot,w){
-  const m=ART[name.toLowerCase()];if(!m.complete||!m.naturalWidth)return;
+  const m=MAPART[name.toLowerCase()];if(!m.complete||!m.naturalWidth)return;
   const h=w*m.naturalHeight/m.naturalWidth;ctx.drawImage(m,x-w/2,foot-h,w,h);
 }
 function spotRings(){

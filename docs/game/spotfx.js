@@ -19,6 +19,11 @@ function spotLabel(spot,i,local,col){
 /* Contested spot: red and blue ink chase each other round the ring. */
 function swirl(spot,col,local){
   const turn=calm?0:local/600;ctx.save();ctx.lineCap='round';
+  [0,1].forEach(k=>{ // two washes of ink circling inside the ring
+    ctx.fillStyle=col[k];
+    for(let i=0;i<4;i++){const q=turn+k*Math.PI+i*.55;ctx.globalAlpha=.2;ctx.beginPath();ctx.ellipse(spot.x+Math.cos(q)*34,spot.y+Math.sin(q)*11,36-i*4,19-i*2,q,0,7);ctx.fill()}
+  });
+  ctx.globalAlpha=1;
   [0,1].forEach(k=>{
     const a=turn+k*Math.PI;ctx.strokeStyle=ctx.fillStyle=col[k];
     for(let i=0;i<14;i++){ctx.lineWidth=1+i*.55;ctx.beginPath();ctx.ellipse(spot.x,spot.y,78,34,0,a+i*.21,a+(i+1)*.21);ctx.stroke()}

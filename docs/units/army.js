@@ -18,14 +18,16 @@ function unitPicker(grid=true){
     +'<div class="duo" style="display:flex;gap:12px;justify-content:center;margin:8px 0"></div><div class="picks"></div><div class="all" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;text-align:center"></div>';
   const duo=box.querySelector('.duo'),all=box.querySelector('.all');
   const show=()=>{duo.textContent='';for(const [k,n] of [['atk','Attacker'],['def','Defender']]){
-    const d=document.createElement('label');d.style.cssText='text-align:center';
+    const d=document.createElement('div');d.style.cssText='text-align:center';
     d.append(portrait(unitFor(k),k,104),document.createElement('br'),n,document.createElement('br'));
-    const s=document.createElement('select');s.setAttribute('aria-label',n);
-    UNITS.forEach((u,i)=>s.add(new Option(u.n,i,false,unitFor(k)===u)));[...s.options].forEach((o,i)=>o.disabled=xp<UNITS[i].xp);
-    s.onchange=()=>{army[k]=+s.value;try{localStorage.setItem('inkArmy',JSON.stringify(army))}catch(e){}show()};
+    const s=document.createElement('div');s.setAttribute('role','group');s.setAttribute('aria-label',n);
+    UNITS.forEach((u,i)=>{const t=document.createElement('button');t.textContent=u.n;t.disabled=xp<u.xp;t.setAttribute('aria-pressed',unitFor(k)===u);
+      t.style.cssText=INK_CARD+'display:block;width:100%;margin:3px 0;padding:4px 8px;border-width:2px;opacity:'+(xp<u.xp?.45:1)+(unitFor(k)===u?';box-shadow:3px 3px 0 #2f5bea':'');
+      t.onclick=()=>{army[k]=i;try{localStorage.setItem('inkArmy',JSON.stringify(army))}catch(e){}show()};s.append(t)});
     d.append(s);duo.append(d);
   }};
   show();
+  const cmds=()=>cmdPicker(old=>old.replaceWith(cmds()));box.append(cmds());
   if(grid)for(const [k,n,names] of [['atk','Suggested attackers',['Ink','Turbo','Extreme','Fire','Laser']],['def','Suggested defenders',['Solar','Thorn','Align','Ice','Metal']]]){
     const row=document.createElement('div');row.innerHTML=`<b>${n}</b><br>`;row.style.margin='8px 0';
     for(const name of names){

@@ -1,6 +1,11 @@
 /* Screen point -> sheet coordinates through the waving mesh */
 function pick(e){
   const r=view.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(!amp){ // the sheet hangs flat: no need to search the mesh for every touch sample
+    const [x0,y0]=pos[0],[x1,y1]=pos.at(-1),u=(x-x0)/(x1-x0),v=(y-y0)/(y1-y0);
+    if(u>=0&&u<=1&&v>=0&&v<=1)return FLOW.unwarp([u*Banner.W-Banner.X,v*Banner.H-Banner.Y]);
+    return;
+  }
   for(let t=0;t<idx.length;t+=3){
     const q=[idx[t],idx[t+1],idx[t+2]],[A,B,C]=q.map(i=>pos[i]);
     const den=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);

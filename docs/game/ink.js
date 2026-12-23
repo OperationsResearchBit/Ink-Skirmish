@@ -6,12 +6,18 @@ const drawn=t=>t.reduce((n,q,i)=>i?n+Math.hypot(q[0]-t[i-1][0],q[1]-t[i-1][1]):0
 function buzz(t){
   if(drawn(t)<MIN_DRAW)return;
   const s=spotFor(t),at=s&&!s.far?s.i:-1;
-  if(at>=0&&at!==t.lock)navigator.vibrate?.(14);
-  t.lock=at;
+  if(at===t.lock)return;
+  if(at>=0)navigator.vibrate?.(14);
+  t.lock=at;refresh(); // the sheet repaints only when the target changes
 }
 view.onpointermove=e=>{
   if(!pen||e.pointerId!==pen.id||state!=='plan')return;
-  const p=pick(e);if(p){pen.push(p);buzz(pen);Sound.ink(Math.hypot(p[0]-pen.at(-2)[0],p[1]-pen.at(-2)[1]));refresh();if(Date.now()-sentAt>100&&drawn(pen)>=MIN_DRAW){sentAt=Date.now();sendOrder(pen)}}
+  const all=e.getCoalescedEvents?.(); // every touch sample, not just one per frame
+  let moved=0;
+  for(const ev of all?.length?all:[e]){const p=pick(ev);if(p)moved+=addPoint(pen,p,ev)}
+  if(!moved)return;
+  buzz(pen);Sound.ink(moved);
+  if(Date.now()-sentAt>100&&drawn(pen)>=MIN_DRAW){sentAt=Date.now();sendOrder(pen)}
 };
 view.onpointerup=view.onpointercancel=e=>{
   if(!pen||e.pointerId!==pen.id)return;

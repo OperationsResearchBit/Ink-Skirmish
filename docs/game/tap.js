@@ -20,7 +20,7 @@ view.onpointerdown=e=>{
     if(inside(p,40,826,200,66)){Sound.tap();tool='atk';render()}
     else if(inside(p,480,826,200,66)){Sound.tap();tool='def';render()}
     else if(inside(p,260,820,200,78)){Sound.tap();if(tutOn){tutOn=false;setFlag('inkTut')}tx({t:'ready'})}
-    else if(!pen&&inside(p,30,245,660,500)){const prev=strokes.find(t=>t.k===tool);strokes=strokes.filter(t=>t.k!==tool);pen=[p];pen.k=tool;pen.id=e.pointerId;pen.prev=prev;navigator.vibrate?.(8);pen.t0=performance.now();strokes.push(pen);Sound.inkStart();view.setPointerCapture(e.pointerId);refresh()}
+    else if(!pen&&inside(p,30,245,660,500)){const prev=strokes.find(t=>t.k===tool);strokes=strokes.filter(t=>t.k!==tool);pen=[p];pen.k=tool;pen.id=e.pointerId;pen.prev=prev;navigator.vibrate?.(8);pen.t0=performance.now();pen.w=[11];pen.ts=e.timeStamp;strokes.push(pen);Sound.inkStart();view.setPointerCapture(e.pointerId);Live.begin(pen)}
   }
   else if(state==='lobby')Mode.lobbyTap(p);
 };

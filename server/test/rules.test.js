@@ -17,3 +17,6 @@ a.deepEqual(capture(g('splash')).score,[1,0]);
 a.deepEqual(capture(g('rally')).score,[1,0]);
 a.deepEqual(capture([s(0,'atk',1),s(0,'atk',1),s(1,'def',1)],Math.random,1).score,[0,0]); // a hill guard stops two
 a.deepEqual(capture([{team:0,orders:{atk:{i:1,style:'loop',pts:[[200,520],[360,500]]}}},path[1]]).score,[1,0]); // a loop slips the guard
+const b=(k,team,boost)=>({team,orders:{[k]:{i:1,side:1,boost}}});
+a.deepEqual(capture([b('atk',0,true),b('def',1)]).score,[1,0]);       // sprint beats one guard
+a.deepEqual(capture([b('atk',0,true),b('def',1,true)]).score,[0,0]);  // unless that guard braces

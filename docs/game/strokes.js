@@ -14,5 +14,5 @@ function drawStrokes(){
   drawLand();
   if(state==='plan'){drawFog();drawPreview()}
   ctx.restore();
-  drawScribe();drawBattle();
+  drawScribe();drawMarch();drawBattle();
 }

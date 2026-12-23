@@ -3,6 +3,7 @@ function drawBattle(){
   const t=performance.now()-battle.start,step=battle.step,col=['#d92d20','#2f5bea'];
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
   inkTrails(t,step);inkDrips(t,step);inkBleed(t,step);inkBlots(t,step,col);inkArrows(t,step,col);
+  fxTide([0,1].map(k=>35+25*Math.min(1,t/step)+(battle.orders.some(o=>o.team===k&&o.boost)?45:0)+(t>step*4?30*battle.took[k].filter(Boolean).length:0)));
   const rank=myTier();
   const seen={},total={},key=o=>o.team+':'+o.i;
   battle.orders.forEach(o=>total[key(o)]=(total[key(o)]||0)+1);
@@ -11,12 +12,15 @@ function drawBattle(){
     const atk=o.k==='atk',m=behave(o,t,step),[x,y]=atk?along(pathOf(o),m.f):[spot.x,spot.y];
     const lane=ours?77:-27,gap=Math.min(38,170/total[g]);
     const ux=x+(j-(total[g]-1)/2)*gap*(atk?m.f:Math.min(1,t/step))+m.dx,uy=y+lane*(atk?m.f:1)+m.dy;
+    fxUnder(o,ux,uy,t,step);
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.08,1.08*m.squat);
     runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0));
     ctx.restore();
     if(o.cmd&&ours)bubble(ux,uy+26,o.cmd==='splash'?'Splash!':'Rally!');
+    if(o.boost&&t<step)bubble(ux,uy-64,atk?'Sprint!':'Brace!');
     const cry={charge:'Charge!',sneak:'Shh…',loop:'Around!'}[o.style];if(cry&&ours&&t<step*.6)bubble(ux,uy+26,cry);
     squadMark(ux-18,uy-30,o.vet,o.hurt);
+    fxOver(o,ux,uy,t,step);
     if(m.say&&(ours||j===0))bubble(ux+14,uy-64,m.say); // one enemy bubble per group keeps the map readable
   });
   SPOTS.forEach((spot,i)=>{
@@ -41,6 +45,7 @@ function behave(o,t,step){
     }else{m.f=Math.min(a,end);m.moving=a>0&&m.f<end;if(o.stop!==undefined&&a>=end){m.say='!';m.tilt=-.22;m.squat=.9}}
   }else if(foes&&t<known){m.squat=t>step*.5?.9:1;const near=battle.orders.filter(e=>e.team!==o.team&&e.i===o.i&&e.k==='atk'),met=near.some(e=>e.side===o.side);
     if(t>step*.5&&t<step){m.say=met?'Halt!':'Over there!';if(!met&&near[0])m.tilt=.22*Math.sign((near[0].side??1)-(o.side??1))}}
+  if(atk&&!calm)m.f=Math.max(m.f,Math.min(.35,o.stop??1)); // carry on from where the march ended
   if(!atk)m.dx+=((o.side??1)-1)*55*clamp(t/step); // guards take post on the side they guard
   if(calm){m.f=o.stop??1;m.moving=false}
   if(t<known)return m;

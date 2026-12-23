@@ -147,3 +147,79 @@ function drawLand(){
   }
   ctx.restore();
 }
+/* The march: squads set out before the result is decided, and you get one tap. */
+var battleMarch=null;
+const marchF=()=>calm?.35:.35*Math.min(1,(performance.now()-battleMarch.start)/battleMarch.step);
+function drawMarch(){
+  if(!battleMarch||battle)return;
+  const col=['#d92d20','#2f5bea'];
+  ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
+  fxTide([0,1].map(k=>15+120*marchF()*.5+(k===side&&battleMarch.tap?45:0)));
+  battleMarch.orders.forEach((o,n)=>{
+    const [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x+((o.side??1)-1)*55,SPOTS[o.i].y+(o.team===side?77:-27)];
+    const mine=o.team===side&&battleMarch.tap===o.k;
+    runner(x,y,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0));
+    if(mine)bubble(x,y-44,o.k==='atk'?'Sprint!':'Brace!');
+  });
+  ctx.fillStyle='#fbf8f1';inkBox(100,604,520,60,10);ctx.fillStyle='#2b2b2b';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font="17px 'Permanent Marker',cursive";ctx.fillText(battleMarch.tap?'Order given!':'One tap: attacker sprints, guard braces',360,634);
+  ctx.restore();
+}
+/* Battle effects: tide, flames, ability bursts, veteran glory and the fallen. Looks only. */
+const FX_C=['217,45,32','47,91,234'],fxNow=()=>calm?0:performance.now()/1000;
+function flame(x,y,h,dir,c){
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x-h*.35,y);
+  ctx.quadraticCurveTo(x-h*.4,y+dir*h*.5,x+Math.sin(fxNow()*7+x)*h*.3,y+dir*h);
+  ctx.quadraticCurveTo(x+h*.45,y+dir*h*.45,x+h*.35,y);ctx.fill();
+}
+// Each team's tide creeps in from its own edge. A rally makes it surge.
+function fxTide(push){
+  const t=fxNow();
+  [0,1].forEach(k=>{
+    const own=k===side,base=own?745:245,dir=own?-1:1,crest=x=>base+dir*(push[k]+9*Math.sin(x/55+t*2+k*3)+5*Math.sin(x/23-t*3));
+    ctx.save();ctx.fillStyle=`rgba(${FX_C[k]},.17)`;ctx.beginPath();ctx.moveTo(30,base);
+    for(let x=30;x<=690;x+=15)ctx.lineTo(x,crest(x));
+    ctx.lineTo(690,base);ctx.fill();
+    for(let x=45;x<690;x+=30){
+      const h=13+9*Math.abs(Math.sin(t*5+x));
+      flame(x,crest(x),h,dir,`rgba(${FX_C[k]},.6)`);flame(x,crest(x),h*.55,dir,'rgba(255,190,50,.85)');
+    }
+    ctx.restore();
+  });
+}
+function fxUnder(o,x,y,t,step){
+  const n=fxNow();ctx.save();ctx.lineCap='round';
+  if(o.vet){ // a turning gold sunburst
+    ctx.strokeStyle='rgba(224,172,43,.85)';ctx.lineWidth=3;
+    for(let i=0;i<10;i++){const a=i*.628+n,r=30+(i%2)*10;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*19,y+Math.sin(a)*19);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke()}
+    pool(x,y,34,o.team,.12);
+  }
+  if(o.boost&&o.k==='atk'&&t<step){ // sprint streaks
+    const d=o.team===side?1:-1;ctx.strokeStyle=`rgba(${FX_C[o.team]},.8)`;ctx.lineWidth=3;
+    for(let i=-2;i<=2;i++){const l=22+14*Math.abs(Math.sin(n*9+i));ctx.beginPath();ctx.moveTo(x+i*7,y+d*18);ctx.lineTo(x+i*9,y+d*(18+l));ctx.stroke()}
+  }
+  ctx.restore();
+}
+function fxOver(o,x,y,t,step){
+  const known=step*(o.i+1),age=calm?2000:t-known;ctx.save();ctx.lineCap='round';
+  if(o.boost&&o.k==='def'){ // brace: a brushed shield arc facing the enemy
+    const a=o.team===side?-Math.PI/2:Math.PI/2;
+    for(const [w,c] of [[9,'#2b1a10'],[5,`rgb(${FX_C[o.team]})`]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,30,a-1,a+1);ctx.stroke()}
+  }
+  if(o.cmd&&t<step*1.5){ // commander burst: splash throws drops, rally sends out gold rings
+    const g=calm?.6:(t/900)%1;ctx.globalAlpha=1-g;
+    if(o.cmd==='rally'){ctx.strokeStyle='#e0ac2b';ctx.lineWidth=6;ctx.beginPath();ctx.arc(x,y,20+g*90,0,7);ctx.stroke()}
+    else{ctx.fillStyle=`rgb(${FX_C[o.team]})`;for(let i=0;i<14;i++){const a=i*2.4,r=20+g*(55+i%4*16);ctx.beginPath();ctx.arc(x+Math.cos(a)*r,y+Math.sin(a)*r,8-g*5,0,7);ctx.fill()}}
+    ctx.globalAlpha=1;
+  }
+  const fell=o.k==='atk'?o.stop!==undefined:battle.took[1-o.team][o.i]&&!o.cmd;
+  if(fell&&age>0){ // the loss: a grey blot, a dropped quill, and a little ghost drifting up
+    ctx.fillStyle='rgba(43,26,16,.28)';for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(x+Math.cos(i*2.4)*14,y+16+Math.sin(i*2.4)*5,7-i%3*2,0,7);ctx.fill()}
+    ctx.strokeStyle='#2b1a10';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+12,y+22);ctx.lineTo(x+30,y+8);ctx.moveTo(x+22,y+15);ctx.lineTo(x+30,y+17);ctx.stroke();
+    const up=Math.min(1,age/1800),gy=y-24-up*36,gx=x+Math.sin(up*7)*5;
+    ctx.globalAlpha=.85-up*.4;ctx.fillStyle='#fbf8f1';ctx.lineWidth=2;ctx.beginPath();ctx.arc(gx,gy,10,Math.PI,0);
+    ctx.lineTo(gx+10,gy+13);ctx.lineTo(gx+5,gy+8);ctx.lineTo(gx,gy+13);ctx.lineTo(gx-5,gy+8);ctx.lineTo(gx-10,gy+13);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#2b1a10';for(const e of[-4,4]){ctx.beginPath();ctx.arc(gx+e,gy,1.8,0,7);ctx.fill()}
+  }
+  ctx.restore();
+}

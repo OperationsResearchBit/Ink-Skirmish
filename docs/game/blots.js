@@ -1,22 +1,50 @@
-/* Ink spill: the winner's marker scribbles a taken spot and circles it, drawing on, and it stays.
-   Contested spots get both colours. Reduced motion: it just appears. */
+/* Duels: dots at a contested spot fight it out, then the winner plants a flag. After the last one, the winning wave. */
 function inkBlots(t,step,col){
   SPOTS.forEach((s,i)=>{
-    const local=t-step,w=[0,1].filter(k=>battle.took[k][i]);
-    if(local<0||!w.length)return;
-    const g=calm?1:Math.min(1,local/1400);
+    const at=battle.orders.filter(o=>o.i===i),known=step*(i+1),from=known-step*.55;
+    const fight=[0,1].some(k=>at.some(o=>o.team===k&&o.k==='atk')&&at.some(o=>o.team!==k));
     ctx.save();ctx.lineCap=ctx.lineJoin='round';
-    w.forEach((k,n)=>{
-      const cx=s.x+(w.length>1?(n?26:-26):0),seed=i*37+k*11;
-      const zig=Array.from({length:29},(_,a)=>{
-        const dx=a*6-84,h=56*Math.sqrt(Math.max(.08,1-dx*dx/8100));
-        return[cx+dx+(a%2?9:-9),s.y+(a%2?h:-h)];
-      });
-      const ring=ringPts(cx,s.y,100,70,28);
-      ctx.strokeStyle=col[k];
-      ctx.globalAlpha=.3;ctx.lineWidth=9;ink(zig.slice(0,Math.max(2,Math.ceil(29*g))),false,seed,7);ctx.stroke();
-      ctx.globalAlpha=.9;ctx.lineWidth=4;ink(ring.slice(0,Math.max(2,Math.ceil(28*g))),false,seed+5,5);ctx.stroke();
+    if(fight&&!calm&&t>from&&t<known){ // clash: kicked-up dust, sparks and crossing quills
+      const p=(t-from)/260,hit=Math.abs(Math.sin(p*Math.PI));
+      ctx.fillStyle='rgba(120,90,60,.22)';for(let d=0;d<8;d++){const a=d*.8+p*.3;ctx.beginPath();ctx.arc(s.x+Math.cos(a)*52,s.y+18+Math.sin(a)*20,13+d%3*5,0,7);ctx.fill()}
+      for(const [d,k] of [[-1,0],[1,1]]){
+        ctx.save();ctx.translate(s.x+d*(8+22*(1-hit)),s.y-12);ctx.rotate(d*(.3+.8*hit));
+        ctx.strokeStyle='#2b1a10';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(0,20);ctx.lineTo(0,-34);ctx.stroke();
+        ctx.strokeStyle=col[k];ctx.lineWidth=4;ctx.stroke();ctx.restore();
+      }
+      if(hit<.35){ctx.fillStyle='#ffc93c';ctx.strokeStyle='#2b1a10';ctx.lineWidth=2;ctx.beginPath();
+        for(let n=0;n<16;n++){const a=n*Math.PI/8+p,r=n%2?9:30;ctx.lineTo(s.x+r*Math.cos(a),s.y-30+r*Math.sin(a))}ctx.closePath();ctx.fill();ctx.stroke()}
+    }
+    if(t>=known)[0,1].filter(k=>battle.took[k][i]).forEach((k,n)=>{ // flag of the side that broke through
+      const x=s.x+(n?-48:48),y=s.y+18,up=calm?1:Math.min(1,(t-known)/350),w=calm?0:Math.sin(t/160+k)*5;
+      ctx.strokeStyle='#2b1a10';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-62*up);ctx.stroke();
+      ctx.fillStyle=col[k];ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y-62*up);ctx.quadraticCurveTo(x+18,y-66*up+w,x+36,y-52*up);ctx.lineTo(x,y-38*up);ctx.closePath();ctx.fill();ctx.stroke();
     });
     ctx.restore();
   });
+}
+/* End scene: the winner's wave sweeps the map, then your points count up. */
+function drawEnd(col){
+  if(state!=='done'||!gain)return;
+  gain.at??=performance.now();
+  const age=calm?9999:performance.now()-gain.at,n=k=>battle.took[k].filter(Boolean).length,a=n(0),b=n(1),w=a===b?-1:a>b?0:1;
+  const g=Math.min(1,age/1400),now=calm?0:performance.now()/1000;
+  ctx.save();ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();
+  for(const k of w<0?[0,1]:[w]){ // from the winner's own edge; a draw meets in the middle
+    const own=k===side,base=own?745:245,dir=own?-1:1,h=(w<0?250:520)*g;
+    const crest=x=>base+dir*(h+16*Math.sin(x/60+now*3)+8*Math.sin(x/27-now*4));
+    ctx.fillStyle=col[k];ctx.globalAlpha=.9;ctx.beginPath();ctx.moveTo(30,base);
+    for(let x=30;x<=690;x+=12)ctx.lineTo(x,crest(x));
+    ctx.lineTo(690,base);ctx.fill();
+    for(let x=45;x<690;x+=34)flame(x,crest(x),24+14*Math.abs(Math.sin(now*5+x)),dir,'#ffc93c');
+  }
+  ctx.globalAlpha=Math.max(0,Math.min(1,(age-900)/400));
+  ctx.fillStyle='#fbf8f1';inkBox(120,370,480,220,18);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=w<0?'#2b1a10':col[w];ctx.font="38px 'Permanent Marker',cursive";ctx.fillText(w<0?'THE LINES HOLD':(w?'BLUE':'RED')+' WAVE WINS',360,415);
+  ctx.fillStyle='#2b1a10';ctx.font="22px 'Permanent Marker',cursive";ctx.fillText(`Red ${a}  ·  Blue ${b}`,360,455);
+  const count=v=>Math.round((v||0)*Math.max(0,Math.min(1,(age-1200)/900)));
+  ctx.font='900 30px Nunito,sans-serif';ctx.fillText(`+${count(gain.c)} coins    +${count(gain.x)} XP`,360,510);
+  ctx.font='900 17px Nunito,sans-serif';ctx.fillText(gain.bonus?`Daily first win: +${gain.bonus} more coins`:'Points earned',360,550);
+  ctx.restore();
 }

@@ -2,7 +2,7 @@ function drawBattle(){
   if(!battle)return;
   const t=performance.now()-battle.start,step=battle.step,col=['#d92d20','#2f5bea'];
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
-  inkTrails(t,step);inkDrips(t,step);inkBleed(t,step);inkBlots(t,step,col);inkArrows(t,step,col);
+  inkTrails(t,step);inkDrips(t,step);inkBlots(t,step,col);inkArrows(t,step,col);
   fxTide([0,1].map(k=>35+25*Math.min(1,t/step)+(battle.orders.some(o=>o.team===k&&o.boost)?45:0)+(t>step*4?30*battle.took[k].filter(Boolean).length:0)));
   const rank=myTier();
   const seen={},total={},key=o=>o.team+':'+o.i;
@@ -27,6 +27,7 @@ function drawBattle(){
     spotTally(spot,i,t-step*(i+1),col);spotLabel(spot,i,t-step*(i+1),col);
   });
   drawStory(t,step,col);
+  drawEnd(col);
   if(state==='done')drawNext();
   ctx.restore();
 }
@@ -48,6 +49,12 @@ function behave(o,t,step){
   if(atk&&!calm)m.f=Math.max(m.f,Math.min(.35,o.stop??1)); // carry on from where the march ended
   if(!atk)m.dx+=((o.side??1)-1)*55*clamp(t/step); // guards take post on the side they guard
   if(calm){m.f=o.stop??1;m.moving=false}
+  const duel=battle.orders.find(e=>e.team!==o.team&&e.i===o.i&&(atk?true:e.k==='atk'));
+  if(!calm&&duel&&t>known-step*.55&&t<known){
+    const p=t/(o.vet?95:130)+o.team*Math.PI,lunge=Math.max(0,Math.sin(p));
+    m.dx+=(o.team===side?1:-1)*lunge*24;m.dy-=(o.team===side?1:-1)*lunge*(atk?20:40)+Math.abs(Math.cos(p))*7;
+    m.tilt=(o.team===side?1:-1)*lunge*.35;m.say='';m.moving=true;
+  }
   if(t<known)return m;
   if(o.stop!==undefined){m.f=o.stop-.12*(calm?1:clamp((t-known)/500));m.say=battle.took[o.team][o.i]?'Go on!':'Fall back!';m.squat=.86;m.tilt=.14;return m} // disengage
   const won=atk?battle.took[o.team][o.i]:!battle.took[1-o.team][o.i]&&foes>0,lost=atk?!won:battle.took[1-o.team][o.i];

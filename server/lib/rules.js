@@ -18,11 +18,17 @@ function sideOf(k,i,pts){
   return band(a[0]-x);
 }
 // Orders without a drawn path (bots) get a random side.
-function capture(seats,rand=Math.random){
+function capture(seats,rand=Math.random,hill=-1){
   const all=seats.flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,o})));
-  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;delete o.stop;delete o.did}
+  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;delete o.stop;delete o.did;delete o.out}
+  // Commander abilities take the guard's place: splash washes out one enemy guard, rally makes your attackers there veterans.
+  for(const c of all.filter(x=>x.o.cmd))for(const e of all){
+    if(e.o.i!==c.o.i||e.o.cmd)continue;
+    if(c.o.cmd==='rally'&&e.team===c.team&&e.k==='atk')e.o.vet=true;
+    if(c.o.cmd==='splash'&&e.team!==c.team&&e.k==='def'&&!e.o.out){e.o.out=true;break}
+  }
   // A veteran guard can stop two attackers; it takes two guard stops to halt a veteran attacker.
-  const left=new Map(all.filter(x=>x.k==='def').map(d=>[d,d.o.vet?2:1]));
+  const left=new Map(all.filter(x=>x.k==='def'&&!x.o.cmd&&!x.o.out).map(d=>[d,d.o.vet||d.o.i===hill?2:1]));
   for(const a of all.filter(x=>x.k==='atk')){
     const ds=[...left.keys()].filter(d=>d.team!==a.team&&d.o.i===a.o.i&&d.o.side===a.o.side&&left.get(d)>0);
     let need=a.o.vet?2:1;

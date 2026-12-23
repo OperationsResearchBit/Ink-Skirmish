@@ -1,6 +1,6 @@
 /* Match clock and start: tick each second, fill empty seats with bots, send each human the plan screen. */
 const crypto=require('crypto'),Bots=require('../bots'),G=require('./state'),{PLAN,SPOTS,NAMES}=require('./config');
-const {send,all}=require('./net'),resolve=require('./resolve');
+const {send,all}=require('./net'),resolve=require('./resolve'),war=require('./war');
 function tick(r){
   if(--r.secs>0)return all(r,{t:'tick',secs:r.secs});
   r.phase==='lobby'?start(r):resolve(r);
@@ -13,13 +13,15 @@ function start(r){
   });
   const dice=()=>crypto.randomInt(1000)/1000;
   Bots.plan(r.seats,0,dice);Bots.plan(r.seats,1,dice);
+  r.terrain=war.terrain(r.seats);
   for(const p of r.seats.filter(s=>!s.bot)){
     const held=[0,0,0];
     r.seats.forEach(s=>s.bot&&s.team!==p.team&&s.orders.def&&held[s.orders.def.i]++);
     const spot=crypto.randomInt(10)<7?held.indexOf(Math.min(...held)):crypto.randomInt(3);
-    send(p,{t:'plan',secs:r.secs,team:p.team,you:p.name,
+    send(p,{t:'plan',terrain:r.terrain,squad:G.wallets[p.token]&&war.squad(G.wallets[p.token]),secs:r.secs,team:p.team,you:p.name,
       hint:`Scout: “Looks thin at the ${SPOTS[spot][0]}. Not certain.”`,
       bots:r.seats.filter(s=>s.bot&&s.team===p.team).map(s=>{const [k,o]=Object.entries(s.orders)[0];return{name:s.name,k,i:o.i}})});
   }
+  for(const b of r.seats.filter(s=>s.bot))for(const [k,o] of Object.entries(b.orders)){o.side=crypto.randomInt(3);war.fog(r,b,k,o)}
 }
 module.exports={tick,start};

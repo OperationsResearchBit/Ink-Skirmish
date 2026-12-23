@@ -4,6 +4,7 @@ const jit=n=>crypto.randomInt(2*n+1)-n;
 // The enemy only gets noisy ink blots, never the drawn points. Redrawing the same order repeats the same noise.
 function fog(r,p,k,o){
   const id=r.seats.indexOf(p),[,x,y]=SPOTS[o.i],side=o.pts?sideOf(k,o.i,o.pts):o.side;
+  if(k==='atk'&&r.terrain?.some(t=>t.k==='forest'&&t.i===o.i))return mates(r,1-p.team,{t:'fog',id:id+k,blots:[]});
   const key=k+o.i+side;p.fog??={};
   if(!p.fog[key]){
     if(k==='def')p.fog[key]=[[x+(side-1)*55+jit(60),y-40+jit(35),.4]];
@@ -16,16 +17,22 @@ const squad=w=>w.squad??={atk:{r:0,hurt:false},def:{r:0,hurt:false}};
 // Rank 2+ and unhurt is a veteran.
 function mark(seats){
   for(const p of seats)if(!p.bot&&G.wallets[p.token])for(const k in p.orders){
-    const s=squad(G.wallets[p.token])[k];p.orders[k].vet=s.r>=2&&!s.hurt;p.orders[k].hurt=s.hurt;
+    const w=G.wallets[p.token],s=squad(w)[k];delete p.orders[k].cmd;
+    if(k==='def'&&p.cmd&&w.stats?.games>=3)p.orders[k].cmd=p.cmd;p.orders[k].vet=s.r>=2&&!s.hurt;p.orders[k].hurt=s.hurt;
   }
 }
 // After the fight: success adds a rank, a beating removes one and wounds the squad for the next match.
 function settle(seats,took){
   for(const p of seats)if(!p.bot&&G.wallets[p.token])for(const k in p.orders){
-    const o=p.orders[k],s=squad(G.wallets[p.token])[k];
+    const o=p.orders[k],s=squad(G.wallets[p.token])[k];if(o.cmd)continue;
     const lost=k==='atk'?o.stop!==undefined:took[1-p.team][o.i],won=!lost&&(k==='atk'||o.did);
     if(lost){s.r=Math.max(0,s.r-1);s.hurt=true}
     else{if(won&&!s.hurt)s.r=Math.min(3,s.r+1);s.hurt=false}
   }
 }
-module.exports={fog,mark,settle,squad};
+// Terrain appears once someone in the match has the rank for it, on a different spot each time.
+function terrain(seats){
+  const xp=Math.max(0,...seats.filter(s=>!s.bot).map(s=>G.wallets[s.token]?.xp||0)),first=crypto.randomInt(3);
+  return [['hill',200],['forest',500]].filter(t=>xp>=t[1]).map(([k],n)=>({k,i:(first+n)%3}));
+}
+module.exports={terrain,fog,mark,settle,squad};

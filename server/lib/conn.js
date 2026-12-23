@@ -30,6 +30,7 @@ module.exports=function conn(ws){
     else if(m.t==='swap')swap(p);
     else if(m.t==='begin')begin(p);
     else if(m.t==='order')order(p,m);
+    else if(m.t==='cmd')p.cmd=['splash','rally'].includes(m.c)?m.c:null;
     else if(m.t==='ready')ready(p);
   });
   ws.on('close',()=>{clearInterval(refill);p.ws=null;onClose(p)});

@@ -1,8 +1,8 @@
 /* Lists the cast in the Army tab. */
 document.querySelector('[data-p=army]').addEventListener('click',()=>{
   const pane=document.getElementById('p-army'),t=myTier(),box=document.createElement('div');
-  if(!armyOpen()){pane.append(Object.assign(document.createElement('p'),{innerHTML:`<b>Your painters</b><br>Play ${armyLeft()} more ${armyLeft()>1?'matches':'match'} to meet them and build your army.`}));return}
-  box.innerHTML='<b>Your painters</b>';
+  if(!armyOpen()){pane.append(Object.assign(document.createElement('p'),{innerHTML:`<b>Your dot fighters</b><br>Play ${armyLeft()} more ${armyLeft()>1?'matches':'match'} to meet them and build your army.`}));return}
+  box.innerHTML='<b>Your dot fighters</b>';
   CAST.forEach((p,i)=>{
     const row=document.createElement('div'),c=document.createElement('canvas'),s=document.createElement('span');
     row.style.cssText='display:flex;gap:10px;align-items:center;margin:8px 0';c.width=72;c.height=88;

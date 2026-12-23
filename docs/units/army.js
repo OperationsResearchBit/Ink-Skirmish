@@ -28,6 +28,7 @@ function unitPicker(grid=true){
   }};
   show();
   const cmds=()=>cmdPicker(old=>old.replaceWith(cmds()));box.append(cmds());
+  box.append(squadShop());
   if(grid)for(const [k,n,names] of [['atk','Suggested attackers',['Ink','Turbo','Extreme','Fire','Laser']],['def','Suggested defenders',['Solar','Thorn','Align','Ice','Metal']]]){
     const row=document.createElement('div');row.innerHTML=`<b>${n}</b><br>`;row.style.margin='8px 0';
     for(const name of names){

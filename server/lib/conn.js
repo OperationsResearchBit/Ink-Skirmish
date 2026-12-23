@@ -21,7 +21,7 @@ module.exports=function conn(ws){
   ws.on('message',raw=>{
     if(--budget<0)return;
     let m;try{m=JSON.parse(raw)}catch{return}
-    if(!m)return;
+    if(!m||(m.k!==undefined&&typeof m.k!=='string'))return; // k is used as a property name
     if(m.t==='hello'&&!p.token)hello(p,m);
     else if(!p.token)return;
     else if(m.t==='recover')recover(p,m);
@@ -31,7 +31,7 @@ module.exports=function conn(ws){
     else if(m.t==='begin')begin(p);
     else if(m.t==='order')order(p,m);
     else if(m.t==='cmd')p.cmd=['splash','rally'].includes(m.c)?m.c:null;
-    else if(m.t==='tap'){if(p.room?.phase==='march'&&!p.tap&&p.orders[m.k]&&!p.orders[m.k].cmd)p.tap=m.k}
+    else if(m.t==='tap'){if((m.k==='atk'||m.k==='def')&&p.room?.phase==='march'&&!p.tap&&p.orders[m.k]&&!p.orders[m.k].cmd)p.tap=m.k}
     else if(m.t==='upgrade')require('./war').upgrade(p,m.k);
     else if(m.t==='ready')ready(p);
   });

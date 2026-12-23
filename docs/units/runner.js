@@ -88,6 +88,7 @@ function figure(x,y,k,color,name,seed,vet){
 }
 /* Origin is the ground under the dot. Red or blue is the team: ground ring and scarf. */
 function runner(x,y,k,color,tier,unit,seed,vet){
+  if(unit!==UNITS[0])aura(x,y,unit.c);
   if(upgradeArt(x,y,color,unit.n))return;
   if(figure(x,y,k,color,unit.n,seed,vet))return;
   const lv=Math.max(0,Math.min(3,tier|0)),[line,width,strength]=LEVEL[lv],atk=k==='atk';
@@ -168,11 +169,21 @@ function runner(x,y,k,color,tier,unit,seed,vet){
 }
 
 /* Upgraded looks from the art sheet. The base Runner keeps its own drawing. */
-const LOOKS={'Pushpin Knight':'solar','Quill Lancer':'predator'},LOOK_IMG={},LOOK_AT=document.currentScript&&document.currentScript.src||location.href;
+const LOOKS={Solar:'solar',Predator:'predator'},LOOK_IMG={},LOOK_AT=document.currentScript&&document.currentScript.src||location.href;
 for(const n of Object.values(LOOKS)){LOOK_IMG[n]=new Image();LOOK_IMG[n].onload=()=>{dirty='paint'};LOOK_IMG[n].src=new URL('art-'+n+'.png',LOOK_AT).href}
 function upgradeArt(x,y,color,name){
   const m=LOOK_IMG[LOOKS[name]];if(!m||!m.complete||!m.naturalWidth)return false;
   const h=58,w=h*m.naturalWidth/m.naturalHeight;
   ctx.save();ctx.fillStyle=color;ctx.globalAlpha*=.4;ctx.beginPath();ctx.ellipse(x,y+1,19,6,0,0,7);ctx.fill();ctx.restore(); // team ground
   ctx.drawImage(m,x-w/2,y+3-h,w,h);return true;
+}
+/* Splash of colour round an upgraded unit: a soft glow and three orbiting ink drops. */
+function aura(x,y,hex){
+  const c=hex?[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join():'255,179,0',turn=calm?0:performance.now()/450;
+  ctx.save();ctx.translate(x,y-24);
+  const g=ctx.createRadialGradient(0,0,6,0,0,38);g.addColorStop(0,`rgba(${c},.6)`);g.addColorStop(1,`rgba(${c},0)`);
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,38,0,7);ctx.fill();
+  ctx.fillStyle=`rgb(${c})`;
+  for(let i=0;i<3;i++){const a=turn+i*2.094;ctx.beginPath();ctx.arc(Math.cos(a)*26,Math.sin(a)*12+4,3.2,0,7);ctx.fill()}
+  ctx.restore();
 }

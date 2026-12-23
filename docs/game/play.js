@@ -1,6 +1,6 @@
 function playHtml(){
     let h=box(30,100,660,55,'big',state==='plan'?`${me}, ${side?'Blue':'Red'} force: ${time}s`:state==='radio'?'Radio traffic':gain.title,40)
-     +box(30,180,660,50,'',state==='plan'?(tutOn?tutMsg():log[0]):'Orders are in. Watch the battle.',21)
+     +box(30,180,660,50,'',state==='plan'?(tutOn?tutMsg():armyOpen()?log[0]:training()+'\n'+log[0]):'Orders are in. Watch the battle.',21)
      +box(30,245,660,500,'soft','',20,'border-radius:12px')
      +box(300,690,120,40,'ring','HQ',22,'padding-top:8px');
     SPOTS.forEach((o,i)=>{
@@ -18,4 +18,9 @@ function playHtml(){
       if(state==='done')h+=box(365,895,205,50,'soft','Home',22,'border-radius:25px;padding-top:11px');
     }
   return h;
+}
+/* Command training: one skill per match until the army unlocks. */
+function training(){
+  const i=Math.min(gamesPlayed(),ARMY_GAMES-1);
+  return `Training ${i+1} of ${ARMY_GAMES}: `+['send one arrow and one line.','guard where the scout says.','cross a dotted path to block.'][i];
 }

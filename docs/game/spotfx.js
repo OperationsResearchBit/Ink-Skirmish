@@ -1,6 +1,6 @@
 /* One quiet line of numbers per spot, then the result written over the spot's name. */
 function spotBars(spot,i,local,col){
-  const cnt=(k,tm)=>battle.orders.filter(o=>o.k===k&&o.team===tm&&o.i===i).length;
+  const cnt=(k,tm)=>battle.orders.filter(o=>o.k===k&&o.team===tm&&o.i===i&&o.stop===undefined).length;
   ctx.font='900 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   [side,1-side].forEach((tm,row)=>{ // enemy attack on your line is read under your row
     ctx.fillStyle=col[tm];

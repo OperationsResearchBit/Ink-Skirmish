@@ -8,7 +8,7 @@ FLOW.mount=()=>{
   for(const k of [10240,10241])gl.texParameteri(3553,k,9729);
   gl.texImage2D(3553,0,6408,F.NX,F.NY,0,6408,5121,bytes);gl.activeTexture(33984);
   gl.uniform1i(gl.getUniformLocation(pr,'m'),1);
-  F.hand();let was=false;
+  let was=false; // finger smearing is off: it warped the results text
   F.frame=(dt,on)=>{
     if(!on&&was){F.dx.fill(0);F.dy.fill(0);F.u.fill(0);F.v.fill(0);F.awake=false}
     was=on;

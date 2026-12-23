@@ -1,17 +1,17 @@
-/* Sound: the pen scratch while drawing. */
+/* Sound: a soft wet brush drag while drawing. */
 (function(S){
 S.inkStart=function(){
   if(!S.ready()||S.pen)return;
   const ac=S.ac,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
-  s.buffer=S.noise;s.loop=true;f.type='bandpass';f.frequency.value=1500;f.Q.value=1;
+  s.buffer=S.noise;s.loop=true;f.type='lowpass';f.frequency.value=700;f.Q.value=.8;
   g.gain.value=0;s.connect(f);f.connect(g);g.connect(S.master);s.start();
   S.pen={s,f,g};
 };
 S.ink=function(dist){
   const pen=S.pen;if(!pen)return;
   const t=S.ac.currentTime;
-  pen.g.gain.setTargetAtTime(Math.min(0.45,dist*0.03),t,0.04);
-  pen.f.frequency.setTargetAtTime(1200+Math.min(dist,30)*60,t,0.04);
+  pen.g.gain.setTargetAtTime(Math.min(0.5,dist*0.035),t,0.04);
+  pen.f.frequency.setTargetAtTime(450+Math.min(dist,30)*40,t,0.04);
 };
 S.inkEnd=function(){
   if(!S.pen)return;

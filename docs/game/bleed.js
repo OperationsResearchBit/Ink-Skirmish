@@ -12,14 +12,22 @@ function Bleed(rgb){
       for(let j=Math.max(1,cy-n|0);j<=Math.min(BH-2,cy+n);j++)for(let i=Math.max(1,cx-n|0);i<=Math.min(BW-2,cx+n);i++)
         if(Math.hypot(i+.5-cx,j+.5-cy)<=n+.3){d[j*BW+i]=1;x0=Math.min(x0,i);x1=Math.max(x1,i);y0=Math.min(y0,j);y1=Math.max(y1,j)}
     },
-    step(){
+    step(n=1){
       if(x1<x0)return;
-      const ax=Math.max(1,x0-4),bx=Math.min(BW-2,x1+4),ay=Math.max(1,y0-4),by=Math.min(BH-2,y1+4);
-      for(let j=ay;j<=by;j++)for(let i=ax;i<=bx;i++){
-        const k=j*BW+i,to=Math.max(d[k-1],d[k+1],d[k-BW],d[k+BW])*FIBRE[k];
-        if(to>.1&&to>d[k])d[k]+=(to-d[k])*.1;
-        img.data.set([rgb[0],rgb[1],rgb[2],Math.min(.75,d[k])*150],k*4);
+      let ax,bx,ay,by;
+      for(;n>0&&x1>=x0;n--){ // only cells near ink that is still moving
+        ax=Math.max(1,x0-2);bx=Math.min(BW-2,x1+2);ay=Math.max(1,y0-2);by=Math.min(BH-2,y1+2);
+        x0=BW;y0=BH;x1=0;y1=0;
+        for(let j=ay;j<=by;j++)for(let i=ax;i<=bx;i++){
+          const k=j*BW+i,to=Math.max(d[k-1],d[k+1],d[k-BW],d[k+BW])*FIBRE[k];
+          if(to>.1&&to-d[k]>.01){d[k]+=(to-d[k])*.1;x0=Math.min(x0,i);x1=Math.max(x1,i);y0=Math.min(y0,j);y1=Math.max(y1,j)}
+          paint(i,j);
+        }
+        g.putImageData(img,0,0,ax,ay,bx-ax+1,by-ay+1);
       }
-      g.putImageData(img,0,0,ax,ay,bx-ax+1,by-ay+1);
     }};
+  function paint(i,j){ // pigment pools at the rim: darker and denser where wet ink meets dry paper
+    const k=j*BW+i,v=d[k],rim=v>.1&&Math.min(d[k-1],d[k+1],d[k-BW],d[k+BW])<.1,m=rim?.62:1;
+    img.data.set([rgb[0]*m,rgb[1]*m,rgb[2]*m,Math.min(.75,v)*(rim?270:125)],k*4);
+  }
 }

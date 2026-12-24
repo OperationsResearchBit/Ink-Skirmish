@@ -3,7 +3,7 @@ function drawBattle(){
   battle.said??={};
   const t=battle.clock||0,step=battle.step,col=['#d92d20','#2f5bea'];
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
-  inkTrails(t,step);inkDrips(t,step);inkBlots(t,step,col);inkArrows(t,step,col);
+  inkTrails(t,step);inkDrips(t,step);inkBlots(t,step,col);inkArrows(t,step,col);drawFronts(t,step);
   fxTide([0,1].map(k=>35+25*Math.min(1,t/step)+(battle.orders.some(o=>o.team===k&&o.boost)?45:0)+(t>step*4?30*battle.took[k].filter(Boolean).length:0)));
   const rank=myTier();
   const seen={},total={},key=o=>o.team+':'+o.i;

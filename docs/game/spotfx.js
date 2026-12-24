@@ -13,6 +13,13 @@ function spotLabel(spot,i,local,col){
   const label=both?'Contested':w<0?'Held':w===side?'Captured':'Lost';
   const c=both||w<0?'#2b2b2b':col[w];
   capture(spot,i,local,col,w,both);
+  if(local>1400){ // once it has been read, the plaque shrinks to a marker pinned under the landmark
+    const g=calm?1:Math.min(1,(local-1400)/300),W=132-48*g,H=44-22*g,y=spot.y+11*g;
+    ctx.fillStyle='#fbf8f1';ctx.strokeStyle=c;ctx.lineWidth=2;
+    ctx.beginPath();ctx.roundRect(spot.x-W/2,y-H/2,W,H,H/2);ctx.fill();ctx.stroke();
+    ctx.fillStyle=c;ctx.font=`900 ${21-8*g}px Nunito,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,spot.x,y+1);
+    return;
+  }
   ctx.fillStyle='#fbf8f1';inkBox(spot.x-66,spot.y-22,132,44,18);
   if(both)swirl(spot,col,local);else{ctx.strokeStyle=c;ctx.lineWidth=3;ink(ringPts(spot.x,spot.y,74,29,24),true,i*13+3,4);ctx.stroke()}
   ctx.fillStyle=c;ctx.font='900 21px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,spot.x,spot.y+1);

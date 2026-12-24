@@ -189,7 +189,7 @@ function drawMarch(){
     const [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x+((o.side??1)-1)*55,SPOTS[o.i].y+(o.team===side?77:-27)];
     const mine=o.team===side&&battleMarch.tap===o.k;
     CREST=false;
-    ctx.save();ctx.translate(x,y);ctx.scale(1.25,1.25);runner(0,0,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0),o.vet,o.k==='atk'?hopAt(n):0);ctx.restore();
+    ctx.save();ctx.translate(x,y);ctx.scale(1.25,1.25);runner(0,0,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0),o.vet,0);ctx.restore();
     CREST=false;
     if(mine)bubble(x,y-44,o.k==='atk'?'Sprint!':'Brace!');
   });

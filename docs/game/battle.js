@@ -16,6 +16,7 @@ function drawBattle(){
     const lane=ours?77:-27,gap=Math.min(38,170/total[g]);
     const ux=x+(j-(total[g]-1)/2)*gap*(atk?m.f:Math.min(1,t/step))+m.dx,uy=y+lane*(atk?m.f:1)+m.dy;
     fxUnder(o,ux,uy,t,step);
+    if(m.hit!==undefined)impact(ux,uy-28,m.hit);
     if(m.fell!==undefined)inkFall(ux,uy,m.fell,n);
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.25,1.25*m.squat);
     CREST=false;
@@ -78,12 +79,25 @@ function behave(o,t,step){
   if(won){m.say=o.vet?'★★':'★';if(!calm&&t<known+1500)m.dy=-Math.abs(Math.sin((t-known)/150))*(o.vet?18:10)}
   else if(lost){m.say='…';m.squat=.84;m.tilt=.14}
   if(lost)crumple(m,t-known);
+  const age=t-known,dir=o.team===side?1:-1; // the shove: toward your edge is +1
+  if(!atk&&lost){
+    const k=calm?1:clamp(age/220);m.dy+=dir*22*(1-(1-k)**3); // knocked back, and stays there
+    if(!calm&&age<420)m.hit=age/420;
+  }
+  if(atk&&won&&!calm&&age<420)m.dy-=dir*26*Math.sin(Math.PI*age/420); // the winner drives in and recoils
   return m;
 }
 /* A beaten fighter folds like a scrap of paper for under half a second, over a spreading blot, then stands slumped. */
 function crumple(m,age){
   if(calm)return;
   m.fell=age;if(age<450){const f=Math.sin(Math.floor(age*.012)/5.4*Math.PI);m.squat-=.45*f;m.tilt+=.3*f}
+}
+/* A burst of ink strokes where a charge lands. */
+function impact(x,y,k){
+  ctx.save();ctx.setLineDash([]);ctx.lineCap='round';ctx.strokeStyle='#2b1a10';ctx.globalAlpha=1-k*k;
+  for(let i=0;i<11;i++){const a=i*.571,r=30+26*k+(i%3)*4,len=(i%2?20:12)*(1-k);
+    ctx.lineWidth=(i%2?5:3)*(1-k*.6);ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.lineTo(x+Math.cos(a)*(r+len),y+Math.sin(a)*(r+len));ctx.stroke()}
+  ctx.restore();
 }
 function inkFall(x,y,age,seed){
   const g=Math.min(1,age/450);

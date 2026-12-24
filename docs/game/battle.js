@@ -36,7 +36,7 @@ function drawBattle(){
     if(event&&(ours||j===0)){const key=n+event;battle.said[key]??=t;if(t-battle.said[key]<1800)bubble(ux+14,uy-64,event)}
   });
   SPOTS.forEach((spot,i)=>{
-    spotTally(spot,i,t-step*(i+1),col);spotLabel(spot,i,t-step*(i+1),col);
+    spotLabel(spot,i,t-step*(i+1),col);
   });
   drawStory(t,step,col);
   drawEnd(col);

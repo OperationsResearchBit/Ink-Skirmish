@@ -20,6 +20,18 @@ function menuFrame(){
   const b=MAPART.bridge;if(b.complete&&b.naturalWidth){const w=150,h=w*b.naturalHeight/b.naturalWidth;ctx.drawImage(b,360-w/2,536-h/2,w,h)}
   ctx.restore();
 }
+/* Aged map paper over the battlefield: warm in the middle, browned at the edges, with a few old stains. */
+function parchment(){
+  ctx.save();ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();ctx.globalCompositeOperation='multiply';
+  const g=ctx.createRadialGradient(360,495,90,360,495,430);
+  g.addColorStop(0,'#f6e7c3');g.addColorStop(.65,'#e6cc97');g.addColorStop(1,'#b48d56');
+  ctx.fillStyle=g;ctx.fillRect(30,245,660,500);
+  for(const [x,y,r] of [[110,300,70],[610,660,95],[520,290,45],[170,690,55],[420,590,35]]){
+    const s=ctx.createRadialGradient(x,y,r*.2,x,y,r);s.addColorStop(0,'rgba(150,105,55,.16)');s.addColorStop(.85,'rgba(150,105,55,.12)');s.addColorStop(1,'rgba(150,105,55,0)');
+    ctx.fillStyle=s;ctx.fillRect(x-r,y-r,r*2,r*2);
+  }
+  ctx.restore();
+}
 /* Fallback: repaint the same DOM layout with 2D calls */
 const FIELD=new Image();FIELD.onload=()=>{dirty='paint'};
 FIELD.src=new URL('battlefield.jpg',(document.currentScript&&document.currentScript.src)||location.href).href;
@@ -42,6 +54,7 @@ function paintFallback(){
     const lh=parseFloat(s.lineHeight),top=y+(parseFloat(s.paddingTop)||0);
     e.textContent.split('\n').forEach((t,i)=>ctx.fillText(t,x+w/2,top+lh*(i+.5)));
   }
+  if(!menu)parchment();
   if(state!=='home'&&state!=='lobby')spotRings();
   if(state==='lobby')Mode.icon(ctx);
   else if(state==='plan'||state==='radio'||state==='done')Banner.icon(ctx,278,710,28);

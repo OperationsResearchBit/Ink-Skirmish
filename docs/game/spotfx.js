@@ -1,23 +1,29 @@
 /* One quiet line of numbers per spot, then the result written over the spot's name. */
 function spotBars(spot,i,local,col){
   const cnt=(k,tm)=>battle.orders.filter(o=>o.k===k&&o.team===tm&&o.i===i&&o.stop===undefined).length;
-  ctx.font='900 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='900 17px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   [side,1-side].forEach((tm,row)=>{ // enemy attack on your line is read under your row
     ctx.fillStyle=col[tm];
     ctx.fillText(`${tm?'Red':'Blue'} attack ${cnt('atk',1-tm)} · ${tm?'Blue':'Red'} hold ${cnt('def',tm)}`,spot.x,row?spot.y-86:spot.y+90);
   });
 }
+/* A small paper tag pinned under a landmark. */
+function nameTag(x,y,text,color,g){
+  ctx.save();ctx.font='900 17px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const W=(ctx.measureText(text).width+26)*(1.3-.3*g),H=28;
+  ctx.setLineDash([]);ctx.fillStyle='#fbf8f1';ctx.strokeStyle=color;ctx.lineWidth=2;
+  ctx.beginPath();ctx.roundRect(x-W/2,y-H/2,W,H,H/2);ctx.fill();ctx.stroke();
+  ctx.fillStyle=color;ctx.fillText(text,x,y+1);ctx.restore();
+}
 function spotLabel(spot,i,local,col){
-  if(local<0)return;
+  if(local<0){nameTag(spot.x,spot.y,spot.n,'#2b2b2b',1);return} // name stays readable over the front line
   const w=battle.took.findIndex(a=>a[i]),both=battle.took[0][i]&&battle.took[1][i];
   const label=both?'Contested':w<0?'Held':w===side?'Captured':'Lost';
   const c=both||w<0?'#2b2b2b':col[w];
   capture(spot,i,local,col,w,both);
   if(local>1400){ // once it has been read, the plaque shrinks to a marker pinned under the landmark
-    const g=calm?1:Math.min(1,(local-1400)/300),W=132-48*g,H=44-22*g,y=spot.y+11*g;
-    ctx.fillStyle='#fbf8f1';ctx.strokeStyle=c;ctx.lineWidth=2;
-    ctx.beginPath();ctx.roundRect(spot.x-W/2,y-H/2,W,H,H/2);ctx.fill();ctx.stroke();
-    ctx.fillStyle=c;ctx.font=`900 ${21-8*g}px Nunito,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,spot.x,y+1);
+    const g=calm?1:Math.min(1,(local-1400)/300);
+    nameTag(spot.x,spot.y,`${spot.n} · ${label}`,c,g);
     return;
   }
   ctx.fillStyle='#fbf8f1';inkBox(spot.x-66,spot.y-22,132,44,18);

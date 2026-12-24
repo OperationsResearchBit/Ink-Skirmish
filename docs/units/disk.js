@@ -21,7 +21,7 @@ function disk(color,tier,unit,seed,k,hop){
   const n=ART_NAMES.indexOf(unit.n);
   if(!CREST&&n>=0&&ART.complete&&ART.naturalWidth){
     const s=.46,c=cutout(n%8,(n/8|0)+(n?4:0));
-    if(!lv)ctx.filter='grayscale(1) opacity(.6)';else if(lv===1)ctx.filter='sepia(1) contrast(1.2)';
+    if(!lv)ctx.filter='grayscale(1) contrast(1.35)';else if(lv===1)ctx.filter='sepia(1) contrast(1.2)';
     ctx.drawImage(c,-c.width*s/2+8,-c.height*s/2,c.width*s,c.height*s); // the figure sits left of centre in its cell
   }else{
     if(lv>1){ctx.fillStyle=unit.c||color;ctx.globalAlpha=lv===3?.9:.55;circle(0,11);ctx.fill();ctx.globalAlpha=1}

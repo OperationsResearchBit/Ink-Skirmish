@@ -29,7 +29,8 @@ function drawScouts(){
       if(!moving)squat=.88;
     }else{[x,y]=spot.pt;squat=c<.5?.92:1}
     ctx.save();ctx.globalAlpha=1;ctx.setLineDash([]);ctx.translate(x,y+20);ctx.scale(.85,.85*squat);
-    runner(0,0,t.k,red,myTier(),unitFor(t.k),moving?now/160|0:7);ctx.restore();
+    CREST=t.k!==tool;
+    runner(0,0,t.k,red,myTier(),unitFor(t.k),moving?now/160|0:7);CREST=false;ctx.restore();
     if(t.k===tool)selectRing(x,y+4); // the squad your next stroke will order
   }
 }

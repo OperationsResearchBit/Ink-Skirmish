@@ -17,9 +17,11 @@ function drawBattle(){
     fxUnder(o,ux,uy,t,step);
     if(m.fell!==undefined)inkFall(ux,uy,m.fell,n);
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.08,1.08*m.squat);
+    CREST=!(isMine(o)&&battle.sel===o.k);
     runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0),o.vet,m.moving?hopAt(n):0);
+    CREST=false;
     ctx.restore();
-    if(isMine(o)){battle.at[o.k]=[ux,uy];if(battle.sel===o.k)selectRing(ux,uy)}
+    if(isMine(o)){battle.at[o.k]=[ux,uy];if(battle.sel===o.k)selectRing(ux,uy-22)}
     fxOver(o,ux,uy,t,step);
     if(o.cmd)commandMark(ux,uy,o.cmd,t,step);
     if(o.vet||o.hurt){ // the badge sits beside the path, never on it

@@ -9,21 +9,35 @@ function drawRiver(){
   run(-7,2.5,'#7d8079',[34,22]);run(3,2,'#7d8079',[18,30]);run(9,2.5,'#7d8079',[46,26]); // current lines
   ctx.restore();
 }
+/* Menus fly the red, white and blue banner; battles keep the desk. The river crosses the middle under its bridge. */
+function menuFrame(){
+  ctx.save();ctx.setTransform(2,0,0,2,0,0);Banner.paint(ctx);ctx.restore();
+  tides.paint(ctx,720,900);
+  const path=()=>{ctx.beginPath();ctx.moveTo(0,548);ctx.bezierCurveTo(120,512,220,562,360,538);ctx.bezierCurveTo(500,514,600,566,720,530)};
+  ctx.save();ctx.lineCap='butt';ctx.setLineDash([]);
+  for(const [w,c] of [[40,'#2a3f8f'],[32,'#8fb4ee']]){path();ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke()}
+  path();ctx.lineWidth=2.5;ctx.strokeStyle='#fffdf4';ctx.setLineDash([26,20]);ctx.lineDashOffset=calm?0:-performance.now()/60;ctx.stroke();
+  const b=MAPART.bridge;if(b.complete&&b.naturalWidth){const w=150,h=w*b.naturalHeight/b.naturalWidth;ctx.drawImage(b,360-w/2,536-h/2,w,h)}
+  ctx.restore();
+}
 /* Fallback: repaint the same DOM layout with 2D calls */
 const FIELD=new Image();FIELD.onload=()=>{dirty='paint'};
 FIELD.src=new URL('battlefield.jpg',(document.currentScript&&document.currentScript.src)||location.href).href;
 function paintFallback(){
   ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,Banner.W,Banner.H);
   ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);
-  deskFrame();
+  const menu=state==='home'||state==='lobby';
+  document.documentElement.classList.toggle('menu',menu);
+  if(menu)menuFrame();else deskFrame();
   // once a battle starts, the field is drawn under it, faded so the fighters stand out
   if(FIELD.complete&&FIELD.naturalWidth&&(state==='radio'||state==='done'||(battleMarch&&!battle))){ctx.globalAlpha=.7;ctx.drawImage(FIELD,30,245,660,500);ctx.globalAlpha=1}
   for(const e of sheet.children){
     const s=getComputedStyle(e),x=e.offsetLeft,y=e.offsetTop,w=e.offsetWidth,h=e.offsetHeight;
-    if(skinBox(e,x,y,w,h))continue;
+    if(!menu&&skinBox(e,x,y,w,h))continue;
     ctx.fillStyle=s.backgroundColor;
     if(!/, 0\)$/.test(s.backgroundColor))inkBox(x,y,w,h,parseFloat(s.borderRadius));
-    if(e.classList.contains('soft'))drawRiver();
+    if(!menu&&e.classList.contains('soft'))drawRiver();
+    if(menu&&e.classList.contains('pill')){ctx.fillStyle='#fbf8f1';inkBox(x,y+4,w,h-12,18)} // the coin and level cards
     ctx.fillStyle=s.color;ctx.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;ctx.textAlign='center';ctx.textBaseline='middle';
     const lh=parseFloat(s.lineHeight),top=y+(parseFloat(s.paddingTop)||0);
     e.textContent.split('\n').forEach((t,i)=>ctx.fillText(t,x+w/2,top+lh*(i+.5)));

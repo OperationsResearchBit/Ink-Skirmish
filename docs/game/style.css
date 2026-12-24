@@ -19,3 +19,8 @@ button{font:inherit}
 body{background:url(desk.jpg) center/cover}
 footer{background:transparent}
 #gear{background:#f4e8cb;color:#2b1a10;border:3px solid #b08935;font-family:Georgia,serif;left:50%;right:auto;transform:translateX(-50%)}
+
+/* Menus sit on navy, behind the red, white and blue banner. */
+html.menu{--sky:#1d2b57;--ink:#eef2ff}
+html.menu body,html.menu #view{background:#1d2b57}
+html.menu #gear{background:#1d2b57;color:#eef2ff;border:2px solid #eef2ff;box-shadow:none}

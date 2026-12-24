@@ -35,6 +35,10 @@ function ridges(ctx,line,widthAt){
 function drawStrokes(){
   if(state==='home'||state==='lobby')return;
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();
+  if(state==='plan'&&ghost){ // the arrow you just replaced, fading away
+    const a=.35*(1-(ghost.at?performance.now()-ghost.at:0)/2000);
+    if(a>0){ctx.globalAlpha=a;paintStroke(ctx,ghost.t,Banner.skin())}else ghost=null;
+  }
   for(const t of [...Object.values(allies),...strokes]){
     if(Live.has(t))continue; // still wet: the live layer has it
     ctx.globalAlpha=state!=='plan'?.1:strokes.includes(t)?1:.4;

@@ -1,12 +1,14 @@
 function drawBattle(){
   if(!battle)return;
-  const t=performance.now()-battle.start,step=battle.step,col=['#d92d20','#2f5bea'];
+  battle.said??={};
+  const t=battle.clock||0,step=battle.step,col=['#d92d20','#2f5bea'];
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
   inkTrails(t,step);inkDrips(t,step);inkBlots(t,step,col);inkArrows(t,step,col);
   fxTide([0,1].map(k=>35+25*Math.min(1,t/step)+(battle.orders.some(o=>o.team===k&&o.boost)?45:0)+(t>step*4?30*battle.took[k].filter(Boolean).length:0)));
   const rank=myTier();
   const seen={},total={},key=o=>o.team+':'+o.i;
   battle.orders.forEach(o=>total[key(o)]=(total[key(o)]||0)+1);
+  battle.at={};
   battle.orders.forEach((o,n)=>{ // one tidy rank per side per spot: yours below, theirs above
     const spot=SPOTS[o.i],ours=o.team===side,g=key(o),j=seen[g]=(seen[g]??-1)+1;
     const atk=o.k==='atk',m=behave(o,t,step),[x,y]=atk?along(pathOf(o),m.f):[spot.x,spot.y];
@@ -17,12 +19,19 @@ function drawBattle(){
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.08,1.08*m.squat);
     runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0),o.vet,m.moving?hopAt(n):0);
     ctx.restore();
-    if(o.cmd&&ours)bubble(ux,uy+26,o.cmd==='splash'?'Splash!':'Rally!');
-    if(o.boost&&t<step)bubble(ux,uy-64,atk?'Sprint!':'Brace!');
-    const cry={charge:'Charge!',sneak:'Shh…',loop:'Around!'}[o.style];if(cry&&ours&&t<step*.6)bubble(ux,uy+26,cry);
-    squadMark(ux-18,uy-30,o.vet,o.hurt);
+    if(isMine(o)){battle.at[o.k]=[ux,uy];if(battle.sel===o.k)selectRing(ux,uy)}
     fxOver(o,ux,uy,t,step);
-    if(m.say&&(ours||j===0))bubble(ux+14,uy-64,m.say); // one enemy bubble per group keeps the map readable
+    if(o.cmd)commandMark(ux,uy,o.cmd,t,step);
+    if(o.vet||o.hurt){ // the badge sits beside the path, never on it
+      let nx=-1,ny=0;
+      if(atk){const path=pathOf(o),[px,py]=along(path,Math.max(0,m.f-.08)),[qx,qy]=along(path,Math.min(1,m.f+.02)),d=Math.hypot(qx-px,qy-py)||1;nx=-(qy-py)/d;ny=(qx-px)/d;if(nx>0){nx=-nx;ny=-ny}}
+      const bx=ux+nx*38,by=uy+ny*38;
+      ctx.fillStyle='#fbf8f1';ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(bx,by,13,0,7);ctx.fill();ctx.stroke();
+      squadMark(bx,by+1,o.vet,o.hurt);
+    }
+    // Speech only for events: a sprint or brace you called, a squad being stopped, and each result. Each shows once, briefly.
+    const event=o.boost&&t<step?(atk?'Sprint!':'Brace!'):{'!':'Blocked!','Halt!':'Halt!','Go on!':'Go on!','Fall back!':'Fall back!'}[m.say];
+    if(event&&(ours||j===0)){const key=n+event;battle.said[key]??=t;if(t-battle.said[key]<1800)bubble(ux+14,uy-64,event)}
   });
   SPOTS.forEach((spot,i)=>{
     spotTally(spot,i,t-step*(i+1),col);spotLabel(spot,i,t-step*(i+1),col);

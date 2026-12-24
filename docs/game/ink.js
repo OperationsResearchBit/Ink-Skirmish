@@ -24,7 +24,7 @@ view.onpointerup=view.onpointercancel=e=>{
   if(!pen||e.pointerId!==pen.id)return;
   Sound.inkEnd();const t=pen;pen=null;t.next=null;if(state!=='plan')return;
   if(e.type==='pointerup'){const p=pick(e);if(p)addPoint(t,p,e)} // the lift point is part of the line
-  if(drawn(t)<MIN_DRAW){strokes=strokes.filter(s=>s!==t);if(t.prev)strokes.push(t.prev)}
-  else{delete t.prev;sendOrder(t);if(strokes.length<2)tool=t.k==='atk'?'def':'atk'}
+  if(drawn(t)<MIN_DRAW){strokes=strokes.filter(s=>s!==t);if(t.prev)strokes.push(t.prev);ghost=null}
+  else{delete t.prev;if(ghost)ghost.at=performance.now();sendOrder(t);if(strokes.length<2)tool=t.k==='atk'?'def':'atk'}
   render();
 };

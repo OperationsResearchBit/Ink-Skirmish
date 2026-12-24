@@ -15,21 +15,26 @@ function inkTrails(t,step){
     else pool(spot.x+(n%5-2)*16,spot.y+(ours?74:-28),10+f*26,o.team,.24);
   });
 }
+/* A path fades once its spot is decided, so the fight still being told stands out. The followed squad stays bright. */
+function pathFade(o,t,step){
+  if(o.k===battle.sel&&isMine(o))return 1;
+  return Math.max(.18,1-Math.max(0,t-step*(o.i+1))/1500);
+}
 /* Drips left where each attacker walked. They keep soaking outward for a few seconds, then stay. */
 function inkDrips(t,step){
   const total={},seen={},key=o=>o.team+':'+o.i;
   battle.orders.forEach(o=>total[key(o)]=(total[key(o)]||0)+1);
   battle.orders.forEach((o,n)=>{
     const g=key(o),j=seen[g]=(seen[g]??-1)+1;if(o.k!=='atk')return;
-    const spot=SPOTS[o.i],ours=o.team===side,home=[360,ours?690:275];
+    const spot=SPOTS[o.i],ours=o.team===side,home=[360,ours?690:275],fade=pathFade(o,t,step);
     const path=pathOf(o);
     const slot=(j-(total[g]-1)/2)*Math.min(38,170/total[g]),lane=ours?77:-27;
     for(let i=1;i<18;i++){
       const u=i/18,age=calm?8000:t-u*step;if(age<0||(!calm&&u>t/step)||u>(o.stop??1))break;
       const [x,y]=along(path,u),soak=1-Math.exp(-age/2500),s=n*31+i;
       const px=x+slot*u+jit(s,9),py=y+lane*u+jit(s+5,9);
-      pool(px,py,4+soak*(8+Math.abs(jit(s+2,8))),o.team,.34);
-      for(let d=0;d<2;d++){const a=s*2.4+d*3,r=4+soak*(9+d*6);pool(px+Math.cos(a)*r,py+Math.sin(a)*r,1.5+soak*3,o.team,.3)}
+      pool(px,py,4+soak*(8+Math.abs(jit(s+2,8))),o.team,.34*fade);
+      for(let d=0;d<2;d++){const a=s*2.4+d*3,r=4+soak*(9+d*6);pool(px+Math.cos(a)*r,py+Math.sin(a)*r,1.5+soak*3,o.team,.3*fade)}
     }
   });
 }
@@ -79,12 +84,12 @@ function inkArrows(t,step,col){
   battle.orders.forEach(o=>{
     if(o.k==='atk'){
       const f=calm?1:Math.min(1,t/(step*.7)),end=o.stop??1,path=pathOf(o);
-      brush(path,Math.min(f,end),col[o.team],.7);
+      brush(path,Math.min(f,end),col[o.team],.7*pathFade(o,t,step));
       if(o.stop!==undefined&&f>=end){const [x,y]=along(path,end);ctx.save();ctx.strokeStyle='#2b1a10';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-10,y-10);ctx.lineTo(x+10,y+10);ctx.moveTo(x+10,y-10);ctx.lineTo(x-10,y+10);ctx.stroke();ctx.restore()}
     }else if(o.team===side&&o.pts){
       const f=calm?1:Math.max(0,Math.min(1,(t-step*.4)/(step*.5)));if(!f)return;
       const p=smooth(o.pts),n=Math.max(2,Math.ceil(p.length*f));
-      ctx.save();ctx.strokeStyle=col[o.team];ctx.lineCap=ctx.lineJoin='round';ctx.globalAlpha=.6;ctx.lineWidth=13;ctx.setLineDash([3,17]);
+      ctx.save();ctx.strokeStyle=col[o.team];ctx.lineCap=ctx.lineJoin='round';ctx.globalAlpha=.6*pathFade(o,t,step);ctx.lineWidth=13;ctx.setLineDash([3,17]);
       ctx.beginPath();p.slice(0,n).forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.stroke();ctx.restore();
     }
   });
@@ -225,12 +230,6 @@ function fxOver(o,x,y,t,step){
   if(o.boost&&o.k==='def'){ // brace: a brushed shield arc facing the enemy
     const a=o.team===side?-Math.PI/2:Math.PI/2;
     for(const [w,c] of [[9,'#2b1a10'],[5,`rgb(${FX_C[o.team]})`]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,30,a-1,a+1);ctx.stroke()}
-  }
-  if(o.cmd&&t<step*1.5){ // commander burst: splash throws drops, rally sends out gold rings
-    const g=calm?.6:(t/900)%1;ctx.globalAlpha=1-g;
-    if(o.cmd==='rally'){ctx.strokeStyle='#e0ac2b';ctx.lineWidth=6;ctx.beginPath();ctx.arc(x,y,20+g*90,0,7);ctx.stroke()}
-    else{ctx.fillStyle=`rgb(${FX_C[o.team]})`;for(let i=0;i<14;i++){const a=i*2.4,r=20+g*(55+i%4*16);ctx.beginPath();ctx.arc(x+Math.cos(a)*r,y+Math.sin(a)*r,8-g*5,0,7);ctx.fill()}}
-    ctx.globalAlpha=1;
   }
   const fell=o.k==='atk'?o.stop!==undefined:battle.took[1-o.team][o.i]&&!o.cmd;
   if(fell&&age>0){ // the loss: a grey blot, a dropped quill, and a little ghost drifting up

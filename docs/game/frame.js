@@ -1,5 +1,6 @@
 function frame(now){
   const dt=Math.min((now-last)/1000,.05);last=now;
+  Playback.tick(now);
   const wind=calm?0:$('wind').value/100;
   amp=0; // the scroll hangs flat on the desk
   phase+=dt*(1.5+wind*4);
@@ -8,7 +9,7 @@ function frame(now){
   const s=Math.min(W/(Banner.W+40),H/(Banner.H+24)),ox=(W-Banner.W*s)/2,oy=(H-Banner.H*s)/2;
   if(state==='plan'&&!pen&&(tutOn||strokes.length)&&now-(frame.p||0)>50){frame.p=now;refresh()}
   if(battle&&(state==='radio'||state==='done')){ // full speed while units move, then slower while the ink soaks in
-    const t=now-battle.start,end=battle.step*4;if(t<end+500||(t<end+7000&&now-(frame.s||0)>100)){frame.s=now;refresh()}
+    const t=battle.clock,end=battle.step*4;if(!Playback.paused&&t<end+500||(t<end+7000&&now-(frame.s||0)>100)){frame.s=now;refresh()}
   }
   if((state==='home'||state==='lobby')&&(!calm||tides.moving())&&now-(frame.t||0)>33){frame.t=now;tides.frame(now);dirty='paint'}
   if(dirty&&!Live.fresh()){

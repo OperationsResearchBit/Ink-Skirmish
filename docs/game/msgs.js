@@ -5,7 +5,7 @@ function handle(m){
     else if(m.t==='wallet'){wallet={...wallet,...m};Banner.setWallet(m);if(window.onSquad)window.onSquad()}
     else if(m.t==='lobby'){state='lobby';time=m.secs;humans=m.humans}
     else if(m.t==='tick')time=m.secs;
-    else if(m.t==='plan'){Sound.plan();state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;battleMarch=null;fogs={};mySquad=m.squad;land=m.terrain||[];sendCmd();log=[m.hint];strokes=[];allies={};tool='atk';pen=null}
+    else if(m.t==='plan'){Sound.plan();state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;battleMarch=null;fogs={};mySquad=m.squad;land=m.terrain||[];sendCmd();log=[m.hint];strokes=[];allies={};tool='atk';pen=null;ghost=null}
     else if(m.t==='fog')fogs[m.id]=m.blots;
     else if(m.t==='stroke'){const t=m.pts;t.k=m.k;t.skin=m.skin|0;allies[m.name+m.k]=t}
     else if(m.t==='march'){battleMarch={...m,start:performance.now()};state='radio';pen=null}

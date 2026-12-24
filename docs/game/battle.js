@@ -9,6 +9,7 @@ function drawBattle(){
   const seen={},total={},key=o=>o.team+':'+o.i;
   battle.orders.forEach(o=>total[key(o)]=(total[key(o)]||0)+1);
   battle.at={};
+  let you;
   battle.orders.forEach((o,n)=>{ // one tidy rank per side per spot: yours below, theirs above
     const spot=SPOTS[o.i],ours=o.team===side,g=key(o),j=seen[g]=(seen[g]??-1)+1;
     const atk=o.k==='atk',m=behave(o,t,step),[x,y]=atk?along(pathOf(o),m.f):[spot.x,spot.y];
@@ -21,7 +22,7 @@ function drawBattle(){
     runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0),o.vet,0);
     CREST=false;
     ctx.restore();
-    if(isMine(o)){battle.at[o.k]=[ux,uy];if(battle.sel===o.k)selectRing(ux,uy-26)}
+    if(isMine(o)){battle.at[o.k]=[ux,uy];if(battle.sel===o.k){selectRing(ux,uy-26);you=[ux,uy,o.k]}}
     fxOver(o,ux,uy,t,step);
     if(o.cmd)commandMark(ux,uy,o.cmd,t,step);
     if(o.vet||o.hurt){ // the badge sits beside the path, never on it
@@ -35,6 +36,7 @@ function drawBattle(){
     const event=o.boost&&t<step?(atk?'Sprint!':'Brace!'):{'!':'Blocked!','Halt!':'Halt!','Go on!':'Go on!','Fall back!':'Fall back!'}[m.say];
     if(event&&(ours||j===0)){const key=n+event;battle.said[key]??=t;if(t-battle.said[key]<1800)bubble(ux+14,uy-64,event)}
   });
+  if(you)youTag(...you); // drawn after every token so nothing covers it
   SPOTS.forEach((spot,i)=>{
     spotLabel(spot,i,t-step*(i+1),col);
   });
@@ -90,9 +92,20 @@ function inkFall(x,y,age,seed){
   for(let i=0;i<7;i++){const a=i*.9+seed,r=14+16*g;ctx.beginPath();ctx.arc(x+Math.cos(a)*r,y+2+Math.sin(a)*r*.4,1+(i%3),0,7);ctx.fill()}
   ctx.restore();
 }
+/* Names the squad you are following. */
+function youTag(x,y,k){
+  const txt='YOU · '+(k==='atk'?'ATTACK':'GUARD');
+  ctx.save();ctx.setLineDash([]);ctx.font='900 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const w=ctx.measureText(txt).width+18;
+  const right=x+36+w<=684;x=right?x+36+w/2:x-36-w/2;y-=27; // beside the token, clear of the story card below
+  ctx.fillStyle='#ffd45a';ctx.strokeStyle='#2b1a10';ctx.lineWidth=2;
+  ctx.beginPath();ctx.roundRect(x-w/2,y-11,w,22,11);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#2b1a10';ctx.fillText(txt,x,y+1);ctx.restore();
+}
 function bubble(x,y,txt){
   ctx.save();ctx.font='900 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   const w=Math.max(20,ctx.measureText(txt).width+14);
+  x=Math.max(36+w/2,Math.min(684-w/2,x));y=Math.max(263,Math.min(727,y)); // stay inside the map frame
   ctx.fillStyle='#fbf8f1';ctx.strokeStyle='#2b1a10';ctx.lineWidth=1.6;
   ctx.beginPath();ctx.roundRect(x-w/2,y-10,w,20,10);ctx.fill();ctx.stroke();
   ctx.fillStyle='#2b1a10';ctx.fillText(txt,x,y+1);ctx.restore();

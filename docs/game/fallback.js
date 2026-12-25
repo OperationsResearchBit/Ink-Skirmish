@@ -40,10 +40,11 @@ function paintFallback(){
   ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);
   const menu=state==='home'||state==='lobby';
   document.documentElement.classList.toggle('menu',menu);
-  if(menu)menuFrame();else deskFrame();
+  if(menu)menuFrame();
   // once a battle starts, the field is drawn under it, faded so the fighters stand out
   if(FIELD.complete&&FIELD.naturalWidth&&(state==='radio'||state==='done'||(battleMarch&&!battle))){ctx.globalAlpha=.6;ctx.drawImage(FIELD,30,245,660,500);ctx.globalAlpha=1}
   for(const e of sheet.children){
+    if(!menu&&(e.offsetTop<240||e.offsetTop>=750))continue; // the HUD shows these
     const s=getComputedStyle(e),x=e.offsetLeft,y=e.offsetTop,w=e.offsetWidth,h=e.offsetHeight;
     if(!menu&&skinBox(e,x,y,w,h))continue;
     ctx.fillStyle=s.backgroundColor;

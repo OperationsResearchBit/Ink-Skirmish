@@ -27,8 +27,8 @@ const PixiWash=(()=>{
     app.canvas.style.display=show?'block':'none';
     if(!show)return;
     const r=view.getBoundingClientRect(),W=view.clientWidth,H=view.clientHeight;
-    const {s,ox,oy}=fit(W,H);
-    Object.assign(app.canvas.style,{left:r.left+ox+(Banner.X+30)*s+'px',top:r.top+oy+(Banner.Y+245)*s+'px',width:660*s+'px',height:500*s+'px'});
+    const {s,ox,oy,sy=s}=fit(W,H);
+    Object.assign(app.canvas.style,{left:r.left+ox+(Banner.X+30)*s+'px',top:r.top+oy+(Banner.Y+245)*sy+'px',width:660*s+'px',height:500*sy+'px'});
     paint();
   }
   return{set(p){line=p}};

@@ -20,6 +20,7 @@ html.battle .md{display:block}html.penning .md{opacity:0;pointer-events:none;tra
       body.append(button('Attack',()=>{tool='atk';render();shut()}),button('Defend',()=>{tool='def';render();shut()}));
       if(armyOpen())body.append(button('Ability',()=>body.replaceChildren(cmdPicker(shut))));
     }
+    body.append(button('My dots',()=>{shut();dotPage()}));
     body.append(button('Options',()=>{shut();$('gear').click()}));
   };
   cmd.onclick=()=>{const v=body.hidden;shut();if(v){main();show(body,cmd,true)}};

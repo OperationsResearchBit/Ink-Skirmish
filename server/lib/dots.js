@@ -15,21 +15,22 @@ function equip(w,k,id){
   if(!d||d.xp<VETERAN||!Object.hasOwn(DOCTRINES,id))return false;
   d.doctrine=id;return true;
 }
-/* One finished match: what each of this player's dots actually did beside teammates. */
+/* One finished match. Drift and bonds come from squad linking. */
 function record(w,p,seats){
   const dots=fixDots(w);
   for(const [k,o] of Object.entries(p.orders)){
     const d=dots[k];if(!d)continue;
-    const near=seats.filter(s=>s!==p&&s.team===p.team&&Object.values(s.orders).some(x=>x.i===o.i));
     d.xp+=25;
-    if(near.length){
+    if(k!=='atk')continue; // only attackers can link
+    const mate=o.link!==undefined&&seats.find(s=>s!==p&&s.team===p.team&&s.orders.atk?.link===o.link);
+    if(mate){
       applyDrift(d,'support',.5);applyDrift(d,'independence',-.5);
-      const n=near[0].name||near[0].nick||'Ally',b=Object.hasOwn(d.bonds,n)?d.bonds[n]:(d.bonds[n]={progress:0,interactions:0});
+      const n=mate.name||mate.nick||'Ally',b=Object.hasOwn(d.bonds,n)?d.bonds[n]:(d.bonds[n]={progress:0,interactions:0});
       b.interactions++;b.progress=Math.min(100,b.progress+4);
-      d.recent.unshift(`Fought alongside ${n}.`);
-      const keep=Object.entries(d.bonds).sort((a,c)=>c[1].progress-a[1].progress).slice(0,5);d.bonds=Object.fromEntries(keep);
-    }else{applyDrift(d,'independence',.5);d.recent.unshift('Held an objective alone.')}
-    if(k==='atk')applyDrift(d,'aggression',.25);
+      d.recent.unshift(`Linked with ${n}.`);
+      d.bonds=Object.fromEntries(Object.entries(d.bonds).sort((a,c)=>c[1].progress-a[1].progress).slice(0,5));
+    }else{applyDrift(d,'independence',.5);d.recent.unshift('Attacked without a link.')}
+    applyDrift(d,'aggression',.25);
     d.recent.length=Math.min(d.recent.length,3);
   }
 }

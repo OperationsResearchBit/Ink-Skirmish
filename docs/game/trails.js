@@ -112,7 +112,27 @@ function stain(k){
   for(let i=0;i<30;i++){const a=i*2.4,r=Math.sqrt(i/30)*38;g.beginPath();g.arc(64+Math.cos(a)*r,64+Math.sin(a)*r*.82,1.7,0,7);g.fill()}
   return STAINS[k]=c;
 }
+/* Mist drifting over their half while you plan. It thins where your own orders reach. Looks only: it hides nothing. */
+let MIST;
+function drawMist(){
+  if(!MIST){
+    MIST=document.createElement('canvas');MIST.width=MIST.height=128;
+    const g=MIST.getContext('2d'),r=g.createRadialGradient(64,64,4,64,64,64);
+    r.addColorStop(0,'rgba(238,238,232,1)');r.addColorStop(.55,'rgba(226,228,226,.6)');r.addColorStop(1,'rgba(226,228,226,0)');
+    g.fillStyle=r;g.fillRect(0,0,128,128);
+  }
+  const now=calm?0:performance.now()/1000,ends=strokes.filter(t=>t.length>1).map(t=>t.at(-1));
+  ctx.save();ctx.beginPath();ctx.rect(30,245,660,270);ctx.clip();
+  for(let i=0;i<22;i++){
+    const x=((i*137+now*(9+i%5*4))%860)-70,y=262+(i*71)%215+9*Math.sin(now*.7+i),w=150+(i%4)*45;
+    const clear=Math.min(1,...ends.map(([ex,ey])=>Math.max(0,(Math.hypot(ex-x,ey-y)-50)/130)));
+    ctx.globalAlpha=(.34+.1*Math.sin(now*.9+i*2))*(y>430?.6:1)*clear;
+    ctx.drawImage(MIST,x-w/2,y-w*.3,w,w*.6);
+  }
+  ctx.restore();
+}
 function drawFog(){
+  drawMist();
   const k=1-side,now=calm?0:performance.now()/900,img=stain(k);
   ctx.save();ctx.globalCompositeOperation='multiply';
   for(const list of Object.values(fogs))list.forEach(([x,y,a],n)=>{

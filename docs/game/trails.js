@@ -138,16 +138,17 @@ function squadMark(x,y,vet,hurt,rank){
   ctx.restore();
 }
 /* Commander abilities: picked on ink cards, used in place of your defense line. */
-const CMDS=[['splash','Ink Splash','Washes out one enemy guard at your spot.'],['rally','Rally','Your team’s attackers at your spot fight as veterans.'],['','Keep guard','Your line defends as before.']];
-const cmdPick=()=>{try{return localStorage.getItem('inkCmd')}catch(e){return null}};
-const sendCmd=()=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'cmd',c:armyOpen()?cmdPick():null}))};
+const CMDS=[['guard','Keep guard','Your line glows. The first enemy to cross it is knocked out.',1],['rally','Rally','Your team’s attackers at your spot fight as veterans.',3],['splash','Ink Splash','Removes a guard for your first blocked attacker.',5]];
+const cmdLevel=()=>1+Math.floor((wallet.xp||0)/100);
+const cmdPick=()=>{try{const c=localStorage.getItem('inkCmd');return c===null?null:(CMDS.find(x=>x[0]===c&&cmdLevel()>=x[3])||CMDS[0])[0]}catch(e){return null}};
+const sendCmd=()=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'cmd',c:cmdPick()}))};
 const INK_CARD='background:#fbf8f1;color:#2b1a10;border:3px solid #2b1a10;border-radius:14px 10px 16px 9px;';
 function cmdPicker(done,tip){
   const box=document.createElement('div');box.innerHTML="<b style=\"font-family:'Permanent Marker',cursive;font-size:19px\">Commander ability</b>";
-  for(const [id,name,text] of CMDS){
-    const b=document.createElement('button'),on=(cmdPick()||'')===id;
+  for(const [id,name,text,lv] of CMDS){
+    const b=document.createElement('button'),on=(cmdPick()||'guard')===id;
     b.style.cssText=INK_CARD+'display:block;width:100%;margin:6px 0;padding:8px 12px;text-align:left;'+(on?'box-shadow:4px 4px 0 #2f5bea':'');
-    b.innerHTML=`<b>${name}</b>${tip===id?' <span style="color:#d92d20">★ Recommended</span>':''}<br><small>${text}</small>`;
+    b.innerHTML=`<b>${name}</b>${tip===id?' <span style="color:#d92d20">★ Recommended</span>':''}<br><small>${cmdLevel()<lv?'🔒 Level '+lv+'. ':''}${text}</small>`;b.disabled=cmdLevel()<lv;if(b.disabled)b.style.opacity=.5;
     b.onclick=()=>{try{localStorage.setItem('inkCmd',id)}catch(e){}sendCmd();done(box)};box.append(b);
   }
   return box;
@@ -185,9 +186,11 @@ function drawMarch(){
   const col=['#d92d20','#2f5bea'];
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
   fxTide([0,1].map(k=>15+120*marchF()*.5+(k===side&&battleMarch.tap?45:0)));
+  marchFog();
   battleMarch.orders.forEach((o,n)=>{
-    const [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x+((o.side??1)-1)*55,SPOTS[o.i].y+(o.team===side?77:-27)];
+    let [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x+((o.side??1)-1)*55,SPOTS[o.i].y+(o.team===side?77:-27)];
     const mine=o.team===side&&battleMarch.tap===o.k;
+    if(o.k==='atk')[x,y]=cabinPull(x,y); // looks only: dots drift toward a nearby cabin
     CREST=false;
     ctx.save();ctx.translate(x,y);ctx.scale(1.25,1.25);runner(0,0,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0),o.vet,0);ctx.restore();
     CREST=false;

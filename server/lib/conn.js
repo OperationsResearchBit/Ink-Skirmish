@@ -30,8 +30,8 @@ module.exports=function conn(ws){
     else if(m.t==='swap')swap(p);
     else if(m.t==='begin')begin(p);
     else if(m.t==='order')order(p,m);
-    else if(m.t==='cmd')p.cmd=['splash','rally'].includes(m.c)?m.c:null;
-    else if(m.t==='tap'){if((m.k==='atk'||m.k==='def')&&p.room?.phase==='march'&&!p.tap&&p.orders[m.k]&&!p.orders[m.k].cmd)p.tap=m.k}
+    else if(m.t==='cmd')p.cmd=['guard','rally','splash'].includes(m.c)?m.c:null;
+    else if(m.t==='tap'){if((m.k==='atk'||m.k==='def')&&p.room?.phase==='march'&&!p.tap&&p.orders[m.k]&&p.orders[m.k])p.tap=m.k}
     else if(m.t==='upgrade')require('./war').upgrade(p,m.k);
     else if(m.t==='ready')ready(p);
   });

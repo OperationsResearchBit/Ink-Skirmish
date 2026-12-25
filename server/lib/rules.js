@@ -17,22 +17,39 @@ function sideOf(k,i,pts){
   }
   return band(a[0]-x);
 }
+const cross=(a,b,c,d)=>{
+  const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));
+  return o(a,b,c)!==o(a,b,d)&&o(c,d,a)!==o(c,d,b);
+};
+// The enemy draws from the other edge, so their line is flipped about its spot. No drawn paths: same spot and side.
+function crosses(a,d){
+  if(a.i!==d.i)return false;
+  if(!a.pts||!d.pts)return a.side===d.side;
+  const path=[HQ,...a.pts],line=d.pts.map(([x,y])=>[x,2*SPOTS[d.i][2]-y]);
+  return path.slice(1).some((q,n)=>line.slice(1).some((s,m)=>cross(path[n],q,line[m],s)));
+}
+const length=o=>o.pts?[HQ,...o.pts].reduce((n,q,i,all)=>i?n+Math.hypot(q[0]-all[i-1][0],q[1]-all[i-1][1]):0,0):Math.hypot(SPOTS[o.i][1]-HQ[0],SPOTS[o.i][2]-HQ[1]);
 // Orders without a drawn path (bots) get a random side.
 function capture(seats,rand=Math.random,hill=-1){
   const all=seats.flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,o})));
-  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;if(k==='atk'&&o.style==='loop'&&o.pts)o.side=2-o.side;delete o.stop;delete o.did;delete o.out}
-  // Commander abilities take the guard's place: splash washes out one enemy guard, rally makes your attackers there veterans.
-  for(const c of all.filter(x=>x.o.cmd))for(const e of all){
-    if(e.o.i!==c.o.i||e.o.cmd)continue;
-    if(c.o.cmd==='rally'&&e.team===c.team&&e.k==='atk')e.o.vet=true;
-    if(c.o.cmd==='splash'&&e.team!==c.team&&e.k==='def'&&!e.o.out){e.o.out=true;break}
-  }
+  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;if(k==='atk'&&o.style==='loop'&&o.pts)o.side=2-o.side;delete o.stop;delete o.did;delete o.out;delete o.zapped;delete o.at}
+  // Commander abilities ride on the defense line, which still blocks. Rally makes your attackers there veterans.
+  for(const c of all.filter(x=>x.o.cmd==='rally'))for(const e of all)if(e.o.i===c.o.i&&e.team===c.team&&e.k==='atk')e.o.vet=true;
   // A veteran guard can stop two attackers; it takes two guard stops to halt a veteran attacker.
-  const left=new Map(all.filter(x=>x.k==='def'&&!x.o.cmd&&!x.o.out).map(d=>[d,d.o.vet||d.o.boost||d.o.i===hill?2:1]));
-  for(const a of all.filter(x=>x.k==='atk')){
+  const left=new Map(all.filter(x=>x.k==='def').map(d=>[d,d.o.vet||d.o.boost||d.o.i===hill?2:1]));
+  const splash=all.filter(x=>x.o.cmd==='splash'),glow=all.filter(x=>x.o.cmd==='guard');
+  // Attackers resolve in the order they arrive (shortest path first).
+  for(const a of all.filter(x=>x.k==='atk').sort((p,q)=>length(p.o)-length(q.o))){
+    // Keep guard: crossing the glowing line knocks the dot out. Each line catches one.
+    const z=glow.findIndex(d=>d.team!==a.team&&crosses(a.o,d.o));
+    if(z>=0){const [d]=glow.splice(z,1);d.o.did=true;left.set(d,0); /* the line's one stop */a.o.stop=.76;a.o.zapped=true;continue}
     const ds=[...left.keys()].filter(d=>d.team!==a.team&&d.o.i===a.o.i&&d.o.side===a.o.side&&left.get(d)>0);
     let need=(a.o.vet?2:1)+(a.o.boost?1:0);
-    if(ds.reduce((n,d)=>n+left.get(d),0)<need)continue;
+    const blocked=()=>ds.reduce((n,d)=>n+left.get(d),0)>=need;
+    if(!blocked())continue;
+    // Ink Splash answers the first blocked dot on its team, then it is spent.
+    const s=splash.findIndex(x=>x.team===a.team);
+    if(s>=0){const [c]=splash.splice(s,1);c.o.at=a.o.i;const d=ds.find(x=>left.get(x)>0);left.set(d,0);d.o.out=true;if(!blocked())continue}
     for(const d of ds){const n=Math.min(need,left.get(d));if(!n)break;left.set(d,left.get(d)-n);need-=n;d.o.did=true}
     a.o.stop=.76; // how far along its path the attacker is halted
   }

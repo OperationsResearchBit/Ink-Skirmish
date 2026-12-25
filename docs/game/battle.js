@@ -25,7 +25,8 @@ function drawBattle(){
     ctx.restore();
     if(isMine(o)){battle.at[o.k]=[ux,uy];if(battle.sel===o.k){selectRing(ux,uy-26);you=[ux,uy,o.k]}}
     fxOver(o,ux,uy,t,step);
-    if(o.cmd)commandMark(ux,uy,o.cmd,t,step);
+    if(o.cmd==='rally'||o.cmd==='splash')commandMark(ux,uy,o.cmd,t,step);
+    if(o.cmd==='guard')glowLine(o);
     if(o.vet||o.hurt){ // the badge sits beside the path, never on it
       let nx=-1,ny=0;
       if(atk){const path=pathOf(o),[px,py]=along(path,Math.max(0,m.f-.08)),[qx,qy]=along(path,Math.min(1,m.f+.02)),d=Math.hypot(qx-px,qy-py)||1;nx=-(qy-py)/d;ny=(qx-px)/d;if(nx>0){nx=-nx;ny=-ny}}

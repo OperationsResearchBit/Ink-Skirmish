@@ -23,6 +23,14 @@ A spot is captured when its attackers outnumber its defenders. Capture more spot
 
 You must draw at least one order to earn rewards.
 
+## Watching the battle
+
+- Spots resolve one at a time: Ridge, then Bridge, then Village, under a spotlight.
+- A front line moves toward the other side where you take a spot, and toward yours where they take one. The dashed line shows where it started.
+- Each result shows as a large plaque, then shrinks to a tag such as **Bridge · Captured**.
+- Your followed squad is tagged **YOU**. Tap another of your squads to follow it instead.
+- Add `?pixi=1` to the address to try an extra watercolour territory wash, drawn with PixiJS from a CDN.
+
 ## 5v5 with friends
 
 Open `/5v5/`, join a room and send the invite link. Up to ten players pick teams and the host starts. Bots take any open seats.
@@ -37,7 +45,7 @@ Open `/5v5/`, join a room and send the invite link. Up to ten players pick teams
 - `docs/sound/`: synthesized sound (`core.js`, `pen.js`, `fx.js`, `battle.js`, `sound.js`)
 - `docs/recovery/`: the recovery code dialog (`dialog.js`, `copy.js`, `recovery.js`)
 - `docs/ink-flow/`: the ink on the result screen: a small fluid simulation (`FLOW`) that bends the page when you drag; `glue.js` feeds it to the cloth shader.
-- `docs/game/`: the game itself, split into small files (2 KB each at most). `boot.js` loads them in order; `mode-quick.js` holds what is specific to Quick play.
+- `docs/game/`: the game itself, split into small files. `boot.js` loads them in order; `mode-quick.js` holds what is specific to Quick play.
 - `docs/5v5/`: the 5v5 page plus its own files (`mode.js`, `lobby.js`, `lobbyicon.js`). Anything 5v5-only goes here.
 - `server/`: everything for the Node server (the repo root holds only this README, the license and `.gitignore`). `server.js` starts it; `lib/` has the pieces: `rules.js` (pure capture and payout rules, no network), `conn.js` (message routing), `quick.js` and `room5.js` (lobbies), `seat.js` (seat and team picking they share), `match.js`, `orders.js`, `resolve.js`, `finish.js` (a match), `wallet.js`, `shop.js`, `shopop.js`, `recover.js`, `hello.js`, `sweep.js`, `config.js`, `state.js`, `net.js`. Also `bots.js`, `package.json`, `store/` (`file.js` local file, `remote.js` Supabase, `rest.js` its request helper), `test/` (run `node test/run.js` in `server/`) and `supabase.sql`.
 
@@ -113,5 +121,3 @@ On Render's free plan the server sleeps when idle, so the first visit can take a
 - Teammates see each other's banners and painter names
 - Skins for crayon, pencil and powder
 - Accounts and connection limits
-
-See `BACKLOG.md` for the full list.

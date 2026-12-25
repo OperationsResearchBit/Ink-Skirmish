@@ -15,3 +15,13 @@ const InkBurst=(()=>{
     ctx.restore();
   }};
 })();
+/* A small camera shake as a spot falls. */
+function camShake(t,step){
+  if(calm||state!=='radio')return;
+  SPOTS.forEach((s,i)=>{
+    const age=t-step*(i+1);
+    if(age<0||age>420||!(battle.took[0][i]||battle.took[1][i]))return;
+    const k=(1-age/420)**2,dx=5*k*Math.sin(age*.085),dy=3*k*Math.cos(age*.11);
+    ctx.drawImage(src,Banner.X*2+60,Banner.Y*2+490,1320,1000,30-4*k+dx,245-3*k+dy,660+8*k,500+6*k);
+  });
+}

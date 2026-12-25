@@ -145,6 +145,19 @@ function sentence(i,team){
   if(!f.a)return `${who} did not attack.`;
   return `${who} came ${f.from}, guard ${f.guard||'none'}: ${f.took?who+' breaks through!':'stopped.'}`;
 }
+/* Lamplight on the spot being settled: the rest of the table dims, a brass ring closes round it. */
+function spotlight(x,y,g){
+  ctx.save();ctx.setLineDash([]);
+  ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();
+  const veil=ctx.createRadialGradient(x,y,105,x,y,230);
+  veil.addColorStop(0,'rgba(28,16,6,0)');veil.addColorStop(1,`rgba(28,16,6,${.34*g})`);
+  ctx.fillStyle=veil;ctx.fillRect(30,245,660,500);
+  ctx.lineCap='round';
+  for(const [w,c] of [[9,'rgba(255,214,110,.35)'],[3.5,'#d9a62e']]){
+    ctx.lineWidth=w;ctx.strokeStyle=c;ctx.beginPath();ctx.arc(x,y,108,-Math.PI/2,-Math.PI/2+Math.PI*2*g);ctx.stroke();
+  }
+  ctx.restore();
+}
 function drawStory(t,step,col){
   const n=Math.floor(t/step)-1,done=state==='done'||n>=SPOTS.length;
   let head,lines;
@@ -156,8 +169,7 @@ function drawStory(t,step,col){
   else{
     head=`${n+1} of 3: ${SPOTS[n].n}`;lines=[side,1-side].map(k=>[sentence(n,k),col[k]]);
     const g=calm?1:Math.min(1,(t-step*(n+1))/600);
-    ctx.save();ctx.strokeStyle='#2b2b2b';ctx.lineWidth=5;ctx.lineCap='round';
-    ink(ringPts(SPOTS[n].x,SPOTS[n].y,112,108,Math.max(2,Math.ceil(26*g))),false,n+41,4);ctx.stroke();ctx.restore();
+    spotlight(SPOTS[n].x,SPOTS[n].y,g);
   }
   ctx.save();ctx.fillStyle='#fbf8f1';inkBox(100,604,520,done||n>=0?78:60,10);
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#2b2b2b';ctx.font="19px 'Permanent Marker',cursive";ctx.fillText(head,360,621);

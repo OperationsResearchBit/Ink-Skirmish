@@ -1,0 +1,30 @@
+/* Woodland scenery: forests first, then cabins on their edges. Looks only: no movement, damage or rewards. */
+(function(){
+  const forests=[{x:90,y:520,radius:34},{x:630,y:470,radius:34},{x:265,y:300,radius:28},{x:465,y:295,radius:28},{x:170,y:660,radius:32}];
+  const lake={x:575,y:610,rx:62,ry:34};
+  const clear=(x,y)=>x>55&&x<665&&y>265&&y<725&&SPOTS.every(s=>Math.hypot(s.x-x,s.y-y)>75)&&((x-lake.x)/(lake.rx+20))**2+((y-lake.y)/(lake.ry+20))**2>1;
+  const cabins=WoodlandMini.generateCabins(forests,7,clear);
+  const tree=(x,y)=>{ctx.fillStyle='#4f6b45';ctx.strokeStyle='#2b3a26';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y-14);ctx.lineTo(x+9,y+6);ctx.lineTo(x-9,y+6);ctx.closePath();ctx.fill();ctx.stroke()};
+  const under=drawLand;
+  drawLand=function(){
+    ctx.save();
+    ctx.globalAlpha*=.55;for(const s of SPOTS)WoodlandMini.drawTrail(ctx,[[360,690],[(360+s.x)/2+(s.x<360?-25:25),(690+s.y)/2],[s.x,s.y]]);
+    ctx.restore();ctx.save();
+    WoodlandMini.drawLake(ctx,lake,calm?0:performance.now()/1000);
+    for(const f of forests)for(const [dx,dy] of [[-16,-6],[2,-14],[18,-2],[-4,8],[13,13]])tree(f.x+dx,f.y+dy);
+    for(const c of cabins)WoodlandMini.drawCabin(ctx,c.x,c.y);
+    ctx.restore();under();
+  };
+  // Bursts come only from the server's confirmed result (battle.took), as each spot resolves.
+  const fronts=drawFronts,seen=new WeakMap();
+  drawFronts=function(t,step){
+    fronts(t,step);if(calm)return;
+    const made=seen.get(battle)||[];seen.set(battle,made);
+    SPOTS.forEach((s,i)=>{
+      const team=[0,1].find(n=>battle.took[n][i]);
+      if(team===undefined||t<step*(i+1))return;
+      made[i]=made[i]||WoodlandMini.makeBurst(s.x,s.y,['#d92d20','#2f5bea'][team],i+1,t/1000);
+      WoodlandMini.drawBurst(ctx,made[i],t/1000);
+    });
+  };
+})();

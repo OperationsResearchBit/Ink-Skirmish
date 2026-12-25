@@ -15,6 +15,7 @@ function fight(r){
   for(const s of r.seats)if(s.tap&&s.orders[s.tap])s.orders[s.tap].boost=true;
   war.mark(r.seats);
   link.share(r.seats);
+  require('./dots').boost(r.seats,require('./state').wallets);
   const {took,score}=capture(r.seats,Math.random,r.terrain?.find(t=>t.k==='hill')?.i);
   // Orders are locked now, so revealing them cannot be used to cheat.
   [0,1].forEach(t=>mates(r,t,{t:'battle',step:STEP,took,orders:r.seats.flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,i:o.i,side:o.side,stop:o.stop,vet:o.vet,hurt:o.hurt,cmd:o.cmd,at:o.at,link:o.link,knot:s.team===t?o.knot:undefined,zapped:o.zapped,boost:o.boost,style:o.style,pts:s.team===t||o.cmd==='guard'?o.pts:undefined})))}));

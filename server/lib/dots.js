@@ -16,7 +16,8 @@ function equip(w,k,id){
   d.doctrine=id;return true;
 }
 /* Labels come from how a dot has actually played; three marks earn one. */
-const EARN=3,SYNERGIES={anvil:['Anvil & Hammer',4],breakthrough:['Breakthrough',3],rally:['Rallying Bond',3]};
+const EARN=3,SYNERGIES={anvil:['Anvil & Hammer',8],breakthrough:['Breakthrough',6],rally:['Rallying Bond',6]};
+const REVEAL=3; // a synergy is only a hint until it has happened this often
 const won=(k,o)=>k==='atk'?o.stop===undefined:!!o.did;
 function mark(d,k,o,p,seats,scout){
   const got=[];
@@ -44,11 +45,23 @@ function synergies(dots,p,seats){
   }
   dots.synergies??={};
   return Object.entries(hit).flatMap(([id,partner])=>{
-    const [title,goal]=SYNERGIES[id],s=dots.synergies[id]??={title,goal,n:0};
+    const [title,goal]=SYNERGIES[id],s=dots.synergies[id]??={n:0};
+    s.goal=goal;s.title=s.n+1>=REVEAL?title:'???';
     if(s.n>=goal)return[];
     s.n++;s.partner=partner;
-    return s.n===1||s.n===goal?[{title,partner,n:s.n,goal}]:[];
+    return s.n===1||s.n===REVEAL||s.n===goal?[{title:s.title,partner,n:s.n,goal}]:[];
   });
+}
+/* Synergies act from the first time they happen and grow a little with each one. They only apply to a linked attack. */
+function boost(seats,wallets,rand=Math.random){
+  for(const p of seats){
+    const got=!p.bot&&wallets[p.token]?.dots?.synergies,a=p.orders.atk,d=p.orders.def;
+    if(!got||a?.link===undefined)continue;
+    const lv=id=>got[id]?.n||0;
+    a.haste=.02*lv('breakthrough'); // arrives sooner, so also meets guards sooner
+    if(a.hurt&&rand()<.04*lv('rally'))a.vet=true;
+    if(d&&rand()<.03*lv('anvil'))d.extra=true;
+  }
 }
 /* One finished match. Drift and bonds come from squad linking. */
 function record(w,p,seats,loot=[]){
@@ -71,4 +84,4 @@ function record(w,p,seats,loot=[]){
   }
   return synergies(dots,p,seats);
 }
-module.exports={fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};
+module.exports={boost,fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};

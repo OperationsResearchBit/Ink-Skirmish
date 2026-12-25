@@ -8,6 +8,7 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
 #hdock button{min-height:46px;border:2px solid #8a6c43;border-radius:23px;background:#fbf4e0;color:#2b1a10;font-weight:900;flex:1;white-space:pre-line}
 #hdock button.on{background:#2b1a10;color:#fff8e6}
 #hzoom{display:flex;gap:8px;justify-content:center;align-items:center;margin:0 0 10px}@media(orientation:landscape){#hzoom{display:none}}
+#vault-tray.peek:not([hidden]){transform:translateY(calc(100% - 44px));transition-duration:120ms;pointer-events:none}
 #hrow{display:flex;gap:6px;max-width:560px;margin:auto}#hmore{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}#hmore>div{overflow:hidden}
 #hdock.open #hmore{grid-template-rows:1fr}#hdock #htab{display:block;width:100%;min-height:30px;border:0;background:none}
 @media(prefers-reduced-motion:reduce){#hmore{transition:none}}`;
@@ -23,6 +24,18 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
   tab.onpointerdown=e=>{y=e.clientY;swiped=false;tab.setPointerCapture(e.pointerId)};
   tab.onpointerup=e=>{const d=e.clientY-y;if(Math.abs(d)>20){swiped=true;open(d<0)}};
   tab.onclick=()=>{if(!swiped)open(!dock.classList.contains('open'));swiped=false};
+  // Peek while drawing: menus duck when a stroke starts and come back when the finger lifts.
+  let ducked=null;
+  view.addEventListener('pointerdown',e=>{
+    if(!pen||pen.id!==e.pointerId)return;
+    ducked={id:e.pointerId,reports:dock.classList.contains('open')};
+    open(false);$('vault-tray').classList.add('peek');
+  });
+  const back=e=>{
+    if(!ducked||e.pointerId!==ducked.id)return;
+    $('vault-tray').classList.remove('peek');if(ducked.reports)open(true);ducked=null;
+  };
+  addEventListener('pointerup',back);addEventListener('pointercancel',back);
   const acts={
     plan:()=>[['Attack',()=>{tool='atk';render()},tool==='atk'],['Ready',()=>{if(tutOn){tutOn=false;setFlag('inkTut')}tx({t:'ready'})}],['Defend',()=>{tool='def';render()},tool==='def']],
     radio:()=>[],

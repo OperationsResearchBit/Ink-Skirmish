@@ -10,11 +10,24 @@ function dotPage(k='atk'){
   else{
     add('h3',`${names[k]} · ${x.xp>=300?'Veteran':'Recruit'} · ${x.xp} XP`);
     for(const t in x.origin){const v=x.drift[t];add('div',`${t[0].toUpperCase()+t.slice(1)} ${x.origin[t]} → ${x.origin[t]+v} (${v<0?'':'+'}${v})`)}
+    add('h4','Labels');add('div',x.labels?.join(', ')||'None yet');
+    add('h4','Synergy journal');const got=Object.values(wallet.dots.synergies||{});
+    for(const s of got)add('div',`${s.title} ${'●'.repeat(s.n)}${'○'.repeat(s.goal-s.n)} with ${s.partner}`);
+    if(got.length<3)add('div','??? Undiscovered: keep playing with partners');
     add('h4','Doctrine (one slot)');
     for(const id in docs){const b=add('button',(x.doctrine===id?'★ ':'')+docs[id]);b.disabled=x.xp<300;b.onclick=()=>{tx({t:'doctrine',k,id});d.close()}}
     add('h4','Bonds');for(const [n,b] of Object.entries(x.bonds))add('div',`${n}: ${b.progress}`);
     add('h4','Recent');for(const r of x.recent)add('div',r);
   }
   const c=add('button','Close');c.style.display='block';c.onclick=()=>d.close();
+  d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
+/* Discovery card, shown after a match. */
+function synergyCard(list){
+  if(!list?.length)return;
+  const d=document.createElement('dialog');d.style.cssText=INK_CARD+'width:min(85vw,340px);text-align:center;font:15px Nunito,sans-serif';
+  const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;d.append(e);return e};
+  for(const s of list){add('h3',s.n>=s.goal?`★ Mastered: ${s.title}`:`✦ New synergy discovered: ${s.title}`);add('p',`With ${s.partner}. Mastery ${'●'.repeat(s.n)}${'○'.repeat(s.goal-s.n)}`)}
+  add('button','Close').onclick=()=>d.close();
   d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }

@@ -15,12 +15,48 @@ function equip(w,k,id){
   if(!d||d.xp<VETERAN||!Object.hasOwn(DOCTRINES,id))return false;
   d.doctrine=id;return true;
 }
+/* Labels come from how a dot has actually played; three marks earn one. */
+const EARN=3,SYNERGIES={anvil:['Anvil & Hammer',4],breakthrough:['Breakthrough',3],rally:['Rallying Bond',3]};
+const won=(k,o)=>k==='atk'?o.stop===undefined:!!o.did;
+function mark(d,k,o,p,seats,scout){
+  const got=[];
+  if(o.style==='charge')got.push('Aggressive','Bold');
+  if(o.style==='sneak')got.push('Cautious','Patient');
+  if(o.style==='loop'&&won(k,o))got.push('Opportunist');
+  if(k==='def'&&o.did)got.push('Steadfast');
+  if(k==='atk'&&o.link!==undefined&&!o.knot)got.push('Leadership');
+  if(k==='atk'&&o.link===undefined&&won(k,o))got.push('Lonewolf');
+  if(o.hurt&&won(k,o))got.push('Resilient');
+  if(p.tap===k)got.push('Disciplined');
+  if(k==='atk'){const s=o.style||'plain';if(d.style&&d.style!==s)got.push('Adaptive');d.style=s;if(scout)got.push('Scout')}
+  d.marks??={};for(const l of got)d.marks[l]=(d.marks[l]||0)+1;
+  d.labels=Object.keys(d.marks).filter(l=>d.marks[l]>=EARN);
+}
+/* Each synergy counts once per match. Returns what was newly discovered or mastered, for the card. */
+function synergies(dots,p,seats){
+  const mates=seats.filter(s=>s!==p&&s.team===p.team),mine=p.orders,hit={};
+  const name=s=>s.name||s.nick||'Ally',adv=o=>o&&o.stop===undefined;
+  for(const m of mates){
+    const a=mine.atk,b=m.orders.atk,linked=a&&b&&a.link!==undefined&&a.link===b.link;
+    if((mine.def?.did&&adv(b))||(m.orders.def?.did&&adv(a)))hit.anvil??=name(m);
+    if(linked&&(adv(a)||adv(b))&&seats.some(e=>e.team!==p.team&&e.orders.def?.i===a.i))hit.breakthrough??=name(m);
+    if(linked&&(a.hurt||b.hurt)&&adv(a)&&adv(b))hit.rally??=name(m);
+  }
+  dots.synergies??={};
+  return Object.entries(hit).flatMap(([id,partner])=>{
+    const [title,goal]=SYNERGIES[id],s=dots.synergies[id]??={title,goal,n:0};
+    if(s.n>=goal)return[];
+    s.n++;s.partner=partner;
+    return s.n===1||s.n===goal?[{title,partner,n:s.n,goal}]:[];
+  });
+}
 /* One finished match. Drift and bonds come from squad linking. */
-function record(w,p,seats){
+function record(w,p,seats,loot=[]){
   const dots=fixDots(w);
   for(const [k,o] of Object.entries(p.orders)){
     const d=dots[k];if(!d)continue;
     d.xp+=25;
+    mark(d,k,o,p,seats,loot.some(l=>l.p===p));
     if(k!=='atk')continue; // only attackers can link
     const mate=o.link!==undefined&&seats.find(s=>s!==p&&s.team===p.team&&s.orders.atk?.link===o.link);
     if(mate){
@@ -33,5 +69,6 @@ function record(w,p,seats){
     applyDrift(d,'aggression',.25);
     d.recent.length=Math.min(d.recent.length,3);
   }
+  return synergies(dots,p,seats);
 }
 module.exports={fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};

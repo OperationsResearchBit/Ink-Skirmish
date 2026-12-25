@@ -171,6 +171,7 @@ function drawStory(t,step,col){
     const g=calm?1:Math.min(1,(t-step*(n+1))/600);
     spotlight(SPOTS[n].x,SPOTS[n].y,g);
   }
+  SPOTS.forEach((s,i)=>{const w=battle.took.findIndex(a=>a[i]);if(w>=0)InkBurst.draw(s.x,s.y,t-step*(i+1),col[w],{seed:i*200+1})});
   ctx.save();ctx.fillStyle='#fbf8f1';inkBox(100,604,520,done||n>=0?78:60,10);
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#2b2b2b';ctx.font="19px 'Permanent Marker',cursive";ctx.fillText(head,360,621);
   ctx.font='900 15px Nunito,sans-serif';

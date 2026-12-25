@@ -259,3 +259,16 @@ function squadShop(){
   };
   window.onSquad=()=>{if(box.isConnected)draw()};draw();return box;
 }
+/* Fog of war: dark beyond what your HQ and your drawn orders can see. Looks only. */
+let WAR;
+const stainsOnly=drawFog;
+drawFog=function(){
+  stainsOnly();
+  WAR=WAR||Object.assign(document.createElement('canvas'),{width:660,height:500});
+  const m=WAR.getContext('2d');m.globalCompositeOperation='source-over';m.clearRect(0,0,660,500);
+  m.fillStyle='rgba(30,30,40,.74)';m.fillRect(0,0,660,500);m.globalCompositeOperation='destination-out';
+  const see=(x,y,r)=>{const g=m.createRadialGradient(x-30,y-245,r*.55,x-30,y-245,r);g.addColorStop(0,'#000');g.addColorStop(1,'transparent');m.fillStyle=g;m.fillRect(0,0,660,500)};
+  see(360,720,300);
+  for(const t of strokes){for(let i=0;i<t.length;i+=3)see(...t[i],120);if(t.length)see(...t.at(-1),135)}
+  ctx.drawImage(WAR,30,245);
+};

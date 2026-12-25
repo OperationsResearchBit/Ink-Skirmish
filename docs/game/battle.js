@@ -10,12 +10,14 @@ function drawBattle(){
   battle.orders.forEach(o=>total[key(o)]=(total[key(o)]||0)+1);
   battle.at={};
   let you;
+  const tied=[];
   battle.orders.forEach((o,n)=>{ // one tidy rank per side per spot: yours below, theirs above
     const spot=SPOTS[o.i],ours=o.team===side,g=key(o),j=seen[g]=(seen[g]??-1)+1;
     const atk=o.k==='atk',m=behave(o,t,step),[x,y]=atk?along(pathOf(o),m.f):[spot.x,spot.y];
     const lane=ours?77:-27,gap=Math.min(38,170/total[g]);
     const ux=x+(j-(total[g]-1)/2)*gap*(atk?m.f:Math.min(1,t/step))+m.dx,uy=y+lane*(atk?m.f:1)+m.dy;
     fxUnder(o,ux,uy,t,step);
+    if(atk)tied.push({link:o.link,team:o.team,x:ux,y:uy});
     if(m.hit!==undefined)impact(ux,uy-28,m.hit);
     if(m.fell!==undefined)inkFall(ux,uy,m.fell,n);
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.25,1.25*m.squat);
@@ -38,6 +40,7 @@ function drawBattle(){
     const event=o.zapped&&t<step?'Wounded!':o.boost&&t<step?(atk?'Sprint!':'Brace!'):{'!':'Blocked!','Halt!':'Halt!','Go on!':'Go on!','Fall back!':'Fall back!'}[m.say];
     if(event&&(ours||j===0)){const key=n+event;battle.said[key]??=t;if(t-battle.said[key]<1800)bubble(ux+14,uy-64,event)}
   });
+  SquadLinks.draw(ctx,tied,calm?0:performance.now()/1000);
   if(you)youTag(...you); // drawn after every token so nothing covers it
   SPOTS.forEach((spot,i)=>{
     spotLabel(spot,i,t-step*(i+1),col);

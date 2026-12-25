@@ -13,11 +13,12 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
 #hdock[data-state=peek] #vault-tray .card>:first-child{display:block;width:30px!important;height:30px!important;margin:auto}
 #hrow{padding-top:26px}#hdock.open #hrow{padding-top:8px}
 #opts{box-shadow:inset 0 1.5px 0 #fffdf6,0 -10px 26px rgba(36,23,14,.26)}
-#hrow button{min-height:52px;min-width:0;flex:1;padding:0 2px;border:4px solid var(--tone,#8a6a22);border-radius:30px;background:var(--pale,#ecd086);color:var(--tone,#2b1a10);box-shadow:0 0 0 4px #efe0ba,0 0 0 6px #8a6c43;font:bold 17px/1.15 Georgia,serif;white-space:pre-line}
-#hrow button.atk{--tone:#b3342b;--pale:#f5ddd3}#hrow button.def{--tone:#2c5c94;--pale:#dce7f2}#hrow button.ready{color:#2b1a10;font-size:13px}#hrow button.ready::first-line{font-size:18px}
-#hrow button.on{background:var(--tone);color:#fff8e6}
+#hrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:52px;min-width:0;flex:1;padding:0;border:2.5px solid var(--tone,#6e543c);border-radius:14px;background:var(--pale,#fdfaf2);color:var(--tone,#2b1e14);box-shadow:inset 0 0 0 1.5px #fffdf6,0 4px 0 rgba(43,30,20,.22);font:bold 12px Georgia,serif;letter-spacing:.6px;text-transform:uppercase}
+#hrow svg{width:24px;height:24px}#hrow button.atk{--tone:#b8292f}#hrow button.def{--tone:#1f5aa6}#hrow button.ready{--tone:#fdfaf2;--pale:#2b1e14;border-color:#d4af37;box-shadow:inset 0 0 0 1.5px #e3c565,0 5px 0 rgba(43,30,20,.28)}
+#hrow button.side{flex:0 0 48px;height:48px;background:#f9f3e4;font-size:9px}
+#hrow button.on{background:var(--tone);color:#fdfaf2}
 #hzoom{display:flex;gap:8px;justify-content:center;align-items:center;margin:0 0 10px}@media(orientation:landscape){#hzoom{display:none}}
-#hrow{display:flex;gap:14px;padding:6px 4px;max-width:560px;margin:auto}@media(prefers-reduced-motion:reduce){#hmore{transition:none}}`;
+#hrow{display:flex;gap:7px;padding-bottom:5px;max-width:560px;margin:auto}@media(prefers-reduced-motion:reduce){#hmore{transition:none}}`;
   document.head.append(css);
   document.body.insertAdjacentHTML('beforeend',`<div class="hud" id="htop"></div><div class="hud" id="hdock"><button id="htab" aria-expanded="false" aria-label="Slide the tray"><svg viewBox="0 0 148 23" aria-hidden="true"><path d="M0,23C22,23 24,1.5 44,1.5H104C124,1.5 126,23 148,23" fill="#f4e8cb" stroke="#6e543c" stroke-width="1.5"/></svg><span>⌃</span></button><div id="hmore"><div><p id="htext"></p><label id="hzoom">Zoom <input type="range" min="1" max="1.4" step="0.05"> <output></output></label></div></div><div id="hrow"></div></div>`);
   const dock=$('hdock'),tab=$('htab');
@@ -30,7 +31,7 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
   // Three states: collapsed, peek (units only) and expanded (units, reports, zoom).
   let at='collapsed';
   const heights=()=>({collapsed:0,peek:Math.min(inner.offsetHeight,24+$('vault-tray').offsetHeight+8),expanded:inner.offsetHeight});
-  const set=v=>{if(v!=='collapsed')units();at=v;inner.inert=v==='collapsed';dock.classList.toggle('open',v!=='collapsed');dock.dataset.state=v;more.style.height=heights()[v]+'px';tab.querySelector('span').textContent=v==='expanded'?'⌄':'⌃';tab.setAttribute('aria-expanded',v==='expanded')};
+  const set=v=>{if(v!=='collapsed'){units();$('opts').hidden=true}at=v;inner.inert=v==='collapsed';dock.classList.toggle('open',v!=='collapsed');dock.dataset.state=v;more.style.height=heights()[v]+'px';tab.querySelector('span').textContent=v==='expanded'?'⌄':'⌃';tab.setAttribute('aria-expanded',v==='expanded')};
   new ResizeObserver(()=>{if(at!=='collapsed'&&!more.classList.contains('drag'))more.style.height=heights()[at]+'px'}).observe(inner);
   let y=null,from=0,moved=false; // the tray follows the finger; a short swipe stops at peek, a long one goes all the way
   tab.onpointerdown=e=>{units();y=e.clientY;from=more.offsetHeight;moved=false;tab.setPointerCapture(e.pointerId)};
@@ -42,13 +43,21 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
   view.addEventListener('pointerdown',e=>{
     if(!pen||pen.id!==e.pointerId)return;
     ducked={id:e.pointerId,was:at};
-    set('collapsed');
+    set('collapsed');$('opts').hidden=true;
   });
   const back=e=>{
     if(!ducked||e.pointerId!==ducked.id)return;
     if(ducked.was!=='collapsed')set('peek');ducked=null; // never reopen fully after a stroke
   };
   addEventListener('pointerup',back);addEventListener('pointercancel',back);
+  // Button emblems: crossed swords, wax check, heraldic shield.
+  const svg=d=>`<svg viewBox="0 0 32 32" aria-hidden="true">${d}</svg>`;
+  const ART={
+    Attack:svg('<circle cx="16" cy="16" r="15" fill="#b8292f" stroke="#fdfaf2" stroke-width="1.5"/><path d="M9 9L23 23M23 9L9 23M8 19l5 5M24 19l-5 5" stroke="#fdfaf2" stroke-width="2.2" stroke-linecap="round"/>'),
+    Ready:svg('<circle cx="16" cy="16" r="15" fill="#d4af37"/><path d="M9 16l5 5 10-11" fill="none" stroke="#2b1e14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'),
+    Defend:svg('<path d="M16 2l13 5v9c0 8-13 15-13 15S3 24 3 16V7z" fill="#1f5aa6" stroke="#fdfaf2" stroke-width="1.5"/><path d="M16 7v18M9 13h14" stroke="#fdfaf2" stroke-width="2"/>'),
+    Units:svg('<path d="M16 8l11 15H5z" fill="#2b1e14"/>'),
+    '⚙':'<span style="font-size:22px">⚙</span>'};
   const acts={
     plan:()=>[['Attack',()=>{tool='atk';render()},tool==='atk'],['Ready',()=>{if(tutOn){tutOn=false;setFlag('inkTut')}tx({t:'ready'})}],['Defend',()=>{tool='def';render()},tool==='def']],
     radio:()=>[],
@@ -65,9 +74,14 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
     const text=(a,b)=>[...sheet.children].filter(e=>e.offsetTop>=a&&e.offsetTop<b&&!e.classList.contains('wax')).map(e=>e.textContent).filter(Boolean).join('\n');
     $('htop').textContent=text(90,240);
     $('htext').textContent=text(750,900);
-    const list=[...acts[state](),['Units',()=>set(at==='collapsed'?'peek':'collapsed')],['⚙',()=>$('gear').click()]],k=list.map(a=>a[0]+a[2]).join();
+    const list=[...acts[state](),['Units',()=>set(at==='collapsed'?'peek':'collapsed')],['⚙',()=>{set('collapsed');$('gear').click()}]],k=list.map(a=>a[0]+a[2]).join();
     if(k===key)return; // don't rebuild under a finger
     key=k;
-    $('hrow').replaceChildren(...list.map(([n,f,sel])=>{const b=document.createElement('button');b.textContent=n==='Ready'?'Ready\nnext turn':n;b.className=({Attack:'atk',Defend:'def',Ready:'ready'}[n]||'')+(sel?' on':'');if(n==='⚙'){b.style.flex='0 0 46px';b.setAttribute('aria-label','Options')}b.onclick=()=>{Sound.tap();f()};return b}));
+    $('hrow').replaceChildren(...[...list.filter(a=>a[0]==='Units'),...list.filter(a=>a[0]!=='Units')].map(([n,f,sel])=>{
+      const b=document.createElement('button'),side=n==='Units'||n==='⚙';
+      b.innerHTML=(ART[n]||'')+(n==='⚙'?'':`<span>${n}</span>`);
+      b.className=(side?'side':{Attack:'atk',Defend:'def',Ready:'ready'}[n]||'')+(sel?' on':'');
+      if(n==='⚙')b.setAttribute('aria-label','Options');
+      b.onclick=()=>{Sound.tap();f()};return b}));
   };
 })();

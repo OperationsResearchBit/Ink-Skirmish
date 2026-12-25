@@ -40,6 +40,10 @@
     inkPond(calm?0:performance.now()/1000);
     for(const f of forests)for(const [dx,dy] of [[-16,-6],[2,-14],[18,-2],[-4,8],[13,13]])tree(f.x+dx,f.y+dy);
     for(const c of cabins)WoodlandMini.drawCabin(ctx,c.x,c.y);
+    const now=calm?0:performance.now()/1000;
+    CitadelHearth.citadel(ctx,360,665,now);
+    for(const s of SPOTS)CodexContrast.halo(ctx,s.x,s.y,48,.7);
+    CitadelHearth.embers(ctx,now);
     ctx.restore();under();
   };
   // Bursts come only from the server's confirmed result (battle.took), as each spot resolves.

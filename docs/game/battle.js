@@ -20,6 +20,8 @@ function drawBattle(){
     if(atk)tied.push({link:o.link,team:o.team,x:ux,y:uy});
     if(m.hit!==undefined)impact(ux,uy-28,m.hit);
     if(m.fell!==undefined)inkFall(ux,uy,m.fell,n);
+    CodexContrast.halo(ctx,ux,uy-12,44);
+    if(ours&&rank>=2)CitadelHearth.gold(ctx,ux,uy-22,o.team,calm?0:performance.now()/1000);
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.25,1.25*m.squat);
     CREST=false;
     runner(0,0,o.k,col[o.team],ours?rank:1,ours?unitFor(o.k):UNITS[0],n*13+(calm||!m.moving?0:t/160|0),o.vet,0);

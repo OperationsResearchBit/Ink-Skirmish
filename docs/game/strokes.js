@@ -41,6 +41,7 @@ function drawStrokes(){
   }
   for(const t of [...Object.values(allies),...strokes]){
     if(Live.has(t))continue; // still wet: the live layer has it
+    if(state==='plan'){ctx.globalAlpha=1;CodexContrast.under(ctx,t)}
     ctx.globalAlpha=state!=='plan'?.1:strokes.includes(t)?1:.4;
     paintStroke(ctx,t,strokes.includes(t)?Banner.skin():t.skin|0);
   }

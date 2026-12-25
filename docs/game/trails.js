@@ -194,6 +194,8 @@ function drawMarch(){
     if(o.k==='atk')[x,y]=cabinPull(x,y); // looks only: dots drift toward a nearby cabin
     CREST=false;
     tied.push({link:o.link,team:o.team,x,y});
+    CodexContrast.halo(ctx,x,y-12,44);
+    if(o.team===side&&myTier()>=2)CitadelHearth.gold(ctx,x,y-22,o.team,calm?0:performance.now()/1000);
     ctx.save();ctx.translate(x,y);ctx.scale(1.25,1.25);runner(0,0,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0),o.vet,0);ctx.restore();
     CREST=false;
     if(mine)bubble(x,y-44,o.k==='atk'?'Sprint!':'Brace!');

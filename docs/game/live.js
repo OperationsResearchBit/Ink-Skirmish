@@ -26,7 +26,7 @@ const Live=(()=>{
       const box=view.getBoundingClientRect(),d=Math.min(devicePixelRatio,2),W=box.width,H=box.height;
       if(cv.width!==(W*d|0)||cv.height!==(H*d|0)){cv.width=W*d;cv.height=H*d}
       Object.assign(cv.style,{left:box.left+'px',top:box.top+'px',width:W+'px',height:H+'px'});
-      const s=Math.min(W/(Banner.W+40),H/(Banner.H+24)),ox=(W-Banner.W*s)/2,oy=(H-Banner.H*s)/2;
+      const {s,ox,oy}=fit(W,H);
       clear();c.setTransform(d*s,0,0,d*s,d*(ox+Banner.X*s),d*(oy+Banner.Y*s));
       c.save();c.beginPath();c.rect(30,245,660,500);c.clip();
       c.drawImage(ink.canvas,30,245,660,500);paintStroke(c,tip(t),Banner.skin());c.restore();

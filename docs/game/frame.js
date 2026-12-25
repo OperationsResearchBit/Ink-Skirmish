@@ -1,3 +1,9 @@
+/* Where the sheet sits on screen. Menus show the whole banner; battles zoom in on the paper (736 x 875) to use the screen. */
+function fit(W,H){
+  if(state==='home'||state==='lobby'){const s=Math.min(W/(Banner.W+40),H/(Banner.H+24));return{s,ox:(W-Banner.W*s)/2,oy:(H-Banner.H*s)/2}}
+  const s=Math.min(W/736,H/875);
+  return{s,ox:W/2-(Banner.X+360)*s,oy:H/2-(Banner.Y+527)*s};
+}
 function frame(now){
   const dt=Math.min((now-last)/1000,.05);last=now;
   Playback.tick(now);
@@ -6,7 +12,7 @@ function frame(now){
   phase+=dt*(1.5+wind*4);
   const d=Math.min(devicePixelRatio,2),W=view.clientWidth,H=view.clientHeight;
   if(view.width!==W*d|0||view.height!==H*d|0){view.width=W*d;view.height=H*d;gl.viewport(0,0,view.width,view.height)}
-  const s=Math.min(W/(Banner.W+40),H/(Banner.H+24)),ox=(W-Banner.W*s)/2,oy=(H-Banner.H*s)/2;
+  const {s,ox,oy}=fit(W,H);
   if(state==='plan'&&!pen&&(tutOn||strokes.length)&&now-(frame.p||0)>50){frame.p=now;refresh()}
   if(battle&&(state==='radio'||state==='done')){ // full speed while units move, then slower while the ink soaks in
     const t=battle.clock,end=battle.step*4;if(!Playback.paused&&t<end+500||(t<end+7000&&now-(frame.s||0)>100)){frame.s=now;refresh()}

@@ -2,7 +2,7 @@
 (()=>{
   const css=document.createElement('style');
   css.textContent=`.hud{position:fixed;left:0;right:0;z-index:5;display:none;background:#f4e8cb;color:#2b1a10;font:900 14px Nunito,sans-serif;text-align:center;white-space:pre-line}
-html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle #gear{display:none}
+html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle #gear,html.battle #vault-open{display:none}
 #htop{top:0;padding:calc(6px + env(safe-area-inset-top,0px)) 40px 6px;border-bottom:3px solid #b08935}
 #hdock{bottom:0;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:3px solid #b08935}
 #hdock button{min-height:46px;border:2px solid #8a6c43;border-radius:23px;background:#fbf4e0;color:#2b1a10;font-weight:900;flex:1;white-space:pre-line}
@@ -37,7 +37,7 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
     const text=(a,b)=>[...sheet.children].filter(e=>e.offsetTop>=a&&e.offsetTop<b&&!e.classList.contains('wax')).map(e=>e.textContent).filter(Boolean).join('\n');
     $('htop').textContent=text(90,240);
     $('htext').textContent=text(750,900);
-    const list=[...acts[state](),['⚙',()=>$('gear').click()]],k=list.map(a=>a[0]+a[2]).join();
+    const list=[...acts[state](),['Units',()=>$('vault-open').click()],['⚙',()=>$('gear').click()]],k=list.map(a=>a[0]+a[2]).join();
     if(k===key)return; // don't rebuild under a finger
     key=k;
     $('hrow').replaceChildren(...list.map(([n,f,sel])=>{const b=document.createElement('button');b.textContent=n;if(sel)b.className='on';if(n==='⚙'){b.style.flex='0 0 46px';b.setAttribute('aria-label','Options')}b.onclick=()=>{Sound.tap();f()};return b}));

@@ -39,7 +39,7 @@ function drawBattle(){
       squadMark(bx,by+1,o.vet,o.hurt);
     }
     // Speech only for events: a sprint or brace you called, a squad being stopped, and each result. Each shows once, briefly.
-    const event=o.zapped&&t<step?'Wounded!':o.boost&&t<step?(atk?'Sprint!':'Brace!'):{'!':'Blocked!','Halt!':'Halt!','Go on!':'Go on!','Fall back!':'Fall back!'}[m.say];
+    const event=o.zapped&&t<step?'Wounded!':o.boost&&t<step?(atk?'Sprint!':'Brace!'):{'!':'GUARDED!','Halt!':'Halt!','Go on!':'Go on!','Fall back!':'Fall back!'}[m.say];
     if(event&&(ours||j===0)){const key=n+event;battle.said[key]??=t;if(t-battle.said[key]<1800)bubble(ux+14,uy-64,event)}
   });
   SquadLinks.draw(ctx,tied,calm?0:performance.now()/1000);

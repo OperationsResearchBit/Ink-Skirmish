@@ -14,8 +14,9 @@ function ridges(ctx,line,widthAt){
     for(let i=1;i<line.length;i++){
       const [x,y]=line[i-1],[u,v]=line[i],len=Math.hypot(u-x,v-y);if(!len)continue;
       const w=widthAt(i),nx=-(v-y)/len*off*w,ny=(u-x)/len*off*w;
-      if(Skins.h(i*5+r*11)>.32)continue; // gaps
-      ctx.globalAlpha=alpha*.35;ctx.lineWidth=Math.max(1,w*.11);
+      const dry=Math.max(0,Math.min(1,(8-w)/3)); // thin means fast
+      if(Skins.h(i*5+r*11)>.32+dry*.4)continue; // gaps
+      ctx.globalAlpha=alpha*(.35+dry*.4);ctx.lineWidth=Math.max(1,w*.11);
       ctx.beginPath();ctx.moveTo(x+nx,y+ny);ctx.lineTo(u+nx,v+ny);ctx.stroke();
     }
   });

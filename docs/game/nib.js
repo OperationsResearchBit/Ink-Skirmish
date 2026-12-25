@@ -20,6 +20,10 @@ function cleanStroke(t){
 }
 function paintStroke(c,t,sk){
   const atk=t.k==='atk',col=atk?'#d92d20':'#2f5bea',line=cleanStroke(t);
+  if(atk)for(let i=line.length-1,d=0;i>0&&d<80;i--){ // tapered tail
+    line.w[i]*=.45+.55*d/80;
+    d+=Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]);
+  }
   c.save();c.lineCap=c.lineJoin='round';c.strokeStyle=c.fillStyle=col;c.setLineDash([]);
   if(t.bleed)c.drawImage(t.bleed,30,245,660,500);
   if(line.length<2){c.beginPath();c.arc(...line[0],atk?6:8,0,7);c.fill();c.restore();return}

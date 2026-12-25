@@ -4,12 +4,12 @@ function inkBlots(t,step,col){
     const at=battle.orders.filter(o=>o.i===i),known=step*(i+1),from=known-step*.55;
     const fight=[0,1].some(k=>at.some(o=>o.team===k&&o.k==='atk')&&at.some(o=>o.team!==k));
     ctx.save();ctx.lineCap=ctx.lineJoin='round';
-    if(fight&&!calm&&t>from&&t<known){ // friendly scuffle: dust puffs and popping stars
-      const p=(Math.floor(t*.012)/.012-from)/440,hit=Math.abs(Math.sin(p*Math.PI));
-      ctx.fillStyle='rgba(120,90,60,.22)';for(let d=0;d<8;d++){const a=d*.8+p*.3;ctx.beginPath();ctx.arc(s.x+Math.cos(a)*52,s.y+18+Math.sin(a)*20,13+d%3*5,0,7);ctx.fill()}
-      if(hit<.45){
-        ctx.fillStyle='#e0ac2b';ctx.font='bold 22px Georgia,serif';ctx.textAlign='center';
-        for(const d of [-1,0,1])ctx.fillText('★',s.x+d*28,s.y-(d?34:48)-10*hit);
+    if(fight&&!calm&&t>from&&t<known){ // both colours drop in and bloom, like a capture
+      const beat=(t-from)/900,p=beat%1,fly=Math.min(1,p/.35),g=Math.max(0,(p-.35)/.65);
+      for(const k of [0,1]){
+        const d=k===side?-1:1,cx=s.x+d*26,y=s.y-30;
+        if(fly<1){ctx.fillStyle=col[k];for(let n=0;n<5;n++){const q=Math.max(0,fly-n*.07);ctx.globalAlpha=.9-n*.15;ctx.beginPath();ctx.arc(cx+d*90*(1-q),y-60*Math.sin(q*3.14),9-n*1.4,0,7);ctx.fill()}ctx.globalAlpha=1}
+        else inkBloom(cx,y,col[k],g,32,.45*(1-g),Math.floor(beat)+i+k);
       }
     }
     if(t>=known)[0,1].filter(k=>battle.took[k][i]).forEach((k,n)=>{ // flag of the side that broke through

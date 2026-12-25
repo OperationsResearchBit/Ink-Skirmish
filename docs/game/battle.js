@@ -18,8 +18,8 @@ function drawBattle(){
     const ux=x+(j-(total[g]-1)/2)*gap*(atk?m.f:Math.min(1,t/step))+m.dx+SquadLinks.apart(battle.orders,o),uy=y+lane*(atk?m.f:1)+m.dy;
     fxUnder(o,ux,uy,t,step);
     if(atk)tied.push({link:o.link,team:o.team,x:ux,y:uy});
-    if(m.hit!==undefined)impact(ux,uy-28,m.hit);
-    if(m.fell!==undefined)inkFall(ux,uy,m.fell,n);
+    if(m.hit!==undefined)impact(ux,uy-28,m.hit,col[1-o.team]);
+    if(m.fell!==undefined)inkFall(ux,uy,m.fell,n,col[1-o.team]);
     CodexContrast.halo(ctx,ux,uy-12,44);
     if(ours&&rank>=2)CitadelHearth.gold(ctx,ux,uy-22,o.team,calm?0:performance.now()/1000);
     ctx.save();ctx.translate(ux,uy);ctx.rotate(m.tilt);ctx.scale(1.25,1.25*m.squat);
@@ -99,20 +99,16 @@ function crumple(m,age){
   if(calm)return;
   m.fell=age;if(age<450){const f=Math.sin(Math.floor(age*.012)/5.4*Math.PI);m.squat-=.45*f;m.tilt+=.3*f}
 }
-/* A burst of ink strokes where a charge lands. */
-function impact(x,y,k){
-  ctx.save();ctx.setLineDash([]);ctx.lineCap='round';ctx.strokeStyle='#2b1a10';ctx.globalAlpha=1-k*k;
-  for(let i=0;i<11;i++){const a=i*.571,r=30+26*k+(i%3)*4,len=(i%2?20:12)*(1-k);
-    ctx.lineWidth=(i%2?5:3)*(1-k*.6);ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.lineTo(x+Math.cos(a)*(r+len),y+Math.sin(a)*(r+len));ctx.stroke()}
+/* A wavy ink stain with thrown drops, like a spot capture in miniature. */
+function inkBloom(x,y,c,g,r,alpha,seed){
+  const e=1-(1-g)**3;
+  ctx.save();ctx.globalCompositeOperation='multiply';ctx.fillStyle=c;ctx.globalAlpha=alpha;
+  ctx.beginPath();for(let n=0;n<=36;n++){const q=n*.1745,d=r*e*(1+.2*Math.sin(q*5+seed)+.14*Math.sin(q*9+seed*3));ctx.lineTo(x+Math.cos(q)*d*1.25,y+Math.sin(q)*d*.8)}ctx.fill();
+  for(let n=0;n<9;n++){const q=n*.698+seed,far=r*(1.3+(n*17%10)/20)*e;ctx.beginPath();ctx.arc(x+Math.cos(q)*far*1.3,y+Math.sin(q)*far*.85,2+n%3,0,7);ctx.fill()}
   ctx.restore();
 }
-function inkFall(x,y,age,seed){
-  const g=Math.min(1,age/450);
-  ctx.save();ctx.fillStyle='#2b1a10';ctx.globalAlpha=.3;
-  ctx.beginPath();ctx.ellipse(x,y+2,8+14*g,3+5*g,0,0,7);ctx.fill();
-  for(let i=0;i<7;i++){const a=i*.9+seed,r=14+16*g;ctx.beginPath();ctx.arc(x+Math.cos(a)*r,y+2+Math.sin(a)*r*.4,1+(i%3),0,7);ctx.fill()}
-  ctx.restore();
-}
+function impact(x,y,k,c){inkBloom(x,y,c,k,30,.42*(1-k),x*.01)}
+function inkFall(x,y,age,seed,c){inkBloom(x,y+2,c,Math.min(1,age/450),22,.3,seed)}
 /* Names the squad you are following. */
 function youTag(x,y,k){
   const txt='YOU · '+(k==='atk'?'ATTACK':'GUARD');

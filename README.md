@@ -1,6 +1,8 @@
-# Ink Skirmish
+# Ink Skirmish: a draw-your-orders strategy game for your browser
 
-A 5v5 battle game where you draw your orders. Sketch an attack arrow and a defense line on a map that flows in the wind, then watch the battle play out.
+Welcome, commander, and pull up a chair. Ink Skirmish is a free 5v5 multiplayer strategy game you can play in your browser, with no download and no account. Draw an attack arrow and a defense line on a hand-inked battle map, outguess the other team, and watch your orders play out.
+
+It is easy to learn: your first battle needs just two lines. Play right away with bots, or send friends an invite link for a 5v5 room. If you like tactics games, tabletop wargames or a good bluff, you're in the right place.
 
 **Play Classic:** https://operationsresearchbit.github.io/Ink-Skirmish/
 

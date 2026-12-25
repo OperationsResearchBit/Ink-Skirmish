@@ -11,9 +11,12 @@ function spotBars(spot,i,local,col){
 function nameTag(x,y,text,color,g){
   ctx.save();ctx.font='900 17px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   const W=(ctx.measureText(text).width+26)*(1.3-.3*g),H=28;
-  ctx.setLineDash([]);ctx.fillStyle='#fbf8f1';ctx.strokeStyle=color;ctx.lineWidth=2;
+  ctx.setLineDash([]);ctx.fillStyle='#2b1e14';ctx.strokeStyle=color;ctx.lineWidth=2.5;
   ctx.beginPath();ctx.roundRect(x-W/2,y-H/2,W,H,H/2);ctx.fill();ctx.stroke();
-  ctx.fillStyle=color;ctx.fillText(text,x,y+1);ctx.restore();
+  // Ownership without relying on hue: red gets a second solid ring, blue a dashed one. Text stays cream.
+  if(color==='#d92d20'){ctx.beginPath();ctx.roundRect(x-W/2-4,y-H/2-4,W+8,H+8,H/2+4);ctx.stroke()}
+  if(color==='#2f5bea'){ctx.setLineDash([6,4]);ctx.beginPath();ctx.roundRect(x-W/2-4,y-H/2-4,W+8,H+8,H/2+4);ctx.stroke()}
+  ctx.fillStyle='#fdfaf2';ctx.fillText(text,x,y+1);ctx.restore();
 }
 function spotLabel(spot,i,local,col){
   if(local<0){nameTag(spot.x,spot.y,spot.n,'#2b2b2b',1);return} // name stays readable over the front line

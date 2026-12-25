@@ -1,7 +1,7 @@
 /* Team-tinted ink fog with "heard" contacts. Draws only the contacts it is given. */
 (function(g){
   let buf,b;
-  function render(c,{width:w,height:h,enemyTeam,friendlyUnits=[],heardContacts=[],timeSec=0}){
+  function render(c,{width:w,height:h,enemyTeam,friendlyUnits=[],heardContacts=[],trees=[],timeSec=0}){
     if(!buf){buf=document.createElement('canvas');b=buf.getContext('2d')}
     if(buf.width!==w||buf.height!==h){buf.width=w;buf.height=h}
     const fog=enemyTeam==='red'?'168,36,42':'28,78,148',dot=enemyTeam==='red'?'195,28,36':'24,92,185';
@@ -11,6 +11,8 @@
       g.addColorStop(0,'#000');g.addColorStop(.75,'rgba(0,0,0,.85)');g.addColorStop(1,'rgba(0,0,0,0)');
       b.fillStyle=g;b.beginPath();b.arc(f.x,f.y,r,0,7);b.fill();
     }
+    b.globalCompositeOperation='source-over';b.fillStyle=`rgba(${fog},.3)`;
+    for(const v of friendlyUnits)for(const t of trees)CanopySight.shadow(b,v,t);
     b.restore();c.save();c.drawImage(buf,0,0);
     heardContacts.forEach((e,j)=>{
       const x=e.heardX,y=e.heardY;if(!Number.isFinite(x)||!Number.isFinite(y))return;

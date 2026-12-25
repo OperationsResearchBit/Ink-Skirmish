@@ -24,7 +24,7 @@ function menuFrame(){
 function parchment(){
   ctx.save();ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();ctx.globalCompositeOperation='multiply';
   const g=ctx.createRadialGradient(360,495,90,360,495,430);
-  g.addColorStop(0,'#f6e7c3');g.addColorStop(.65,'#e6cc97');g.addColorStop(1,'#b48d56');
+  g.addColorStop(0,'#fdfaf2');g.addColorStop(.7,'#fbf5e8');g.addColorStop(1,'#e4d6b8'); // warm vellum
   ctx.fillStyle=g;ctx.fillRect(30,245,660,500);
   for(const [x,y,r] of [[110,300,70],[610,660,95],[520,290,45],[170,690,55],[420,590,35]]){
     const s=ctx.createRadialGradient(x,y,r*.2,x,y,r);s.addColorStop(0,'rgba(150,105,55,.16)');s.addColorStop(.85,'rgba(150,105,55,.12)');s.addColorStop(1,'rgba(150,105,55,0)');

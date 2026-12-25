@@ -15,6 +15,7 @@
     ctx.save();ctx.beginPath();ctx.rect(30,245,660,500);ctx.clip();ctx.translate(30,245);
     TeamInkFog.render(ctx,{width:660,height:500,enemyTeam:side?'red':'blue',timeSec:calm?0:performance.now()/1000,
       friendlyUnits:[{x:330,y:445,sightRadius:200},...mine.map(([x,y])=>({x:x-30,y:y-245}))],
+      trees:forests.map(t=>({x:t.x-30,y:t.y-245,r:t.radius*.7})),
       heardContacts:(battleMarch.heard||[]).map(h=>({heardX:h.from[0]+(h.to[0]-h.from[0])*f-30,heardY:h.from[1]+(h.to[1]-h.from[1])*f-245}))});
     ctx.restore();
   };
@@ -24,12 +25,19 @@
     ctx.save();ctx.lineCap=ctx.lineJoin='round';ctx.shadowColor=own?'#ffd75e':'#ff5a4a';ctx.shadowBlur=22;
     ctx.strokeStyle='#fff3b0';ctx.lineWidth=5;ctx.beginPath();p.forEach((q,n)=>n?ctx.lineTo(...q):ctx.moveTo(...q));ctx.stroke();ctx.restore();
   };
+  // The pond is an ink swirl: the shore stays put while the ink turns inside it.
+  function inkPond(t){
+    const art=MAPART.swirl;ctx.save();ctx.translate(lake.x,lake.y);ctx.scale(1,lake.ry/lake.rx);
+    ctx.beginPath();ctx.arc(0,0,lake.rx,0,7);ctx.fillStyle='#dfe8e6';ctx.fill();ctx.strokeStyle='#2b1e14';ctx.lineWidth=2;ctx.stroke();ctx.clip();
+    if(art.complete&&art.naturalWidth){const r=lake.rx*.98;ctx.rotate(t*.35);ctx.drawImage(art,-r,-r,r*2,r*2)}
+    ctx.restore();
+  }
   const under=drawLand;
   drawLand=function(){
     ctx.save();
     ctx.globalAlpha*=.55;for(const s of SPOTS)WoodlandMini.drawTrail(ctx,[[360,690],[(360+s.x)/2+(s.x<360?-25:25),(690+s.y)/2],[s.x,s.y]]);
     ctx.restore();ctx.save();
-    WoodlandMini.drawLake(ctx,lake,calm?0:performance.now()/1000);
+    inkPond(calm?0:performance.now()/1000);
     for(const f of forests)for(const [dx,dy] of [[-16,-6],[2,-14],[18,-2],[-4,8],[13,13]])tree(f.x+dx,f.y+dy);
     for(const c of cabins)WoodlandMini.drawCabin(ctx,c.x,c.y);
     ctx.restore();under();

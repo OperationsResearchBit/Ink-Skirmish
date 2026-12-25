@@ -40,9 +40,9 @@ function capture(seats,rand=Math.random,hill=-1){
   const splash=all.filter(x=>x.o.cmd==='splash'),glow=all.filter(x=>x.o.cmd==='guard');
   // Attackers resolve in the order they arrive (shortest path first).
   for(const a of all.filter(x=>x.k==='atk').sort((p,q)=>length(p.o)-length(q.o))){
-    // Keep guard: crossing the glowing line knocks the dot out. Each line catches one.
+    // Keep guard: crossing the glowing line wounds the dot, which loses its veteran edge. Each line catches one.
     const z=glow.findIndex(d=>d.team!==a.team&&crosses(a.o,d.o));
-    if(z>=0){const [d]=glow.splice(z,1);d.o.did=true;left.set(d,0); /* the line's one stop */a.o.stop=.76;a.o.zapped=true;continue}
+    if(z>=0){const [d]=glow.splice(z,1);d.o.did=true;a.o.zapped=true;a.o.vet=false}
     const ds=[...left.keys()].filter(d=>d.team!==a.team&&d.o.i===a.o.i&&d.o.side===a.o.side&&left.get(d)>0);
     let need=(a.o.vet?2:1)+(a.o.boost?1:0);
     const blocked=()=>ds.reduce((n,d)=>n+left.get(d),0)>=need;

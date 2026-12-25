@@ -6,7 +6,7 @@ module.exports=function resolve(r){
   // Squads march first, so each player gets one tap: sprint the attacker or brace the guard.
   r.seats.forEach(s=>{s.tap=s.bot&&Math.random()<.3?Object.keys(s.orders)[0]:null});
   [0,1].forEach(t=>mates(r,t,{t:'march',step:STEP,heard:war.heard(r,t),orders:r.seats.filter(s=>s.team===t).flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,i:o.i,side:o.pts?sideOf(k,o.i,o.pts):o.side,pts:o.pts})))}));
-  r.loot=cabins.collect(r.seats);
+  r.loot=cabins.collect(r.seats,r.styles);
   setTimeout(()=>fight(r),STEP);
 };
 function fight(r){

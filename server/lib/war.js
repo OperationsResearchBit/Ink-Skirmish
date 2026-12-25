@@ -35,6 +35,7 @@ function settle(seats,took){
     const lost=k==='atk'?o.stop!==undefined:took[1-p.team][o.i],won=!lost&&(k==='atk'||o.did);
     if(lost){s.r=Math.max(0,s.r-1);s.hurt=true}
     else{if(won&&!s.hurt&&o.style!=='sneak')s.r=Math.min(3,s.r+(o.style==='charge'?2:1));s.hurt=false}
+    if(o.zapped)s.hurt=true; // wounded by a glow line: heals like any other wound
   }
 }
 // Terrain appears once someone in the match has the rank for it, on a different spot each time.

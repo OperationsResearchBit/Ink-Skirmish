@@ -138,7 +138,7 @@ function squadMark(x,y,vet,hurt,rank){
   ctx.restore();
 }
 /* Commander abilities: picked on ink cards, used in place of your defense line. */
-const CMDS=[['guard','Keep guard','Your line glows. The first enemy to cross it is knocked out.',1],['rally','Rally','Your team’s attackers at your spot fight as veterans.',3],['splash','Ink Splash','Removes a guard for your first blocked attacker.',5]];
+const CMDS=[['guard','Keep guard','Your line glows. The first enemy to cross it is wounded.',1],['rally','Rally','Your team’s attackers at your spot fight as veterans.',3],['splash','Ink Splash','Removes a guard for your first blocked attacker.',5]];
 const cmdLevel=()=>1+Math.floor((wallet.xp||0)/100);
 const cmdPick=()=>{try{const c=localStorage.getItem('inkCmd');return c===null?null:(CMDS.find(x=>x[0]===c&&cmdLevel()>=x[3])||CMDS[0])[0]}catch(e){return null}};
 const sendCmd=()=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'cmd',c:cmdPick()}))};

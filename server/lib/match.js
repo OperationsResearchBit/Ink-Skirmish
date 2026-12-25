@@ -13,7 +13,7 @@ function start(r){
   });
   const dice=()=>crypto.randomInt(1000)/1000;
   const styles=[Bots.pick(dice),Bots.pick(dice)];
-  Bots.plan(r.seats,0,dice,styles[0]);Bots.plan(r.seats,1,dice,styles[1]);
+  Bots.plan(r.seats,0,dice,styles[0]);Bots.plan(r.seats,1,dice,styles[1]);r.styles=styles;
   r.terrain=war.terrain(r.seats);
   for(const p of r.seats.filter(s=>!s.bot)){
     const held=[0,0,0];

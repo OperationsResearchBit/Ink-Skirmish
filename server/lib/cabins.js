@@ -10,12 +10,19 @@ function arrive(pts,{x,y}){
   }
   return Infinity;
 }
-// Only server-checked paths count. Bots have no paths, so they collect nothing.
-function collect(seats){
+// How often an attacking bot heads for a cabin, by its team's personality.
+const GREED={aggressor:.5,generalist:.3,sentinel:.12};
+// Player paths are server-checked. A bot that fancies a cabin walks straight to it; its XP goes to nobody.
+function collect(seats,styles=[],rand=Math.random){
+  const paths=new Map(seats.map(p=>{
+    if(!p.bot)return[p,p.orders.atk?.pts];
+    const go=p.orders.atk&&rand()<(GREED[styles[p.team]]||0),c=go&&CABINS[rand()*CABINS.length|0];
+    return[p,c?[[c.x,c.y]]:null];
+  }));
   return CABINS.flatMap(c=>{
     let best=null,d=Infinity;
-    for(const p of seats){const pts=!p.bot&&p.orders.atk?.pts;if(pts){const n=arrive(pts,c);if(n<d){d=n;best=p}}}
-    return best?[{id:c.id,xp:c.xp,p:best}]:[];
+    for(const p of seats){const pts=paths.get(p);if(pts){const n=arrive(pts,c);if(n<d){d=n;best=p}}}
+    return best&&!best.bot?[{id:c.id,xp:c.xp,p:best}]:[];
   });
 }
 module.exports={collect,CABINS};

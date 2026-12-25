@@ -11,12 +11,13 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
 #hmore>div{padding-top:24px}#hmore #vault-tray{position:static;transform:none;visibility:visible;transition:none;max-width:560px;margin:0 auto 8px;border:1px solid #8c7355;border-radius:12px;box-shadow:inset 0 2px 6px rgba(36,23,14,.18)}#hmore #vault-tray[hidden]{display:none}#hmore #vault-tray .top button:last-child{display:none}
 #hdock[data-state=peek] #vault-tray .top{display:none}#hdock[data-state=peek] #vault-tray .card{padding:3px}
 #hdock[data-state=peek] #vault-tray .card>:first-child{display:block;width:30px!important;height:30px!important;margin:auto}
-#hrow{padding-top:26px}#hdock.open #hrow{padding-top:0}
+#hrow{padding-top:26px}#hdock.open #hrow{padding-top:8px}
 #opts{box-shadow:inset 0 1.5px 0 #fffdf6,0 -10px 26px rgba(36,23,14,.26)}
-#hrow button{min-height:46px;border:2px solid #8a6c43;border-radius:23px;background:#fbf4e0;color:#2b1a10;font-weight:900;flex:1;white-space:pre-line}
-#hrow button.on{background:#2b1a10;color:#fff8e6}
+#hrow button{min-height:52px;min-width:0;flex:1;padding:0 2px;border:4px solid var(--tone,#8a6a22);border-radius:30px;background:var(--pale,#ecd086);color:var(--tone,#2b1a10);box-shadow:0 0 0 4px #efe0ba,0 0 0 6px #8a6c43;font:bold 17px/1.15 Georgia,serif;white-space:pre-line}
+#hrow button.atk{--tone:#b3342b;--pale:#f5ddd3}#hrow button.def{--tone:#2c5c94;--pale:#dce7f2}#hrow button.ready{color:#2b1a10;font-size:13px}#hrow button.ready::first-line{font-size:18px}
+#hrow button.on{background:var(--tone);color:#fff8e6}
 #hzoom{display:flex;gap:8px;justify-content:center;align-items:center;margin:0 0 10px}@media(orientation:landscape){#hzoom{display:none}}
-#hrow{display:flex;gap:6px;max-width:560px;margin:auto}@media(prefers-reduced-motion:reduce){#hmore{transition:none}}`;
+#hrow{display:flex;gap:14px;padding:6px 4px;max-width:560px;margin:auto}@media(prefers-reduced-motion:reduce){#hmore{transition:none}}`;
   document.head.append(css);
   document.body.insertAdjacentHTML('beforeend',`<div class="hud" id="htop"></div><div class="hud" id="hdock"><button id="htab" aria-expanded="false" aria-label="Slide the tray"><svg viewBox="0 0 148 23" aria-hidden="true"><path d="M0,23C22,23 24,1.5 44,1.5H104C124,1.5 126,23 148,23" fill="#f4e8cb" stroke="#6e543c" stroke-width="1.5"/></svg><span>⌃</span></button><div id="hmore"><div><p id="htext"></p><label id="hzoom">Zoom <input type="range" min="1" max="1.4" step="0.05"> <output></output></label></div></div><div id="hrow"></div></div>`);
   const dock=$('hdock'),tab=$('htab');
@@ -67,6 +68,6 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
     const list=[...acts[state](),['Units',()=>set(at==='collapsed'?'peek':'collapsed')],['⚙',()=>$('gear').click()]],k=list.map(a=>a[0]+a[2]).join();
     if(k===key)return; // don't rebuild under a finger
     key=k;
-    $('hrow').replaceChildren(...list.map(([n,f,sel])=>{const b=document.createElement('button');b.textContent=n;if(sel)b.className='on';if(n==='⚙'){b.style.flex='0 0 46px';b.setAttribute('aria-label','Options')}b.onclick=()=>{Sound.tap();f()};return b}));
+    $('hrow').replaceChildren(...list.map(([n,f,sel])=>{const b=document.createElement('button');b.textContent=n==='Ready'?'Ready\nnext turn':n;b.className=({Attack:'atk',Defend:'def',Ready:'ready'}[n]||'')+(sel?' on':'');if(n==='⚙'){b.style.flex='0 0 46px';b.setAttribute('aria-label','Options')}b.onclick=()=>{Sound.tap();f()};return b}));
   };
 })();

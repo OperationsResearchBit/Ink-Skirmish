@@ -9,6 +9,8 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
 #htab svg{position:absolute;left:0;top:0;width:148px;height:23px;z-index:-1}#hdock{isolation:isolate}
 #hmore{height:0;overflow:hidden;transition:height 300ms cubic-bezier(.22,1,.36,1)}#hmore.drag{transition:none}
 #hmore>div{padding-top:24px}#hmore #vault-tray{position:static;transform:none;visibility:visible;transition:none;max-width:560px;margin:0 auto 8px;border:1px solid #8c7355;border-radius:12px;box-shadow:inset 0 2px 6px rgba(36,23,14,.18)}#hmore #vault-tray[hidden]{display:none}#hmore #vault-tray .top button:last-child{display:none}
+#hdock[data-state=peek] #vault-tray .top{display:none}#hdock[data-state=peek] #vault-tray .card{padding:3px}
+#hdock[data-state=peek] #vault-tray .card>:first-child{display:block;width:30px!important;height:30px!important;margin:auto}
 #hrow{padding-top:26px}#hdock.open #hrow{padding-top:0}
 #opts{box-shadow:inset 0 1.5px 0 #fffdf6,0 -10px 26px rgba(36,23,14,.26)}
 #hrow button{min-height:46px;border:2px solid #8a6c43;border-radius:23px;background:#fbf4e0;color:#2b1a10;font-weight:900;flex:1;white-space:pre-line}
@@ -24,40 +26,45 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
   zoom(saved>=1&&saved<=1.4?saved:1.15);range.oninput=()=>zoom(range.value);
   const more=$('hmore'),inner=more.firstElementChild;
   const units=()=>{const t=$('vault-tray');if(t.parentElement!==inner)inner.prepend(t);if(t.hidden)$('vault-open').click()};
-  const open=v=>{if(v)units();dock.classList.toggle('open',v);more.style.height=v?inner.offsetHeight+'px':'0px';tab.querySelector('span').textContent=v?'⌄':'⌃';tab.setAttribute('aria-expanded',v)};
-  new ResizeObserver(()=>{if(dock.classList.contains('open')&&!more.classList.contains('drag'))more.style.height=inner.offsetHeight+'px'}).observe(inner);
-  let y=null,from=0,moved=false; // the tray follows the finger, then settles open or shut
+  // Three states: collapsed, peek (units only) and expanded (units, reports, zoom).
+  let at='collapsed';
+  const heights=()=>({collapsed:0,peek:Math.min(inner.offsetHeight,24+$('vault-tray').offsetHeight+8),expanded:inner.offsetHeight});
+  const set=v=>{if(v!=='collapsed')units();at=v;inner.inert=v==='collapsed';dock.classList.toggle('open',v!=='collapsed');dock.dataset.state=v;more.style.height=heights()[v]+'px';tab.querySelector('span').textContent=v==='expanded'?'⌄':'⌃';tab.setAttribute('aria-expanded',v==='expanded')};
+  new ResizeObserver(()=>{if(at!=='collapsed'&&!more.classList.contains('drag'))more.style.height=heights()[at]+'px'}).observe(inner);
+  let y=null,from=0,moved=false; // the tray follows the finger; a short swipe stops at peek, a long one goes all the way
   tab.onpointerdown=e=>{units();y=e.clientY;from=more.offsetHeight;moved=false;tab.setPointerCapture(e.pointerId)};
   tab.onpointermove=e=>{if(y===null)return;const d=y-e.clientY;if(Math.abs(d)>6)moved=true;if(moved){more.classList.add('drag');dock.classList.add('open');more.style.height=Math.max(0,Math.min(inner.offsetHeight,from+d))+'px'}};
-  tab.onpointerup=tab.onpointercancel=e=>{if(y===null)return;const d=y-e.clientY;y=null;more.classList.remove('drag');if(moved)open(Math.abs(d)>40?d>0:from>0)};
-  tab.onclick=()=>{if(!moved)open(!dock.classList.contains('open'));moved=false};
+  tab.onpointerup=tab.onpointercancel=e=>{if(y===null)return;const d=y-e.clientY;y=null;more.classList.remove('drag');if(moved)set(Math.abs(d)<25?at:Math.abs(d)<=80?'peek':d>0?'expanded':'collapsed')};
+  tab.onclick=()=>{if(!moved)set(at==='expanded'?'collapsed':'expanded');moved=false};
   // Peek while drawing: menus duck when a stroke starts and come back when the finger lifts.
   let ducked=null;
   view.addEventListener('pointerdown',e=>{
     if(!pen||pen.id!==e.pointerId)return;
-    ducked={id:e.pointerId,reports:dock.classList.contains('open')};
-    open(false);
+    ducked={id:e.pointerId,was:at};
+    set('collapsed');
   });
   const back=e=>{
     if(!ducked||e.pointerId!==ducked.id)return;
-    if(ducked.reports)open(true);ducked=null;
+    if(ducked.was!=='collapsed')set('peek');ducked=null; // never reopen fully after a stroke
   };
   addEventListener('pointerup',back);addEventListener('pointercancel',back);
   const acts={
     plan:()=>[['Attack',()=>{tool='atk';render()},tool==='atk'],['Ready',()=>{if(tutOn){tutOn=false;setFlag('inkTut')}tx({t:'ready'})}],['Defend',()=>{tool='def';render()},tool==='def']],
     radio:()=>[],
     done:()=>[['Play again',play],['Share',cardShare],['Home',()=>{state='home';battle=null;strokes=[];allies={};render()}]]};
-  let key='';
+  let key='',phase='';
   const base=render;
   render=function(){
     base();
+    if(state==='radio'&&phase!=='radio')set('collapsed'); // battle starts: clear the view
+    phase=state;
     const on=state in acts;
     document.documentElement.classList.toggle('battle',on);
-    if(!on){key='';open(false);const t=$('vault-tray');if(t.parentElement!==document.body){t.hidden=true;document.body.append(t)}return}
+    if(!on){key='';set('collapsed');const t=$('vault-tray');if(t.parentElement!==document.body){t.hidden=true;document.body.append(t)}return}
     const text=(a,b)=>[...sheet.children].filter(e=>e.offsetTop>=a&&e.offsetTop<b&&!e.classList.contains('wax')).map(e=>e.textContent).filter(Boolean).join('\n');
     $('htop').textContent=text(90,240);
     $('htext').textContent=text(750,900);
-    const list=[...acts[state](),['Units',()=>open(!dock.classList.contains('open'))],['⚙',()=>$('gear').click()]],k=list.map(a=>a[0]+a[2]).join();
+    const list=[...acts[state](),['Units',()=>set(at==='collapsed'?'peek':'collapsed')],['⚙',()=>$('gear').click()]],k=list.map(a=>a[0]+a[2]).join();
     if(k===key)return; // don't rebuild under a finger
     key=k;
     $('hrow').replaceChildren(...list.map(([n,f,sel])=>{const b=document.createElement('button');b.textContent=n;if(sel)b.className='on';if(n==='⚙'){b.style.flex='0 0 46px';b.setAttribute('aria-label','Options')}b.onclick=()=>{Sound.tap();f()};return b}));

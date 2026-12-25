@@ -7,3 +7,6 @@ Banner.mount($('opts'),{send:tx,onchange:refresh});$('gear').onclick=()=>{$('opt
 FLOW.mount();render();connect();
 document.fonts.ready.then(()=>{Banner.invalidate();refresh()});
 requestAnimationFrame(frame);
+/* Swipe up on the Options button to open the panel, swipe down to close it. */
+{let y0=null;const g=$('gear');g.addEventListener('pointerdown',e=>{y0=e.clientY});
+g.addEventListener('pointerup',e=>{const d=y0===null?0:e.clientY-y0;y0=null;if(Math.abs(d)>30){$('opts').hidden=d>0;g.addEventListener('click',c=>c.stopImmediatePropagation(),{capture:true,once:true})}})}

@@ -19,3 +19,9 @@ button{font:inherit}
 body{background:url(desk.jpg) center/cover}
 footer{background:transparent}
 #gear{background:#f4e8cb;color:#2b1a10;border:3px solid #b08935;font-family:Georgia,serif;left:50%;right:auto;transform:translateX(-50%)}
+
+/* Options slides up from the bottom edge instead of popping up. */
+#opts,#opts[hidden]{display:flex;box-sizing:border-box;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:520px;max-height:70vh;border-radius:18px 18px 0 0;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));transition:transform .25s,visibility .25s}
+#opts[hidden]{transform:translateY(105%);visibility:hidden}
+#gear{z-index:7;touch-action:none}
+@media(prefers-reduced-motion:reduce){#opts{transition:none}}

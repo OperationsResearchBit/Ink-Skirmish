@@ -191,6 +191,7 @@ function drawMarch(){
   battleMarch.orders.forEach((o,n)=>{
     let [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x+((o.side??1)-1)*55,SPOTS[o.i].y+(o.team===side?77:-27)];
     const mine=o.team===side&&battleMarch.tap===o.k;
+    x+=SquadLinks.apart(battleMarch.orders,o);
     if(o.k==='atk')[x,y]=cabinPull(x,y); // looks only: dots drift toward a nearby cabin
     CREST=false;
     tied.push({link:o.link,team:o.team,x,y});
@@ -201,6 +202,7 @@ function drawMarch(){
     if(mine)bubble(x,y-44,o.k==='atk'?'Sprint!':'Brace!');
   });
   SquadLinks.draw(ctx,tied,calm?0:performance.now()/1000);
+  for(const o of battleMarch.orders)if(o.knot&&o.team===side)SquadLinks.knot(ctx,o.knot);
   ctx.fillStyle='#fbf8f1';inkBox(100,604,520,60,10);ctx.fillStyle='#2b2b2b';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.font="17px 'Permanent Marker',cursive";ctx.fillText(battleMarch.tap?'Order given!':'One tap: attacker sprints, guard braces',360,634);
   ctx.restore();

@@ -38,8 +38,9 @@ function capture(seats,rand=Math.random,hill=-1){
   // A veteran guard can stop two attackers; it takes two guard stops to halt a veteran attacker.
   const left=new Map(all.filter(x=>x.k==='def').map(d=>[d,d.o.vet||d.o.boost||d.o.i===hill?2:1]));
   const splash=all.filter(x=>x.o.cmd==='splash'),glow=all.filter(x=>x.o.cmd==='guard');
-  // Attackers resolve in the order they arrive (shortest path first).
-  for(const a of all.filter(x=>x.k==='atk').sort((p,q)=>length(p.o)-length(q.o))){
+  // Attackers resolve in the order they arrive (shortest path first). A linked pair arrives together.
+  const eta=x=>x.o.link===undefined?length(x.o):Math.min(...all.filter(y=>y.k==='atk'&&y.o.link===x.o.link).map(y=>length(y.o)));
+  for(const a of all.filter(x=>x.k==='atk').sort((p,q)=>eta(p)-eta(q)||(p.o.link??-1)-(q.o.link??-1))){
     // Keep guard: crossing the glowing line wounds the dot, which loses its veteran edge. Each line catches one.
     const z=glow.findIndex(d=>d.team!==a.team&&crosses(a.o,d.o));
     if(z>=0){const [d]=glow.splice(z,1);d.o.did=true;a.o.zapped=true;a.o.vet=false}

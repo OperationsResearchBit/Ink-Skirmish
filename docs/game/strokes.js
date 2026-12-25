@@ -46,6 +46,7 @@ function drawStrokes(){
     paintStroke(ctx,t,strokes.includes(t)?Banner.skin():t.skin|0);
   }
   drawLand();
+  if(state==='plan')SquadLinks.plan(ctx,[360,690],SPOTS,team.filter(t=>t.k==='atk'&&!allies[t.name+'atk']),[...Object.values(allies),...strokes].filter(t=>t.k==='atk'&&t.length>1));
   if(state==='plan')allyNames();
   if(state==='plan'){drawFog();drawPreview()}
   ctx.restore();

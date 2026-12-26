@@ -11,6 +11,27 @@ function portrait(u,k,size,vet=isVet(k)){
   runner(0,0,k,side?'#2f5bea':'#d92d20',myTier(),u,7,vet);ctx.restore();
   c.getContext('2d').drawImage(ctx.canvas,0,0,160,160,0,0,size*2,size*2);refresh();return c;
 }
+/* Dot shelf: every unit in the one UNITS registry. Tap a dot to inspect it or field it. Looks only. */
+function renderDotShelf(host,xp,changed){
+  const css=document.createElement('style');
+  css.textContent='.dot-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:10px;max-height:40vh;overflow-y:auto;padding:12px;background:#392b20;border:3px solid #78583b;border-radius:10px}.dot-shelf button{aspect-ratio:1;padding:0;display:grid;place-items:center;background:#e8d8b5;border:1px solid #aa9069;border-radius:8px}.dot-shelf button:focus-visible,.dot-shelf button[aria-pressed=true]{outline:3px solid #c59a46;outline-offset:2px}';
+  const info=document.createElement('div'),shelf=document.createElement('div');shelf.className='dot-shelf';
+  info.setAttribute('aria-live','polite');info.textContent='Tap a dot to inspect it.';info.style.margin='8px 0';
+  const inspect=(u,i)=>{
+    const open=xp>=u.xp,name=document.createElement('b');name.textContent=open?u.n:`${u.n} · unlocks at ${u.xp} XP`;
+    info.replaceChildren(name,document.createElement('br'),portrait(u,'atk',64,false),portrait(u,'atk',64,true));
+    if(open)for(const [k,n] of [['atk','attacker'],['def','defender']]){
+      const b=document.createElement('button');b.textContent=`Field as ${n}`;b.style.cssText=INK_CARD+'margin:4px;padding:8px';
+      b.onclick=()=>{army[k]=i;try{localStorage.setItem('inkArmy',JSON.stringify(army))}catch(e){}changed()};info.append(b);
+    }
+  };
+  UNITS.forEach((u,i)=>{
+    const b=document.createElement('button'),c=portrait(u,i%2?'def':'atk',40,false);
+    b.type='button';b.setAttribute('aria-label',u.n);b.title=u.n;c.style.border='0';if(xp<u.xp){c.style.opacity=.35;c.style.filter='grayscale(1)'}
+    b.append(c);b.onclick=()=>{for(const x of shelf.children)x.setAttribute('aria-pressed',x===b);inspect(u,i)};shelf.append(b);
+  });
+  host.append(css,shelf,info);
+}
 /* Your attacker and defender up large, then every dot. */
 function unitPicker(grid=true){
   const box=document.createElement('div'),xp=wallet.xp,next=UNITS.find(u=>u.xp>xp);
@@ -40,11 +61,11 @@ function unitPicker(grid=true){
     }
     box.querySelector('.picks').append(row);
   }
-  if(grid)UNITS.forEach((u,i)=>{
-    const t=document.createElement('div'),k=i%2?'def':'atk',c=portrait(u,k,48,false),v=portrait(u,k,48,true);v.title='Veteran look';if(xp<u.xp){c.style.opacity=.35;c.style.filter='grayscale(1)';v.style.opacity=.6}
-    t.append(c,v);t.insertAdjacentHTML('beforeend',`<br><small>${u.n}<br>${xp>=u.xp?'✓':'🔒 '+u.xp+' XP'}</small>`);all.append(t);
-  });
+  if(grid)renderDotShelf(all,xp,show);
   return box;
 }
-function armyMenu(){const pane=document.getElementById('p-army');pane.textContent='';pane.append(unitPicker())}
+function armyMenu(){
+  const pane=document.getElementById('p-army');pane.textContent='';pane.append(unitPicker());
+  if(armyOpen())warCouncil(pane,wallet.dots?.synergies||{},id=>{tx({t:'synergy',id});wallet.dots.active=id;armyMenu()});
+}
 document.querySelector('[data-p=army]').addEventListener('click',armyMenu);

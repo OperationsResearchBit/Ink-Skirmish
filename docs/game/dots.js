@@ -14,7 +14,6 @@ function dotPage(host,done,k='atk'){
     const fight=['anvil','breakthrough','rally'],best=got.filter(e=>fight.includes(e[0])).sort((a,b)=>b[1].n-a[1].n)[0]?.[0],on=wallet.dots.active||best;
     for(const [id,s] of got){const b=add('button',`${id===on?'★ ':''}${s.title} ${'●'.repeat(s.n)}${'○'.repeat(s.goal-s.n)} with ${s.partner}${fight.includes(id)?'':' · personality only'}`);b.style.display='block';b.onclick=()=>{tx({t:'synergy',id});done()}}
     if(got.length<8)add('div','??? Undiscovered: keep playing with partners');
-    warCouncil(d,wallet.dots.synergies||{});
     add('h4','Doctrine (one slot)');
     for(const id in docs){const b=add('button',(x.doctrine===id?'★ ':'')+docs[id]);b.disabled=x.xp<300;b.onclick=()=>{tx({t:'doctrine',k,id});done()}}
     add('h4','Bonds');for(const [n,b] of Object.entries(x.bonds))add('div',`${n}: ${b.progress}`);
@@ -23,12 +22,12 @@ function dotPage(host,done,k='atk'){
   const c=add('button','Close');c.style.display='block';c.onclick=done;
   host.replaceChildren(d);
 }
-/* War Council: a read-only meta shelf. It shows one personality's links at a time and changes no rules. */
+/* War Council: the Army tab's meta shelf. One personality's links at a time; tap a developed or forming one to make it active. */
 const LINKS={Leadership:['loose','rally'],Scout:['warning','flank'],Opportunist:['flank','breakthrough'],Aggressive:['anvil','breakthrough']};
 const META={anvil:['Anvil & Hammer'],breakthrough:['Breakthrough'],rally:['Rallying Bond','Weak to: sustained Breakthrough'],
   warning:['Early Warning'],flank:['Open Flank','Weak to: Flexible Formation'],loose:['Loose Command']};
 const STYLES=[['loose','warning','Coordinated but cautious'],['anvil','breakthrough','Sustained pressure']];
-function warCouncil(d,got){
+function warCouncil(d,got,pick){
   const el=(tag,text,to=d)=>{const e=document.createElement(tag);e.textContent=text;to.append(e);return e};
   const grown=id=>got[id]?.n>=3; // the same point where a synergy's name is revealed
   el('h4','War Council');
@@ -39,7 +38,8 @@ function warCouncil(d,got){
     const box=el('details','');box.name='council';el('summary',trait,box); // one open at a time
     for(const id of ids){
       const [title,weak]=META[id];
-      el('div',`${title}: ${grown(id)?'developed':got[id]?.n?'forming':'undiscovered'}`,box);
+      const n=got[id]?.n,b=el(n?'button':'div',`${wallet.dots?.active===id?'★ ':''}${title}: ${grown(id)?'developed':n?'forming':'undiscovered'}`,box);
+      if(n){b.style.display='block';b.onclick=()=>pick(id)}
       if(weak)el('small',weak,box);
     }
   }

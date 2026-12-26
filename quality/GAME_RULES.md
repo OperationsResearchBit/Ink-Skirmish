@@ -29,6 +29,8 @@ Pillars: command with ink, personality-driven dots, tactical strategy.
 | Perfect Timing | A linked pair both tap their attacks and get through | Aggression | None |
 | Flexible Formation | Your attack is stopped, your guard blocks, the partner gets through elsewhere | Independence | None |
 | Early Warning | Your guard blocks and the partner attacks an unguarded spot | Leadership | None |
+| Loose Command | You lead a link through, a teammate gets through alone elsewhere | Independence | None |
+| Open Flank | A teammate is stopped at a guarded spot, you get through an unguarded one | Independence | None |
 
 ## Not met yet
 - An active synergy is still a small edge for players with more history.

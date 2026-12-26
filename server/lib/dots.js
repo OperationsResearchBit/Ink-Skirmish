@@ -16,9 +16,9 @@ function equip(w,k,id){
   d.doctrine=id;return true;
 }
 /* Labels come from how a dot has actually played; three marks earn one. */
-const EARN=3,SYNERGIES={anvil:['Anvil & Hammer',8],breakthrough:['Breakthrough',6],rally:['Rallying Bond',6],timing:['Perfect Timing',6],flexible:['Flexible Formation',6],warning:['Early Warning',6]};
+const EARN=3,SYNERGIES={anvil:['Anvil & Hammer',8],breakthrough:['Breakthrough',6],rally:['Rallying Bond',6],timing:['Perfect Timing',6],flexible:['Flexible Formation',6],warning:['Early Warning',6],loose:['Loose Command',6],flank:['Open Flank',6]};
 // Each synergy nudges one trait. Only the FIGHT ones also affect battles.
-const NUDGE={anvil:'support',breakthrough:'aggression',rally:'support',timing:'aggression',flexible:'independence',warning:'leadership'},FIGHT=['anvil','breakthrough','rally'];
+const NUDGE={anvil:'support',breakthrough:'aggression',rally:'support',timing:'aggression',flexible:'independence',warning:'leadership',loose:'independence',flank:'independence'},FIGHT=['anvil','breakthrough','rally'];
 const REVEAL=3; // a synergy is only a hint until it has happened this often
 const won=(k,o)=>k==='atk'?o.stop===undefined:!!o.did;
 function mark(d,k,o,p,seats,scout){
@@ -44,6 +44,11 @@ function synergies(dots,p,seats){
     if((mine.def?.did&&adv(b))||(m.orders.def?.did&&adv(a)))hit.anvil??=name(m);
     if(linked&&(adv(a)||adv(b))&&seats.some(e=>e.team!==p.team&&e.orders.def?.i===a.i))hit.breakthrough??=name(m);
     if(linked&&(a.hurt||b.hurt)&&adv(a)&&adv(b))hit.rally??=name(m);
+    const open=o=>!seats.some(e=>e.team!==p.team&&e.orders.def?.i===o.i);
+    // Loose Command: I lead a link through while a teammate gets through alone elsewhere.
+    if(adv(a)&&a.link!==undefined&&!a.knot&&adv(b)&&b.link===undefined&&b.i!==a.i)hit.loose??=name(m);
+    // Open Flank: a teammate is stopped at a guarded spot and I get through an unguarded one.
+    if(adv(a)&&open(a)&&b&&!adv(b)&&!open(b)&&b.i!==a.i)hit.flank??=name(m);
     if(linked&&p.tap==='atk'&&m.tap==='atk'&&adv(a)&&adv(b))hit.timing??=name(m);
     if(a&&!adv(a)&&mine.def?.did&&adv(b)&&b.i!==a.i)hit.flexible??=name(m);
     if(mine.def?.did&&adv(b)&&!seats.some(e=>e.team!==p.team&&e.orders.def?.i===b.i))hit.warning??=name(m);

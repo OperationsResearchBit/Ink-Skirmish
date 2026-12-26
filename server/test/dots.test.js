@@ -37,3 +37,11 @@ console.log('dots pass');
   assert(r.w.dots.atk.drift.independence>0&&r.w.dots.atk.drift.leadership>0);
   console.log('new synergies pass');
 }
+{
+  const got=(a,b,guard)=>{const w={},p={team:0,orders:{atk:a}},m={team:0,name:'Bo',orders:{atk:b}};D.record(w,p,[p,m,{team:1,orders:{def:{i:guard}}}]);return Object.keys(w.dots.synergies)};
+  assert(got({i:0,link:0},{i:1},2).includes('loose'));
+  assert(!got({i:0,link:0,knot:true},{i:1},2).includes('loose'));
+  assert(got({i:0},{i:1,stop:.5},1).includes('flank'));
+  assert(!got({i:0},{i:1,stop:.5},0).includes('flank'));
+  console.log('loose and flank pass');
+}

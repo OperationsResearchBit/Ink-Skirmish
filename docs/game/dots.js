@@ -13,7 +13,7 @@ function dotPage(host,done,k='atk'){
     add('h4','Synergy (one active)');const got=Object.entries(wallet.dots.synergies||{});
     const fight=['anvil','breakthrough','rally'],best=got.filter(e=>fight.includes(e[0])).sort((a,b)=>b[1].n-a[1].n)[0]?.[0],on=wallet.dots.active||best;
     for(const [id,s] of got){const b=add('button',`${id===on?'★ ':''}${s.title} ${'●'.repeat(s.n)}${'○'.repeat(s.goal-s.n)} with ${s.partner}${fight.includes(id)?'':' · personality only'}`);b.style.display='block';b.onclick=()=>{tx({t:'synergy',id});done()}}
-    if(got.length<6)add('div','??? Undiscovered: keep playing with partners');
+    if(got.length<8)add('div','??? Undiscovered: keep playing with partners');
     warCouncil(d,wallet.dots.synergies||{});
     add('h4','Doctrine (one slot)');
     for(const id in docs){const b=add('button',(x.doctrine===id?'★ ':'')+docs[id]);b.disabled=x.xp<300;b.onclick=()=>{tx({t:'doctrine',k,id});done()}}
@@ -26,7 +26,7 @@ function dotPage(host,done,k='atk'){
 /* War Council: a read-only meta shelf. It shows one personality's links at a time and changes no rules. */
 const LINKS={Leadership:['loose','rally'],Scout:['warning','flank'],Opportunist:['flank','breakthrough'],Aggressive:['anvil','breakthrough']};
 const META={anvil:['Anvil & Hammer'],breakthrough:['Breakthrough'],rally:['Rallying Bond','Weak to: sustained Breakthrough'],
-  warning:['Early Warning'],flank:['Open Flank','Weak to: Flexible Formation',true],loose:['Loose Command','',true]};
+  warning:['Early Warning'],flank:['Open Flank','Weak to: Flexible Formation'],loose:['Loose Command']};
 const STYLES=[['loose','warning','Coordinated but cautious'],['anvil','breakthrough','Sustained pressure']];
 function warCouncil(d,got){
   const el=(tag,text,to=d)=>{const e=document.createElement(tag);e.textContent=text;to.append(e);return e};
@@ -38,8 +38,8 @@ function warCouncil(d,got){
   for(const [trait,ids] of Object.entries(LINKS)){
     const box=el('details','');box.name='council';el('summary',trait,box); // one open at a time
     for(const id of ids){
-      const [title,weak,later]=META[id];
-      el('div',`${title}: ${later?'not in the game yet':grown(id)?'developed':got[id]?.n?'forming':'undiscovered'}`,box);
+      const [title,weak]=META[id];
+      el('div',`${title}: ${grown(id)?'developed':got[id]?.n?'forming':'undiscovered'}`,box);
       if(weak)el('small',weak,box);
     }
   }

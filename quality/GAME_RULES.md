@@ -15,9 +15,13 @@ Pillars: command with ink, personality-driven dots, tactical strategy.
 - There is no paid healing. A wound clears after a match where the dot is not beaten or zapped.
 - Enforced by `server/test/fair.test.js`.
 
+## Synergies
+- One active per player: their pick, else the most practised. No veteran status needed.
+- Effects are small and stop growing at level 3: 1% sooner arrival per level, or 2% chance per level.
+- They apply only to a linked attack.
+
 ## Not met yet
-- Synergy levels still change strength (`server/lib/dots.js` `boost`), so armies with history are not equal.
-- A dot can have three synergy effects at once.
+- An active synergy is still a small edge for players with more history.
 - Rally and Ink Splash unlock with commander XP (`server/lib/war.js` `ability`).
 
 ## Team model

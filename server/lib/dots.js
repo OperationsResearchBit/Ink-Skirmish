@@ -52,15 +52,25 @@ function synergies(dots,p,seats){
     return s.n===1||s.n===REVEAL||s.n===goal?[{title:s.title,partner,n:s.n,goal}]:[];
   });
 }
-/* Synergies act from the first time they happen and grow a little with each one. They only apply to a linked attack. */
+/* One synergy is active: the player's pick, else the most practised. No veteran status is needed. */
+const active=dots=>{
+  const got=dots?.synergies||{},has=id=>Object.hasOwn(SYNERGIES,id)&&got[id]?.n>0;
+  return has(dots?.active)?dots.active:Object.keys(SYNERGIES).filter(has).sort((a,b)=>got[b].n-got[a].n)[0];
+};
+function choose(w,id){
+  const d=fixDots(w);
+  if(!Object.hasOwn(SYNERGIES,id)||!(d.synergies?.[id]?.n>0))return false;
+  d.active=id;return true;
+}
+/* Small effect that stops growing at level 3. It only applies to a linked attack. */
 function boost(seats,wallets,rand=Math.random){
   for(const p of seats){
-    const got=!p.bot&&wallets[p.token]?.dots?.synergies,a=p.orders.atk,d=p.orders.def;
-    if(!got||a?.link===undefined)continue;
-    const lv=id=>got[id]?.n||0;
-    a.haste=.02*lv('breakthrough'); // arrives sooner, so also meets guards sooner
-    if(a.hurt&&rand()<.04*lv('rally'))a.vet=a.rallied=true;
-    if(d&&rand()<.03*lv('anvil'))d.extra=true;
+    const dots=!p.bot&&wallets[p.token]?.dots,a=p.orders.atk,d=p.orders.def,id=dots&&active(dots);
+    if(!id||a?.link===undefined)continue;
+    const lv=Math.min(3,dots.synergies[id].n);
+    if(id==='breakthrough')a.haste=.01*lv; // arrives sooner, so also meets guards sooner
+    if(id==='rally'&&a.hurt&&rand()<.02*lv)a.vet=a.rallied=true;
+    if(id==='anvil'&&d&&rand()<.02*lv)d.extra=true;
   }
 }
 /* One finished match. Drift and bonds come from squad linking. */
@@ -84,4 +94,4 @@ function record(w,p,seats,loot=[]){
   }
   return synergies(dots,p,seats);
 }
-module.exports={boost,fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};
+module.exports={boost,active,choose,fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};

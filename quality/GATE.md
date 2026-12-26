@@ -61,3 +61,15 @@ Standing checks: coins cannot raise rank; rank and cosmetics cannot change base 
 | Performance | NOT TESTED | Not measured |
 | Simplicity | PASS | Purchase path removed (`server/lib/war.js`, `conn.js`) |
 | Regression | NOT TESTED | Server tests only for wounds and rank |
+
+## One weak synergy
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | No playtest of the pick |
+| Readability | NOT TESTED | Unrevealed synergies show as ??? |
+| Balance | FAIL | Much smaller, but history still gives an edge (`server/lib/dots.js`) |
+| Visual identity | NOT TESTED | No real device |
+| Mobile | NOT TESTED | Emulation only |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | Same synergy records and tray panel |
+| Regression | NOT TESTED | Server tests; one emulated pick |

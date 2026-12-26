@@ -36,7 +36,7 @@ function mark(d,k,o,p,seats,scout){
   d.labels=Object.keys(d.marks).filter(l=>d.marks[l]>=EARN);
 }
 /* Each synergy counts once per match. Returns what was newly discovered or mastered, for the card. */
-function synergies(dots,p,seats){
+function synergies(dots,p,seats,lesson){
   const mates=seats.filter(s=>s!==p&&s.team===p.team),mine=p.orders,hit={};
   const name=s=>s.name||s.nick||'Ally',adv=o=>o&&o.stop===undefined;
   for(const m of mates){
@@ -59,7 +59,7 @@ function synergies(dots,p,seats){
     s.goal=goal;s.title=s.n+1>=REVEAL?title:'???';
     if(s.n>=goal)return[];
     s.n++;s.partner=partner;
-    if(dots.atk)applyDrift(dots.atk,NUDGE[id],.25);
+    lesson[NUDGE[id]]??=.25; // never stacks on a lesson already learned this match
     return s.n===1||s.n===REVEAL||s.n===goal?[{title:s.title,partner,n:s.n,goal}]:[];
   });
 }
@@ -86,7 +86,8 @@ function boost(seats,wallets,rand=Math.random){
 }
 /* One finished match. Drift and bonds come from squad linking. */
 function record(w,p,seats,loot=[]){
-  const dots=fixDots(w);
+  // One lesson per trait per match: the link or solo lesson comes first, synergies only fill other traits.
+  const dots=fixDots(w),lesson={};
   for(const [k,o] of Object.entries(p.orders)){
     const d=dots[k];if(!d)continue;
     d.xp+=25;
@@ -94,15 +95,16 @@ function record(w,p,seats,loot=[]){
     if(k!=='atk')continue; // only attackers can link
     const mate=o.link!==undefined&&seats.find(s=>s!==p&&s.team===p.team&&s.orders.atk?.link===o.link);
     if(mate){
-      applyDrift(d,'support',.5);applyDrift(d,'independence',-.5);
+      lesson.support=.5;lesson.independence=-.5;
       const n=mate.name||mate.nick||'Ally',b=Object.hasOwn(d.bonds,n)?d.bonds[n]:(d.bonds[n]={progress:0,interactions:0});
       b.interactions++;b.progress=Math.min(100,b.progress+4);
       d.recent.unshift(`Linked with ${n}.`);
       d.bonds=Object.fromEntries(Object.entries(d.bonds).sort((a,c)=>c[1].progress-a[1].progress).slice(0,5));
-    }else{applyDrift(d,'independence',.5);d.recent.unshift('Attacked without a link.')}
-    applyDrift(d,'aggression',.25);
+    }else{lesson.independence=.5;d.recent.unshift('Attacked without a link.')}
     d.recent.length=Math.min(d.recent.length,3);
   }
-  return synergies(dots,p,seats);
+  const found=synergies(dots,p,seats,lesson);
+  for(const [t,v] of Object.entries(lesson))applyDrift(dots.atk,t,v);
+  return found;
 }
 module.exports={boost,active,choose,fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};

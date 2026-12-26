@@ -45,3 +45,17 @@ console.log('dots pass');
   assert(!got({i:0},{i:1,stop:.5},0).includes('flank'));
   console.log('loose and flank pass');
 }
+{
+  const run=(atk,mate,guard)=>{const w={},p={team:0,orders:{atk}},s=[p];if(mate)s.push({team:0,name:'Bo',orders:{atk:mate}});if(guard!==undefined)s.push({team:1,orders:{def:{i:guard}}});D.record(w,p,s);const v=w.dots.atk.drift;return[v.leadership,v.aggression,v.independence,v.support]};
+  const L={i:0,link:0};
+  assert.deepStrictEqual(run({i:0}),[0,0,.5,0]);
+  assert.deepStrictEqual(run({...L,stop:.5},{...L,stop:.5}),[0,0,-.5,.5]);
+  assert.deepStrictEqual(run(L,L,0),[0,.25,-.5,.5]); // Breakthrough adds Aggression only
+  assert.deepStrictEqual(run({...L,hurt:true},L,2),[0,0,-.5,.5]); // Rallying Bond does not stack Support
+  const G=require('../lib/state'),finish=require('../lib/finish'),{fix}=require('../lib/wallet');
+  const w=G.wallets.dup={coins:0,xp:0};fix(w);G.save=()=>{};
+  const room={seats:[{token:'dup',team:0,orders:{atk:{i:0}}}],loot:[]};
+  finish(room,[1,0]);const before=JSON.stringify(w);finish(room,[1,0]);
+  assert.strictEqual(JSON.stringify(w),before);assert.strictEqual(w.dots.atk.xp,25);
+  console.log('drift cleanup pass');
+}

@@ -1,6 +1,8 @@
 /* End of a match: pay each human player, update stats, daily first-win bonus, send the result. */
 const G=require('./state'),{send}=require('./net'),{fix,pub,award}=require('./wallet'),{outcome}=require('./rules'),{record}=require('./dots');
 module.exports=function finish(r,score){
+  if(r.finished)return; // a match is only ever recorded once
+  r.finished=true;
   for(const p of r.seats.filter(s=>!s.bot)){
     const a=score[p.team],b=score[1-p.team];
     const [word,c,x]=outcome(a,b);

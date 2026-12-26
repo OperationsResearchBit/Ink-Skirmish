@@ -20,6 +20,16 @@ Pillars: command with ink, personality-driven dots, tactical strategy.
 - Effects are small and stop growing at level 3: 1% sooner arrival per level, or 2% chance per level.
 - They apply only to a linked attack.
 
+## Synergy conditions
+| Synergy | Happens when | Nudges | Battle effect |
+|---|---|---|---|
+| Anvil & Hammer | A guard blocks while the partner gets through | Support | Small |
+| Breakthrough | A linked pair gets through a guarded spot | Aggression | Small |
+| Rallying Bond | A linked pair with a wounded dot both get through | Support | Small |
+| Perfect Timing | A linked pair both tap their attacks and get through | Aggression | None |
+| Flexible Formation | Your attack is stopped, your guard blocks, the partner gets through elsewhere | Independence | None |
+| Early Warning | Your guard blocks and the partner attacks an unguarded spot | Leadership | None |
+
 ## Not met yet
 - An active synergy is still a small edge for players with more history.
 - Rally and Ink Splash unlock with commander XP (`server/lib/war.js` `ability`).

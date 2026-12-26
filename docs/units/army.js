@@ -11,6 +11,14 @@ function portrait(u,k,size,vet=isVet(k)){
   runner(0,0,k,side?'#2f5bea':'#d92d20',myTier(),u,7,vet);ctx.restore();
   c.getContext('2d').drawImage(ctx.canvas,0,0,160,160,0,0,size*2,size*2);refresh();return c;
 }
+/* Green ribbon on the units you field now. */
+const isActive=u=>unitFor('atk')===u||unitFor('def')===u;
+function ribbon(el,u){
+  el.querySelector('.ribbon')?.remove();if(!isActive(u))return;
+  const r=document.createElement('span');r.className='ribbon';r.textContent='Active';
+  r.style.cssText='position:absolute;top:0;right:0;background:#2f6b3a;color:#fff;font:700 9px Georgia,serif;padding:2px 4px;border-radius:0 6px 0 6px;pointer-events:none';
+  el.style.position='relative';el.append(r);
+}
 /* Dot shelf: every unit in the one UNITS registry. Tap a dot to inspect it or field it. Looks only. */
 function renderDotShelf(host,xp,changed){
   const css=document.createElement('style');
@@ -22,13 +30,13 @@ function renderDotShelf(host,xp,changed){
     info.replaceChildren(name,document.createElement('br'),portrait(u,'atk',64,false),portrait(u,'atk',64,true));
     if(open)for(const [k,n] of [['atk','attacker'],['def','defender']]){
       const b=document.createElement('button');b.textContent=`Field as ${n}`;b.style.cssText=INK_CARD+'margin:4px;padding:8px';
-      b.onclick=()=>{army[k]=i;try{localStorage.setItem('inkArmy',JSON.stringify(army))}catch(e){}changed()};info.append(b);
+      b.onclick=()=>{army[k]=i;try{localStorage.setItem('inkArmy',JSON.stringify(army))}catch(e){}changed();[...shelf.children].forEach((x,j)=>ribbon(x,UNITS[j]))};info.append(b);
     }
   };
   UNITS.forEach((u,i)=>{
     const b=document.createElement('button'),c=portrait(u,i%2?'def':'atk',40,false);
     b.type='button';b.setAttribute('aria-label',u.n);b.title=u.n;c.style.border='0';if(xp<u.xp){c.style.opacity=.35;c.style.filter='grayscale(1)'}
-    b.append(c);b.onclick=()=>{for(const x of shelf.children)x.setAttribute('aria-pressed',x===b);inspect(u,i)};shelf.append(b);
+    b.append(c);ribbon(b,u);b.onclick=()=>{for(const x of shelf.children)x.setAttribute('aria-pressed',x===b);inspect(u,i)};shelf.append(b);
   });
   host.append(css,shelf,info);
 }

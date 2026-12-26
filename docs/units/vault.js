@@ -29,7 +29,7 @@
     });
   }
   function card(u,i,parent,redraw){
-    const c=el('div','',parent);c.className='card';c.append(portrait(u,'atk',56,false));el('div',u.n,c).style.fontWeight=700;
+    const c=el('div','',parent);c.className='card';c.append(portrait(u,'atk',56,false));el('div',u.n,c).style.fontWeight=700;ribbon(c,u);
     if(wallet.xp<u.xp){el('small',`Unlocks at ${u.xp} XP`,c);return}
     for(const [k,label] of [['atk','Attack'],['def','Guard']]){
       const b=el('button',label,c);b.setAttribute('aria-pressed',unitFor(k)===u);

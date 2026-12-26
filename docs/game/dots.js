@@ -1,10 +1,9 @@
-/* Army shelf and dot personality page. Reads wallet.dots from the server. */
-function dotPage(k='atk'){
-  document.getElementById('dotpage')?.remove();
-  const d=document.createElement('dialog');d.id='dotpage';d.style.cssText=INK_CARD+'width:min(90vw,380px);font:14px Nunito,sans-serif';
+/* Army shelf and dot personality page, shown inside the HUD tray. Reads wallet.dots from the server. */
+function dotPage(host,done,k='atk'){
+  const d=document.createElement('div');d.id='dotpage';d.style.cssText=INK_CARD+'padding:8px 12px;font:14px Nunito,sans-serif';
   const add=(tag,text,to=d)=>{const e=document.createElement(tag);e.textContent=text;to.append(e);return e};
   const names={atk:'Attacker',def:'Guard'},docs={mentors_call:'Mentor’s Call',last_stand:'Last Stand',coordinated:'Coordinated',independent:'Independent'};
-  for(const id in names){const b=add('button',(id===k?'● ':'○ ')+names[id]);b.onclick=()=>dotPage(id)}
+  for(const id in names){const b=add('button',(id===k?'● ':'○ ')+names[id]);b.onclick=()=>dotPage(host,done,id)}
   const x=wallet.dots?.[k];
   if(!x)add('p','Finish a match online to start this dot’s story.');
   else{
@@ -15,12 +14,12 @@ function dotPage(k='atk'){
     for(const s of got)add('div',`${s.title} ${'●'.repeat(s.n)}${'○'.repeat(s.goal-s.n)} with ${s.partner}, level ${s.n}`);
     if(got.length<3)add('div','??? Undiscovered: keep playing with partners');
     add('h4','Doctrine (one slot)');
-    for(const id in docs){const b=add('button',(x.doctrine===id?'★ ':'')+docs[id]);b.disabled=x.xp<300;b.onclick=()=>{tx({t:'doctrine',k,id});d.close()}}
+    for(const id in docs){const b=add('button',(x.doctrine===id?'★ ':'')+docs[id]);b.disabled=x.xp<300;b.onclick=()=>{tx({t:'doctrine',k,id});done()}}
     add('h4','Bonds');for(const [n,b] of Object.entries(x.bonds))add('div',`${n}: ${b.progress}`);
     add('h4','Recent');for(const r of x.recent)add('div',r);
   }
-  const c=add('button','Close');c.style.display='block';c.onclick=()=>d.close();
-  d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+  const c=add('button','Close');c.style.display='block';c.onclick=done;
+  host.replaceChildren(d);
 }
 /* Discovery card, shown after a match. */
 function synergyCard(list){

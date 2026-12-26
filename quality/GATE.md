@@ -37,3 +37,15 @@ Standing checks: coins cannot raise rank; rank and cosmetics cannot change base 
 | Performance | NOT TESTED | Not measured |
 | Simplicity | PASS | Same `squad` records and `upgrade` message (`server/lib/war.js`) |
 | Regression | NOT TESTED | Server tests pass; no live browser match |
+
+## Menu pass 2 (My dots inside the tray)
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | PASS | Ready pressed in headless Chromium and the match reached results (`docs/game/hud.js`) |
+| Readability | NOT TESTED | No player testing |
+| Balance | PASS | This change touches no rule files |
+| Visual identity | NOT TESTED | Headless screenshots only, no real device |
+| Mobile | NOT TESTED | Emulated 390x844, 320x568, 844x390: buttons stay uncovered. Landscape panel hides most of the map. No real touch |
+| Performance | NOT TESTED | Input lag not measured |
+| Simplicity | PASS | Reuses `#mpanel` (`docs/game/menus.js`, `dots.js`) |
+| Regression | NOT TESTED | Server tests and one bot match pass; 5v5 rooms, Ability tab and doctrine choice not exercised |

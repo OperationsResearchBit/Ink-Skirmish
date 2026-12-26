@@ -39,7 +39,7 @@ function drawBattle(){
       squadMark(bx,by+1,o.vet,o.hurt);
     }
     // Speech only for events: a sprint or brace you called, a squad being stopped, and each result. Each shows once, briefly.
-    const event=o.zapped&&t<step?'Wounded!':o.boost&&t<step?(atk?'Sprint!':'Brace!'):{'!':'GUARDED!','Halt!':'Halt!','Go on!':'Go on!','Fall back!':'Fall back!'}[m.say];
+    const event=o.zapped&&t<step?'Wounded!':o.boost&&t<step?(atk?'Sprint!':'Brace!'):{'!':`Guard ${SIDES[o.side??1]}!`,'Halt!':'Halt!','Go on!':'Go on!','Fall back!':'Fall back!'}[m.say];
     if(event&&(ours||j===0)){const key=n+event;battle.said[key]??=t;if(t-battle.said[key]<1800)bubble(ux+14,uy-64,event)}
   });
   SquadLinks.draw(ctx,tied,calm?0:performance.now()/1000);
@@ -77,7 +77,7 @@ function behave(o,t,step){
   if(!calm&&duel&&t>known-step*.55&&t<known){
     const p=t/(o.vet?170:200),bump=Math.abs(Math.sin(p)); // a soft, bouncy bump
     m.dx+=(o.team===side?1:-1)*bump*10;m.dy-=(o.team===side?1:-1)*bump*(atk?8:16)+Math.abs(Math.cos(p))*4;
-    m.tilt=(o.team===side?1:-1)*bump*.08;m.say='';m.moving=true;
+    m.tilt=(o.team===side?1:-1)*bump*.08;if(m.say!=='!')m.say='';m.moving=true;
   }
   if(t<known)return m;
   if(o.stop!==undefined){m.f=o.stop-.12*(calm?1:clamp((t-known)/500));m.say=battle.took[o.team][o.i]?'Go on!':'Fall back!';m.squat=.86;m.tilt=.14;crumple(m,t-known);return m} // disengage
@@ -132,7 +132,7 @@ const NAME=k=>k?'Blue':'Red';
 function facts(i,team){ // team attacking spot i
   const all=battle.orders.filter(o=>o.i===i),atk=all.filter(o=>o.team===team&&o.k==='atk'),def=all.filter(o=>o.team!==team&&o.k==='def'&&!o.cmd);
   const sides=l=>[0,1,2].filter(n=>l.some(o=>(o.side??1)===n)).map(n=>SIDES[n]).join('+');
-  return{a:atk.length,through:atk.filter(o=>o.stop===undefined).length,from:sides(atk),guard:sides(def),took:battle.took[team][i]};
+  return{a:atk.length,got:sides(atk.filter(o=>o.stop===undefined)),held:sides(atk.filter(o=>o.stop!==undefined)),through:atk.filter(o=>o.stop===undefined).length,from:sides(atk),guard:sides(def),took:battle.took[team][i]};
 }
 function spotTally(spot,i,local,col){
   if(local<0)return;
@@ -146,7 +146,9 @@ function spotTally(spot,i,local,col){
 function sentence(i,team){
   const f=facts(i,team),who=NAME(team);
   if(!f.a)return `${who} did not attack.`;
-  return `${who} came ${f.from}, guard ${f.guard||'none'}: ${f.took?who+' breaks through!':'stopped.'}`;
+  // A dot is only ever stopped by a guard on its own side, so that is the reason we give.
+  if(!f.took)return `${who} stopped: guard on the ${f.held}.`;
+  return `${who} breaks through ${f.got}${f.held?`; blocked ${f.held}`:''}!`;
 }
 /* Lamplight on the spot being settled: the rest of the table dims, a brass ring closes round it. */
 function spotlight(x,y,g){

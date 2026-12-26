@@ -1,8 +1,7 @@
 /* Illuminated codex pass: gilt frame on the battlefield, gold token rings, gilt menus. Looks only. */
 (()=>{
   const css=document.createElement('style');
-  css.textContent=`.md>div,dialog[style]{background:#fdfaf2!important;border:2px solid #d4af37!important;box-shadow:inset 0 0 0 3px #fdfaf2,inset 0 0 0 4px #8c6d1f,0 6px 18px rgba(36,23,14,.35)}
-.md>button{background:#24170e!important;color:#fdfaf2!important;border-color:#d4af37!important}
+  css.textContent=`dialog[style]{background:#fdfaf2!important;border:2px solid #d4af37!important;box-shadow:inset 0 0 0 3px #fdfaf2,inset 0 0 0 4px #8c6d1f,0 6px 18px rgba(36,23,14,.35)}
 #htop{border-bottom-color:#d4af37;box-shadow:0 3px 0 #2d1c10}`;
   document.head.append(css);
   const halo=CodexContrast.halo;

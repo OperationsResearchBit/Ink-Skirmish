@@ -49,3 +49,15 @@ Standing checks: coins cannot raise rank; rank and cosmetics cannot change base 
 | Performance | NOT TESTED | Input lag not measured |
 | Simplicity | PASS | Reuses `#mpanel` (`docs/game/menus.js`, `dots.js`) |
 | Regression | NOT TESTED | Server tests and one bot match pass; 5v5 rooms, Ability tab and doctrine choice not exercised |
+
+## Healing removal
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | No playtest |
+| Readability | NOT TESTED | Card text viewed in emulation only |
+| Balance | PASS | Coins cannot change wounds or rank (`server/test/fair.test.js`); synergy gap above remains |
+| Visual identity | NOT TESTED | No real device |
+| Mobile | NOT TESTED | Emulated screen only |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | Purchase path removed (`server/lib/war.js`, `conn.js`) |
+| Regression | NOT TESTED | Server tests only for wounds and rank |

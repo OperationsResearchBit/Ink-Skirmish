@@ -43,11 +43,4 @@ function terrain(seats){
   const xp=Math.max(0,...seats.filter(s=>!s.bot).map(s=>G.wallets[s.token]?.xp||0)),first=crypto.randomInt(3);
   return [['hill',200],['forest',500]].filter(t=>xp>=t[1]).map(([k],n)=>({k,i:(first+n)%3}));
 }
-// Before battle: coins heal a wounded dot squad. Rank is only earned in battle. Opens with the army.
-function upgrade(p,k){
-  const w=G.wallets[p.token];if(!w||!['atk','def'].includes(k)||!(w.stats?.games>=3))return;
-  fix(w);const s=squad(w)[k];
-  if(w.coins>=30&&s.hurt){w.coins-=30;s.hurt=false;G.save([p.token])}
-  send(p,{t:'wallet',...pub(w)});
-}
-module.exports={heard,upgrade,terrain,fog,mark,settle,squad};
+module.exports={heard,terrain,fog,mark,settle,squad};

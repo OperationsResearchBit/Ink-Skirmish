@@ -11,7 +11,8 @@ Pillars: command with ink, personality-driven dots, tactical strategy.
 ## Rank and coins
 - Dot rank is earned in battle only. Coins never buy it.
 - Rank and veteran status never add capture strength. They are shown, and kept in saved data.
-- Coins buy cosmetics, healing and future balanced unlocks. None of these add base strength.
+- Coins buy cosmetics and future balanced unlocks. None of these add base strength.
+- There is no paid healing. A wound clears after a match where the dot is not beaten or zapped.
 - Enforced by `server/test/fair.test.js`.
 
 ## Not met yet

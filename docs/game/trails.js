@@ -254,17 +254,16 @@ function fxOver(o,x,y,t,step){
   }
   ctx.restore();
 }
-/* Dot upgrades, bought before battle on the Army screen. */
+/* Dot squad record on the Army screen. Rank and wounds change only through battle. */
 function squadShop(){
   const box=document.createElement('div');
   const draw=()=>{
-    box.innerHTML=`<b style="font-family:'Permanent Marker',cursive;font-size:19px">Your dots</b><br><small>${wallet.coins|0} coins. Rank is earned in battle.</small>`;
+    box.innerHTML=`<b style="font-family:'Permanent Marker',cursive;font-size:19px">Your dots</b><br><small>Rank is earned in battle. Wounds clear after a match without a beating.</small>`;
     for(const [k,n] of [['atk','Attack dots'],['def','Guard dots']]){
-      const s=(wallet.squad||{})[k]||{r:0,hurt:false},b=document.createElement('button');
-      b.style.cssText=INK_CARD+'display:block;width:100%;margin:6px 0;padding:8px 12px;text-align:left';
-      b.disabled=!s.hurt||(wallet.coins|0)<30;b.style.opacity=b.disabled?.5:1;
-      b.innerHTML=`<b>${n}</b> ${'★'.repeat(s.r)}${'☆'.repeat(3-s.r)}${s.hurt?' · wounded':s.r>=2?' · veterans':''}<br><small>${s.hurt?'Heal for 30 coins':'Ready to fight'}</small>`;
-      b.onclick=()=>{b.disabled=true;tx({t:'upgrade',k})};box.append(b);
+      const s=(wallet.squad||{})[k]||{r:0,hurt:false},card=document.createElement('div');
+      card.style.cssText=INK_CARD+'margin:6px 0;padding:8px 12px;text-align:left';
+      card.innerHTML=`<b>${n}</b> ${'★'.repeat(s.r)}${'☆'.repeat(3-s.r)}${s.hurt?' · wounded':s.r>=2?' · veterans':''}`;
+      box.append(card);
     }
   };
   window.onSquad=()=>{if(box.isConnected)draw()};draw();return box;

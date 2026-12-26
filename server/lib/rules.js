@@ -33,10 +33,10 @@ const length=o=>o.pts?[HQ,...o.pts].reduce((n,q,i,all)=>i?n+Math.hypot(q[0]-all[
 function capture(seats,rand=Math.random,hill=-1){
   const all=seats.flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,o})));
   for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;if(k==='atk'&&o.style==='loop'&&o.pts)o.side=2-o.side;delete o.stop;delete o.did;delete o.out;delete o.zapped;delete o.at}
-  // Commander abilities ride on the defense line, which still blocks. Rally makes your attackers there veterans.
-  for(const c of all.filter(x=>x.o.cmd==='rally'))for(const e of all)if(e.o.i===c.o.i&&e.team===c.team&&e.k==='atk')e.o.vet=true;
-  // A veteran guard can stop two attackers; it takes two guard stops to halt a veteran attacker.
-  const left=new Map(all.filter(x=>x.k==='def').map(d=>[d,d.o.vet||d.o.boost||d.o.extra||d.o.i===hill?2:1]));
+  // Commander abilities ride on the defense line, which still blocks. Rally makes your attackers there fight at double strength.
+  for(const c of all.filter(x=>x.o.cmd==='rally'))for(const e of all)if(e.o.i===c.o.i&&e.team===c.team&&e.k==='atk')e.o.vet=e.o.rallied=true;
+  // Earned veteran status (vet) is shown, never counted. Strength comes only from in-match effects.
+  const left=new Map(all.filter(x=>x.k==='def').map(d=>[d,d.o.boost||d.o.extra||d.o.i===hill?2:1]));
   const splash=all.filter(x=>x.o.cmd==='splash'),glow=all.filter(x=>x.o.cmd==='guard');
   // Attackers resolve in the order they arrive (shortest path first). A linked pair arrives together.
   const pace=o=>length(o)*(1-(o.haste||0));
@@ -44,9 +44,9 @@ function capture(seats,rand=Math.random,hill=-1){
   for(const a of all.filter(x=>x.k==='atk').sort((p,q)=>eta(p)-eta(q)||(p.o.link??-1)-(q.o.link??-1))){
     // Keep guard: crossing the glowing line wounds the dot, which loses its veteran edge. Each line catches one.
     const z=glow.findIndex(d=>d.team!==a.team&&crosses(a.o,d.o));
-    if(z>=0){const [d]=glow.splice(z,1);d.o.did=true;a.o.zapped=true;a.o.vet=false}
+    if(z>=0){const [d]=glow.splice(z,1);d.o.did=true;a.o.zapped=true;a.o.vet=a.o.rallied=false}
     const ds=[...left.keys()].filter(d=>d.team!==a.team&&d.o.i===a.o.i&&d.o.side===a.o.side&&left.get(d)>0);
-    let need=(a.o.vet?2:1)+(a.o.boost?1:0);
+    let need=(a.o.rallied?2:1)+(a.o.boost?1:0);
     const blocked=()=>ds.reduce((n,d)=>n+left.get(d),0)>=need;
     if(!blocked())continue;
     // Ink Splash answers the first blocked dot on its team, then it is spent.

@@ -59,7 +59,7 @@ function boost(seats,wallets,rand=Math.random){
     if(!got||a?.link===undefined)continue;
     const lv=id=>got[id]?.n||0;
     a.haste=.02*lv('breakthrough'); // arrives sooner, so also meets guards sooner
-    if(a.hurt&&rand()<.04*lv('rally'))a.vet=true;
+    if(a.hurt&&rand()<.04*lv('rally'))a.vet=a.rallied=true;
     if(d&&rand()<.03*lv('anvil'))d.extra=true;
   }
 }

@@ -8,10 +8,16 @@ Pillars: command with ink, personality-driven dots, tactical strategy.
 - One active synergy per dot. One open menu at a time.
 - Drawing never lifts fog of war. Only moving dots do.
 
-## Not met yet
-- Coins buy veteran rank (`server/lib/war.js` `upgrade`).
-- A dot can have three synergy effects at once (`server/lib/dots.js` `boost`).
-- Synergy and veteran effects change combat strength (`server/lib/rules.js` `capture`).
+## Rank and coins
+- Dot rank is earned in battle only. Coins never buy it.
+- Rank and veteran status never add capture strength. They are shown, and kept in saved data.
+- Coins buy cosmetics, healing and future balanced unlocks. None of these add base strength.
+- Enforced by `server/test/fair.test.js`.
 
-## Open question
-"Deployment of exactly five dots": today each player gives one attack and one defense order, five players per team.
+## Not met yet
+- Synergy levels still change strength (`server/lib/dots.js` `boost`), so armies with history are not equal.
+- A dot can have three synergy effects at once.
+- Rally and Ink Splash unlock with commander XP (`server/lib/war.js` `ability`).
+
+## Team model
+Five players per team (bots fill seats), one attack and one defense order each. There is no five-dot roster.

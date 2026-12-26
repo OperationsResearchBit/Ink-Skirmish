@@ -138,7 +138,7 @@ function squadMark(x,y,vet,hurt,rank){
   ctx.restore();
 }
 /* Commander abilities: picked on ink cards, used in place of your defense line. */
-const CMDS=[['guard','Keep guard','Your line glows. The first enemy to cross it is wounded.',1],['rally','Rally','Your team’s attackers at your spot fight as veterans.',3],['splash','Ink Splash','Removes a guard for your first blocked attacker.',5]];
+const CMDS=[['guard','Keep guard','Your line glows. The first enemy to cross it is wounded.',1],['rally','Rally','Your team’s attackers at your spot need two guards to stop.',3],['splash','Ink Splash','Removes a guard for your first blocked attacker.',5]];
 const cmdLevel=()=>1+Math.floor((wallet.xp||0)/100);
 const cmdPick=()=>{try{const c=localStorage.getItem('inkCmd');return c===null?null:(CMDS.find(x=>x[0]===c&&cmdLevel()>=x[3])||CMDS[0])[0]}catch(e){return null}};
 const sendCmd=()=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'cmd',c:cmdPick()}))};
@@ -258,12 +258,12 @@ function fxOver(o,x,y,t,step){
 function squadShop(){
   const box=document.createElement('div');
   const draw=()=>{
-    box.innerHTML=`<b style="font-family:'Permanent Marker',cursive;font-size:19px">Upgrade your dots</b><br><small>${wallet.coins|0} coins. Two ranks make veterans.</small>`;
+    box.innerHTML=`<b style="font-family:'Permanent Marker',cursive;font-size:19px">Your dots</b><br><small>${wallet.coins|0} coins. Rank is earned in battle.</small>`;
     for(const [k,n] of [['atk','Attack dots'],['def','Guard dots']]){
-      const s=(wallet.squad||{})[k]||{r:0,hurt:false},cost=s.hurt?30:40,full=!s.hurt&&s.r>=3,b=document.createElement('button');
+      const s=(wallet.squad||{})[k]||{r:0,hurt:false},b=document.createElement('button');
       b.style.cssText=INK_CARD+'display:block;width:100%;margin:6px 0;padding:8px 12px;text-align:left';
-      b.disabled=full||(wallet.coins|0)<cost;b.style.opacity=b.disabled?.5:1;
-      b.innerHTML=`<b>${n}</b> ${'★'.repeat(s.r)}${'☆'.repeat(3-s.r)}${s.hurt?' · wounded':s.r>=2?' · veterans':''}<br><small>${full?'Top rank':(s.hurt?'Heal':'Rank up')+' for '+cost+' coins'}</small>`;
+      b.disabled=!s.hurt||(wallet.coins|0)<30;b.style.opacity=b.disabled?.5:1;
+      b.innerHTML=`<b>${n}</b> ${'★'.repeat(s.r)}${'☆'.repeat(3-s.r)}${s.hurt?' · wounded':s.r>=2?' · veterans':''}<br><small>${s.hurt?'Heal for 30 coins':'Ready to fight'}</small>`;
       b.onclick=()=>{b.disabled=true;tx({t:'upgrade',k})};box.append(b);
     }
   };

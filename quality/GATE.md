@@ -73,3 +73,15 @@ Standing checks: coins cannot raise rank; rank and cosmetics cannot change base 
 | Performance | NOT TESTED | Not measured |
 | Simplicity | PASS | Same synergy records and tray panel |
 | Regression | NOT TESTED | Server tests; one emulated pick |
+
+## Drift cleanup (3754890)
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | No playtest |
+| Readability | NOT TESTED | No screen changes |
+| Balance | PASS | No combat files changed; `server/test/fair.test.js` passes |
+| Visual identity | NOT TESTED | No visual changes |
+| Mobile | NOT TESTED | No device |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | Reuses `applyDrift` (`server/lib/dots.js`) |
+| Regression | PASS | Server and link tests pass |

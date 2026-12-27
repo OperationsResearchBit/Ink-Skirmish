@@ -51,8 +51,7 @@ function drawStrokes(){
   }
   drawLand();
   if(state==='plan')SquadLinks.plan(ctx,[360,690],SPOTS,team.filter(t=>t.k==='atk'&&!allies[t.name+'atk']),[...Object.values(allies),...strokes].filter(t=>t.k==='atk'&&t.length>1));
-  if(state==='plan')allyNames();
-  if(state==='plan'){drawFog();drawPreview()}
+  if(state==='plan'){drawFog();allyNames();drawPreview()} // counts sit above the fog so they stay readable
   ctx.restore();
   drawScribe();drawMarch();drawBattle();
 }

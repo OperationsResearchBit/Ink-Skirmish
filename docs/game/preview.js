@@ -37,10 +37,11 @@ function drawScouts(){
   }
 }
 // Keep an order label, and the squad mark after it, inside what the screen actually shows
-function labelX(x,w){
+function labelX(x,w,mark=26){
   const box=view.getBoundingClientRect(),at=cx=>pick({clientX:cx,clientY:box.top+box.height/2})?.[0];
   const l=at(Math.max(4,box.left+1))??30,r=at(Math.min(innerWidth-4,box.right-1))??690;
-  return Math.max(l+w/2,Math.min(x,r-w/2-26));
+  const pad=12*(r-l)/innerWidth; // 12px clear of the screen edge
+  return Math.max(l+pad+w/2,Math.min(x,r-pad-w/2-mark));
 }
 // The lesson's example drag: a fingertip draws the missing order, pauses, then repeats. Still under reduced motion.
 function exampleStroke(a,b,color,arrow){

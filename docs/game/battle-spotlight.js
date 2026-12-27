@@ -27,9 +27,13 @@ function drawStory(t,step,col){
   }
   SPOTS.forEach((s,i)=>{const w=battle.took.findIndex(a=>a[i]);if(w>=0)InkBurst.draw(s.x,s.y,t-step*(i+1),col[w],{seed:i*200+1})});
   camShake(t,step);
-  ctx.save();ctx.fillStyle='#fbf8f1';inkBox(100,604,520,done||n>=0?78:60,10);
+  ctx.save();ctx.fillStyle='#fbf8f1';inkBox(100,604,520,done?78:60,10);
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#2b2b2b';ctx.font="19px 'Permanent Marker',cursive";ctx.fillText(head,360,621);
   ctx.font='900 15px Nunito,sans-serif';
-  lines.forEach(([s,c],i)=>{ctx.fillStyle=c;ctx.fillText(s,360,644+i*20)});
+  if(!done&&n>=0){ // one summary line per objective, each side in its colour
+    const gap=22,w=lines.map(([s])=>ctx.measureText(s).width),total=w[0]+w[1]+gap,k=Math.min(1,500/total);
+    ctx.translate(360,644);ctx.scale(k,1);ctx.textAlign='left';let x=-total/2;
+    lines.forEach(([s,c],i)=>{ctx.fillStyle=c;ctx.fillText(s,x,0);x+=w[i]+gap});
+  }else lines.forEach(([s,c],i)=>{ctx.fillStyle=c;ctx.fillText(s,360,644+i*20)});
   ctx.restore();
 }

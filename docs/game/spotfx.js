@@ -11,6 +11,7 @@ function spotBars(spot,i,local,col){
 function nameTag(x,y,text,color,g){
   ctx.save();ctx.font='900 17px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   const W=(ctx.measureText(text).width+26)*(1.3-.3*g),H=28;
+  x=labelX(x,W+8,0);
   ctx.setLineDash([]);ctx.fillStyle='#2b1e14';ctx.strokeStyle=color;ctx.lineWidth=2.5;
   ctx.beginPath();ctx.roundRect(x-W/2,y-H/2,W,H,H/2);ctx.fill();ctx.stroke();
   // Ownership without relying on hue: red gets a second solid ring, blue a dashed one. Text stays cream.
@@ -29,9 +30,9 @@ function spotLabel(spot,i,local,col){
     nameTag(spot.x,spot.y,`${spot.n} · ${label}`,c,g);
     return;
   }
-  ctx.fillStyle='#fbf8f1';inkBox(spot.x-66,spot.y-22,132,44,18);
+  ctx.fillStyle='#fbf8f1';const px=labelX(spot.x,132,0);inkBox(px-66,spot.y-22,132,44,18);
   if(both)swirl(spot,col,local);else{ctx.strokeStyle=c;ctx.lineWidth=3;ink(ringPts(spot.x,spot.y,74,29,24),true,i*13+3,4);ctx.stroke()}
-  ctx.fillStyle=c;ctx.font='900 21px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,spot.x,spot.y+1);
+  ctx.fillStyle=c;ctx.font='900 21px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,px,spot.y+1);
 }
 /* Contested spot: the sheet's red and blue ring, spreading in and then breathing. */
 function swirl(spot,col,local){

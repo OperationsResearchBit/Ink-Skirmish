@@ -48,7 +48,8 @@ function drawBattle(){
       const age=t-battle.said[key];
       if(m.say==='!'&&age<500)inkHit(ux,uy-26,age,col[1-o.team]);
       if(broke&&age<500)inkBurst(ux,uy-26,age,col[o.team]);
-      if(age<1800)bubble(ux+14,uy-64,event)}
+      if(broke)InkUIDeclutter.chevron(ctx,ux,uy-26,age/600,calm);
+      else if(age<1800)bubble(ux+14,uy-64,event)}
   });
   for(const o of battle.orders)if(o.k==='atk'&&o.stop!==undefined&&t>=step*(o.i+1)){ // drawn at the point of contact
     const path=pathOf(o),[x,y]=along(path,o.stop),[u,v]=along(path,Math.max(0,o.stop-.03));

@@ -15,8 +15,7 @@ function spotTally(spot,i,local,col){
 }
 function sentence(i,team){
   const f=facts(i,team),who=NAME(team);
-  if(!f.a)return `${who} did not attack.`;
-  // A dot is only ever stopped by a guard on its own side, so that is the reason we give.
-  if(!f.took)return `${who} stopped: guard on the ${f.held}.`;
-  return `${who} breaks through ${f.got}${f.held?`; blocked ${f.held}`:''}!`;
+  if(!f.a)return `${who}: no attack`;
+  if(!f.took)return `${who} stopped on ${f.held}`;
+  return `${who} through ${f.got}${f.held?`, blocked ${f.held}`:''}`;
 }

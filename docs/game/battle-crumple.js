@@ -19,7 +19,7 @@ function youTag(x,y,k){
   const txt='YOU · '+(k==='atk'?'ATTACK':'GUARD');
   ctx.save();ctx.setLineDash([]);ctx.font='900 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   const w=ctx.measureText(txt).width+18;
-  const right=x+36+w<=684;x=right?x+36+w/2:x-36-w/2;y-=27; // beside the token, clear of the story card below
+  const right=labelX(x+36+w/2,w,0)>=x+36+w/2;x=right?x+36+w/2:x-36-w/2;y-=27; // beside the token, clear of the story card below
   ctx.fillStyle='#ffd45a';ctx.strokeStyle='#2b1a10';ctx.lineWidth=2;
   ctx.beginPath();ctx.roundRect(x-w/2,y-11,w,22,11);ctx.fill();ctx.stroke();
   ctx.fillStyle='#2b1a10';ctx.fillText(txt,x,y+1);ctx.restore();

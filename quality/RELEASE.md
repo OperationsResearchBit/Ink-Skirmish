@@ -12,7 +12,8 @@ Work in this order. A stage is done only when every line is checked. No new mech
 
 ### 1. Boundaries
 - [ ] In scope: Quick play and 5v5, the three objectives, two orders per player, existing personalities and synergies.
-- [ ] Out of scope until after 1.0: new terrain rules, multi-lane tug-of-war, deeper bonds, further architecture work.
+- [ ] Added by owner decision: one terrain affinity per player (forest, mountain, road).
+- [ ] Out of scope until after 1.0: further terrain rules, multi-lane tug-of-war, deeper bonds, further architecture work.
 - [ ] Combat rules frozen, except balance changes in stage 4.
 
 ### 2. Codex battlefield and command loop

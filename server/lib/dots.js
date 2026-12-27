@@ -11,6 +11,7 @@ function record(w,p,seats,loot=[]){
   for(const [k,o] of Object.entries(p.orders)){
     const d=dots[k];if(!d)continue;
     d.xp+=25;
+    if(o.ground){d.terrain??={};d.terrain[o.ground]=(d.terrain[o.ground]||0)+1}
     mark(d,k,o,p,seats,loot.some(l=>l.p===p));
     if(k!=='atk')continue; // only attackers can link
     const mate=o.link!==undefined&&seats.find(s=>s!==p&&s.team===p.team&&s.orders.atk?.link===o.link);

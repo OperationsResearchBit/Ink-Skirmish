@@ -6,7 +6,7 @@ function boost(seats,wallets,rand=Math.random){
   for(const p of seats){
     const dots=!p.bot&&wallets[p.token]?.dots,a=p.orders.atk,d=p.orders.def,id=dots&&active(dots);
     if(!id||a?.link===undefined)continue;
-    const lv=Math.min(3,dots.synergies[id].n);
+    const lv=Math.min(3,dots.synergies[id].n)*(a.aff==='road'?require('./affinity').TUNE.roadBoost:1);
     if(id==='breakthrough')a.haste=.01*lv; // arrives sooner, so also meets guards sooner
     if(id==='rally'&&a.hurt&&rand()<.02*lv)a.vet=a.rallied=true;
     if(id==='anvil'&&d&&rand()<.02*lv)d.extra=true;

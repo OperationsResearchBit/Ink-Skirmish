@@ -16,6 +16,8 @@ function dotPage(host,done,k='atk'){
     if(got.length<8)add('div','??? Undiscovered: keep playing with partners');
     add('h4','Doctrine (one slot)');
     for(const id in docs){const b=add('button',(x.doctrine===id?'★ ':'')+docs[id]);b.disabled=x.xp<300;b.onclick=()=>{tx({t:'doctrine',k,id});done()}}
+    add('h4','Terrain affinity (one, used by your attacker)');
+    for(const [id,n,t] of [['forest','Forest','sees through forest, small chance to hit harder'],['hill','Mountain','a little faster'],['road','Road','stronger links']]){const b=add('button',`${wallet.dots.affinity===id?'★ ':''}${n}: ${t} · marched ${x.terrain?.[id]||0}`);b.style.display='block';b.onclick=()=>{tx({t:'affinity',id});done()}}
     add('h4','Bonds');for(const [n,b] of Object.entries(x.bonds))add('div',`${n}: ${b.progress}`);
     add('h4','Recent');for(const r of x.recent)add('div',r);
   }

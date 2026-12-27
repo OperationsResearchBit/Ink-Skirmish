@@ -46,7 +46,7 @@ function capture(seats,rand=Math.random,hill=-1){
     const z=glow.findIndex(d=>d.team!==a.team&&crosses(a.o,d.o));
     if(z>=0){const [d]=glow.splice(z,1);d.o.did=true;a.o.zapped=true;a.o.vet=a.o.rallied=false}
     const ds=[...left.keys()].filter(d=>d.team!==a.team&&d.o.i===a.o.i&&d.o.side===a.o.side&&left.get(d)>0);
-    let need=(a.o.rallied?2:1)+(a.o.boost?1:0);
+    let need=(a.o.rallied?2:1)+(a.o.boost?1:0)+(a.o.strong?1:0);
     const blocked=()=>ds.reduce((n,d)=>n+left.get(d),0)>=need;
     if(!blocked())continue;
     // Ink Splash answers the first blocked dot on its team, then it is spent.

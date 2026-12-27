@@ -6,7 +6,10 @@ function drawFronts(t,step){
     const p=SPOTS.map((s,i)=>{
       const net=!!battle.took[side][i]-!!battle.took[1-side][i];
       const g=!moved?0:calm?+(t>=step*(i+1)):ease(Math.max(0,Math.min(1,(t-step*(i+1))/600)));
-      return[s.x,s.y-net*60*g];
+      // Before a result lands, the line leans with whichever side's squads have advanced further.
+      const reach=k=>Math.max(0,...battle.orders.filter(o=>o.team===k&&o.k==='atk'&&o.i===i).map(o=>behave(o,t,step).f));
+      const lean=moved?(reach(side)-reach(1-side))*40*(1-g):0;
+      return[s.x,s.y-lean-net*60*g];
     });
     return[[40,p[0][1]],...p,[680,p.at(-1)[1]]];
   };

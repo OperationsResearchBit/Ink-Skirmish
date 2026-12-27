@@ -50,6 +50,10 @@ function drawBattle(){
       if(broke&&age<500)inkBurst(ux,uy-26,age,col[o.team]);
       if(age<1800)bubble(ux+14,uy-64,event)}
   });
+  for(const o of battle.orders)if(o.k==='atk'&&o.stop!==undefined&&t>=step*(o.i+1)){ // drawn at the point of contact
+    const path=pathOf(o),[x,y]=along(path,o.stop),[u,v]=along(path,Math.max(0,o.stop-.03));
+    InkGuardReadability.draw(ctx,x,y,Math.atan2(y-v,x-u)+Math.PI/2,t-step*(o.i+1),calm);
+  }
   SquadLinks.draw(ctx,tied,calm?0:performance.now()/1000);
   for(const o of battle.orders)if(o.knot&&o.team===side)SquadLinks.knot(ctx,o.knot);
   if(you)youTag(...you); // drawn after every token so nothing covers it

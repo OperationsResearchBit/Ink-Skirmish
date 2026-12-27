@@ -4,3 +4,33 @@
 - [ ] GATE.md scored for each changed feature
 - [ ] No console errors
 - [ ] Wallets from the previous version still load
+
+## Release target 1.0
+One sentence: a new player finishes a Quick play match on a phone without help, understands the result, and can start another.
+
+Work in this order. A stage is done only when every line is checked. No new mechanics, currencies, modes or unit classes.
+
+### 1. Boundaries
+- [ ] In scope: Quick play and 5v5, the three objectives, two orders per player, existing personalities and synergies.
+- [ ] Out of scope until after 1.0: new terrain rules, multi-lane tug-of-war, deeper bonds, further architecture work.
+- [ ] Combat rules frozen, except balance changes in stage 4.
+
+### 2. Codex battlefield and command loop
+- [ ] ATTACK, DEFEND and READY are obvious and the selected mode is visible.
+- [ ] A missing order shows an example stroke; drawing and replacing are acknowledged.
+- [ ] Blocked and breakthrough outcomes are clear with sound off.
+- [ ] Only the map and command controls show during a skirmish.
+- [ ] 4 of 5 new players finish a match unaided and can say why an attack failed.
+
+### 3. War Council
+- [ ] A player can inspect a dot, field it, and pick the one active synergy.
+- [ ] Battle effects and personality-only synergies are labelled differently.
+- [ ] Works by touch at 390px width; never appears during a skirmish.
+
+### 4. Balance
+- [ ] Simulate trained against new dots over 10,000 matches; trained win rate at most 52%.
+- [ ] Haste, synergy and doctrine effects each measured; any that hurts its owner is fixed or removed.
+- [ ] Choice of dot looks never changes a result.
+
+### Ship
+- [ ] Every item in the checklist above, on a real phone and a live 5v5 room.

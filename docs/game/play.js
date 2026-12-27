@@ -4,8 +4,8 @@ function playHtml(){
      +box(30,245,660,500,'soft','',20,'border-radius:12px')
      +box(300,690,120,40,'ring','HQ',22,'padding-top:8px');
     SPOTS.forEach((o,i)=>{
-      const who=state!=='plan'?'':team.map(t=>t.i===i?t.name+(t.k==='atk'?' attacks':' holds'):'').filter(Boolean).join('\n');
-      h+=box(o.x-70,o.y-25,140,50,'ring',o.n,24,'border-radius:25px;padding-top:11px')+box(o.x-90,o.y+66,180,80,'',who,18,'line-height:22px');
+      
+      h+=box(o.x-70,o.y-25,140,50,'ring',o.n,24,'border-radius:25px;padding-top:11px');
     });
     if(state==='plan')h+=box(30,757,660,50,'note',recap(),21,'line-height:24px')
       +box(40,830,200,58,`wax atk${tool==='atk'?' on':''}`,'Attack',26)

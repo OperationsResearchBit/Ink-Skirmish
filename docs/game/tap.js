@@ -2,7 +2,7 @@ let pen=null,ghost=null;
 view.onpointerdown=e=>{
   const p=pick(e);
   if(battleMarch&&!battleMarch.tap&&inside(p,30,245,660,500)){ // one tap: nearer your attacker sprints, nearer your guard braces
-    const mine=battleMarch.orders.filter(o=>o.team===side&&strokes.some(t=>t.k===o.k));
+    const mine=['atk','def'].map(ownMarch).filter(Boolean);
     const far=o=>{const [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x,SPOTS[o.i].y];return Math.hypot(x-p[0],y-p[1])};
     const o=mine.sort((a,b)=>far(a)-far(b))[0];
     if(o){battleMarch.tap=o.k;tx({t:'tap',k:o.k});Sound.tap()}

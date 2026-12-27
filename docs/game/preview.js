@@ -4,6 +4,8 @@ function drawPreview(){
       if(!(A&&A.i===2)){ctx.strokeStyle='#d92d20';ctx.lineWidth=5;ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(SPOTS[2].x,SPOTS[2].y,58+pulse,0,7);ctx.stroke()}
       if(!(D&&D.i===1)){ctx.strokeStyle='#2f5bea';ctx.lineWidth=5;ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(SPOTS[1].x,SPOTS[1].y,58+pulse,0,7);ctx.stroke()}
       ctx.setLineDash([]);
+      if(!pen&&!A)exampleStroke([360,690],[SPOTS[2].x,SPOTS[2].y],'#d92d20',true);
+      else if(!pen&&!D)exampleStroke([SPOTS[1].x-75,SPOTS[1].y+8],[SPOTS[1].x+75,SPOTS[1].y+8],'#2f5bea',false);
     }
     drawScouts();
     for(const [k,s] of [['atk',A],['def',D]])if(s){
@@ -39,4 +41,14 @@ function labelX(x,w){
   const box=view.getBoundingClientRect(),at=cx=>pick({clientX:cx,clientY:box.top+box.height/2})?.[0];
   const l=at(Math.max(4,box.left+1))??30,r=at(Math.min(innerWidth-4,box.right-1))??690;
   return Math.max(l+w/2,Math.min(x,r-w/2-26));
+}
+// The lesson's example drag: a fingertip draws the missing order, pauses, then repeats. Still under reduced motion.
+function exampleStroke(a,b,color,arrow){
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,f=still?1:Math.min(1,performance.now()%2200/1500);
+  const x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;
+  ctx.save();ctx.globalAlpha=.75;ctx.strokeStyle=ctx.fillStyle=color;ctx.lineCap='round';ctx.lineWidth=7;ctx.setLineDash([2,14]);
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);
+  if(arrow&&f===1){const g=Math.atan2(b[1]-a[1],b[0]-a[0]);ctx.beginPath();for(const d of [-.5,.5]){ctx.moveTo(x,y);ctx.lineTo(x-26*Math.cos(g+d),y-26*Math.sin(g+d))}ctx.stroke()}
+  if(!still){ctx.fillStyle='#fdfaf2';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fill();ctx.stroke()}
+  ctx.restore();
 }

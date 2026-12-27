@@ -2,7 +2,7 @@
 Pillars: command with ink, personality-driven dots, tactical strategy.
 
 - Equal baseline strength for every army.
-- Personality changes behavior, not stats. Drift is capped.
+- Personality changes behavior. Drift is capped. One exception: a trained attacker gets up to +3% speed when acting in character (900 XP cap). Guards get none.
 - Veterancy never gives unlimited power. Cosmetics never affect combat.
 - Unlocks add tactical choices. Synergies need conditions and trade-offs.
 - One active synergy per dot. One open menu at a time.

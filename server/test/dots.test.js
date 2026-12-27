@@ -59,3 +59,11 @@ console.log('dots pass');
   assert.strictEqual(JSON.stringify(w),before);assert.strictEqual(w.dots.atk.xp,25);
   console.log('drift cleanup pass');
 }
+{
+  const go=(xp,drift,atk)=>{const w={t:{}};const d=D.fixDots(w.t).atk;d.xp=xp;Object.assign(d.drift,drift);const s=[{token:'t',orders:{atk,def:{i:0}}}];D.temper(s,w);return atk.haste};
+  assert.strictEqual(go(299,{independence:5},{i:0}),undefined);
+  assert.strictEqual(go(300,{independence:5},{i:0}),.01);
+  assert.strictEqual(go(9999,{independence:5},{i:0}),.03);
+  assert.strictEqual(go(900,{independence:5},{i:0,link:0}),undefined);
+  console.log('temper pass');
+}

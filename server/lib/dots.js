@@ -84,6 +84,17 @@ function boost(seats,wallets,rand=Math.random){
     if(id==='anvil'&&d&&rand()<.02*lv)d.extra=true;
   }
 }
+/* Personality + XP: the attacker's most-grown trait gives a tiny speed edge when it acts in character.
+   Needs 3 drift and 300 XP; level 3 (900 XP) is the ceiling. Never guards, never stacks with a synergy. */
+const HABIT={aggression:a=>a.style==='charge',independence:a=>a.link===undefined,support:a=>a.link!==undefined,leadership:a=>a.link!==undefined&&!a.knot};
+function temper(seats,wallets){
+  for(const p of seats){
+    const d=!p.bot&&wallets[p.token]?.dots?.atk,a=p.orders.atk;
+    if(!d||!a||d.xp<VETERAN)continue;
+    const [trait,v]=Object.entries(d.drift).sort((x,y)=>y[1]-x[1])[0];
+    if(v>=3&&HABIT[trait](a))a.haste=Math.max(a.haste||0,.01*Math.min(3,Math.floor(d.xp/VETERAN)));
+  }
+}
 /* One finished match. Drift and bonds come from squad linking. */
 function record(w,p,seats,loot=[]){
   // One lesson per trait per match: the link or solo lesson comes first, synergies only fill other traits.
@@ -107,4 +118,4 @@ function record(w,p,seats,loot=[]){
   for(const [t,v] of Object.entries(lesson))applyDrift(dots.atk,t,v);
   return found;
 }
-module.exports={boost,active,choose,fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};
+module.exports={temper,boost,active,choose,fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};

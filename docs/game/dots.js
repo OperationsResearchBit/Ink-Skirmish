@@ -47,7 +47,7 @@ function warCouncil(d,got,pick){
 /* Discovery card, shown after a match. */
 function synergyCard(list){
   if(!list?.length)return;
-  const d=document.createElement('dialog');d.style.cssText=INK_CARD+'width:min(85vw,340px);text-align:center;font:15px Nunito,sans-serif';
+  const d=document.createElement('dialog');d.className='synergy';d.style.cssText=INK_CARD+'width:min(85vw,340px);text-align:center;font:15px Nunito,sans-serif';
   const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;d.append(e);return e};
   for(const s of list){add('h3',s.n>=s.goal?`★ Mastered: ${s.title}`:s.title==='???'?'… Something is forming':`✦ Synergy discovered: ${s.title}`);add('p',`With ${s.partner}. Mastery ${'●'.repeat(s.n)}${'○'.repeat(s.goal-s.n)}`)}
   add('button','Close').onclick=()=>d.close();

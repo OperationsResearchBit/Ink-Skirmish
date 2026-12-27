@@ -4,7 +4,8 @@ function drawBattle(){
   const t=battle.clock||0,step=battle.step,col=['#d92d20','#2f5bea'];
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
   inkTrails(t,step);inkDrips(t,step);inkBlots(t,step,col);inkArrows(t,step,col);drawFronts(t,step);
-  fxTide([0,1].map(k=>35+25*Math.min(1,t/step)+(battle.orders.some(o=>o.team===k&&o.boost)?45:0)+(t>step*4?30*battle.took[k].filter(Boolean).length:0)));
+  const surge=k=>{const a=battle.orders.filter(o=>o.team===k&&o.k==='atk');return a.length?a.reduce((n,o)=>n+behave(o,t,step).f,0)/a.length:0}; // the tide follows each side's attackers
+  fxTide([0,1].map(k=>Math.min(240,35+140*surge(k)+(battle.orders.some(o=>o.team===k&&o.boost)?45:0)+(t>step*4?30*battle.took[k].filter(Boolean).length:0))));
   const rank=myTier();
   const seen={},total={},key=o=>o.team+':'+o.i;
   battle.orders.forEach(o=>total[key(o)]=(total[key(o)]||0)+1);
@@ -39,8 +40,14 @@ function drawBattle(){
       squadMark(bx,by+1,o.vet,o.hurt);
     }
     // Speech only for events: a sprint or brace you called, a squad being stopped, and each result. Each shows once, briefly.
-    const event=o.zapped&&t<step?'Wounded!':o.boost&&t<step?(atk?'Sprint!':'Brace!'):{'!':`Guard ${SIDES[o.side??1]}!`,'Halt!':'Halt!','Go on!':'Go on!','Fall back!':'Fall back!'}[m.say];
-    if(event&&(ours||j===0)){const key=n+event;battle.said[key]??=t;if(t-battle.said[key]<1800)bubble(ux+14,uy-64,event)}
+    const broke=atk&&o.stop===undefined&&t>=step*(o.i+1)&&!!battle.took[o.team][o.i]; // fires as the objective result lands
+    const event=broke?'Through!':o.zapped&&t<step?'Wounded!':o.boost&&t<step?(atk?'Sprint!':'Brace!'):{'!':`Guard ${SIDES[o.side??1]}!`,'Halt!':'Halt!','Go on!':'Go on!','Fall back!':'Fall back!'}[m.say];
+    if(event&&(ours||j===0)){const key=n+event;if(battle.said[key]===undefined){battle.said[key]=t;if(broke){Sound.through?.();if(isMine(o))navigator.vibrate?.([30,40,30])}
+      if(m.say==='!'){Sound.halt?.();if(isMine(o))navigator.vibrate?.(40)}} // one event: sound, touch, ink and words together
+      const age=t-battle.said[key];
+      if(m.say==='!'&&age<500)inkHit(ux,uy-26,age,col[1-o.team]);
+      if(broke&&age<500)inkBurst(ux,uy-26,age,col[o.team]);
+      if(age<1800)bubble(ux+14,uy-64,event)}
   });
   SquadLinks.draw(ctx,tied,calm?0:performance.now()/1000);
   for(const o of battle.orders)if(o.knot&&o.team===side)SquadLinks.knot(ctx,o.knot);
@@ -118,6 +125,17 @@ function youTag(x,y,k){
   ctx.fillStyle='#ffd45a';ctx.strokeStyle='#2b1a10';ctx.lineWidth=2;
   ctx.beginPath();ctx.roundRect(x-w/2,y-11,w,22,11);ctx.fill();ctx.stroke();
   ctx.fillStyle='#2b1a10';ctx.fillText(txt,x,y+1);ctx.restore();
+}
+// A short ink ring where a squad was stopped, in the colour of the side that stopped it.
+function inkHit(x,y,age,color){
+  const a=Math.max(0,age/500);ctx.save();ctx.setLineDash([14,7]);ctx.globalAlpha=1-a;ctx.strokeStyle=color;ctx.lineWidth=6-4*a;
+  ctx.beginPath();ctx.arc(x,y,calm?36:24+28*a,0,7);ctx.stroke();ctx.restore();
+}
+// Ink spokes flying outward in the attacker's colour when a squad gets through.
+function inkBurst(x,y,age,color){
+  const a=Math.max(0,age/500),r=calm?38:26+30*a;ctx.save();ctx.setLineDash([]);ctx.lineCap='round';ctx.globalAlpha=1-a;ctx.strokeStyle=color;ctx.lineWidth=5;
+  for(let i=0;i<8;i++){const c=Math.cos(i*Math.PI/4),s=Math.sin(i*Math.PI/4);ctx.beginPath();ctx.moveTo(x+c*r,y+s*r);ctx.lineTo(x+c*(r+14),y+s*(r+14));ctx.stroke()}
+  ctx.restore();
 }
 function bubble(x,y,txt){
   ctx.save();ctx.font='900 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';

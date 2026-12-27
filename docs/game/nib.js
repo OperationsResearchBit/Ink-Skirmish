@@ -29,12 +29,12 @@ function paintStroke(c,t,sk){
   if(line.length<2){c.beginPath();c.arc(...line[0],atk?6:8,0,7);c.fill();c.restore();return}
   const seg=(extra,style)=>{c.strokeStyle=style;for(let i=1;i<line.length;i++){c.lineWidth=line.w[i]+extra;c.beginPath();c.moveTo(...line[i-1]);c.lineTo(...line[i]);c.stroke()}};
   if(atk&&sk===0){
-    const a=c.globalAlpha;c.globalAlpha=a*.85;seg(3,'#fbf8f1');c.globalAlpha=a;seg(0,col); // paper rim keeps crossing arrows apart
+    const a=c.globalAlpha;c.globalAlpha=a*.85;seg(3,'#fbf8f1');c.globalAlpha=a;InkDryQuill.attack(c,line,col); // paper rim keeps crossing arrows apart
     c.beginPath();c.arc(...line[0],line.w[0]*.65,0,7);c.fill(); // where the nib first touched
     ridges(c,line,i=>line.w[i]);
   }else{
     if(!atk)c.setLineDash([4,22]);
-    c.lineWidth=atk?8:16;Skins.line(c,line,sk,c.lineWidth);
+    c.lineWidth=atk?8:16;if(!atk&&sk===0&&line.length>1)c.strokeStyle=InkDryQuill.fade(c,line,'47,91,234');Skins.line(c,line,sk,c.lineWidth);
     if(sk===0)ridges(c,line,()=>16);
   }
   if(atk&&line.length>2){

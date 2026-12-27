@@ -17,7 +17,7 @@ Work in this order. A stage is done only when every line is checked. No new mech
 
 ### 2. Codex battlefield and command loop
 - [ ] ATTACK, DEFEND and READY are obvious and the selected mode is visible.
-- [ ] A missing order shows an example stroke; drawing and replacing are acknowledged.
+- [ ] A missing order shows an example stroke; drawing is acknowledged; an order is locked once drawn (two orders, no changes).
 - [ ] Blocked and breakthrough outcomes are clear with sound off.
 - [ ] Only the map and command controls show during a skirmish.
 - [ ] 4 of 5 new players finish a match unaided and can say why an attack failed.

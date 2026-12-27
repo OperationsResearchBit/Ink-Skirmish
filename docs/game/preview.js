@@ -13,7 +13,7 @@ function drawPreview(){
       const txt=(k==='atk'?'Attacking: ':armyOpen()&&cmdPick()?CMDS.find(c=>c[0]===cmdPick())[1]+': ':'Holding: ')+o.n+', '+SIDES[(q=>strokes.find(t=>t.k===k).style==='loop'?2-q:q)(sideOf(k,s.i,sentPts(strokes.find(t=>t.k===k)).map(clampPt)))]+({charge:' · Charge',sneak:' · Sneak',loop:' · Loop'}[strokes.find(t=>t.k===k).style]||'')+(s.far?' (off target)':''),w=ctx.measureText(txt).width;
       ctx.font='900 17px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
       const bw=ctx.measureText(txt).width+16,by=o.y+(k==='atk'?-86:-62);
-      ctx.fillStyle='#fbf8f1';ctx.fillRect(o.x-bw/2,by-12,bw,24);ctx.fillStyle=c;ctx.fillText(txt,o.x,by);const q=mySquad&&mySquad[k];if(q)squadMark(o.x+bw/2+12,by,q.r>=2&&!q.hurt,q.hurt,q.r);splat(o.x,by+12,c,s.i*7+(k==='atk'?1:2));
+      const lx=labelX(o.x,bw);ctx.fillStyle='#fbf8f1';ctx.fillRect(lx-bw/2,by-12,bw,24);ctx.fillStyle=c;ctx.fillText(txt,lx,by);const q=mySquad&&mySquad[k];if(q)squadMark(lx+bw/2+12,by,q.r>=2&&!q.hurt,q.hurt,q.r);splat(o.x,by+12,c,s.i*7+(k==='atk'?1:2));
     }
 }
 /* While you plan, your dots answer the order: the attacker creeps out along your arrow and back, the defender takes post. */
@@ -33,4 +33,10 @@ function drawScouts(){
     runner(0,0,t.k,red,myTier(),unitFor(t.k),moving?now/160|0:7);CREST=false;ctx.restore();
     if(t.k===tool)selectRing(x,y+4); // the squad your next stroke will order
   }
+}
+// Keep an order label, and the squad mark after it, inside what the screen actually shows
+function labelX(x,w){
+  const box=view.getBoundingClientRect(),at=cx=>pick({clientX:cx,clientY:box.top+box.height/2})?.[0];
+  const l=at(Math.max(4,box.left+1))??30,r=at(Math.min(innerWidth-4,box.right-1))??690;
+  return Math.max(l+w/2,Math.min(x,r-w/2-26));
 }

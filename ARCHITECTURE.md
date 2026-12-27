@@ -18,4 +18,4 @@
 - Each new or substantially edited source file starts with a header: `/* System: <name>. <responsibility> */`
 - Strategy code does not import maps or drawing code.
 - No build step. GitHub Pages serves `docs/` as it is.
-- Keep source files under 2 KB. Check now and then and split larger ones, keeping behavior unchanged. Refactors are committed without asking.
+- Keep source files under 2 KB. Check now and then and split larger ones, keeping behavior unchanged. Refactors are committed without asking. Exempt: everything in `server/`, and the README and architecture `.md` files.

@@ -1,5 +1,7 @@
 # Ink Skirmish architecture (draft)
 
+_Codebase organization and modularization mission: one separation at a time, no gameplay changes._
+
 | System | Owns | Files today | Put future changes in |
 |---|---|---|---|
 | Strategy | Personalities, stats, veterans, learning, synergies, links, rosters, upgrades | `server/lib/dots.js`, `link.js`, `war.js` (squad history), `shop.js`; `docs/units/squad.js`, `tiers.js` | `server/lib/strategy/` |

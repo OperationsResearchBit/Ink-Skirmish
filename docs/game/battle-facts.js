@@ -18,8 +18,8 @@ function sentence(i,team){
   if(!f.a)return `${who} did not attack.`;
   // A dot is only ever stopped by a guard on its own side, so that is the reason we give.
   if(!f.took){ // for your own side, also name a way in that had no guard
-    const open=team===side?SIDES.filter((x,n)=>!battle.orders.some(o=>o.i===i&&o.team!==team&&o.k==='def'&&!o.cmd&&(o.side??1)===n)):[];
-    return `${who} stopped: guard on the ${f.held}.${open.length?` Try the ${open.join(' or ')}.`:''}`;
+    const open=team===side?SIDES.filter((x,n)=>!battle.orders.some(o=>o.i===i&&o.team!==team&&o.k==='def'&&(o.side??1)===n)):[]; // ability guards block too
+    return `${who} stopped: guard on the ${f.held}.${open.length?` Try the ${open.join(' or ')}.`:team===side?' Every side was guarded.':''}`;
   }
   return `${who} breaks through ${f.got}${f.held?`; blocked ${f.held}`:''}!`;
 }

@@ -6,7 +6,7 @@ const SIM=(()=>{
   function order(s,route){s.route=route.map(q=>[...q]);s.i=0;s.lead=true;s.from=null;s.gap=null;s.done=0;s.len=route.slice(1).reduce((n,q,i)=>n+h(q,route[i]),0);s.state='moving'}
   function step(s){
     s.prev=[...s.p];if(s.state!=='moving')return;s.t+=DT;
-    let left=SPEED*DT;
+    let left=SPEED*DT*(s.pace??1);
     while(left>0&&s.i<s.route.length){
       const q=s.route[s.i],L=h(s.p,q),part=Math.min(L,left,4),n=L?[0,1].map(k=>s.p[k]+(q[k]-s.p[k])*part/L):q;
       if(s.blocks.some(b=>h(n,b)<b[2]+R&&h(n,b)<h(s.p,b))){s.hits++;s.state='blocked';return}

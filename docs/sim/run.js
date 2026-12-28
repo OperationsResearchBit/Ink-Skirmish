@@ -1,7 +1,7 @@
 /* System: UI (sim only). Fixed-step loop, controls and measurements. */
 const $=id=>document.getElementById(id),note=t=>$('msg').textContent=t;
 let s,raw=[],paused=false,acc=0,last=0,sent=null,latency=null,queue=[],worst=0;
-function give(t,stamp){raw=[...t];SIM.order(s,cleanStroke(t));sent=stamp;worst=Math.max(0,...raw.map(q=>SIM.offset(q,s.route)));note('New route. The old one is gone.')}
+function give(t,stamp){raw=[...t];SIM.order(s,raw);sent=stamp;worst=Math.max(0,...raw.map(q=>SIM.offset(q,s.route)));note('New route. The old one is gone.')}
 function reset(){s=SIM.make([360,680],['Free draw','Obstacle'].includes($('sc').value)?[[360,480,30]]:[]);raw=[];queue=[];acc=0;latency=null;worst=0;
   if($('sc').value!=='Free draw'){const lines=scene($('sc').value,+$('seed').value||1);give(lines.shift(),null);queue=lines}
   note('Draw anywhere to redirect the dot.')}

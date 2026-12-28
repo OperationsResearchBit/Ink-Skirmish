@@ -71,6 +71,7 @@ html.battle #view{background:#e4d6b8}html.battle .hud{display:block}html.battle 
   const base=render;
   render=function(){
     base();
+    if(state!=='plan'&&$('ostrip'))$('ostrip').hidden=true; // planning is over
     if(state==='radio'&&phase!=='radio')set('collapsed'); // battle starts: clear the view
     phase=state;
     const on=state in acts;

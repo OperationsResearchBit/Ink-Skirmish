@@ -7,6 +7,7 @@ function markerHand(c,x,y,col,a=1){ // the sheet's fountain pen; the nib tip sit
 let scribeAt=0,scribeN=0,scribeP=null;
 function drawScribe(){
   const t=strokes.at(-1);if(state!=='plan'||!t||!t.length||Live.has(t))return;
+  if(tallScreen.matches&&t!==pen)return; // upright: a resting pen would cover the Village
   const now=performance.now(),tip=t.at(-1);
   if(t.length!==scribeN||tip!==scribeP){scribeN=t.length;scribeP=tip;scribeAt=now}
   const age=now-scribeAt;if(age>1500)return;

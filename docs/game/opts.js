@@ -13,3 +13,7 @@ ${Mode.extraBtn}<button id="how">How to play: first order again</button>
 <div class="pane" id="p-awards" hidden></div>
 <div class="pane" id="p-account" hidden><div id="acct"></div></div>
 </div>`);
+/* Close button, so Options can be dismissed mid-game even when the panel covers the gear. */
+{const o=document.getElementById('opts'),x=document.createElement('button');x.id='optsx';x.type='button';x.textContent='✕ Close';
+x.style.cssText='position:sticky;top:0;z-index:2;display:block;margin:0 0 6px auto;min-height:44px;padding:6px 14px;border:2px solid #1d2b53;border-radius:10px;background:#fff;color:#1d2b53;font-weight:700';
+x.onclick=()=>{o.hidden=true};o.prepend(x)}

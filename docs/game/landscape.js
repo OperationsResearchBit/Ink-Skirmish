@@ -1,6 +1,7 @@
 /* System: UI */
 (function(g){
-const q=location.search;if(!/[?&]landscape=1\b/.test(q)||/[?&]safe=1\b/.test(q)||typeof g.fit!=='function')return;
+const q=location.search;if(/[?&]safe=1\b/.test(q)||typeof g.fit!=='function')return;
+let on=/[?&]landscape=1\b/.test(q);try{on=on||localStorage.getItem('inkLandscape')==='1'}catch(e){}
 const root=document.documentElement,css=document.createElement('style');
 css.textContent=`@media(orientation:landscape){
 #htop,#hdock{top:0;bottom:0;box-sizing:border-box;width:calc(clamp(96px,13vw,210px) + max(env(safe-area-inset-left),env(safe-area-inset-right)));overflow:hidden auto}
@@ -17,7 +18,7 @@ html.battle #hdock{display:flex;flex-direction:column;justify-content:center}
 document.head.append(css);
 const base=g.fit,wide=matchMedia('(orientation:landscape)');
 g.fit=function(W,H){
-if(!wide.matches||!root.classList.contains('battle'))return base(W,H);
+if(!on||!wide.matches||!root.classList.contains('battle'))return base(W,H);
 const rail=document.getElementById('htop')?.offsetWidth,s=Math.min((W-2*rail)/664,H/540);
 if(!(s>0))return base(W,H);
 return{s,sy:s,ox:W/2-(Banner.X+360)*s,oy:H/2-(Banner.Y+485)*s};
@@ -27,4 +28,8 @@ const b=document.createElement('button');b.id='fsbtn';b.textContent='⛶';b.setA
 b.onclick=()=>(document.fullscreenElement?document.exitFullscreen():root.requestFullscreen()).catch(()=>{});
 document.body.append(b);
 }
+const t=document.createElement('button');t.id='wide';
+const show=()=>{css.disabled=!on;const f=document.getElementById('fsbtn');if(f)f.hidden=!on;t.textContent='Landscape layout: '+(on?'on':'off');t.setAttribute('aria-pressed',on)};
+t.onclick=()=>{on=!on;try{localStorage.setItem('inkLandscape',on?'1':'0')}catch(e){}show();dispatchEvent(new Event('resize'))};
+document.getElementById('mute')?.after(t);show();
 })(window);

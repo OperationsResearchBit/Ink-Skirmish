@@ -2,7 +2,7 @@
 (()=> {
   const root=document.createElement('div');
   root.id='muster-layer';
-  root.innerHTML='<button id="muster-reopen" type="button">Muster</button><section id="muster-card" aria-label="Match muster" role="dialog" aria-modal="false"><header><strong>FIELD MUSTER</strong><button id="muster-close" type="button" aria-label="Close muster">×</button></header><div id="muster-teams"></div><p class="muster-foot">Your teams are set. Draw your orders when ready.</p></section>';
+  root.innerHTML='<button id="muster-reopen" type="button" hidden>Muster</button><section id="muster-card" hidden aria-label="Match muster" role="dialog" aria-modal="false"><header><strong>FIELD MUSTER</strong><button id="muster-close" type="button" aria-label="Close muster">×</button></header><div id="muster-teams"></div><p class="muster-foot">Your teams are set. Draw your orders when ready.</p></section>';
   document.body.append(root);
   const style=document.createElement('style');
   style.textContent=`
@@ -27,21 +27,23 @@
 `;
   document.head.append(style);
   const card=root.querySelector('#muster-card'),teams=root.querySelector('#muster-teams'),close=root.querySelector('#muster-close'),reopen=root.querySelector('#muster-reopen');
-  let active=false,closed=false;
-  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let active=false;
   function banner(c,cfg){
     const B=window.BN;if(!B||!B.PAL)return;
     const cv=document.createElement('canvas');cv.width=72;cv.height=96;
     const g=cv.getContext('2d'),P=B.PAL[cfg?.color]||B.PAL[0],sx=72/B.W,sy=96/B.H;
     g.save();g.scale(sx,sy);B.shape(g);g.fillStyle=P.c;g.fill();g.clip();g.fillStyle=g.strokeStyle=P.p;B.drawPat(g,cfg?.pattern||0,B.W,B.H,1);
     g.fillStyle=P.t;g.save();g.translate(B.W/2,B.H*.46);B.emblem(g,cfg?.emblem||0,105);g.restore();
+    if(cfg?.skin===1){g.fillStyle='rgba(255,255,255,.10)';for(let y=0;y<B.H;y+=70)g.fillRect(0,y,B.W,8)}
+    if(cfg?.skin===2){g.fillStyle='rgba(0,0,0,.12)';for(let x=0;x<B.W;x+=52)g.fillRect(x,0,5,B.H)}
+    if(cfg?.skin===3){g.fillStyle='rgba(255,255,255,.12)';for(let y=0;y<B.H;y+=48)for(let x=0;x<B.W;x+=48)g.fillRect(x,y,4,4)}
     g.restore();g.save();g.scale(sx,sy);B.shape(g);g.lineWidth=18;g.strokeStyle=P.t;g.stroke();g.restore();c.append(cv);
   }
   function render(roster){
     teams.replaceChildren();
     [0,1].forEach((side)=>{
       const group=document.createElement('section');group.className='muster-team';
-      const h=document.createElement('h3');h.textContent=side===0?'✦ INKWARD':'✦ EMBERWARD';group.append(h);
+      const h=document.createElement('h3');h.textContent=side===0?'✦ TEAM 1':'✦ TEAM 2';group.append(h);
       (roster?.[side]?.players||[]).slice(0,5).forEach(p=>{
         const item=document.createElement('div');item.className='muster-player';
         const cv=document.createElement('span');if(!p.bot)banner(cv,p.banner);else cv.textContent='♟';
@@ -58,10 +60,10 @@
   }
   function show(roster){
     if(!Array.isArray(roster))return;
-    active=true;closed=false;render(roster);card.hidden=false;reopen.hidden=true;
+    active=true;render(roster);card.hidden=false;reopen.hidden=true;
   }
   function hide(){active=false;card.hidden=true;reopen.hidden=true}
-  close.onclick=()=>{closed=true;card.hidden=true;reopen.hidden=false};
+  close.onclick=()=>{card.hidden=true;reopen.hidden=false};
   reopen.onclick=()=>{if(active){card.hidden=false;reopen.hidden=true}};
   window.Muster={show,hide};
 })();

@@ -1,5 +1,5 @@
 /* One WebSocket connection: rate limit, route each message type, clean up on close. */
-const G=require('./state'),hello=require('./hello'),{recover}=require('./recover'),shopOp=require('./shopop'),joinQuick=require('./quick');
+const G=require('./state'),hello=require('./hello'),{recover}=require('./recover'),shopOp=require('./shopop'),joinQuick=require('./quick'),limits=require('./limits');
 const {roster,joinRoom,swap,begin}=require('./room5'),{order,ready}=require('./orders');
 function onClose(p){
   const r=p.room;if(!r)return;
@@ -14,17 +14,23 @@ function onClose(p){
     if(!r.seats.some(Boolean)){clearInterval(r.timer);if(G.open===r)G.open=null}
   }else if(r.phase==='plan')ready(p); // don't make others wait
 }
-module.exports=function conn(ws){
-  const p={ws};let budget=40;
-  const refill=setInterval(()=>budget=40,1000);
+module.exports=function conn(ws,req){
   ws.on('error',()=>{});
+  limits.note(req);
+  const addr=limits.addressOf(req),slot=limits.shared.enter(addr);
+  if(!slot.release){ // accept, then close with a code the browser can read
+    ws.close(slot.code,slot.why);setTimeout(()=>ws.terminate(),2000).unref();return;
+  }
+  ws.on('close',slot.release);
+  const p={ws,addr};let budget=40;
+  const refill=setInterval(()=>budget=40,1000);
   ws.on('message',raw=>{
     if(--budget<0)return;
     let m;try{m=JSON.parse(raw)}catch{return}
     if(!m||(m.k!==undefined&&typeof m.k!=='string'))return; // k is used as a property name
     if(m.t==='hello'&&!p.token)hello(p,m);
+    else if(m.t==='recover')recover(p,m); // allowed without a wallet, so a refused new one can still restore
     else if(!p.token)return;
-    else if(m.t==='recover')recover(p,m);
     else if(m.t==='buy'||m.t==='equip')shopOp(p,m);
     else if(m.t==='join')m.code===undefined?joinQuick(p):joinRoom(p,m.code);
     else if(m.t==='swap')swap(p);

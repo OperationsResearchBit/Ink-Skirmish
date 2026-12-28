@@ -17,7 +17,7 @@ const SQUAD=(()=>{
     SIM.step(s);
     q.h+=Math.max(-TURN*SIM.DT,Math.min(TURN*SIM.DT,err));
     const want=GAP-(GAP-TIGHT)*Math.min(1,Math.abs(err));q.gap+=Math.max(-.5,Math.min(.5,want-q.gap));
-    [q.x,q.y]=s.p;q.dots=spots(q);
+    [q.x,q.y]=s.p;q.dots=SQUAD.fit(s,q,spots(q));
     if(s.state==='moving')q.dots.forEach((d,i)=>{const t=q.trails[i];t.push(d);if(t.length>240)t.shift()});
   }
   return{make,step,GAP};

@@ -15,10 +15,10 @@ const play=async(p,ordered=true)=>{await p.wait('plan');if(ordered)for(const k o
     h.send({t:'join'});g.send({t:'join'});await Promise.all([play(h),play(g,false)]);
     const [x,y]=[await h.wait('end'),await g.wait('end')];
     a.match((await h.wait('plan')).hint,/^Ranked/);a.equal(x.rank.games,1);a.equal(y.rank.games,1);
-    a.ok(y.rank.r<1000,'no order sent is a loss');a.ok(x.rank.r>=1000);
+    a.ok(y.rank.r<1000,'no order sent is a loss');a.equal(x.rank.r,x.title.startsWith('Victory')?1016:x.title.startsWith('Stalemate')?1000:984); // bots can decide either way
     console.log('  human v human:',x.line,'|',y.line);
     const s=await client();await s.wait('hello');s.send({t:'join'});await play(s);const z=await s.wait('end');
-    a.equal(z.rank.r,1000);a.equal(z.rank.games,0);a.match(z.line,/Unranked/);
+    a.equal(z.rank.r,1000);a.equal(z.rank.games,0);a.match(z.line,/unchanged/);
     console.log('  human v bots:',z.line);
     await new Promise(r=>setTimeout(r,1500));srv.kill();await new Promise(r=>setTimeout(r,300));srv=await start();
     for(const [t,end] of [[ht,x],[gt,y]]){const again=await client(t);a.equal((await again.wait('hello')).rank.r,end.rank.r)}

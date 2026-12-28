@@ -35,3 +35,12 @@ Work in this order. A stage is done only when every line is checked. No new mech
 
 ### Ship
 - [ ] Every item in the checklist above, on a real phone and a live 5v5 room.
+
+## Ladder release evidence
+| Check | Result |
+|---|---|
+| Server tests | PASS |
+| Two-browser Quick play, bot match, 5v5 room (local server) | PASS |
+| Emulated 390px portrait and landscape | PASS (headless Chrome) |
+| Real phone | NOT TESTED |
+| Live deployment match and Supabase persistence | NOT TESTED |

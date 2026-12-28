@@ -42,7 +42,7 @@ function skinBox(e,x,y,w,h){
     panel(x,y,w,h,22,'#fbf4e0','#b08935',4);
     text(`Level ${1+Math.floor(wallet.xp/100)}, ${wallet.xp%100}/100 XP`,x+w/2,y+18,19,'#2b1a10');
     panel(x+22,y+31,w-44,9,4,'#d8ccae','#5a4a30',1);ctx.fillStyle='#2b1a10';ctx.fillRect(x+23,y+32,(w-46)*(wallet.xp%100)/100,7);
-    text(`Rank: ${ladderText()}`,x+w/2,y+53,12,'#4a3a22');
+    text(`Painter: ${ladderText()}`,x+w/2,y+53,12,'#4a3a22');
   }else if(has('note')){panel(x+20,y,w-40,h,4,'#f8efd6','#8a6c43');ctx.restore();return false}
   else if(has('wax')){
     const tone=has('atk')?['#b3342b','#f5ddd3']:has('def')?['#2c5c94','#dce7f2']:['#8a6a22','#ecd086'],on=has('on');

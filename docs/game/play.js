@@ -13,7 +13,7 @@ function playHtml(){
       +box(260,824,200,70,'wax ready','Ready\nnext turn',26);
     else{
       h+=box(30,752,660,66,'',(state==='done'?[gain.bonus?`Daily first-win bonus: +${gain.bonus} coins`:log.at(-1),nudge]:log.slice(-2)).join('\n'),20,'line-height:30px');
-      if(state==='done')h+=box(150,825,420,60,'wax gold',`+${gain.c} coins, +${gain.x} XP. Play again`,22,'border-radius:30px;padding-top:15px');
+      if(state==='done')h+=box(150,825,420,60,'wax gold',`+${gain.c} coins, +${gain.x} painter XP. Play again`,22,'border-radius:30px;padding-top:15px');
       if(state==='done')h+=box(150,895,205,50,'wax gold','Share card',22,'border-radius:25px;padding-top:11px');
       if(state==='done')h+=box(365,895,205,50,'wax gold','Home',22,'border-radius:25px;padding-top:11px');
     }

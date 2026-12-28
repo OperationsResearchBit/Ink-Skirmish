@@ -16,7 +16,7 @@ function eligible(r){
 // Returns one result line per human player. Call once per match, before the results are sent.
 function settle(r,score){
   const out=new Map(),humans=r.seats.filter(s=>!s.bot);
-  if(!r.rated){for(const p of humans)out.set(p,r.code?'':'Unranked: no real opponent');return out}
+  if(!r.rated){for(const p of humans)out.set(p,r.code?'':'Ladder rating unchanged: no real opponent');return out}
   const of=p=>get(G.wallets[p.token]);
   const avg=[0,1].map(t=>{const s=humans.filter(p=>p.team===t);return s.reduce((n,p)=>n+of(p).r,0)/s.length}); // before any change
   for(const p of humans){
@@ -26,7 +26,7 @@ function settle(r,score){
     l.r=Math.max(FLOOR,l.r+Math.round(K*(got-expect)));l.games++;
     l.hist.push({at:Date.now(),from,to:l.r,a,b,opp:Math.round(avg[1-p.team])});l.hist.splice(0,l.hist.length-HISTORY);
     const v=view(G.wallets[p.token]),d=l.r-from;
-    out.set(p,`${v.tier} ${from} → ${l.r} (${d<0?'':'+'}${d})`+(!sent?' · no order sent':v.next?` · ${v.need} to ${v.next}`:''));
+    out.set(p,`Ladder: ${v.tier} ${from} → ${l.r} (${d<0?'':'+'}${d})`+(!sent?' · no order sent':v.next?` · ${v.need} to ${v.next}`:''));
   }
   return out;
 }

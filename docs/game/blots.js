@@ -47,8 +47,8 @@ function drawEnd(col){
   ctx.fillStyle=w<0?'#2b1a10':col[w];ctx.font="38px 'Permanent Marker',cursive";ctx.fillText(w<0?'THE LINES HOLD':(w?'BLUE':'RED')+' WAVE WINS',360,415);
   ctx.fillStyle='#2b1a10';ctx.font="22px 'Permanent Marker',cursive";ctx.fillText(`Red ${a}  ·  Blue ${b}`,360,455);
   const count=v=>Math.round((v||0)*Math.max(0,Math.min(1,(age-1200)/900)));
-  ctx.font='900 30px Nunito,sans-serif';ctx.fillText(`+${count(gain.c)} coins    +${count(gain.x)} XP`,360,510);
-  ctx.font='900 17px Nunito,sans-serif';ctx.fillText(gain.bonus?`Daily first win: +${gain.bonus} more coins`:'Points earned',360,550);
-  if(gain.line){ctx.fillStyle='#16224a';ctx.fillText(gain.line,360,575)}
+  ctx.font='900 30px Nunito,sans-serif';ctx.fillText(`+${count(gain.c)} coins    +${count(gain.x)} painter XP`,360,510);
+  ctx.font='900 17px Nunito,sans-serif';ctx.fillText(gain.bonus?`Daily first win: +${gain.bonus} more coins`:'Painter progress',360,550);
+  if(gain.line){ctx.fillStyle='#16224a';ctx.fillText(gain.line,360,575,460)}
   ctx.restore();
 }

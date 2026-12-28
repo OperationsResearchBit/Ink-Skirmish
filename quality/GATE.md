@@ -85,3 +85,17 @@ Standing checks: coins cannot raise rank; rank and cosmetics cannot change base 
 | Performance | NOT TESTED | Not measured |
 | Simplicity | PASS | Reuses `applyDrift` (`server/lib/dots.js`) |
 | Regression | PASS | Server and link tests pass |
+
+## Quick Play ladder hardening (on 122f296)
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | No playtest of the ladder |
+| Readability | NOT TESTED | Painter XP and ladder rating labelled separately; no player testing |
+| Balance | PASS | No combat or capture files changed; rating is not read by either (`server/lib/ladder.js`) |
+| Visual identity | NOT TESTED | Headless Chrome screenshots, without web fonts |
+| Mobile | NOT TESTED | Emulated 390x844 and 844x390; no real phone |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | Same wallet record and existing footer (`docs/game/homeextra.js`) |
+| Regression | PASS | `node server/test/run.js`; two-browser Quick play, bot match and 5v5 room on a local server |
+
+Not covered: live deployment play, Supabase persistence, one person using two wallets. Teams fill by headcount, not skill.

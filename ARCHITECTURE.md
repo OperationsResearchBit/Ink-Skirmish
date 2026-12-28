@@ -6,7 +6,7 @@ _Codebase organization and modularization mission: one separation at a time, no 
 |---|---|---|---|
 | Strategy | Personalities, stats, veterans, learning, synergies, links, rosters, upgrades | `server/lib/dots.js`, `link.js`, `war.js` (squad history), `shop.js`; `docs/units/squad.js`, `tiers.js` | `server/lib/strategy/` |
 | Gameplay | Orders, movement, combat, objectives, resolution, rooms | `server/lib/rules.js`, `orders.js`, `resolve.js`, `match.js`, `finish.js`, `conn.js`, `quick.js`, `room5.js` | `server/lib/` |
-| Maps | Layout, terrain, objectives | `server/lib/config.js` (SPOTS), `cabins.js`, `war.js` (terrain); `docs/game/state.js`, `woodland-board.js` | `server/lib/config.js` |
+| Maps | Layout, terrain, objectives | `server/lib/config.js` (SPOTS, HQ, ROADS), `cabins.js`, `war.js` (terrain); `docs/game/state.js`, `woodland-board.js` | `server/lib/config.js` |
 | Presentation | Art, dots, ink, terrain drawing, effects, sound | `docs/game/battle.js`, `trails.js`, `fronts.js`, `codex.js`; `docs/units/runner.js`, `disk.js`; `docs/sound/` | `docs/` |
 | UI | War Council, roster, menus, battle controls | `docs/game/dots.js`, `tap.js`, `hud.js`, `menus.js`; `docs/units/army.js`, `builder.js`; `docs/banner/` | `docs/` |
 

@@ -1,8 +1,7 @@
 /* System: Strategy. One chosen terrain affinity per player, open to new and veteran dots alike.
    Values are first tuning guesses. Familiarity is recorded for identity only and never adds strength. */
-const TUNE={forestStrong:.05,hillHaste:.02,roadReach:40,roadBoost:1.5},IDS=['forest','hill','road'],HQ=[360,690];
-// Same points as the painted roads in docs/game/woodland-board.js.
-const ROADS=[[170,350],[360,500],[550,350]].map(([x,y])=>[HQ,[(360+x)/2+(x<360?-25:25),(690+y)/2],[x,y]]);
+const TUNE={forestStrong:.05,hillHaste:.02,roadReach:40,roadBoost:1.5},IDS=['forest','hill','road'];
+const {HQ,ROADS}=require('../config');
 const dist=([x,y],a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(a[0]+u*dx-x,a[1]+u*dy-y)};
 function onRoad(pts){
   const path=[HQ,...pts],s=[];

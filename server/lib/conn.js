@@ -12,6 +12,7 @@ function onClose(p){
       return roster(r);
     }
     if(!r.seats.some(Boolean)){clearInterval(r.timer);if(G.open===r)G.open=null}
+    else require('./net').all(r,{t:'lobby',secs:r.secs,humans:r.seats.filter(Boolean).length});
   }else if(r.phase==='plan')ready(p); // don't make others wait
 }
 module.exports=function conn(ws,req){

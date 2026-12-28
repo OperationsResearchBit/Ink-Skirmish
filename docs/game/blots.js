@@ -49,5 +49,6 @@ function drawEnd(col){
   const count=v=>Math.round((v||0)*Math.max(0,Math.min(1,(age-1200)/900)));
   ctx.font='900 30px Nunito,sans-serif';ctx.fillText(`+${count(gain.c)} coins    +${count(gain.x)} XP`,360,510);
   ctx.font='900 17px Nunito,sans-serif';ctx.fillText(gain.bonus?`Daily first win: +${gain.bonus} more coins`:'Points earned',360,550);
+  if(gain.line){ctx.fillStyle='#16224a';ctx.fillText(gain.line,360,575)}
   ctx.restore();
 }

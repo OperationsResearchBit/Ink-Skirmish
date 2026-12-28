@@ -9,6 +9,6 @@ function recover(p,m){
   const code=m.code.trim().toUpperCase(),t=/^[A-Z2-9]{4}(-[A-Z2-9]{4}){2}$/.test(code)&&tokenFor(code);
   if(!t){p.misses=(p.misses||0)+1;misses++;return send(p,{t:'badcode',why:p.misses>=5?'locked':'unknown'})}
   // The previous wallet is kept: another tab may be in a match with it. sweep.js removes it later if still unused.
-  const W=G.wallets;p.token=t;fix(W[t]);G.save([t]);send(p,{t:'hello',recovered:true,token:t,...W[t],shop:CAT,cheevos:CH});
+  const W=G.wallets;p.token=t;fix(W[t]);G.save([t]);send(p,{t:'hello',recovered:true,token:t,...W[t],rank:require('./ladder').view(W[t]),shop:CAT,cheevos:CH});
 }
 module.exports={newCode,recover};

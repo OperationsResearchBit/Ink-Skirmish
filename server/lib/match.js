@@ -1,6 +1,6 @@
 /* Match clock and start: tick each second, fill empty seats with bots, send each human the plan screen. */
 const crypto=require('crypto'),Bots=require('../bots'),G=require('./state'),{PLAN,SPOTS,NAMES}=require('./config');
-const {send,all}=require('./net'),{fix}=require('./wallet'),resolve=require('./resolve'),war=require('./war');
+const {send,all}=require('./net'),{fix}=require('./wallet'),resolve=require('./resolve'),war=require('./war'),ladder=require('./ladder');
 function tick(r){
   if(--r.secs>0)return all(r,{t:'tick',secs:r.secs});
   r.phase==='lobby'?start(r):resolve(r);
@@ -11,6 +11,7 @@ function start(r){
   r.seats.forEach((s,i)=>{
     if(!s)r.seats[i]={bot:true,team:i<5?0:1,name:NAMES[i],orders:{}};
   });
+  r.rated=ladder.eligible(r);
   const dice=()=>crypto.randomInt(1000)/1000;
   const styles=[Bots.pick(dice),Bots.pick(dice)];
   Bots.plan(r.seats,0,dice,styles[0]);Bots.plan(r.seats,1,dice,styles[1]);r.styles=styles;
@@ -21,7 +22,7 @@ function start(r){
     const spot=crypto.randomInt(10)<7?held.indexOf(Math.min(...held)):crypto.randomInt(3);
     const w=fix(G.wallets[p.token]??={coins:0,xp:0});w.seen=Date.now();G.save([p.token]); // in a match: sweep.js must not remove it
     send(p,{t:'plan',terrain:r.terrain,squad:war.squad(w),secs:r.secs,team:p.team,you:p.name,
-      hint:`Scout: “Looks thin at the ${SPOTS[spot][0]}. Not certain. ${r.seats.some(s=>s.bot&&s.team!==p.team)?Bots.STYLES[styles[1-p.team]].tell:''}”`,
+      hint:`${r.code?'':r.rated?'Ranked match. ':'Unranked. '}Scout: “Looks thin at the ${SPOTS[spot][0]}. Not certain. ${r.seats.some(s=>s.bot&&s.team!==p.team)?Bots.STYLES[styles[1-p.team]].tell:''}”`,
       bots:r.seats.filter(s=>s.bot&&s.team===p.team).map(s=>{const [k,o]=Object.entries(s.orders)[0];return{name:s.name,k,i:o.i}})});
   }
   for(const b of r.seats.filter(s=>s.bot))for(const [k,o] of Object.entries(b.orders)){o.side=crypto.randomInt(3);war.fog(r,b,k,o)}

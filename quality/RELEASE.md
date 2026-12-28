@@ -33,6 +33,15 @@ Work in this order. A stage is done only when every line is checked. No new mech
 - [ ] Haste, synergy and doctrine effects each measured; any that hurts its owner is fixed or removed.
 - [ ] Choice of dot looks never changes a result.
 
+### Muster pre-match introductions
+- [ ] `node server/test/run.js` passes, including `muster.test.js`.
+- [ ] Confirm both five-player lineups, actual painter nicknames, banners, available ladder tiers, earned distinctions and grounded playstyles.
+- [ ] Confirm bot names are marked as bots and bots receive no fabricated progression.
+- [ ] Verify roster projection excludes tokens, recovery data, coins, XP and private wallet history.
+- [ ] Test dismiss/reopen and drawing outside the card at 390px portrait and landscape.
+- [ ] Verify Quick Play and 5v5, including bot-filled and missing/invalid roster data, on real devices and live deployment.
+- [ ] Confirm the card adds no planning delay and disappears before march/battle.
+
 ### Ship
 - [ ] Every item in the checklist above, on a real phone and a live 5v5 room.
 

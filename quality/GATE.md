@@ -99,3 +99,17 @@ Standing checks: coins cannot raise rank; rank and cosmetics cannot change base 
 | Regression | PASS | `node server/test/run.js`; two-browser Quick play, bot match and 5v5 room on a local server |
 
 Not covered: live deployment play, Supabase persistence, one person using two wallets. Teams fill by headcount, not skill.
+
+
+## Muster pre-match introductions (implementation on 3a7c75d)
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | Pre-match identity context only; no player playtest |
+| Readability | NOT TESTED | Roster layout implemented; no screenshot or player test |
+| Balance | PASS | No combat, capture, order-resolution or rating formulas changed |
+| Visual identity | NOT TESTED | Reuses banner palette, pattern and emblem data; no browser visual validation |
+| Mobile | NOT TESTED | Responsive CSS authored for portrait and landscape; no device validation |
+| Performance | NOT TESTED | No browser performance measurement |
+| Simplicity | PASS | Uses existing nick, banner, ladder tier, earned labels, doctrine and synergy data |
+| Regression | NOT TESTED | Focused test added; full server suite not yet executed |
+| Data exposure | PASS | Server sends an allowlisted roster projection; no token, coins, XP, wallet history or recovery data |

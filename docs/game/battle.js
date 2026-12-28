@@ -17,7 +17,8 @@ function drawBattle(){
     const spot=SPOTS[o.i],ours=o.team===side,g=key(o),j=seen[g]=(seen[g]??-1)+1;
     const atk=o.k==='atk',m=behave(o,t,step),[x,y]=atk?along(pathOf(o),m.f):[spot.x,spot.y];
     const lane=ours?77:-27,gap=Math.min(38,170/total[g]);
-    const ux=x+(j-(total[g]-1)/2)*gap*(atk?m.f:Math.min(1,t/step))+m.dx+SquadLinks.apart(battle.orders,o),uy=y+lane*(atk?m.f:1)+m.dy;
+    const fp=atk?FileFold(f=>along(pathOf(o),f),m.f,j,total[g],gap*m.f):[x+(j-(total[g]-1)/2)*gap*Math.min(1,t/step),y];
+    const ux=fp[0]+m.dx+SquadLinks.apart(battle.orders,o),uy=fp[1]+lane*(atk?m.f:1)+m.dy;
     fxUnder(o,ux,uy,t,step);
     if(atk)tied.push({link:o.link,team:o.team,x:ux,y:uy});
     if(m.hit!==undefined)impact(ux,uy-28,m.hit,col[1-o.team]);

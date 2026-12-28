@@ -5,6 +5,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="opts" hidden>
 <label>Wind <input id="wind" type="range" min="0" max="100" value="55"></label>
 <button id="mute" aria-pressed="true">Sound: on</button>
 ${Mode.extraBtn}<button id="how">How to play: first order again</button>
+<button onclick="location.href='practice/index.html'">Practice: Fountain Pen</button>
 <div class="links">${Mode.links}<a href="https://github.com/OperationsResearchBit/Ink-Skirmish" target="_blank" rel="noopener" style="color:inherit">Source code</a><a href="https://github.com/OperationsResearchBit/Ink-Skirmish/issues" target="_blank" rel="noopener" style="color:inherit">Send feedback</a></div>
 </div>
 <div class="pane" id="p-banner" hidden></div>

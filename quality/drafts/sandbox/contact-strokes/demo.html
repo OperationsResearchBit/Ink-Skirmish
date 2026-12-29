@@ -1,0 +1,18 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink Skirmish — Contact strokes</title>
+<style>
+body{margin:16px;background:#eee5cf;color:#29251f;font:16px system-ui}canvas{display:block;width:100%;height:260px;background:#f8f0dc;border:2px solid #76684f;touch-action:none}label{display:inline-block;margin:8px 12px 8px 0}button,select{font:inherit;padding:7px}pre{white-space:pre-wrap}
+</style>
+<h2>Contact strokes · review sandbox</h2>
+<label>Order <select id="mode"><option>hunt</option><option>intercept</option></select></label>
+<label>Enemy <select id="vis"><option>visible</option><option>contact</option><option>lost</option></select></label>
+<canvas id="board" width="700" height="300"></canvas>
+<button id="clear">Clear stroke</button><pre id="out">Draw a stroke on the board.</pre>
+<script src="contact-strokes.js"></script>
+<script>
+const $=id=>document.getElementById(id),board=$('board');
+let tool;
+function setup(){if(tool)tool.destroy();tool=InkContactStrokes.attach(board,{mode:$('mode').value,visibility:$('vis').value,target:{id:'enemy-1'},onOrder:o=>$('out').textContent='ORDER '+o.type+' · '+o.path.length+' points · target '+o.target,onReject:m=>$('out').textContent='REJECTED · '+m});}
+$('mode').onchange=setup;$('vis').onchange=setup;$('clear').onclick=()=>{tool.clear();$('out').textContent='Cleared.'};setup();
+</script>

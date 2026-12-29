@@ -121,3 +121,25 @@ The source establishes that WebGL absence is currently unhandled and that the so
 ## Ownership
 
 Claude owns runtime diagnosis and changes under `docs/`. This document is the source-grounded investigation brief. Do not mark fixed until the actual Android in-app browser reproduces the repaired battlefield.
+
+## Second user screenshot: persistent blank presentation (29 Dec 2026)
+
+A second portrait capture was supplied from the Facebook in-app browser. Image dimensions are 787 × 1536 pixels. It independently shows the same failure state:
+
+- The browser chrome identifies Facebook as the in-app browser and the GitHub Pages game host is open.
+- The upper scroll/wooden frame and the lower edge of the illustrated banner are visible.
+- The central play surface is a continuous wooden desk texture; no parchment battlefield, terrain, squads, objectives or drawn orders are visible.
+- The **Units** and **Options** controls remain visible near the bottom of the play surface.
+- This is consistent with the earlier screenshot: the outer page/frame and DOM HUD render, while the central battlefield presentation is absent.
+
+This second capture strengthens the conclusion that the issue is persistent in the user's Facebook in-app-browser session rather than a one-off transient paint. It still cannot identify whether the failure is context acquisition, shader/program initialization, source-to-texture upload, frame-loop exception, or a layout/compositing fault. Do not state that WebGL is denied without device instrumentation.
+
+### Updated reproduction priority
+
+1. Reproduce the exact Facebook in-app-browser route and portrait layout first; capture the first JavaScript exception and whether the animation frame loop continues.
+2. On the actual visible canvas, record its WebGL context, context-loss state, shader compile/link status, and GL errors. Do not allocate a diagnostic context.
+3. Inspect the hidden source canvas after paintFallback(). If it contains the parchment while the visible canvas shows desk, isolate the failure to presentation/compositing; if it is blank, trace the painter and dirty lifecycle first.
+4. Verify the canvas CSS box, backing dimensions, DPR and fit(W,H) result against the visible scroll frame. The screenshot shows a very tall portrait viewport, so test the actual mobile fit rather than desktop emulation alone.
+5. Keep the 2D startup fallback as the product-level remedy for a null WebGL context, but do not let it distract from identifying a possible independent painter, upload or frame-loop exception.
+
+**Evidence status:** two user-supplied Facebook in-app-browser screenshots show the same blank-desk symptom. Neither screenshot contains console, context, shader, texture, or source-canvas diagnostics. Physical-device root cause remains unverified.

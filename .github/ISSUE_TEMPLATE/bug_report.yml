@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible problem in Ink Skirmish
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Before submitting, remove any recovery codes or other private information from screenshots and text.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Game mode
+      options:
+        - Classic
+        - 5v5
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device, and operating system
+      placeholder: Firefox on Android 15, iPhone Safari, Chrome on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the page URL and what you clicked or drew.
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or console errors
+      description: Remove recovery codes, tokens, and other private information before sharing.
+    validations:
+      required: false

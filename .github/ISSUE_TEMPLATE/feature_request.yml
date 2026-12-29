@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an improvement to the game or project
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What player problem should this solve?
+      description: Describe when this comes up and who it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed improvement
+      description: What change would help? Mockups are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would we know it helped?
+      description: Consider gameplay clarity, mobile usability, or player retention.
+    validations:
+      required: false

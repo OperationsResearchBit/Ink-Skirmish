@@ -7,7 +7,7 @@ INK.musterRender=function(teams,roster){
       const h=document.createElement('h3');h.textContent=side===0?'✦ TEAM 1':'✦ TEAM 2';group.append(h);
       (roster?.[side]?.players||[]).slice(0,5).forEach(p=>{
         const item=document.createElement('div');item.className='muster-player';
-        const cv=document.createElement('span');if(!p.bot)banner(cv,p.banner);else cv.textContent='♟';
+        const cv=document.createElement('span');if(!p.bot)INK.musterBanner(cv,p.banner);else cv.textContent='♟';
         const copy=document.createElement('div');copy.className='muster-copy';
         const name=document.createElement('div');name.className='muster-name';name.textContent=p.name|| (p.bot?'Bot':'Painter');
         if(p.bot){const mark=document.createElement('span');mark.className='muster-bot';mark.textContent='BOT';name.append(mark)}

@@ -20,7 +20,7 @@
     attack:()=>{tool='atk';render()},attackSelected:()=>tool==='atk',
     ready:()=>{if(tutOn){tutOn=false;setFlag('inkTut')}tx({t:'ready'})},
     defend:()=>{tool='def';render()},defendSelected:()=>tool==='def',
-    play,share:cardShare,home:()=>{state='home';battle=null;strokes=[];allies={};render()}
+    play:()=>play(),share:cardShare,home:()=>{state='home';battle=null;strokes=[];allies={};render()}
   });
   render=INK.hudRender(render,$,()=>state,set,sheet,acts,ART,drawer);
 })();

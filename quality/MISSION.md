@@ -10,6 +10,9 @@ This is the product and gameplay mission, including sustainable commercial opera
 4. **Balance existing personalities and rosters** — run trained/new simulations (10,000 matches; trained win rate <=52%), measure haste/synergy/doctrine, resolve owner-harming effects, and confirm appearance never changes outcomes.
 5. **Sustainable monetization** — build a fair commercial model around premium cosmetics, supporter purchases, and (after payment safeguards) optional coin packs. Preserve free competitive fairness; no paid combat power. Follow `drafts/game/MONETIZATION-MISSION.md`. The source audit is complete in `drafts/game/MONETIZATION-AUDIT.md`; a disconnected collection preview is in `drafts/sandbox/storefront-preview/`. Next: provider/schema/fulfilment design, then owner-approved implementation after the 1.0 release boundary is stable.
 6. **Field Sandbox mode** — ship an open, repeatable deployment lab alongside the existing Campaign. Players choose a known rival plan, place two attacks and two defenses across Ridge/Bridge/Village, resolve and reset. No player skill progression, mastery, drawing abilities, coins, XP, stars, wallet changes, or saved results. Follow `drafts/game/FIELD-SANDBOX.md`.
+7. **Ink Tides live event** — after 1.0 and mode stability, run a bounded, manually operated community event with temporary visual treatment, a free challenge, a verified community milestone and an illustrated dispatch. Optional cosmetics only; no combat changes, random paid drops or pressure mechanics. Follow `drafts/game/INK-TIDES-EVENT.md`.
+8. **Readable bluffing systems** — research explicit, counterable feints only after the 1.0 combat freeze. Preserve trust in the ordinary drawing interface; do not make normal attack arrows secretly fake. Follow `drafts/game/INDUSTRY-IDEAS-REVIEW.md`.
+9. **Async Duel** — assess durable turn state, order locking, deadlines, recovery, notifications and abandonment rules after current mode work. If built, keep the social mode free. Follow `drafts/game/INDUSTRY-IDEAS-REVIEW.md`.
 
 ## Current review experiments
 
@@ -31,6 +34,9 @@ This is the product and gameplay mission, including sustainable commercial opera
 - `drafts/game/FLANK-ANGLE-SYSTEM.md`, `INK-ECONOMY.md`, and `SIGHTLINE-INTELLIGENCE.md`: research proposals with release-freeze boundaries and validation requirements.
 - `drafts/game/STROKE-CONFIRMATION-HIERARCHY.md`: remove duplicate success feedback so the on-map target/side label stays readable; preserve meaningful error and replacement feedback.
 - `drafts/game/MONETIZATION-MISSION.md` and `MONETIZATION-AUDIT.md`: commercial roadmap and source audit.
+- `drafts/game/PREMIUM-COSMETIC-COMMERCE-DESIGN.md`: secure one-time cosmetic purchase, webhook, entitlement, refund and recovery design; no provider or runtime integration selected.
+- `drafts/game/INDUSTRY-IDEAS-REVIEW.md`: decisions on feints, Async Duel, starter packs, XP multipliers, D2C cosmetics, reward experiments and live ops.
+- `drafts/game/INK-TIDES-EVENT.md`: bounded community event concept with free participation and optional cosmetic sales.
 - `drafts/game/PERSONALITY-ENGAGEMENT-REVIEW.md`: review of Claude's contact geometry helper, current player-level strategy-dot scope, resolver integration gap, and required tests.
 - These experiments are review material, not integrated game features or completed gameplay missions.
 
@@ -52,4 +58,4 @@ This is the product and gameplay mission, including sustainable commercial opera
 
 ChatGPT may edit `quality/drafts/units/`, `quality/drafts/game/`, and `quality/drafts/sandbox/`. Claude owns `docs/`, `server/`, `unity/` and `.github/`; Claude ports approved proposals into the game. The release checklist is authoritative for evidence; do not mark an item complete from a prototype or emulation alone.
 
-No gameplay mission is marked complete by these sandbox commits. Mission 5 has an audit and preview, but no payment integration, paid product, or storefront is live. Mission 6 has a disconnected prototype and design handoff; a live Sandbox entry and mode are not implemented.
+No gameplay mission is marked complete by these sandbox commits. Mission 5 has an audit and preview, but no payment integration, paid product, or storefront is live. Mission 6 has a disconnected prototype and design handoff; a live Sandbox entry and mode are not implemented. Missions 7–9 are future design missions only; no event, bluffing mechanic or asynchronous mode is live.

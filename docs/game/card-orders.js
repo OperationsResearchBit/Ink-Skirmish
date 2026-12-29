@@ -2,7 +2,7 @@
 function cardOrders(g,M){
   battle.orders.forEach((o,n)=>{
     const ours=o.team===side,s=SPOTS[o.i],home=[360,ours?690:275];
-    g.globalAlpha=ours?1:.45;
+    g.globalAlpha=ours?1:.45;g.strokeStyle='#3a3a3a'; // else the lines take the spot-name outline colour
     if(o.k==='atk'){
       const path=(ours&&o.pts?[home,...o.pts,[s.x,s.y]]:[home,[s.x,s.y]]).map(M),[x,y]=path.at(-1),[u,v]=path.at(-2);
       cardLine(g,path,6,n);

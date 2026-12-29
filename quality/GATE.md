@@ -111,7 +111,7 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Mobile | NOT TESTED | Responsive CSS authored for portrait and landscape; no device validation |
 | Performance | NOT TESTED | No browser performance measurement |
 | Simplicity | PASS | Uses existing nick, banner, ladder tier, earned labels, doctrine and synergy data |
-| Regression | NOT TESTED | Focused test added; full server suite not yet executed |
+| Regression | PASS | Full server suite including `muster.test.js` passed in GitHub Actions run [52416083372](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52416083372), commit `92c497e` |
 | Data exposure | PASS | Server sends an allowlisted roster projection; no token, coins, XP, wallet history or recovery data |
 
 ## Connection notice split (net.js into net.js and netnotice.js)

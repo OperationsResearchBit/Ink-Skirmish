@@ -1,5 +1,5 @@
 # Release checklist
-- [ ] `node server/test/run.js` passes
+- [x] `node server/test/run.js` passes — GitHub Actions run [52416083372](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52416083372), commit `92c497e`
 - [ ] Every step in PLAYTEST.md done on a real phone
 - [ ] GATE.md scored for each changed feature
 - [ ] No console errors
@@ -34,7 +34,7 @@ Work in this order. A stage is done only when every line is checked. No new mech
 - [ ] Choice of dot looks never changes a result.
 
 ### Muster pre-match introductions
-- [ ] `node server/test/run.js` passes, including `muster.test.js`.
+- [x] `node server/test/run.js` passes, including `muster.test.js` — CI run [52416083372](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52416083372).
 - [ ] Confirm both five-player lineups, actual painter nicknames, banners, available ladder tiers, earned distinctions and grounded playstyles.
 - [ ] Confirm bot names are marked as bots and bots receive no fabricated progression.
 - [ ] Verify roster projection excludes tokens, recovery data, coins, XP and private wallet history.
@@ -48,7 +48,7 @@ Work in this order. A stage is done only when every line is checked. No new mech
 ## Ladder release evidence
 | Check | Result |
 |---|---|
-| Server tests | PASS |
+| Server tests | PASS — CI run 52416083372 on `92c497e` |
 | Two-browser Quick play, bot match, 5v5 room (local server) | PASS |
 | Emulated 390px portrait and landscape | PASS (headless Chrome) |
 | Real phone | NOT TESTED |

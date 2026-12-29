@@ -9,6 +9,13 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 3. **War Council and army customization** — inspect and field a dot, choose one active synergy, distinguish battle effects from personality-only synergies, and validate touch at 390px.
 4. **Balance existing personalities and rosters** — run trained/new simulations (10,000 matches; trained win rate <=52%), measure haste/synergy/doctrine, resolve owner-harming effects, and confirm appearance never changes outcomes.
 
+## Current review experiments
+
+- `drafts/sandbox/contact-strokes/`: visible-target Hunt and route Intercept interaction; no hidden-position reveal.
+- `drafts/sandbox/command-feedback/`: sound-off copy for drawing, acknowledgment, lock-in, blocked, breakthrough, capture, and missed attack. Presentation only; authoritative events must drive it.
+- `drafts/sandbox/balance-gate/`: aggregate trained-cohort gate helper. Draws count as half a win in this draft; confirm the canonical simulator's convention before using it. It consumes simulation results and does not run matches.
+- These experiments are review material, not integrated game features or completed missions.
+
 ## Release-critical evidence before closing 1.0
 
 - Current full server suite and 2,048-byte client-module guard pass on the same recorded SHA.
@@ -19,6 +26,6 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 
 ## Current boundary and status
 
-Claude owns `docs/`, `server/`, `unity/` and `.github/`. ChatGPT work stays in `quality/` and disconnected proposals. The release checklist is authoritative for evidence; do not mark an item complete from a prototype or emulation alone.
+ChatGPT may edit `quality/drafts/units/`, `quality/drafts/game/`, and `quality/drafts/sandbox/`. Claude owns `docs/`, `server/`, `unity/` and `.github/`; Claude ports approved proposals into the game. The release checklist is authoritative for evidence; do not mark an item complete from a prototype or emulation alone.
 
-The contact-strokes sandbox is a review-only targeting experiment. It is not a completed gameplay mission and is not loaded by the game.
+No gameplay mission is marked complete by these sandbox commits.

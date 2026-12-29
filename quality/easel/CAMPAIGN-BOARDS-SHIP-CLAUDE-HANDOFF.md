@@ -110,3 +110,35 @@ After the progression strategy and rival setups are approved, implementation may
 - **Ship Claude:** runtime implementation, tests, mobile/runtime verification and implementation commits.
 - **Not yet implemented:** the eight new playable Campaign records, progression migration or new save key, rival setup arrays, chapter artwork assets, and mobile menu changes.
 - **Not tested:** browser rendering on target phones or touch interaction. The coordinate spacing check is a static source check only.
+
+
+## Design-side verification update — 2026-12-29
+
+The board package and balance proposals received an additional static cross-check after the initial handoff.
+
+**Verified against the committed files:**
+- The HTML contains all eight chapters in the approved order and 32 tappable objective centers.
+- The coordinate atlas in `CAMPAIGN-MISSION-BALANCE-PROPOSALS.md` matches the board SVG coordinates and objective order for all eight chapters.
+- Every center is inside the 600 × 380 canvas. The smallest center-to-center distance is 130 map units (Chapter III), greater than the combined 88-unit diameter of two current 44-unit hit radii.
+- All eight perfect-play examples use exactly the stated attack and defense pools and produce their stated capture totals and star results under the current resolver formula.
+- Exhaustive integer-allocation counts for wins, ties and losses match the published candidate tables.
+
+**Correction committed:** Chapter I and II candidate summaries previously placed their wins in the 1★ column. The current formula awards two stars for a 1–0 win when the rival captures zero objectives. The corrected tables now show:
+- Chapter I: 9 legal allocations; 3 wins, 6 ties; 0 one-star, 3 two-star, 0 three-star wins.
+- Chapter II: 16 legal allocations; 4 wins, 12 ties; 0 one-star, 4 two-star, 0 three-star wins.
+
+See the corrected [Campaign Mission Balance Proposals](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md), commit `140923d5c63ca2b557c2d29772007f0942678ecf`.
+
+**Important scope:** These are design-side static checks. They are not Ship Claude's production JavaScript tests, a browser render, a touch test, a phone test, or human balance playtests. The proposed difficulty labels and rival arrays remain candidates.
+
+## Revised next gate for Ship Claude
+
+Please do not start by adding the eight records to the current four. First return a decision note that answers:
+
+1. How can the player receive exactly the approved eight-chapter journey while preserving the meaning of every existing `inkCamp` star index?
+2. Should the current four-mission sequence remain available as a legacy/classic campaign with its existing save, while the new eight-chapter sequence receives a separate progression key? Compare this with any migration option and recommend one.
+3. Which data file(s), loader entry and UI menu changes will be required once the owner approves the save strategy?
+4. Reproduce the balance tables and perfect-play examples in a pure test that imports or faithfully exercises the production resolver; report exact mismatches.
+5. Confirm mobile menu scrolling/height and objective-label fit from an actual 390px viewport or identify the test still needed.
+
+Do not modify runtime Campaign files, save keys, migration logic, battle rules, or menu UI until the save strategy and data plan are returned for owner review. The eight boards and candidate data are ready for that technical decision, not a blanket authorization to replace existing progression.

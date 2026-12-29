@@ -5,7 +5,7 @@ function handle(m){
     else if(m.t==='wallet'){wallet={...wallet,...m};Banner.setWallet(m);if(window.onSquad)window.onSquad()}
     else if(m.t==='lobby'){state='lobby';time=m.secs;humans=m.humans}
     else if(m.t==='tick')time=m.secs;
-    else if(m.t==='plan'){Muster.show(m.muster,m.team);const rival=m.muster?.[1-m.team]?.players||[],real=rival.filter(p=>!p.bot),bots=rival.filter(p=>p.bot);opponents=(real.length?real.map(p=>p.name).join(', ')+' · ':'')+`${real.length} HUMAN · ${bots.length} BOTS`;document.querySelector('dialog.synergy')?.close();Sound.plan();state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;battleMarch=null;fogs={};mySquad=m.squad;land=m.terrain||[];sendCmd();log=[m.hint];strokes=[];allies={};tool='atk';pen=null;ghost=null}
+    else if(m.t==='plan'){Muster.show(m.muster,m.team);const rival=m.muster?.[1-m.team]?.players||[],real=rival.filter(p=>!p.bot),bots=rival.filter(p=>p.bot);opponents=(real.map(p=>p.name).join(', ')||'No human players')+' · '+real.length+' HUMAN / '+bots.length+' BOTS';document.querySelector('dialog.synergy')?.close();Sound.plan();state='plan';time=m.secs;side=m.team;me=m.you;team=m.bots;battle=null;battleMarch=null;fogs={};mySquad=m.squad;land=m.terrain||[];sendCmd();log=[m.hint];strokes=[];allies={};tool='atk';pen=null;ghost=null}
     else if(m.t==='fog')fogs[m.id]=m.blots;
     else if(m.t==='stroke'){const t=m.pts;t.k=m.k;t.skin=m.skin|0;allies[m.name+m.k]=t}
     else if(m.t==='march'){Muster.hide();battleMarch={...m,start:performance.now()};state='radio';pen=null}

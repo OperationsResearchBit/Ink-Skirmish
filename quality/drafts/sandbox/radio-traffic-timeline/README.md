@@ -35,3 +35,7 @@ The lab labels Ridge, Bridge, Village and Result as navigation checkpoints, not 
 Open `demo.html?test=1`. It reports pass/fail for timeline initialization, checkpoint arithmetic, seeking, previous/next navigation, result-versus-finish ordering, and slider synchronization. This validates only the disconnected prototype, not live playback or device behavior.
 
 No runtime, server, loader, or existing draft file was changed. No live-match or physical-device test is claimed.
+
+## Runtime handoff
+
+See [RADIO-TRAFFIC-SEEK-INTEGRATION.md](../../game/RADIO-TRAFFIC-SEEK-INTEGRATION.md) for the traced active server path, replay-clock synchronization issue, candidate immutable event contract, and acceptance tests for Claude. The brief is design guidance only; no runtime change has been made.

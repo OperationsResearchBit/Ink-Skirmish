@@ -3,6 +3,6 @@ const {spawnSync}=require('child_process'),fs=require('fs'),path=require('path')
 let bad=0,log='';
 for(const f of ['rules','save','match','lock','dots','fair','affinity','wallet','limits','ladder','ladder-rules','muster']){
   const r=spawnSync('node',[path.join(__dirname,f+'.test.js')],{encoding:'utf8'});
-  log+=`== ${f}\n${r.stdout}${r.stderr}\n`;console.log(f,r.status?'FAILED':'ok');bad+=!!r.status;
+  log+=`== ${f}\n${r.stdout}${r.stderr}\n`;console.log(f,r.status?'FAILED':'ok');if(r.status){console.error(r.stdout||'',r.stderr||'')}bad+=!!r.status;
 }
 fs.writeFileSync(path.join(__dirname,'last.log'),log);process.exit(bad?1:0);

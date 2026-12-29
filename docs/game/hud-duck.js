@@ -4,7 +4,7 @@ INK.hudDucking=function(view,penNow,set,state){
   let ducked=null;const root=document.documentElement;
   view.addEventListener('pointerdown',e=>{
     const p=penNow();if(!p||p.id!==e.pointerId)return;
-    ducked={id:e.pointerId,was:state()};root.classList.add('inking');
+    ducked={id:e.pointerId,was:state()};root.classList.add('inking');window.Muster?.tuck();
     set('collapsed');$('opts').hidden=true;
   });
   const back=e=>{

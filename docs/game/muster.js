@@ -14,7 +14,8 @@
     place();
   }
   function hide(){active=false;card.hidden=true;reopen.hidden=true}
-  close.onclick=()=>{card.hidden=true;reopen.hidden=false};
+  const tuck=()=>{if(active&&!card.hidden){card.hidden=true;reopen.hidden=false}};
+  close.onclick=tuck;
   reopen.onclick=()=>{if(active){card.hidden=false;reopen.hidden=true}};
-  window.Muster={show,hide};
+  window.Muster={show,hide,tuck};
 })();

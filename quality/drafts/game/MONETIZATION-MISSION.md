@@ -14,15 +14,19 @@ This mission follows the 1.0 launch gates. Discovery, pricing research, art dire
 - Preserve earned progression. Paid cosmetics may complement, not erase, the earned coin/XP path.
 - Do not add ads inside planning, active battles, or results. Rewarded ads are a later optional experiment, not a launch dependency.
 - Keep the shop optional and out of the critical path to Quick Play.
+- Do not paywall asynchronous multiplayer or other core social modes.
+- Avoid opaque randomized paid drops, expiring paid currency, streak pressure, and paid progression multipliers.
+- Do not change match coin/XP rewards without cohort evidence and an economy-inflation analysis.
 
 ## Delivery order
 
-1. **Cosmetic product catalogue** — define premium banner collections, heraldry, emblems, ink trails, victory presentation, commander portraits, and seasonal insignia. Audit current shop ownership and unlock flows before adding products.
-2. **Supporter purchases** — test a simple one-time support purchase or tiered supporter bundle with clearly described non-competitive benefits. Avoid promising recurring rewards until fulfilment and cancellation are supported.
-3. **Storefront and fulfilment** — choose platform/payment provider; implement server-verified purchase receipts or signed webhooks, idempotency, entitlement grants, retries, refunds, chargebacks, and reconciliation.
-4. **Optional coin packs** — only after the wallet and payment path are secure. Publish clear pack contents and prices; prevent duplicate grants and negative-balance exploits. Never sell combat power.
-5. **Launch and measure** — test purchase, restore/recovery, refund, failure, and support flows on real devices; measure conversion, refund rate, repeat purchase, and player sentiment without pay-to-win incentives.
-6. **Later experiments** — consider rewarded ads outside the match loop, community sponsorship, creator bundles, and additional platforms only when player experience and economics justify them.
+1. **Premium cosmetic catalogue** — define new banner collections, heraldry, emblems, ink trails, victory presentation, commander portraits, and seasonal insignia. Audit current shop ownership and unlock flows before adding products. Do not convert existing earned-currency items into paid-only products.
+2. **First direct-to-consumer product** — launch one transparent, one-time, non-consumable cosmetic collection (working SKU: `founders-field-kit-v1`). Keep it separate from coins and XP. No permanent XP multiplier, paid combat benefit, or paid mode access.
+3. **Storefront and fulfilment** — choose a payment provider; implement hosted checkout, server-verified signed webhooks, idempotency, entitlement grants, retries, refunds, chargebacks, restore and reconciliation.
+4. **Supporter products** — consider a clearly described supporter tier or community sponsorship after one-time fulfilment is proven. Do not promise recurring rewards until renewals and cancellation are supported.
+5. **Optional coin packs** — evaluate only after the premium entitlement and refund pipeline is proven and the owner approves the economy impact. Coin packs must not include XP multipliers or combat power.
+6. **Launch and measure** — test purchase, restore/recovery, refund, failure, and support flows on real devices; measure conversion, refund rate, repeat purchase, and player sentiment without pay-to-win incentives.
+7. **Later experiments** — consider rewarded ads outside the match loop and additional platforms only when player experience and economics justify them.
 
 ## Existing foundation — audit completed
 
@@ -48,6 +52,10 @@ Do not replace the earned shop or add a second coin system. Keep premium entitle
 Claude owns runtime implementation in `docs/`, `server/`, `unity/`, and `.github/`. ChatGPT may prepare research, design documents, and isolated prototypes under `quality/drafts/`. Do not modify runtime payment, wallet, or shop code until the owner explicitly moves this mission into implementation and the 1.0 release boundary permits it.
 
 The AGPL-3.0 license does not by itself prohibit commercial activity. Preserve required license/source obligations for covered modified versions and obtain specialist advice for payment, consumer, tax, platform, and any third-party asset/licensing questions. This document is a product plan, not legal advice.
+
+## Industry proposal review
+
+See `INDUSTRY-IDEAS-REVIEW.md` for the decisions on starter packs, XP multipliers, direct-to-consumer cosmetics, paid Async Duel, randomized drops, Ink Tides, and reward-table experiments. The first paid product remains a single transparent cosmetic collection. Coin packs and subscriptions are not the first launch.
 
 ## Next implementation brief
 

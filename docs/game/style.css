@@ -6,7 +6,7 @@ body{display:flex;flex-direction:column}
 #view{flex:1;min-height:0;width:100%;touch-action:none;position:relative;z-index:1;cursor:crosshair;background:var(--sky)}
 footer{display:flex;gap:12px;justify-content:center;align-items:center;padding:6px 10px;flex-wrap:wrap;position:relative;z-index:1;background:var(--sky)}
 button{font:inherit}
-#src{position:fixed;left:0;top:0;width:800px;height:1070px;z-index:-1;pointer-events:none}
+#src{position:fixed;left:0;top:0;width:800px;height:1070px;z-index:-1;pointer-events:none;visibility:hidden}
 #park{position:fixed;left:-9999px;top:0}
 #sheet{width:720px;height:900px;position:relative;background:#fbf8f1;color:#2b2b2b;font-family:Nunito,sans-serif;overflow:hidden}
 .p{position:absolute;box-sizing:border-box;margin:0;border:0;padding:0;text-align:center;white-space:pre-line;font-weight:900;color:#2b2b2b}
@@ -16,7 +16,7 @@ button{font:inherit}
 
 /* Wooden desk behind the scroll. */
 #view{background:url(desk.jpg) center/cover}
-body{background:url(desk.jpg) center/cover}
+html,body{background:url(desk.jpg) center/cover}
 footer{background:transparent}
 #gear{background:#f4e8cb;color:#2b1a10;border:3px solid #b08935;font-family:Georgia,serif;left:50%;right:auto;transform:translateX(-50%)}
 

@@ -4,7 +4,7 @@ This is the product and gameplay mission, including sustainable commercial opera
 
 ## Mission
 
-- `drafts/game/MOBILE-BATTLEFIELD-BLANK-DESK-INVESTIGATION.md`: screenshot-backed Android/Facebook in-app-browser rendering blocker. Source audit confirms `cloth-gl.js` has no null-WebGL guard and `fallback.js` only paints the hidden source canvas; it is not a visible 2D fallback. WebGL denial/context loss is now the leading hypothesis, not a proven device cause. Includes renderer-selection/fallback handoff and physical-device acceptance checks; Claude owns runtime fix.
+- `drafts/game/MOBILE-BATTLEFIELD-BLANK-DESK-INVESTIGATION.md`: screenshot-backed Android/Facebook in-app-browser rendering blocker. Source audit confirms `cloth-gl.js` has no null-WebGL guard and `fallback.js` only paints the hidden source canvas; it is not a visible 2D fallback. Claude's new Easel `gl-guard.js` warning prototype was reviewed: it currently allocates a second disposable WebGL context, which risks consuming mobile context budget; avoid that probe before runtime integration. True 2D presentation fallback remains the next fix. WebGL denial/context loss is a leading hypothesis, not a proven device cause; physical-device evidence is outstanding.
 
 1. **Minimal architecture boundaries** — preserve classic scripts, hitboxes/scaling, capture rules, equal deployment budget, max two bonds and phase isolation. No file splits before 1.0.
 2. **Codex battlefield and command loop** — make ATTACK, DEFEND and READY unmistakable; teach drawing, acknowledge and lock orders; explain blocked/breakthrough outcomes without sound; validate first-match comprehension.

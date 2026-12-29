@@ -17,3 +17,4 @@ var FlankAngle=(function(){
  function angle(p,f){var a=tail(p,60),b=f&&unit(f.x,f.y);return !a||!b?null:Math.acos(Math.max(-1,Math.min(1,a.x*b.x+a.y*b.y)))*180/Math.PI;}
  return {angle:angle,tail:tail};
 }());
+if(typeof module!=="undefined")module.exports=FlankAngle;

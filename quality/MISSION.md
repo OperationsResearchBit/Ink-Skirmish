@@ -37,6 +37,7 @@ This is the product and gameplay mission, including sustainable commercial opera
 - `drafts/game/PREMIUM-COSMETIC-COMMERCE-DESIGN.md`: secure one-time cosmetic purchase, webhook, entitlement, refund and recovery design; no provider or runtime integration selected.
 - `drafts/game/INDUSTRY-IDEAS-REVIEW.md`: decisions on feints, Async Duel, starter packs, XP multipliers, D2C cosmetics, reward experiments and live ops.
 - `drafts/game/INK-TIDES-EVENT.md`: bounded community event concept with free participation and optional cosmetic sales.
+- `drafts/sandbox/ink-tides/`: disconnected event landing-page preview with watercolor map treatment and an explicitly illustrative community objective; no live event data or rewards.
 - `drafts/game/PERSONALITY-ENGAGEMENT-REVIEW.md`: review of Claude's contact geometry helper, current player-level strategy-dot scope, resolver integration gap, and required tests.
 - These experiments are review material, not integrated game features or completed gameplay missions.
 

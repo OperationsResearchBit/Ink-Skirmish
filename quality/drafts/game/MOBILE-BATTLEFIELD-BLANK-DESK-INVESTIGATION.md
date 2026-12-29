@@ -37,6 +37,43 @@ Capture these values on the failing screen:
 5. Whether the scroll frame and parchment are actually painted in the source canvas for `state==='plan'`; trace the real call site of `deskFrame()`.
 6. Console errors, failed image requests (especially `desk.jpg` and `battlefield.jpg`), WebGL warnings and context-loss events.
 
+
+## New source finding: the current fallback is not a WebGL fallback
+
+A deeper read of the current renderer reveals a higher-priority hypothesis:
+
+- `docs/game/cloth-gl.js` assigns `const gl=view.getContext('webgl',{alpha:true,antialias:true})`, then immediately calls `gl.createShader(...)`. There is no null guard before WebGL initialization.
+- `docs/game/frame.js` unconditionally calls `gl.viewport`, `gl.texImage2D`, `gl.clear`, `gl.bufferData` and `gl.drawElements`. A missing/lost context is not recovered here.
+- `docs/game/fallback.js` is only a 2D painter for the hidden `src` canvas. `frame.js` uploads that canvas into a WebGL texture. It does not draw the battlefield directly onto the visible `#view` canvas when WebGL is unavailable.
+- `docs/game/style.css` explicitly sets the visible `#view` background to `desk.jpg`. The HTML HUD is a separate layer and can still render if the WebGL canvas is blank.
+- `docs/game/f.js` paints an opaque parchment rectangle in every non-menu state. Therefore, in a normal plan-state paint, the source canvas should contain parchment even if `battlefield.jpg` is not loaded. The latter is only composited during radio/done or the special `battleMarch&&!battle` condition.
+
+**Updated leading hypothesis:** WebGL context acquisition or initialization failure (or subsequent context loss) can leave the desk background and DOM HUD visible while the source-canvas battlefield is never presented. This matches the screenshot particularly well. It is still a hypothesis until the Facebook browser is instrumented.
+
+### Revised diagnostic order
+
+1. Before anything else, record whether `view.getContext('webgl')` returns a context on the affected Facebook browser. Capture the first console exception and script-load completion.
+2. If null, verify that `view.getContext('2d')` can be acquired on that same canvas (only if WebGL was not successfully created). Paint a visible test rectangle and the existing `src` canvas using the same `fit()` output.
+3. If WebGL exists, record `isContextLost()`, `getError()`, shader compile/link status and texture upload errors; add `webglcontextlost` / `webglcontextrestored` listeners.
+4. Verify the hidden `src` canvas after `paintFallback()`: sample the center of the 660×500 parchment field. If parchment is present there but not on screen, the defect is downstream of the 2D painter.
+5. Compare Chrome and Facebook in-app browser on the same device, URL, orientation and viewport.
+
+### Concrete implementation direction for Claude
+
+Implement a renderer choice at initialization, not a second independent game renderer:
+- If WebGL initializes successfully, keep the existing mesh/texture path unchanged.
+- If WebGL is unavailable before context creation, acquire a 2D context on `#view` and present the existing `src` canvas directly using the same `fit(W,H)` transform and the same `Banner.X/Y/W/H` geometry. Repaint on `dirty`, resize and state transitions. Keep the current live-stroke layer and pointer coordinate mapping aligned.
+- If the WebGL context is lost after initialization, stop issuing GL calls and switch to the 2D presentation path only if the browser permits acquiring it; otherwise show a clear recoverable browser-compatibility message. A canvas that already acquired WebGL cannot normally be changed to 2D, so do not assume context-loss recovery can obtain a 2D context on that same canvas.
+- Keep the hidden source canvas as the single source of battlefield drawing. Do not duplicate map, token or order drawing logic.
+- Guard every GL call behind a valid-context path. Do not simply catch the initial exception and leave the desk.
+- Do not change gameplay, stroke geometry, hit testing, camera scale, order limits or the HTML HUD.
+
+The visible 2D path may be visually flatter than the cloth mesh; that is preferable to a blank interactive desk. Test texture/canvas compositing and `Live` strokes at 390px portrait and landscape.
+
+### Revised status
+
+The source establishes that WebGL absence is currently unhandled and that the so-called fallback only paints an offscreen source canvas. This is a confirmed architecture gap. It does **not** establish that Facebook actually denied WebGL on the user's device. Physical-device reproduction and the renderer branch remain Claude's responsibility.
+
 ## Fix direction
 
 - Restore a visible parchment battlefield and all current map contents in the normal rendering path.

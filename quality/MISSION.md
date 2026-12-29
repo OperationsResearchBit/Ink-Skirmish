@@ -21,7 +21,8 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 - `drafts/sandbox/flank-angle/`: distance-based final-60px approach-angle geometry preview; no combat bonus is applied.
 - `drafts/sandbox/ink-economy/`: illustrative path-length cost/delay comparison; coefficients are not tuned and no order is charged.
 - `drafts/sandbox/sightline-intelligence/`: fog-safe presence/observation report aging; no hidden position, identity, health, or order is shown.
-- `drafts/sandbox/strategy-prototypes.test.js`: Node regression checks for the flank-angle geometry, illustrative path-cost helper, and fog-safe report expiry. Ten assertions pass; this is prototype validation, not match-balance evidence.
+- `drafts/sandbox/strategy-prototypes.test.js`: Node regression checks for flank-angle geometry, path-cost math, fog-safe report expiry, and interception victim-selection alternatives. Twelve assertions pass; this is prototype validation, not match-balance evidence.
+- `drafts/sandbox/interception-order/`: compares first-arrival and slowest-first victim selection without changing combat or capture outcomes. `drafts/game/ARRIVAL-ORDER-REVIEW.md` records Claude's server-test evidence and the design trade-off.
 - `drafts/game/FLANK-ANGLE-SYSTEM.md`, `INK-ECONOMY.md`, and `SIGHTLINE-INTELLIGENCE.md`: research proposals with release-freeze boundaries and validation requirements.
 - `drafts/game/STROKE-CONFIRMATION-HIERARCHY.md`: remove duplicate success feedback so the on-map target/side label stays readable; preserve meaningful error and replacement feedback.
 - These experiments are review material, not integrated game features or completed missions.

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>War Council — interaction preview</title>
+<style>
+:root{color-scheme:light;--ink:#2b1a10;--paper:#f7efdf;--edge:#b99b70;--gold:#b88b31;--red:#913d35;--blue:#315c86;--muted:#6e604e}
+*{box-sizing:border-box}
+body{margin:0;background:#e8dcc6;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px}
+header,.panel,.notice{background:var(--paper);border:2px solid var(--edge);border-radius:14px;box-shadow:0 3px 0 #d2c0a2}
+header{padding:16px;margin-bottom:12px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:Georgia,serif;font-size:28px;margin:3px 0}
+p{margin:5px 0}
+.tabs{display:flex;gap:8px;margin-top:12px}
+button{font:inherit;color:var(--ink);background:#fffaf0;border:1.5px solid var(--edge);border-radius:9px;min-height:44px;padding:9px 12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabs button{flex:1;font-weight:800}
+button[aria-pressed=true]{background:#ead9ad;border:2px solid var(--gold)}
+.panel{padding:13px;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+h2{font:700 18px Georgia,serif;margin:0 0 4px}
+h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;margin:15px 0 7px;color:var(--muted)}
+.meta{color:var(--muted);font-size:12px}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.trait{background:#fffaf0;border:1px solid #d8c6a6;border-radius:8px;padding:8px}
+.trait b{display:block;font-size:12px}
+.synergy{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;width:100%;text-align:left;margin:6px 0}
+.synergy strong{display:block}
+.synergy small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.kind{font-size:10px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:4px 6px;border-radius:6px}
+.kind.battle{background:#f0dfba;color:#714b08}
+.kind.personality{background:#dce5ed;color:#294d6d}
+.progress{height:5px;background:#e2d6c0;border-radius:9px;overflow:hidden;margin-top:7px}
+.progress span{display:block;height:100%;background:var(--gold)}
+.notice{padding:10px 12px;font-size:13px;margin:10px 0}
+.notice strong{display:block;margin-bottom:2px}
+#selection{font-weight:800}
+.footer{font-size:11px;color:var(--muted);text-align:center;padding:12px}
+@media(max-width:420px){main{padding:9px}.traits{grid-template-columns:1fr 1fr}.panel{padding:10px}.synergy{padding:9px}.row{align-items:flex-start}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Ink Skirmish · disconnected UI study</div>
+  <h1>War Council</h1>
+  <p>Know your dot. Choose one path. Keep the battle rules clear.</p>
+  <div class="tabs" role="group" aria-label="Choose a dot">
+    <button id="attacker" type="button" aria-pressed="true">Attacker</button>
+    <button id="guard" type="button" aria-pressed="false">Guard</button>
+  </div>
+</header>
+
+<section class="panel" aria-labelledby="profile">
+  <div class="row">
+    <div><h2 id="profile">Attacker · Recruit</h2><div class="meta">Illustrative profile · 125 XP</div></div>
+    <span class="kind battle">Dot record</span>
+  </div>
+  <div class="traits" id="traits">
+    <div class="trait"><b>Leadership</b>48 → 48</div>
+    <div class="trait"><b>Aggression</b>65 → 66</div>
+    <div class="trait"><b>Independence</b>35 → 35</div>
+    <div class="trait"><b>Support</b>42 → 42</div>
+  </div>
+</section>
+
+<div class="notice" role="status" aria-live="polite">
+  <strong>One active path</strong>
+  <span id="selection">Breakthrough is selected · direct battle effect.</span>
+  <div>Choosing a personality path replaces the selected battle synergy. It does not grant a direct synergy battle bonus.</div>
+</div>
+
+<section class="panel" aria-labelledby="battle-title">
+  <div class="row"><h2 id="battle-title">Battle effects</h2><span class="kind battle">3 choices</span></div>
+  <p class="meta">Small, conditional effects for linked attacks. Only one synergy can be active.</p>
+  <div id="battle-list">
+    <button class="synergy" type="button" data-id="anvil" data-kind="battle" aria-pressed="false">
+      <span><strong>Anvil &amp; Hammer</strong><small>A linked guard may stop one extra attacker.</small><span class="progress"><span style="width:25%"></span></span><small>2 / 8 · discovered with a partner</small></span><span class="kind battle">Battle</span>
+    </button>
+    <button class="synergy" type="button" data-id="breakthrough" data-kind="battle" aria-pressed="true">
+      <span><strong>Breakthrough</strong><small>Linked attacks arrive slightly sooner.</small><span class="progress"><span style="width:50%"></span></span><small>3 / 6 · discovered with a partner</small></span><span class="kind battle">Battle</span>
+    </button>
+    <button class="synergy" type="button" data-id="rally" data-kind="battle" aria-pressed="false">
+      <span><strong>Rallying Bond</strong><small>A wounded linked attacker may take two guard stops to halt.</small><span class="progress"><span style="width:17%"></span></span><small>1 / 6 · discovered with a partner</small></span><span class="kind battle">Battle</span>
+    </button>
+  </div>
+
+  <h3>Personality development · no direct battle bonus</h3>
+  <p class="meta">These paths shape the dot's developing personality. They still use the same one active slot.</p>
+  <div id="personality-list">
+    <button class="synergy" type="button" data-id="timing" data-kind="personality" aria-pressed="false"><span><strong>Perfect Timing</strong><small>Builds Aggression through coordinated attacks.</small><small>2 / 6 · partner: Example ally</small></span><span class="kind personality">Personality</span></button>
+    <button class="synergy" type="button" data-id="flexible" data-kind="personality" aria-pressed="false"><span><strong>Flexible Formation</strong><small>Builds Independence through a recovery and support pattern.</small><small>1 / 6 · partner: Example ally</small></span><span class="kind personality">Personality</span></button>
+    <button class="synergy" type="button" data-id="warning" data-kind="personality" aria-pressed="false"><span><strong>Early Warning</strong><small>Builds Leadership through a successful guard and open attack.</small><small>1 / 6 · partner: Example ally</small></span><span class="kind personality">Personality</span></button>
+    <button class="synergy" type="button" data-id="loose" data-kind="personality" aria-pressed="false"><span><strong>Loose Command</strong><small>Builds Independence through linked and solo advances.</small><small>0 / 6 · illustrative</small></span><span class="kind personality">Personality</span></button>
+    <button class="synergy" type="button" data-id="flank" data-kind="personality" aria-pressed="false"><span><strong>Open Flank</strong><small>Builds Independence when a teammate draws the guard away.</small><small>0 / 6 · illustrative</small></span><span class="kind personality">Personality</span></button>
+  </div>
+</section>
+<div class="footer">Design preview only · no wallet data, network calls, progression or combat simulation.</div>
+</main>
+<script>
+(function(){
+  var selected='breakthrough';
+  var names={anvil:'Anvil & Hammer',breakthrough:'Breakthrough',rally:'Rallying Bond',timing:'Perfect Timing',flexible:'Flexible Formation',warning:'Early Warning',loose:'Loose Command',flank:'Open Flank'};
+  var notice=document.getElementById('selection');
+  function select(id,kind){
+    selected=id;
+    document.querySelectorAll('.synergy').forEach(function(b){
+      b.setAttribute('aria-pressed',String(b.dataset.id===selected));
+    });
+    notice.textContent=names[id]+' is selected · '+(kind==='battle'?'direct battle effect.':'personality development only; no direct synergy battle bonus.');
+  }
+  document.querySelectorAll('.synergy').forEach(function(b){
+    b.addEventListener('click',function(){select(b.dataset.id,b.dataset.kind)});
+  });
+  ['attacker','guard'].forEach(function(id){
+    document.getElementById(id).addEventListener('click',function(){
+      var isA=id==='attacker';
+      document.getElementById('attacker').setAttribute('aria-pressed',String(isA));
+      document.getElementById('guard').setAttribute('aria-pressed',String(!isA));
+      document.getElementById('profile').textContent=isA?'Attacker · Recruit':'Guard · Recruit';
+      document.querySelector('.meta').textContent='Illustrative profile · 125 XP';
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink Skirmish — field tray color hierarchy</title>
+<style>
+:root{--paper:#f3e6c8;--ink:#30251a;--gold:#a87929;--blue:#647b8b;--green:#657c60;--rust:#95665a}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#d8c7a1;color:var(--ink);font:600 14px system-ui,sans-serif}
+main{max-width:520px;margin:auto}.map{height:130px;border:3px solid #806543;border-radius:12px;background:repeating-linear-gradient(30deg,#e6d8b7 0 18px,#d9c69d 19px 20px);display:grid;place-items:center;font:900 22px Georgia}
+.commands,.tray{margin-top:9px;padding:10px;border:2px solid var(--gold);border-radius:12px;background:var(--paper);box-shadow:0 3px #765b32}
+.commands{display:flex;gap:7px}.commands b{flex:1;text-align:center;padding:11px 2px;border:1px solid #856a45;border-radius:7px;background:#fff1d0;font-size:12px}
+.grip{text-align:center;font-size:11px;letter-spacing:.14em;padding:2px 0 10px}
+section{margin:7px 0;padding:10px;border-radius:8px;border:1px solid #b8a98a}
+h2{margin:0 0 8px;font:900 15px Georgia;letter-spacing:.06em}
+.units{background:#ead6a5;border:2px solid var(--gold);box-shadow:inset 4px 0 var(--gold)}
+.units h2{color:#684717}.count{float:right;padding:3px 7px;border-radius:12px;background:#b78a3d;color:#fff9e8;font:800 10px system-ui}
+.row{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:7px 10px;border:1px solid #b28a45;border-radius:18px;background:#f8edcf;font-size:12px}
+.radio{background:#e3e7e5;border-color:#aab7bc}.radio h2{color:#516c7c}.radio p,.dots p,.ability p{margin:0;font-size:12px;line-height:1.4}
+.dots{background:#e4e8dc;border-color:#b2bea7}.dots h2{color:#586d53}
+.ability{background:#ece0d8;border-color:#c7a99e}.ability h2{color:#895b50}.muted{opacity:.72}
+.note{margin:10px 3px;color:#574831;font-size:11px;line-height:1.4}
+</style>
+<main><h1 style="font:900 20px Georgia;margin:2px 0 10px">FIELD TRAY · COLOR STUDY</h1>
+<div class="map">BATTLEFIELD</div>
+<div class="commands" aria-label="Fixed commands"><b>ATTACK</b><b>READY</b><b>DEFEND</b></div>
+<div class="tray"><div class="grip">⌃ &nbsp; FIELD TRAY · EXPANDED</div>
+<section class="units"><h2>UNITS <span class="count">3 SQUADS</span></h2><div class="row"><span class="chip">Vanguard</span><span class="chip">Rangers</span><span class="chip">Reserve</span></div></section>
+<section class="radio"><h2>RADIO</h2><p>Bridge approach contested. Awaiting next order.</p></section>
+<section class="dots"><h2>MY DOTS</h2><p>Friendly unit markers and status stay readable, but visually secondary.</p></section>
+<section class="ability muted"><h2>ABILITY · UNAVAILABLE</h2><p>Quiet until the commander ability is ready; then show its distinct action state.</p></section>
+</div><p class="note">Design reference only — not loaded by the game. Gold gives Units the first read; blue-grey and green carry supporting information; Ability gains emphasis only when actionable. Never rely on color alone.</p></main>
+</html>

@@ -1,0 +1,110 @@
+# Eight-Chapter Campaign — visual boards ready for Ship Claude
+
+**Status:** Visual board v1 committed; design handoff ready for technical audit.  
+**Prepared:** 2026-12-29  
+**Design owner:** ChatGPT, temporarily covering Easel until the user assigns a replacement AI.  
+**Runtime owner:** Ship Claude.
+
+## Deliverable
+
+Eight responsive, map-first boards are committed here:
+
+`quality/easel/campaign-eight-chapter-boards.html`
+
+Open the [Eight Campaign Chapter Boards](campaign-eight-chapter-boards.html) in the repository.
+
+The boards contain:
+- All eight chapters in the user's exact approved story order.
+- The approved hook and viewer decision on each chapter.
+- Proposed 1–5 difficulty targets.
+- Eight distinct 600 × 380 map compositions.
+- 32 named tappable objectives with explicit coordinates.
+- Clear distinction between objectives and decorative terrain.
+- Mobile-responsive presentation and accessible SVG labels.
+- A clear note that dashed lines are composition guides only, not movement paths. The current Campaign mechanic is tap-to-place objective orders.
+
+The minimum objective-center spacing within any one board is 130 map units. The current hit radius is approximately 44 units per objective, so the minimum center spacing is larger than the 88-unit combined hit diameter. This is a geometric review only; it does not replace device touch testing or label-legibility checks.
+
+## Approved story order and proposed difficulty
+
+The eight chapter titles, hooks and viewer decisions below are from the user. Difficulty is the initial design target supplied for planning; it has not yet been playtest-calibrated.
+
+| # | Chapter | Hook | Viewer decision | Target |
+|---:|---|---|---|---|
+| I | The Misty Ford | First crossing, mist hides the far bank | Cross now or wait? | 1/5 — Tutorial |
+| II | The Sunlit Ridge | High ground in full sun | Hold the ridge or advance through the trees? | 1/5 — Easy |
+| III | Hold the Timber Span | One bridge, one chokepoint | Attack the span or defend the bank? | 2/5 — Easy–Normal |
+| IV | Crimson Banners at Dusk | Red banners over the stone bridge | Retake it at dusk or fall back? | 3/5 — Normal |
+| V | The Lantern Harbor | Quiet harbor under the moon | Which dock gets your defense line? | 3/5 — Normal |
+| VI | Harbor in Flames | Same harbor, now burning | Save the ships or hold the gate? | 4/5 — Hard |
+| VII | The Frozen Pass | Blue banner column in the snow | Push the pass or make camp? | 4/5 — Hard |
+| VIII | Siege of the Iron Peak | Final fortress above the snowline | Where does your final arrow go? | 5/5 — Final challenge |
+
+## Proposed player order pools
+
+Initial balance direction only; Ship Claude should test these against the actual capture rule before implementation.
+
+| Chapter | Attack orders | Defense orders |
+|---:|---:|---:|
+| I | 1 | 1 |
+| II | 1 | 1 |
+| III | 2 | 1 |
+| IV | 2 | 2 |
+| V | 2 | 2 |
+| VI | 3 | 2 |
+| VII | 3 | 2 |
+| VIII | 3 | 3 |
+
+Enemy attack/defense arrays (`ea` / `ed`) have deliberately not been finalized in this visual handoff. Each array must align exactly with the objective list. Do not invent adaptive rival behavior or change the Campaign resolver to force the target difficulty.
+
+## Source-grounded constraints
+
+The current Campaign implementation has four mission records:
+- Dawn at the Bridge: Ford, Bridge, Village.
+- Orchard Crossroads: Mill, Orchard, Crossroads, Barn.
+- Night Harbour: Dock, Warehouse, Lighthouse, Pier, Customs.
+- Winter Ridge: Pass, Cabin, Lake, Summit, Mine, Fort.
+
+The Campaign record contract is `n,t,a,d,ea,ed,sc,sp,art`. Each playable record needs valid `ea.length === ed.length === sp.length`.
+
+The current Campaign:
+- Uses a 600 × 380 canvas and approximately 44-unit objective hit radius.
+- Uses tap-to-place Attack and Defend counts; it does not draw or resolve unit movement paths.
+- Resolves spot captures from attack-versus-defense counts and counts captured objectives.
+- Stores stars in the index-based `localStorage.inkCamp` array.
+- Unlocks each following chapter after the previous one is won.
+- Has a menu that generates cards from `CAMP`; it currently has no dedicated chapter-banner field.
+
+## Critical save/progression issue — do not implement on an assumption
+
+The approved story is an eight-chapter sequence, but the four current mission records are not a clean one-to-one match for the first four new maps. Misty Ford is close to Dawn at the Bridge; Lantern Harbor is close to Night Harbour; Frozen Pass is close to Winter Ridge. Sunlit Ridge, Timber Span, Crimson Banners and Iron Peak require substantial new or changed map design.
+
+Because `inkCamp` stores stars by numeric index, do not silently replace or reorder the current four records and treat old stars as completion of newly designed missions. Also do not simply append eight new records to the current four, which would create a twelve-mission menu rather than the requested eight.
+
+**Ship Claude task:** audit and recommend a save-safe progression strategy before coding:
+1. A carefully justified mapping of existing records to the new eight only where mission identity and progress meaning genuinely match, with explicit migration tests; or
+2. Preserve the current four as a legacy/classic chapter set and give the new eight-chapter campaign a separate progression key/entry point; or
+3. Another approach that demonstrably preserves old progress meaning and delivers exactly the requested eight-chapter player journey.
+
+Do not choose a destructive or user-visible progression change without reporting the trade-offs for owner decision.
+
+## Ship Claude — requested next actions
+
+This is the next implementation handoff. Please use the visual board file as the map-design reference.
+
+1. Confirm the current `main` HEAD and inspect the HTML board file.
+2. Confirm all 32 objective centers are within the 600 × 380 area and the minimum spacing is compatible with the 44-unit tap radius. Verify labels/order counters will fit at actual mobile scaling.
+3. Audit the four current mission records, menu, unlock flow, `campPlay`, resolver, star calculation and `inkCamp` persistence against the eight-chapter story. Focus first on save-safe progression options; do not modify runtime files yet.
+4. Review the proposed player order pools and recommend enemy `ea`/`ed` arrays for each chapter. Explain the intended winning approach and test for trivial, impossible, or degenerate setups using the existing resolver. Keep the result as a proposed balance table until design/owner approval.
+5. Report whether the current menu can fit eight cards plus drill/reel controls on a narrow phone and identify the smallest required scroll/height treatment.
+6. Confirm whether any new card/banner asset hook is actually necessary. The board HTML is design documentation, not a production banner asset.
+7. Return a concise technical decision: save strategy, mission data plan, required runtime files, regression tests, and risks.
+
+After the progression strategy and rival setups are approved, implementation may proceed. Preserve combat resolution, star formula, unrelated tutorial behavior, live 5v5 behavior, and other saved keys unless explicitly approved otherwise.
+
+## Boundaries and status
+
+- **ChatGPT / temporary Easel owner:** visual board and design follow-up until the user assigns another Easel AI.
+- **Ship Claude:** runtime implementation, tests, mobile/runtime verification and implementation commits.
+- **Not yet implemented:** the eight new playable Campaign records, progression migration or new save key, rival setup arrays, chapter artwork assets, and mobile menu changes.
+- **Not tested:** browser rendering on target phones or touch interaction. The coordinate spacing check is a static source check only.

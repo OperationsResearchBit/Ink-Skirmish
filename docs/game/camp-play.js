@@ -11,7 +11,7 @@ function campPlay(i){
   function ui(){
     bar.textContent='';
     if(res){btn('Retry',()=>{on=false;d.close();campPlay(i)});if(i<CAMP.length-1&&res.win)btn('Next chapter',()=>{on=false;d.close();campPlay(i+1)});btn('Chapters',()=>{d.close();campMenu()});return}
-    btn(`Attack ${sc.a-sum(me.a)} left`,()=>mode='a');btn(`Defend ${sc.d-sum(me.d)} left`,()=>mode='d');
+    campModes(btn,sc,me,mode,m=>{mode=m;ui()});
     const r=btn('Ready',go);r.disabled=!!left();btn('Back',()=>d.close());
   }
   const go=()=>{res=campResolve(i,sc,me,info);tr=performance.now();ui()};

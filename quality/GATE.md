@@ -230,3 +230,15 @@ Claude reports that the load and planning crashes introduced around the file spl
 | Performance | NOT TESTED | No input-lag or performance measurement. |
 | Simplicity | NOT TESTED | No independent architecture review recorded. |
 | Regression | PARTIAL | Quick Play emulation passed, but the current server suite is failing; 5v5 and live full-match checks remain open. |
+
+## Campaign labels and order-mode highlight (EAS-002 follow-up)
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | No playtest |
+| Readability | NOT TESTED | No player testing; 320px screenshots reviewed, no label overlaps in headless Chromium |
+| Balance | PASS | No rule or mission files changed |
+| Visual identity | NOT TESTED | Headless screenshots without web fonts |
+| Mobile | NOT TESTED | Emulated 320 and 390 only; no real device |
+| Performance | NOT TESTED | Labels are placed every frame; not measured |
+| Simplicity | PASS | Same canvas and buttons (`docs/game/camp-labels.js`, `camp-modes.js`) |
+| Regression | PASS | `node server/test/run.js` and `node quality/easel/test.js` |

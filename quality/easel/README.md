@@ -10,7 +10,8 @@
 Nothing here is loaded by the game unless Ship Claude explicitly hooks approved assets into the loader.
 
 ## Current priority
-- [Sliding field tray design](HUD-TRAY-SLIDE-DESIGN.md): three states, mobile height, gesture and accessibility requirements.
+- [Sliding field tray design](HUD-TRAY-SLIDE-DESIGN.md): three states, mobile height and gesture direction.
+- [Tray interaction acceptance](HUD-TRAY-INTERACTION-ACCEPTANCE.md): source-reviewed runtime gaps and the verification gate.
 - [Isolated gesture preview](../drafts/sandbox/hud-drawer-gestures/demo.html): design reference only, not live runtime.
 
 ## Campaign design

@@ -38,6 +38,31 @@ Capture these values on the failing screen:
 6. Console errors, failed image requests (especially `desk.jpg` and `battlefield.jpg`), WebGL warnings and context-loss events.
 
 
+
+## Review of Claude's new Easel WebGL warning helper
+
+Claude's Easel commit `2d4e686558f48fd8929b7b4ff49b19ad0b5f97c0` adds `quality/easel/gl-guard.js` (971 bytes) and updates the board to identify a 2D fallback as the next runtime task.
+
+The warning concept is useful, but the current probe has an integration risk:
+- It creates a **second canvas** and requests a separate WebGL context before the game initializes its real `#view` context.
+- It calls `WEBGL_lose_context` to release that probe. This extension is not guaranteed to exist; if absent, the extra context may remain allocated.
+- Mobile browsers impose finite WebGL context budgets. A probe can consume a slot or cause context churn before the actual game context is requested.
+- The warning helper catches a null context and later `webglcontextlost` on `#view`, but it does not detect shader compile/link failure or a blank texture while the context remains alive.
+
+**Recommendation before runtime hook:** do not create a disposable WebGL context. Either:
+1. Attach the warning listener to the real `#view` canvas and let `cloth-gl.js` remain the single owner of context creation; have the actual initializer report success/failure through a small explicit signal, or
+2. If the helper must probe, request WebGL on the actual `#view` canvas so the game's later `getContext('webgl')` reuses the same context. Confirm this exact load order and avoid a second context allocation.
+
+A context-loss warning is only a symptom message. It does not restore playability. The next actual product fix remains the 2D presentation fallback using the existing hidden source canvas, while keeping a single source of battlefield drawing. The warning must not be mistaken for that fix.
+
+### Updated status of the Facebook recovery work
+
+- `inapp-notice.js` and `gl-guard.js` are Easel prototypes, not loaded by `docs/game/files.js`.
+- The Facebook notice has only been tested against a simulated browser identifier; the real Android intent launch remains untested.
+- The warning helper's real-browser context behavior is untested.
+- No physical-device evidence confirms the user's screenshot is caused by WebGL denial.
+- The runtime 2D fallback is still not implemented.
+
 ## New source finding: the current fallback is not a WebGL fallback
 
 A deeper read of the current renderer reveals a higher-priority hypothesis:

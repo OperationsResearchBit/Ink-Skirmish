@@ -1,0 +1,10 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Documentary HUD sandbox</title><link rel="stylesheet" href="doc-hud.css">
+<style>html,body{margin:0;height:100%;background:#d7c49b}#view{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#e8d7b5 0 20%,#b99f77 21% 22%,#d9c49a 23% 100%);touch-action:none}#view:after{content:'BATTLEFIELD · DRAG TO DRAW';position:absolute;top:48%;width:100%;text-align:center;color:#725b3c;letter-spacing:2px;font:12px Georgia}.legend{position:absolute;top:46%;left:10%;right:10%;height:2px;background:#8d4439;transform:rotate(-13deg);pointer-events:none}#tools{position:fixed;z-index:30;top:8px;right:8px}#tools button{font-size:10px;padding:5px}</style>
+<div id="view"><div class="legend"></div></div><div id="tools"><button id="loss">Squad falls</button><button id="capture">Capture</button><button id="radio">Radio cue</button></div>
+<script src="doc-hud.js"></script><script>
+var view=document.getElementById('view'),red=6,blue=6,round=2;
+var hud=InkDocHud.mount(document.body,view,{scenario:'THE STONE BRIDGE',red:red,blue:blue,round:round,caption:'Cobalt vanguard advancing on the Bridge'},function(a){hud.update({caption:a.toUpperCase()+' ORDER SELECTED'});});
+document.getElementById('loss').onclick=function(){blue=Math.max(0,blue-1);hud.update({blue:blue,caption:'Cobalt squad withdrawn'});};
+document.getElementById('capture').onclick=function(){round++;hud.update({round:round,caption:'Bridge secured · objective captured'});};
+document.getElementById('radio').onclick=function(){hud.update({caption:'Flank link active'});};
+</script>

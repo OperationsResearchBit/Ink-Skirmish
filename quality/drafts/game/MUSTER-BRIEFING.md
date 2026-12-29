@@ -54,7 +54,7 @@ Do not present the tip as a guaranteed prediction. Human opponents' orders are h
 - Add the briefing as the leading section of the existing `#muster-card`.
 - Keep the existing safe roster projection. Do not expose wallets, XP, hidden orders, or more player data.
 - Move the existing team columns into a collapsed roster region. Preserve banner previews and their human/bot labels.
-- Use the current close/reopen pattern and preserve keyboard/touch access.
+- Use the current close/reopen pattern and preserve keyboard/touch access. The live HUD now exposes `Muster.tuck()` and `hud-duck.js` calls it when a drawing stroke starts; preserve that behavior.
 - The briefing must not block the battlefield or the bottom HUD more than the current card, and it must not add a new listener to the order canvas.
 - No new server field is required. Keep `m.hint` as untrusted display text and render it with `textContent`, not `innerHTML`.
 

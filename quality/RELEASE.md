@@ -5,6 +5,19 @@
 - [ ] No console errors
 - [ ] Wallets from the previous version still load
 
+## Stabilization handoff — before parallel runtime changes resume
+
+This gate prevents concurrent pushes from invalidating a Quick Play test. Leave every box unchecked until evidence exists for the same commit SHA.
+
+- [ ] Record the exact `main` commit SHA selected for the test; pause other runtime pushes during the test.
+- [ ] Quick Play exits its countdown into planning and fills both five-seat teams within the configured wait limit; confirm each player is correctly identified as human or bot.
+- [ ] Complete one Quick Play match from planning through results in portrait and landscape, with no browser console errors.
+- [ ] Complete a 5v5 match with two clients through the results screen.
+- [ ] Run the full server test suite and the 2,048-byte client-module guard against that same SHA.
+- [ ] Deploy that tested SHA and perform a live smoke test before resuming runtime work.
+
+**Temporary ownership boundary:** while Claude owns Quick Play stabilization, parallel contributions stay in `quality/` documentation or disconnected visual proposals. Do not push changes to `docs/game/`, `docs/units/`, or `server/` until Claude confirms the stabilization gate is met. Keep each checkbox open until its specific evidence is recorded.
+
 ## Release target 1.0
 One sentence: a new player finishes a Quick play match on a phone without help, understands the result, and can start another.
 

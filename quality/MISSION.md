@@ -14,6 +14,7 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 - `drafts/sandbox/contact-strokes/`: visible-target Hunt and route Intercept interaction; no hidden-position reveal.
 - `drafts/sandbox/command-feedback/`: sound-off copy for drawing, acknowledgment, lock-in, blocked, breakthrough, capture, and missed attack. Presentation only; authoritative events must drive it.
 - `drafts/sandbox/balance-gate/`: aggregate trained-cohort gate helper. Draws count as half a win in this draft; confirm the canonical simulator's convention before using it. It consumes simulation results and does not run matches.
+- `drafts/sandbox/documentary-hud/`: map-first parchment HUD preview with explicit snapshot updates, pointer ghosting, action pills, and illustrative counters. It is not live-bound or integrated.
 - These experiments are review material, not integrated game features or completed missions.
 
 ## Release-critical evidence before closing 1.0

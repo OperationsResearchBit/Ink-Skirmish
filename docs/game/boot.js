@@ -2,4 +2,4 @@
 function inkLoad(list){
   list.forEach(s=>document.write('<script src="'+INK.base+s+'"><\/script>'));
 }
-inkLoad(['game/files.js']);
+inkLoad(['game/files.js','units/copy-files.js']);

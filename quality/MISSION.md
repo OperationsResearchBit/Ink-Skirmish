@@ -1,6 +1,6 @@
 # Ink Skirmish mission tracker
 
-This is the gameplay mission, not a list of supporting marketing tasks.
+This is the product and gameplay mission, including sustainable commercial operation.
 
 ## Mission order
 
@@ -8,6 +8,7 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 2. **Codex battlefield and command loop** — make ATTACK, DEFEND and READY unmistakable; teach drawing, acknowledge and lock orders; explain blocked/breakthrough outcomes without sound; validate first-match comprehension.
 3. **War Council and army customization** — inspect and field a dot, choose one active synergy, distinguish battle effects from personality-only synergies, and validate touch at 390px.
 4. **Balance existing personalities and rosters** — run trained/new simulations (10,000 matches; trained win rate <=52%), measure haste/synergy/doctrine, resolve owner-harming effects, and confirm appearance never changes outcomes.
+5. **Sustainable monetization** — build a fair commercial model around premium cosmetics, supporter purchases, and (after payment safeguards) optional coin packs. Preserve free competitive fairness; no paid combat power. Follow the staged plan in `drafts/game/MONETIZATION-MISSION.md`. Discovery and design may proceed during 1.0; payment/runtime implementation follows release stability and owner approval.
 
 ## Current review experiments
 
@@ -25,12 +26,14 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 - `drafts/sandbox/interception-order/`: compares first-arrival and slowest-first victim selection without changing combat or capture outcomes. `drafts/game/ARRIVAL-ORDER-REVIEW.md` records Claude's server-test evidence and the design trade-off.
 - `drafts/game/FLANK-ANGLE-SYSTEM.md`, `INK-ECONOMY.md`, and `SIGHTLINE-INTELLIGENCE.md`: research proposals with release-freeze boundaries and validation requirements.
 - `drafts/game/STROKE-CONFIRMATION-HIERARCHY.md`: remove duplicate success feedback so the on-map target/side label stays readable; preserve meaningful error and replacement feedback.
+- `drafts/game/MONETIZATION-MISSION.md`: staged commercial roadmap and release gates. Planning only; no payment or shop runtime code changed.
 - These experiments are review material, not integrated game features or completed missions.
 
 ## Recent live-runtime progress (Claude-owned files)
 
 - `docs/game/hud-duck.js` now fades the top/action bars and calls `Muster.tuck()` when a planning stroke starts; `docs/game/muster.js` exposes the tuck/reopen behavior. Claude reports a 390px headless Quick Play test: card tucks on first stroke and reopens from Muster, no page errors; real phone, landscape, 5v5 and live-site checks remain open. The opening tactical briefing is still missing.
 - `docs/game/camp-menu.js` now presents campaign chapters as mission cards with spot counts, attack/defense budgets, and scout-report availability. The field-reel proposal builds on this existing menu information.
+- Claude's latest `7c805b6` adds a server-side contact geometry model and tests, but the model is explicitly not wired into combat. Treat it as an unintegrated prototype until reviewed for actual movement coordinates, edge cases, and balance.
 
 ## Release-critical evidence before closing 1.0
 
@@ -44,4 +47,4 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 
 ChatGPT may edit `quality/drafts/units/`, `quality/drafts/game/`, and `quality/drafts/sandbox/`. Claude owns `docs/`, `server/`, `unity/` and `.github/`; Claude ports approved proposals into the game. The release checklist is authoritative for evidence; do not mark an item complete from a prototype or emulation alone.
 
-No gameplay mission is marked complete by these sandbox commits.
+No gameplay mission is marked complete by these sandbox commits. Mission 5 is planned, not implemented; no payment integration, paid product, or storefront is live.

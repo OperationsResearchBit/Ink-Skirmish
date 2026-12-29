@@ -3,7 +3,10 @@
 `quality/drafts/` is the to-do column (ChatGPT edits it). This folder is work in progress (Claude). Nothing here is loaded by the game.
 
 ## Doing
-- **Codex unit copy** (`codex-copy-1..4.js`, from `drafts/units/`). Names match the live roster (`node quality/easel/test.js`). Left: check each description against its glyph, then show it in the Army inspect view.
+- **Unit copy in the Army inspect view.** Done when: tagline and description show for the inspected unit, fit a 390 px phone, add no stat claims, and the tests pass.
+
+## Done
+- **Codex unit copy checked against the glyphs** (`codex-copy-1..4.js`); six entries rewritten. Ink has no glyph, so its text stays general.
 
 ## Next, can be built client-side
 1. Cosmetic skin on the Battle Report image (`BATTLE-REPORT-SKIN-INTEGRATION.md`).

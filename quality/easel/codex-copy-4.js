@@ -6,6 +6,6 @@ window.UNIT_COPY=Object.assign(window.UNIT_COPY||{},{
 "Metal":["Forged fragments","Angular shards meet in a compact emblem that feels cut, folded, and hammered into shape."],
 "Judgment":["A framed verdict","A rounded enclosure and repeated inner lines create a composed, formal insignia."],
 "Mutation":["A shape in flux","Two crossing, wavering paths create a balanced mark that seems to change as you follow it."],
-"Seal":["Closed and marked","A small clasp-like outline gives this blue emblem the look of a stamped and sealed note."],
-"Bubble":["A ring of small echoes","A broad circular outline and tiny inner marks make a light, playful final seal."]
+"Seal":["The open clasp","A small square lock with its shackle raised, drawn in a few firm blue lines."],
+"Bubble":["A glint of light","A broad circle with a curved highlight makes a light, playful final seal."]
 });

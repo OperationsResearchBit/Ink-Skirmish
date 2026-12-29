@@ -6,6 +6,6 @@ window.UNIT_COPY=Object.assign(window.UNIT_COPY||{},{
 "Mimic":["A mirrored pattern","Four small diamond-like marks echo one another around an open center."],
 "Gear":["A clockwork stamp","A round center and radial strokes suggest a carefully assembled mechanical emblem."],
 "Void":["A ring around nothing","Nested circles leave the center open, giving this dark seal a calm, distant feel."],
-"Poison":["A strange little vial","A round seal with paired marks below it reads like a curious alchemist's warning."],
+"Poison":["A grinning warning","A round head with two fangs hanging below reads as a clear keep-away sign."],
 "Greed":["An eye for detail","An almond-shaped outline surrounds a small center, recalling an old coin or watchful eye."]
 });

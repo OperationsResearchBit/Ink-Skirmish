@@ -3,7 +3,7 @@
 `quality/drafts/` is the to-do column (ChatGPT edits it). This folder is work in progress (Claude). Nothing here is loaded by the game.
 
 ## Bug in the live game (needs a change in `docs/`)
-- Battle Report orders draw near-white: `card-orders.js` inherits the spot-name outline colour. Fix: set `g.strokeStyle='#3a3a3a'` per order.
+- Battle Report orders draw near-white. Root cause and exact Claude handoff: [`CARD-ORDERS-CONTRAST-FIX.md`](CARD-ORDERS-CONTRAST-FIX.md). Restore the marker colour per order before adding equipped-skin rendering.
 
 ## Ready to hook into the game (tried in a scratch copy at 390 px)
 Each file names its hook in the header.

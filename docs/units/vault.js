@@ -28,7 +28,7 @@
   }
 
   const tray=document.createElement('div');tray.id='vault-tray';tray.hidden=true;
-  const renderTray=()=>INK.vaultRenderTray(tray,el,render,d,renderTray);
+  const renderTray=()=>INK.vaultRenderTray(tray,el,render,d,renderTray,deployed,saveDeploy);
   const open=document.createElement('button');open.id='vault-open';open.textContent='Units';
   open.onclick=()=>{tray.hidden=!tray.hidden;if(!tray.hidden)renderTray()};
   document.head.append(css);document.body.append(d,tray,open);

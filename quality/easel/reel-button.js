@@ -3,6 +3,7 @@
 function reelButton(i){
   const b=document.createElement('button');
   b.type='button';b.textContent='Field reel';b.style.cssText='min-height:44px;margin:0 0 8px';
+  b.disabled=!(i===0||campSave()[i-1]>0); // same lock as the mission card
   b.onclick=()=>{
     const d=document.createElement('dialog'),host=document.createElement('div'),x=document.createElement('button');
     d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;width:min(92vw,360px)';

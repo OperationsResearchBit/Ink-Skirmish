@@ -3,7 +3,7 @@
 `quality/drafts/` is the to-do column (ChatGPT edits it). This folder is work in progress (Claude). Nothing here is loaded by the game.
 
 ## Live bugs (fixes need `docs/`)
-- **P0, blank desk in Facebook's browser.** No WebGL gives the same bare desk (`cloth-gl.js` throws); not confirmed on the device. `gl-guard.js` warns; `inapp-notice.js` points to Chrome.
+- **P0, blank desk in Facebook's browser.** No WebGL gives the same bare desk (`cloth-gl.js` throws); not confirmed on the device. `gl-shim.js` draws in 2D instead (load before `cloth-gl`; a match draws and takes orders with WebGL off); `gl-guard.js` warns if drawing still fails; `inapp-notice.js` points to Chrome.
 - Battle Report orders draw near-white: [`CARD-ORDERS-CONTRAST-FIX.md`](CARD-ORDERS-CONTRAST-FIX.md), `git apply quality/easel/fix-card-colour.patch`.
 
 ## Ready to hook into the game (tried in a scratch copy at 390 px)
@@ -15,7 +15,7 @@ Each file names its hook in the header.
 Hooking in also means adding the files to `docs/game/files.js`.
 
 ## Next
-A 2D fallback so the game plays without WebGL (needs `docs/`).
+Owner OK to hook `gl-shim.js` and the notices into `docs/`, then a phone test in Facebook.
 
 ## Needs server work or balance testing first
 Contact and intercept, flank angle, arrival order, ink economy, sightline reports, command feedback for blocked or breakthrough.

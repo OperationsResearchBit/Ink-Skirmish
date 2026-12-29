@@ -1,5 +1,5 @@
 /* System: UI. Says so when the battlefield cannot draw, instead of leaving a bare desk.
-   Hook: add to the load list in docs/game/files.js. Uses no WebGL globals, so it still runs. */
+   Hook: load after cloth-gl in docs/game/files.js. Uses no WebGL globals, so it still runs. */
 (function(){
   function warn(){
     if(document.getElementById('glwarn'))return;
@@ -8,8 +8,9 @@
     d.textContent='This browser could not draw the battlefield. Reload, or open the game in Chrome.';
     document.body.append(d);
   }
-  const probe=document.createElement('canvas').getContext('webgl');
-  if(!probe)return warn();
-  probe.getExtension('WEBGL_lose_context')?.loseContext(); // free the probe's context
-  document.getElementById('view')?.addEventListener('webglcontextlost',warn);
+  if(window.GL_FALLBACK)return; // gl-shim.js is drawing instead
+  const view=document.getElementById('view');
+  if(!view)return;
+  if(!view.getContext('webgl'))return warn(); // returns the game's existing context
+  view.addEventListener('webglcontextlost',warn);
 })();

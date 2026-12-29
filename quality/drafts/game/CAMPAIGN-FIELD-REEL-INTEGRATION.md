@@ -29,6 +29,33 @@ CAMP.forEach((s,i)=>{
 
 The Play button retains its existing disabled/locked state and `campPlay(i)` handler. The reel button is available independently and does not change stars, unlocks, scout state, rewards, or save data. Claude should confirm whether a locked chapter's briefing/map is intended to be public before release; default behavior in this draft is to show the static chapter briefing.
 
+
+## Follow-up source review: locked-chapter disclosure
+
+The current campaign menu disables `campCard` for chapters whose predecessor has not been won, but the Easel Field Reel helper accepts any numeric chapter index and reads its title, briefing, objectives and scout label directly from `CAMP`. The draft's earlier default of showing the static briefing for locked chapters would bypass the menu's existing progression boundary and could reveal later campaign content.
+
+**Safer default:** show a Field reel action only for chapters already available in the existing campaign menu (`i===0 || sv[i-1]>0`). Do not create a reel button for locked chapters. This is a presentation/access rule only; it must not change the existing Play button's unlock condition, star save, or campaign progression. If the owner later wants all chapter maps visible as a preview gallery, make that an explicit design decision.
+
+Suggested sibling integration:
+
+```js
+CAMP.forEach((s,i)=>{
+  const row=document.createElement('section');
+  row.append(campCard(s,i,sv,d));
+  if(i===0||sv[i-1]>0)row.append(reelButton(i));
+  d.append(row);
+});
+```
+
+This preserves the disabled Play state for locked missions and avoids leaking future chapter names, objective layouts or scout labels through the reel.
+
+## Helper review details
+
+- `reelPage(i)` in the revised draft validates the chapter and finite coordinate values, but relies on the trusted static `CAMP` schema for each point's name and for `SCOUT[s.sc]`. Keep it that way; do not treat campaign data as user input.
+- The native dialog supplies Escape handling. `onclose` removes the dialog and returns focus to the invoking button. Keep the trigger in the document while the modal is open so focus restoration remains possible.
+- The SVG route is illustrative only. It joins objective coordinates in listed order and must never be presented as an attack stroke, historical route, or replay.
+- Test that the dialog cannot start a mission, mutate campaign saves, or expose a locked chapter.
+
 ## Integration constraints
 
 1. Add `reel.js` and `reel-button.js` to the existing classic-script loader after `camp-a.js`, `camp-b.js`, and `camp-menu.js`.

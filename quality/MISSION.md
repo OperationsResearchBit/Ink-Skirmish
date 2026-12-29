@@ -9,6 +9,7 @@ This is the product and gameplay mission, including sustainable commercial opera
 3. **War Council and army customization** — inspect and field a dot, choose one active synergy, distinguish battle effects from personality-only synergies, and validate touch at 390px.
 4. **Balance existing personalities and rosters** — run trained/new simulations (10,000 matches; trained win rate <=52%), measure haste/synergy/doctrine, resolve owner-harming effects, and confirm appearance never changes outcomes.
 5. **Sustainable monetization** — build a fair commercial model around premium cosmetics, supporter purchases, and (after payment safeguards) optional coin packs. Preserve free competitive fairness; no paid combat power. Follow `drafts/game/MONETIZATION-MISSION.md`. The source audit is complete in `drafts/game/MONETIZATION-AUDIT.md`; a disconnected collection preview is in `drafts/sandbox/storefront-preview/`. Next: provider/schema/fulfilment design, then owner-approved implementation after the 1.0 release boundary is stable.
+6. **Field Sandbox mode** — ship an open, repeatable deployment lab alongside the existing Campaign. Players choose a known rival plan, place two attacks and two defenses across Ridge/Bridge/Village, resolve and reset. No player skill progression, mastery, drawing abilities, coins, XP, stars, wallet changes, or saved results. Follow `drafts/game/FIELD-SANDBOX.md`.
 
 ## Current review experiments
 
@@ -25,6 +26,8 @@ This is the product and gameplay mission, including sustainable commercial opera
 - `drafts/sandbox/strategy-prototypes.test.js`: Node regression checks for flank-angle geometry, path-cost math, fog-safe report expiry, and interception victim-selection alternatives. Twelve assertions pass; this is prototype validation, not match-balance evidence.
 - `drafts/sandbox/interception-order/`: compares first-arrival and slowest-first victim selection without changing combat or capture outcomes. `drafts/game/ARRIVAL-ORDER-REVIEW.md` records Claude's server-test evidence and the design trade-off.
 - `drafts/sandbox/storefront-preview/`: disconnected Founder's Field Kit storefront concept, 1,897-byte single-file HTML preview. It has no wallet or checkout connection and does not grant products.
+- `drafts/sandbox/field-lab/`: playable Field Sandbox prototype with three known rival plans, two attack/two defense allocation, deterministic Campaign-style spot-count resolution, reset and seven rule assertions. It is not linked from the game and does not save progress.
+- `drafts/game/FIELD-SANDBOX.md`: shippable Sandbox mode scope, Campaign separation, acceptance tests and Claude runtime handoff.
 - `drafts/game/FLANK-ANGLE-SYSTEM.md`, `INK-ECONOMY.md`, and `SIGHTLINE-INTELLIGENCE.md`: research proposals with release-freeze boundaries and validation requirements.
 - `drafts/game/STROKE-CONFIRMATION-HIERARCHY.md`: remove duplicate success feedback so the on-map target/side label stays readable; preserve meaningful error and replacement feedback.
 - `drafts/game/MONETIZATION-MISSION.md` and `MONETIZATION-AUDIT.md`: commercial roadmap and source audit.
@@ -49,4 +52,4 @@ This is the product and gameplay mission, including sustainable commercial opera
 
 ChatGPT may edit `quality/drafts/units/`, `quality/drafts/game/`, and `quality/drafts/sandbox/`. Claude owns `docs/`, `server/`, `unity/` and `.github/`; Claude ports approved proposals into the game. The release checklist is authoritative for evidence; do not mark an item complete from a prototype or emulation alone.
 
-No gameplay mission is marked complete by these sandbox commits. Mission 5 has an audit and preview, but no payment integration, paid product, or storefront is live.
+No gameplay mission is marked complete by these sandbox commits. Mission 5 has an audit and preview, but no payment integration, paid product, or storefront is live. Mission 6 has a disconnected prototype and design handoff; a live Sandbox entry and mode are not implemented.

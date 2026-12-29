@@ -6,8 +6,8 @@
 <p id="teams"></p><button id="toggle" aria-expanded="false">View full roster</button><section class="roster" id="roster"><b>Your team</b><ul><li>Alpha · Human</li><li>Bravo–Echo · Bots</li></ul><b>Opponents</b><ul><li>Foxtrot · Human · Sentinel</li><li>Golf–Juliett · Bots</li></ul></section>
 <p class="foot">Draw one attack and one defense, then READY. Scout notes are clues, not confirmed enemy orders.</p></main>
 <script src="muster-briefing.js"></script><script>
-var data=InkMusterBriefing.briefing([{players:[{},{bot:true},{bot:true},{bot:true},{bot:true}]},{players:[{},{bot:true},{bot:true},{bot:true},{bot:true}]}],0,'Ranked match. Scout: “Looks thin at the Bridge. Not certain. They dig in and guard.”');
-scout.textContent=data.scout;rule.textContent=data.rule;counter.textContent=data.counter;
-teams.textContent='YOUR TEAM '+data.you.total+' ('+data.you.humans+' HUMAN / '+data.you.bots+' BOTS) · OPPONENTS '+data.rival.total+' ('+data.rival.humans+' HUMAN / '+data.rival.bots+' BOTS)';
-toggle.onclick=function(){var open=roster.classList.toggle('open');toggle.textContent=open?'Hide roster':'View full roster';toggle.setAttribute('aria-expanded',String(open));};
+var $=id=>document.getElementById(id),data=InkMusterBriefing.briefing([{players:[{},{bot:true},{bot:true},{bot:true},{bot:true}]},{players:[{},{bot:true},{bot:true},{bot:true},{bot:true}]}],0,'Ranked match. Scout: “Looks thin at the Bridge. Not certain. They dig in and guard.”');
+$('scout').textContent=data.scout;$('rule').textContent=data.rule;$('counter').textContent=data.counter;
+$('teams').textContent='YOU '+data.you.total+' ('+data.you.humans+'H/'+data.you.bots+'B) · FOE '+data.rival.total+' ('+data.rival.humans+'H/'+data.rival.bots+'B)';
+$('toggle').onclick=function(){var open=$('roster').classList.toggle('open');this.textContent=open?'Hide roster':'View full roster';this.setAttribute('aria-expanded',String(open));};
 </script>

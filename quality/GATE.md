@@ -186,3 +186,16 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Performance | NOT TESTED | 1,474 KB to 168 KB; load time on a phone not measured |
 | Simplicity | PASS | One file swapped (`docs/units/runner.js`) |
 | Regression | NOT TESTED | Quick Play and 5v5 pages load and draw it in headless Chrome; server tests pass |
+
+
+## Six-dot Codex shelf formation
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | Six distinct unlocked shelf entries can be selected for a saved formation; no battlefield deployment connection is claimed |
+| Readability | NOT TESTED | Six numbered slots and per-dot remove controls authored in `docs/units/vault.js`; needs browser visual review |
+| Balance | PASS | Collection selection only; no combat, order, capture or server rules changed |
+| Visual identity | NOT TESTED | Uses the existing parchment Codex palette; no device screenshot review |
+| Mobile | NOT TESTED | Responsive card and horizontal shelf are present; touch targets and narrow landscape need physical-device checks |
+| Performance | NOT TESTED | No runtime measurement |
+| Simplicity | PASS | Reuses the existing `UNITS` shelf and local storage; no new combat registry |
+| Regression | NOT TESTED | Client-side Vault interaction has not yet been exercised in a browser; server CI is not evidence for this UI |

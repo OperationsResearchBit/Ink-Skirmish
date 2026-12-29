@@ -1,5 +1,5 @@
 /* Pure game rules, no network: which spot an order lands on, who takes what, and what a result pays. */
-const {SPOTS}=require('./config');
+const {SPOTS}=require('./config'),isClean=require('./clean');
 const nearest=([x,y])=>SPOTS.map((o,i)=>[Math.hypot(o[1]-x,o[2]-y),i]).sort((a,b)=>a[0]-b[0])[0][1];
 // An attack counts at its tip, a defense at its middle point (by count).
 const spotOf=(k,pts)=>nearest(k==='atk'?pts.at(-1):pts[pts.length>>1]);
@@ -32,11 +32,11 @@ const length=o=>o.pts?[HQ,...o.pts].reduce((n,q,i,all)=>i?n+Math.hypot(q[0]-all[
 // Orders without a drawn path (bots) get a random side.
 function capture(seats,rand=Math.random,hill=-1){
   const all=seats.flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,o})));
-  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;if(k==='atk'&&o.style==='loop'&&o.pts)o.side=2-o.side;delete o.stop;delete o.did;delete o.out;delete o.zapped;delete o.at}
+  for(const {k,o} of all){o.side=o.pts?sideOf(k,o.i,o.pts):o.side??rand()*3|0;if(k==='atk'&&o.style==='loop'&&o.pts)o.side=2-o.side;delete o.stop;delete o.did;delete o.out;delete o.zapped;delete o.at;o.clean=isClean(k,o.pts,SPOTS[o.i][1],SPOTS[o.i][2])}
   // Commander abilities ride on the defense line, which still blocks. Rally makes your attackers there fight at double strength.
   for(const c of all.filter(x=>x.o.cmd==='rally'))for(const e of all)if(e.o.i===c.o.i&&e.team===c.team&&e.k==='atk')e.o.vet=e.o.rallied=true;
   // Earned veteran status (vet) is shown, never counted. Strength comes only from in-match effects.
-  const left=new Map(all.filter(x=>x.k==='def').map(d=>[d,d.o.boost||d.o.extra||d.o.i===hill?2:1]));
+  const left=new Map(all.filter(x=>x.k==='def').map(d=>[d,d.o.boost||d.o.extra||d.o.clean||d.o.i===hill?2:1]));
   const splash=all.filter(x=>x.o.cmd==='splash'),glow=all.filter(x=>x.o.cmd==='guard');
   // Attackers resolve in the order they arrive (shortest path first). A linked pair arrives together.
   const pace=o=>length(o)*(1-(o.haste||0));
@@ -46,7 +46,7 @@ function capture(seats,rand=Math.random,hill=-1){
     const z=glow.findIndex(d=>d.team!==a.team&&crosses(a.o,d.o));
     if(z>=0){const [d]=glow.splice(z,1);d.o.did=true;a.o.zapped=true;a.o.vet=a.o.rallied=false}
     const ds=[...left.keys()].filter(d=>d.team!==a.team&&d.o.i===a.o.i&&d.o.side===a.o.side&&left.get(d)>0);
-    let need=(a.o.rallied?2:1)+(a.o.boost?1:0)+(a.o.strong?1:0);
+    let need=(a.o.rallied?2:1)+(a.o.boost?1:0)+(a.o.strong?1:0)+(a.o.clean?1:0);
     const blocked=()=>ds.reduce((n,d)=>n+left.get(d),0)>=need;
     if(!blocked())continue;
     // Ink Splash answers the first blocked dot on its team, then it is spent.

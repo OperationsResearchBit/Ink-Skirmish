@@ -242,3 +242,15 @@ Claude reports that the load and planning crashes introduced around the file spl
 | Performance | NOT TESTED | Labels are placed every frame; not measured |
 | Simplicity | PASS | Same canvas and buttons (`docs/game/camp-labels.js`, `camp-modes.js`) |
 | Regression | PASS | `node server/test/run.js` and `node quality/easel/test.js` |
+
+## Clean stroke
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | No playtest |
+| Readability | NOT TESTED | Radio line, lesson text and two drills; no player testing |
+| Balance | NOT TESTED | Simulated 5v5, clean vs rough: 61% win, 8% loss. No coins or XP involved; no phone tuning |
+| Visual identity | NOT TESTED | No real device |
+| Mobile | NOT TESTED | Emulated 390x844 only |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | Reuses capture strength (`server/lib/rules.js`, `clean.js`) |
+| Regression | PASS | Server and Easel tests; one bot match to results. A rules test guard was moved inside 60px |

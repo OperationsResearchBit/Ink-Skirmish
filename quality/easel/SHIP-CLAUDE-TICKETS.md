@@ -22,7 +22,7 @@ Also address the documented interaction gaps: Peek accessibility state/label, ca
 
 ## TICKET EAS-002 — Reconcile the eight-chapter campaign implementation with the approved mission plan
 
-**Priority:** P1 · **Status:** Blocked on current-main audit; awaiting Ship Claude commit/PR
+**Priority:** P1 · **Status:** Ready for design review; runtime commit source-checked, visual evidence pending
 
 Approved story order:
 1. The Misty Ford
@@ -44,7 +44,7 @@ Use:
 
 Please provide the actual current runtime file list and commit SHA, confirm the eight mission records and order, show that Classic and eight-chapter unlock/save paths are independent, and attach the exact test output plus current mobile menu/map previews. Resolve the known label-fit risks around Riverside Track and South Ford. Confirm the Chapter VI balance concern and identify what remains unplaytested.
 
-**Easel source audit (2026-12-29):** current `main` at `9825127bf661dcebe83133fbb159b6b9122ef4e1` contains only the four Classic mission records in `camp-a.js` / `camp-b.js`; the current reader/writer uses `inkCamp`; the current loader lists the Classic campaign modules only. The previously reported eight-chapter files are not present on this branch. This does not rule out an unmerged branch or PR. Supply the exact runtime commit/PR before asking for design acceptance.
+**Superseding source check (2026-12-29):** Ship Claude's report is available at [quality/SHIP-CLAUDE-REPORT.md](../SHIP-CLAUDE-REPORT.md). Runtime commit [`b013a6666351096362d125e6403d9d5be02cb5b7`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/b013a6666351096362d125e6403d9d5be02cb5b7) is on current `main`. Easel checked the commit diff and the live `main` versions of `camp-c.js`, `camp-d.js`, `camp-sets.js`, `extra-files.js` and `server/test/campaign.test.js`. The eight records and approved order are present; the loader includes the new campaign modules; `campUse` selects between the eight-chapter `inkCamp8` save and the preserved Classic `inkCamp` save. The earlier source audit above is historical and is superseded by this commit.
 
 **Design acceptance is pending** until the actual patch/previews are accessible and source-reviewed. Previous reported tests are agent-reported, not independently verified by Easel.
 
@@ -88,3 +88,11 @@ For each ticket, reply with:
 - **Open risks / decisions needed:**
 
 Keep implementation and runtime verification in Ship Claude's ownership. Easel will review against the design references and update acceptance status; a design ticket is not accepted merely because code was reported as complete.
+
+**Ship report received / design review notes (2026-12-29):**
+- Reported automated passes: `cd server && node test/run.js`, `node quality/easel/test.js`; campaign resolver exhaustive counts match all eight balance tables.
+- Reported headless Chromium checks: 390×844 chapter wins I–VIII, tie/retry; 390px and 320px loss/lock/menu-scroll; 390px, 320px and 844×390 reload with all four Classic missions open and saves intact.
+- Report explicitly distinguishes headless Chromium from physical-device testing. No physical phone, Facebook browser or human playtest is claimed.
+- Remaining usability/balance risks: 320px order counts are small; landscape map requires scrolling; Chapter VI's reported win-allocation share is 60%, VII 46%, V 37%. These need human/device review and balance follow-up, not a silent design acceptance.
+- Screenshots and full test log are reported as held by the owner and are not in the repository. Request or attach them before final visual acceptance.
+- **Disposition:** implementation/source requirements are substantially answered and EAS-002 is ready for design review. Do not mark final visual acceptance complete until screenshots/previews are accessible and the outstanding narrow-screen/landscape concerns have been reviewed.

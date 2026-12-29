@@ -30,6 +30,14 @@ The existing drawer has three visual states, but the implementation does not yet
 - [Color hierarchy board](HUD-TRAY-COLOR-HIERARCHY.html) shows the intended expanded-tray emphasis.
 - [Sliding field tray design](HUD-TRAY-SLIDE-DESIGN.md) defines the three states and gesture behavior.
 
+## Units shelf acceptance
+
+1. The selected squad is the first row and is unmistakable through a gold edge/inset rule plus a text state label; selection is not color-only.
+2. Unselected squads remain readable but visually quieter. Do not apply the selected treatment to every row.
+3. Every squad exposes a current / total count and a plain-language condition/readiness label. Icons supplement, never replace, the words.
+4. Actions are associated with the selected squad inside the Units shelf. Unavailable actions are disabled and expose a concise reason; no extra floating panel is introduced.
+5. At narrow widths, names, counts, status and actions remain legible; action targets remain at least 44px high and wrap without covering other content.
+
 ## Verification gate
 
 Test pointer up, cancel and lost capture; tap after swipe; repeated quick swipes; pen start/end/cancel; resize while Peek/Expanded; portrait and landscape; keyboard activation and screen-reader state. Check text contrast and that Units remains the first visual read without overwhelming the battlefield. Report automated/headless and physical-device results separately.

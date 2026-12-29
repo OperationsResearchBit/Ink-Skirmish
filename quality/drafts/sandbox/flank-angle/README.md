@@ -1,5 +1,7 @@
 # Flank angle sandbox
 
-Open `demo.html` locally. It reports the angle between a synthetic path's final travel direction and a supplied facing vector.
+Open `demo.html` locally. It reports the angle between the final 60px path-window chord and a supplied facing vector. This is deliberately the net approach direction across the window, not merely the last pointer segment.
 
-Geometry test only, not a game mechanic. The 60px tail is distance-based, independent of pointer sample count. Review edge cases before adapting game coordinates. No runtime files are touched.
+Run the regression checks from this folder's parent with `node strategy-prototypes.test.js`. Tests cover frontal/rear angles, curved paths, different point densities, zero-length paths, and missing facing.
+
+Geometry test only, not a game mechanic. No runtime files are touched.

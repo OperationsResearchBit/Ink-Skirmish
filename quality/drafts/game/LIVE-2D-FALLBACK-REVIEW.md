@@ -45,3 +45,17 @@ All other methods accessed through the returned Proxy become no-ops. This preser
 ## Ownership
 
 This is a source review only. Claude owns runtime files under `docs/`; Easel Claude owns `quality/easel/`. ChatGPT's work remains in `quality/drafts/` and the mission tracker. No runtime or Easel files were modified.
+
+## Follow-up source audit (29 Dec 2026)
+
+The renderer geometry has now been traced through the actual mesh() and frame() implementations:
+
+- frame() sets amp=0 before calling mesh(). The mesh therefore places its first and last entries at the sheet's top-left and bottom-right corners; the first/last rectangle assumption is valid for the current flat-sheet presentation.
+- mesh() stores those positions in CSS-pixel coordinates (ox/oy + s * Banner.W/Banner.H), while frame() sizes the visible canvas using d=Math.min(devicePixelRatio,2). The fallback's view.width/view.clientWidth multiplier is therefore intended to map the CSS-pixel rectangle to backing-store pixels and matches the frame's DPR cap, provided clientWidth is non-zero.
+- fit() uses the same s for both axes (sy=s), so the current sheet is not intentionally stretched. Portrait/landscape correctness still needs execution tests because viewport sizing, clipping and touch alignment are runtime behaviors.
+- pos.at(-1) is avoidable with pos[pos.length-1]; prefer the latter if the supported Android WebView floor is not explicitly known to support Array.prototype.at.
+- The module is currently above the stated 2,048-byte limit (Claude's report). The exact byte count must be measured by the project's actual guard, not inferred from character count or a compressed transfer size.
+
+**Clarification for the active handoff:** this review file is present on GitHub main at quality/drafts/game/LIVE-2D-FALLBACK-REVIEW.md. If it appears absent in a Claude workspace, fetch the latest main/commit 899ece247f88ac9a058c08c9b529b005c18c8445 or check the current working branch before concluding it is missing. A stale checkout or another branch can explain the discrepancy.
+
+This is source-level reasoning only. It does not establish that the fallback has rendered successfully on a browser, nor does it replace the null-2D-context guard, forced-branch tests, server suite, byte guard, or physical-device validation.

@@ -1,6 +1,6 @@
 # Contact strokes
 
-Review-only pointer prototype for drawing Hunt and Intercept orders on a canvas.
+Review-only pointer prototype for drawing Hunt and Intercept orders on a canvas. Open `demo.html` locally to try it.
 
 - Load `contact-strokes.js` as a classic script.
 - Call `InkContactStrokes.attach(canvas, options)`.

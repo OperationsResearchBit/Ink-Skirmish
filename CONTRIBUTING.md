@@ -25,4 +25,4 @@ See the [README](README.md) for local play and deployment setup. Do not commit l
 
 ## Pull requests
 
-Use the pull request template. Include the relevant server test results and mark every acceptance-gate area PASS, FAIL, or NOT TESTED with evidence. For UI changes, use the manual playtest checklist in `quality/PLAYTEST.md`; emulation is not a substitute for real-device testing where the checklist calls for it.
+Use the pull request template. Include the relevant server test results and mark every acceptance-gate area PASS, FAIL, or NOT TESTED with evidence. For UI changes, use the manual playtest checklist in `quality/PLAYTEST.md`; emulation is not a substitute for real-device testing where the checklist calls for it. Report security issues through the private process in [SECURITY.md](SECURITY.md), not in public issues or pull requests.

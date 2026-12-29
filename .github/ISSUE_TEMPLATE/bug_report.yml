@@ -4,7 +4,7 @@ title: "[Bug]: "
 body:
   - type: markdown
     attributes:
-      value: Before submitting, remove any recovery codes or other private information from screenshots and text.
+      value: Do not report security vulnerabilities here; use the private instructions in [SECURITY.md](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/main/SECURITY.md). Remove recovery codes or other private information from ordinary bug-report screenshots and text.
   - type: dropdown
     id: mode
     attributes:

@@ -7,8 +7,10 @@ function reelButton(i){
     const d=document.createElement('dialog'),host=document.createElement('div'),x=document.createElement('button');
     d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;width:min(92vw,360px)';
     x.type='button';x.textContent='Close';x.style.minHeight='44px';
-    x.onclick=()=>d.close();d.onclose=()=>d.remove();
-    d.append(host,x);document.body.append(d);campReel(host,i);d.showModal();
+    x.onclick=()=>d.close();d.onclose=()=>{d.remove();b.focus()};
+    d.append(host,x);d.setAttribute('aria-label','Field reel');
+    if(!campReel(host,i))return;
+    document.body.append(d);d.showModal();
   };
   return b;
 }

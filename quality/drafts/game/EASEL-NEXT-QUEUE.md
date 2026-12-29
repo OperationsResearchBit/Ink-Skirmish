@@ -22,6 +22,14 @@ Source-review notes:
 
 Claude runtime handoff (only when explicitly authorized): add the helper to the existing classic-script list in `docs/game/files.js` after DOM readiness is guaranteed by the loader, verify z-index/overlap against HUD and safe areas, and run the client byte guard/full suite on the same SHA. Do not alter battle state or block access to the game. The Easel helper itself is 17 lines; measure its actual byte size before treating it as compliant with the 2,048-byte guard.
 
+## 0b. P0 next — Real 2D presentation fallback; review warning helper first
+
+Claude's Easel commit `2d4e686558f48fd8929b7b4ff49b19ad0b5f97c0` adds `gl-guard.js` (971 bytes) and updates Easel's next task to a 2D fallback. The warning is not a fallback and does not restore gameplay.
+
+Before hooking the warning helper, see the context-budget review in `MOBILE-BATTLEFIELD-BLANK-DESK-INVESTIGATION.md`: its current implementation creates a second disposable WebGL context on a separate canvas. Avoid this extra context; use the actual `#view` context or an explicit result signal from the single renderer initializer.
+
+Next runtime change should make the existing hidden `src` canvas visible through a 2D presentation path when WebGL is unavailable at startup, preserving the existing `fit()` and banner geometry. Keep one battlefield painter and guard all GL calls. Context loss after WebGL acquisition needs separate handling; the same canvas cannot normally switch to 2D after it has acquired WebGL. A warning may explain recovery but must not be described as the fix.
+
 ## 1. P1 — Restore Battle Report order contrast (before cosmetics)
 
 Easel provides an exact one-line patch and source handoff:

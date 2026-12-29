@@ -33,6 +33,7 @@ This is the product and gameplay mission, including sustainable commercial opera
 - `drafts/sandbox/storefront-preview/`: disconnected Founder's Field Kit storefront concept, 1,897-byte single-file HTML preview. It has no wallet or checkout connection and does not grant products.
 - `drafts/sandbox/field-lab/`: playable Field Sandbox prototype with three known rival plans, two attack/two defense allocation, deterministic Campaign-style spot-count resolution, reset and seven rule assertions. It is not linked from the game and does not save progress.
 - `drafts/game/FIELD-SANDBOX.md`: shippable Sandbox mode scope, Campaign separation, acceptance tests and Claude runtime handoff.
+- `drafts/units/ARMY-CODEX-INSPECTION-COPY.md` and `drafts/units/codex-copy-1.js` through `codex-copy-4.js` plus `inspect-copy.js`: 32 concise visual descriptions for the existing Army shelf registry, with a source-verified insertion point and no-stat/no-combat guardrails. Draft only; Claude must add the classic scripts to `docs/game/files.js` and test the shelf before this appears in-game.
 - `drafts/game/FLANK-ANGLE-SYSTEM.md`, `INK-ECONOMY.md`, and `SIGHTLINE-INTELLIGENCE.md`: research proposals with release-freeze boundaries and validation requirements.
 - `drafts/game/STROKE-CONFIRMATION-HIERARCHY.md`: remove duplicate success feedback so the on-map target/side label stays readable; preserve meaningful error and replacement feedback.
 - `drafts/game/MONETIZATION-MISSION.md` and `MONETIZATION-AUDIT.md`: commercial roadmap and source audit.

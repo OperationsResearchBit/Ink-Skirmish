@@ -12,7 +12,7 @@ INK.vaultFormation=function(parent,deployed,redraw,saveDeploy){
       if(i!==undefined&&UNITS[i]){
         cell.append(portrait(UNITS[i],'atk',40,false));
         const label=document.createElement('span');label.textContent=(slot+1)+'. '+UNITS[i].n;cell.append(label);
-        const remove=document.createElement('button');remove.textContent='Remove';remove.onclick=()=>{deployed=deployed.filter(x=>x!==i);saveDeploy();redraw()};cell.append(remove);
+        const remove=document.createElement('button');remove.textContent='Remove';remove.onclick=()=>{deployed.splice(0,deployed.length,...deployed.filter(x=>x!==i));saveDeploy();redraw()};cell.append(remove);
       }else{
         const n=document.createElement('b');n.textContent=String(slot+1);n.style.cssText='font-size:20px;color:#9b805b';cell.append(n);
         const label=document.createElement('span');label.textContent='Empty';cell.append(label);

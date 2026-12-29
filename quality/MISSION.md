@@ -19,6 +19,11 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 - `drafts/sandbox/muster-briefing/`: staged pre-match briefing with the existing scout hint and rule-grounded lane advice; roster details are on demand. It is not integrated.
 - These experiments are review material, not integrated game features or completed missions.
 
+## Recent live-runtime progress (Claude-owned files)
+
+- `docs/game/hud-duck.js` now fades the top/action bars and calls `Muster.tuck()` when a planning stroke starts; `docs/game/muster.js` exposes the tuck/reopen behavior. This clears the board during drawing but does not add the missing opening tactical briefing.
+- `docs/game/camp-menu.js` now presents campaign chapters as mission cards with spot counts, attack/defense budgets, and scout-report availability. The field-reel proposal builds on this existing menu information.
+
 ## Release-critical evidence before closing 1.0
 
 - Current full server suite and 2,048-byte client-module guard pass on the same recorded SHA.

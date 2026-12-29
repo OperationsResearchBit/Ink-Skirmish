@@ -8,6 +8,20 @@ Use `MOBILE-BATTLEFIELD-BLANK-DESK-INVESTIGATION.md`. The supplied screenshot sh
 
 Source audit found an unhandled WebGL-null path in `cloth-gl.js`; `fallback.js` paints only the hidden source canvas and is not a visible 2D fallback. Instrument the affected browser before selecting the fix. Do not infer Facebook denied WebGL without device evidence. Keep this as the release-blocking visual defect.
 
+## 0a. P0 companion — Facebook in-app browser escape notice
+
+Claude's Easel commit `c45ccb1e10d5be3da7bb04cac832e7f2192d6a6e` adds `quality/easel/inapp-notice.js` (17 lines). It detects `FBAN|FBAV|FB_IAB`, displays a dismissible notice, and offers an Android Chrome intent link plus the `⋮` manual-browser instruction. It is **not live** because it is outside the runtime loader.
+
+Source-review notes:
+- The helper is deliberately isolated and uses DOM text nodes rather than `innerHTML`.
+- Its 44px action target is helpful; keep it clear of the top HUD and safe-area inset on short portrait screens.
+- User-agent detection is a best-effort hint, not proof that the game is broken or that WebGL is unavailable.
+- Chrome intent launching may be blocked by Facebook or Android settings; the manual `⋮` instruction must remain visible.
+- The notice is a recovery path, not a fix for the underlying renderer. Keep the blank battlefield investigation P0.
+- Test the exact link on a physical Android device inside the Facebook app, including Chrome installed/not installed, dismissal, reload, and ordinary Chrome/Samsung Internet where the notice must stay hidden.
+
+Claude runtime handoff (only when explicitly authorized): add the helper to the existing classic-script list in `docs/game/files.js` after DOM readiness is guaranteed by the loader, verify z-index/overlap against HUD and safe areas, and run the client byte guard/full suite on the same SHA. Do not alter battle state or block access to the game. The Easel helper itself is 17 lines; measure its actual byte size before treating it as compliant with the 2,048-byte guard.
+
 ## 1. P1 — Restore Battle Report order contrast (before cosmetics)
 
 Easel provides an exact one-line patch and source handoff:

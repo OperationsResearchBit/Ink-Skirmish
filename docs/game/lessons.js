@@ -8,9 +8,12 @@ const LESSONS=[
 function lessons(i=0){
   const d=document.createElement('dialog'),[h,p]=LESSONS[i],last=i===LESSONS.length-1;
   d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;max-width:320px;font-size:16px';
-  d.innerHTML=`<h2 style="font-family:'Permanent Marker',cursive">${h}</h2><p>${p}</p><button>${last?'Play the first battle':'Next'}</button> <button>Close</button>`;
+  d.innerHTML=`<h2 style="font-family:'Permanent Marker',cursive">${h}</h2><p>${p}</p>${last?'<p><b>Ready to command your army?</b></p><button>Practice drawing</button> ':''}<button>${last?'Play the first battle':'Next'}</button> <button>Close</button>${last?'<p><small>You can practice whenever you like.</small></p>':''}`;
   document.body.append(d);
-  const [go,no]=d.querySelectorAll('button');
+  const all=[...d.querySelectorAll('button')],[go,no]=all.slice(-2);
+  all.forEach(b=>b.style.cssText='min-height:44px;padding:0 14px;margin:0 4px 6px 0');
+  if(last){go.style.cssText+=';display:block;width:100%;background:#2b2b2b;color:#fbf8f1;font-weight:900';go.autofocus=true;
+    all[0].style.width='100%';all[0].onclick=()=>{d.close();drills(Math.max(0,DRILLS.findIndex((_,n)=>!drillSave()[n])),()=>lessons(i))};}
   d.onclose=()=>d.remove();no.onclick=()=>d.close();
   go.onclick=()=>{d.close();if(!last)return lessons(i+1);
     tutOn=true;try{localStorage.removeItem('inkTut')}catch(e){}

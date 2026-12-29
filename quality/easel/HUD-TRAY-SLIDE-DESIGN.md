@@ -16,6 +16,14 @@ Keep one parchment bottom tray; add no second menu or floating panel. Attack / R
 
 Color must not be the only cue: retain clear labels, icons/shapes, selected states, and readable contrast. Avoid changing unit allegiance colors or battlefield team colors.
 
+## Units shelf hierarchy
+
+- Put the selected squad first. Mark it with a stronger gold edge, a narrow inset rule and an explicit **SELECTED** state label; do not rely on a gold fill alone.
+- Keep other squads on quieter parchment rows with a distinct neutral marker. Selection must be obvious at a glance without turning every row into a card.
+- Show squad strength as **current / total** (for example, `4 / 5`). Show condition/readiness in plain words such as **Ready**, **Engaged**, **Recovering** or **Wounded**; pair any icon with its label. Never use team/allegiance color to communicate selection.
+- Keep the selected squad’s actions directly beneath its row in the same Units shelf. Available actions are solid and legible; unavailable actions remain visibly disabled and give a short reason in the live UI. Do not add a second floating action panel.
+- On narrow screens, wrap action controls cleanly and preserve 44px touch targets. Avoid long status prose, stacked badges or health micro-bars that compete with squad names and counts.
+
 ## States
 - **Collapsed:** map dominant; centered handle reads “FIELD TRAY” with an up cue.
 - **Peek:** unit shelf only; handle reads “FIELD TRAY · PEEK”. Units retain the gold anchor treatment.

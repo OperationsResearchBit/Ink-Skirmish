@@ -1,4 +1,4 @@
-/* Build your army: tap a face to change who it is, rename, and pick an earned accent. */
+/* System: UI. Army builder dialog. */
 function armyBuilder(){
   const d=document.createElement('dialog'),tier=myTier();
   d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;max-height:85vh';
@@ -15,11 +15,7 @@ function armyBuilder(){
     a.onclick=()=>{s.a=keys[(keys.indexOf(s.a)+1)%keys.length];a.textContent=s.a;draw()};
     draw();row.append(c,n,a);d.append(row);
   });
-  CAST.forEach((p,i)=>{
-    if(owns(i))return;const [coins,xp]=cost(i),b=document.createElement('button'),ok=wallet.coins>=coins&&wallet.xp>=xp;
-    b.style.cssText='display:block;margin:6px 0;width:100%';b.textContent=`Unlock ${p.n}: ${coins} coins`+(xp?`, ${xp} XP`:'')+(ok?'':` (have ${wallet.coins})`);b.disabled=!ok;
-    b.onclick=()=>{tx({t:'buy',k:'cast',i});b.textContent='Unlocking...';d.onclose=()=>d.remove();d.close();setTimeout(armyBuilder,700)};d.append(b);
-  });
+  unlockButtons(d);
   const done=document.createElement('button');done.textContent='Done';done.onclick=()=>d.close();
   d.append(done);d.onclose=()=>{saveSquad();d.remove();refresh()};
   document.body.append(d);d.showModal();

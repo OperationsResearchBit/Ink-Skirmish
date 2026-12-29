@@ -27,13 +27,14 @@ This is the product and gameplay mission, including sustainable commercial opera
 - `drafts/game/FLANK-ANGLE-SYSTEM.md`, `INK-ECONOMY.md`, and `SIGHTLINE-INTELLIGENCE.md`: research proposals with release-freeze boundaries and validation requirements.
 - `drafts/game/STROKE-CONFIRMATION-HIERARCHY.md`: remove duplicate success feedback so the on-map target/side label stays readable; preserve meaningful error and replacement feedback.
 - `drafts/game/MONETIZATION-MISSION.md`: staged commercial roadmap and release gates. Planning only; no payment or shop runtime code changed.
+- `drafts/game/PERSONALITY-ENGAGEMENT-REVIEW.md`: review of Claude's contact geometry helper, current player-level strategy-dot scope, resolver integration gap, and required tests.
 - These experiments are review material, not integrated game features or completed missions.
 
 ## Recent live-runtime progress (Claude-owned files)
 
 - `docs/game/hud-duck.js` now fades the top/action bars and calls `Muster.tuck()` when a planning stroke starts; `docs/game/muster.js` exposes the tuck/reopen behavior. Claude reports a 390px headless Quick Play test: card tucks on first stroke and reopens from Muster, no page errors; real phone, landscape, 5v5 and live-site checks remain open. The opening tactical briefing is still missing.
 - `docs/game/camp-menu.js` now presents campaign chapters as mission cards with spot counts, attack/defense budgets, and scout-report availability. The field-reel proposal builds on this existing menu information.
-- Claude's latest `7c805b6` adds a server-side contact geometry model and tests, but the model is explicitly not wired into combat. Treat it as an unintegrated prototype until reviewed for actual movement coordinates, edge cases, and balance.
+- Claude's `7c805b6` adds a server-side contact geometry model and tests, but the model is explicitly not wired into combat. The review found that current `rules.js` still resolves fights by objective/approach side and guard crossing; `contact.js` is not called. The stored strategy model has player-level attack/defense dots, not individual squad personalities. See the review before integration.
 
 ## Release-critical evidence before closing 1.0
 

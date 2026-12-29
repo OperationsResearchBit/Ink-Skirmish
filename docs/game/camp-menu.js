@@ -12,7 +12,7 @@ function campMenu(){
   const d=document.createElement('dialog'),sv=campSave(),won=CAMP.filter((_,i)=>sv[i]>0).length;
   d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;width:min(92vw,360px)';
   d.innerHTML=`<h2 style="font-family:'Permanent Marker',cursive;margin:0">Missions</h2><small>${won} of ${CAMP.length} won. Take more spots than your rival.</small>`;
-  CAMP.forEach((s,i)=>d.append(campCard(s,i,sv,d)));
+  CAMP.forEach((s,i)=>d.append(campCard(s,i,sv,d),reelButton(i)));
   const x=document.createElement('button');x.textContent='Close';x.onclick=()=>d.close();d.append(x);
   d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }

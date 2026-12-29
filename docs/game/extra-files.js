@@ -1,2 +1,2 @@
 /* System: UI. Loads the game extras hooked in from quality/easel. */
-inkLoad(["game/card-skin.js"]);
+inkLoad("card-skin reel reel-button".split(" ").map(n=>"game/"+n+".js"));

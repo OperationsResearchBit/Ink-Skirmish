@@ -4,7 +4,7 @@ This is the product and gameplay mission, including sustainable commercial opera
 
 ## Mission
 
-- `drafts/game/MOBILE-BATTLEFIELD-BLANK-DESK-INVESTIGATION.md`: screenshot-backed Android/Facebook in-app-browser rendering blocker. HUD controls appear while the parchment battlefield is absent and desk texture dominates. Records verified renderer facts, diagnostic probes, a safe fallback direction and physical-device acceptance checks. Root cause unproven; Claude owns runtime fix.
+- `drafts/game/MOBILE-BATTLEFIELD-BLANK-DESK-INVESTIGATION.md`: screenshot-backed Android/Facebook in-app-browser rendering blocker. Source audit confirms `cloth-gl.js` has no null-WebGL guard and `fallback.js` only paints the hidden source canvas; it is not a visible 2D fallback. WebGL denial/context loss is now the leading hypothesis, not a proven device cause. Includes renderer-selection/fallback handoff and physical-device acceptance checks; Claude owns runtime fix.
  order
 
 1. **Minimal architecture boundaries** — preserve classic scripts, hitboxes/scaling, capture rules, equal deployment budget, max two bonds and phase isolation. No file splits before 1.0.

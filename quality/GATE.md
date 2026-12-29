@@ -161,3 +161,16 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Performance | NOT TESTED | Not measured |
 | Simplicity | PASS | CSS only (`docs/game/muster.js`) |
 | Regression | NOT TESTED | Server tests pass; close button hit-testable at seven sizes; no live 5v5 |
+
+
+## Narrow landscape Muster CSS isolation
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | Informational overlay only |
+| Readability | NOT TESTED | Narrow portrait-only sizing no longer overrides the compact landscape row sizing; visual result still requires browser/device check |
+| Balance | PASS | CSS-only change |
+| Visual identity | NOT TESTED | No visual validation |
+| Mobile | NOT TESTED | 320px-wide landscape still needs viewport and real-device validation |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | Existing media query scoped to portrait; no new component or state |
+| Regression | NOT TESTED | Awaiting CI after commit |

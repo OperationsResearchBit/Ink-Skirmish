@@ -32,7 +32,7 @@
 .muster-copy{flex:1;display:flex;align-items:baseline;gap:5px;white-space:nowrap}
 .muster-name{font-size:11px;flex:none}.muster-meta,.muster-style{margin:0;font-size:9px;overflow:hidden;text-overflow:ellipsis;min-width:0}.muster-style{flex:none}
 .muster-foot{display:none}}
-@media(max-width:340px){#muster-card{width:96vw;padding:6px}.muster-team{padding:3px}.muster-player{gap:3px}.muster-player canvas{width:21px;height:30px}.muster-name{font-size:11px}}
+@media(max-width:340px) and (orientation:portrait){#muster-card{width:96vw;padding:6px}.muster-team{padding:3px}.muster-player{gap:3px}.muster-player canvas{width:21px;height:30px}.muster-name{font-size:11px}}
 `;
   document.head.append(style);
   const card=root.querySelector('#muster-card'),teams=root.querySelector('#muster-teams'),close=root.querySelector('#muster-close'),reopen=root.querySelector('#muster-reopen');

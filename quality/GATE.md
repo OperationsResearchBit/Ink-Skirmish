@@ -199,3 +199,14 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Performance | NOT TESTED | No runtime measurement |
 | Simplicity | PASS | Reuses the existing `UNITS` shelf and local storage; no new combat registry |
 | Regression | NOT TESTED | Client-side Vault interaction has not yet been exercised in a browser; server CI is not evidence for this UI |
+
+
+## Architecture size rule: 2 KB per JavaScript module
+The source-module target is **2,048 bytes maximum per JavaScript file**. The earlier 10 KB threshold was incorrect and must not be used as the architecture acceptance criterion. Split by responsibility, preserve classic-script load order and shared global bindings, and do not split blindly where it would create fragile coupling.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Full-repository JavaScript inventory | NOT PASSING | Audit of commit `242d2d4`: 243 JavaScript files; 40 remain above 2,048 bytes across `docs/` and `server/` |
+| Unit runner decomposition | PASS | `runner.js` split into `runner-data.js`, `runner-signature.js`, `figure-sheet.js`, `figure-cutout.js`, `figure.js`, and a small `runner.js`; all six are below 2,048 bytes |
+| Load order | NOT TESTED | `docs/game/files.js` now loads the runner modules in dependency order; browser smoke test and full CI still required |
+| Remaining oversized modules | OPEN | Prioritize UI files by responsibility, then server modules and test files; do not mark the 2 KB rule complete until every in-scope JavaScript file is at or below the limit or has an explicitly documented exception |

@@ -16,7 +16,7 @@ This is the product and gameplay mission, including sustainable commercial opera
 8. **Readable bluffing systems** — research explicit, counterable feints only after the 1.0 combat freeze. Preserve trust in the ordinary drawing interface; do not make normal attack arrows secretly fake. Follow `drafts/game/INDUSTRY-IDEAS-REVIEW.md`.
 9. **Async Duel** — assess durable turn state, order locking, deadlines, recovery, notifications and abandonment rules after current mode work. If built, keep the social mode free. Follow `drafts/game/INDUSTRY-IDEAS-REVIEW.md`.
 
-- `drafts/game/EASEL-NEXT-QUEUE.md`: source-checked priority queue for the current Easel README: P0 mobile battlefield rendering diagnosis, P1 Battle Report contrast correction, P2 equipped own-order skin, P3 Campaign Field Reel, P4 Army Codex copy, with Codex plate trigger deferred behind its safety requirements. Draft/handoff only; Claude owns runtime integration.
+- `drafts/game/EASEL-NEXT-QUEUE.md`: source-checked priority queue for Easel. Adds Claude's `quality/easel/inapp-notice.js` (commit `c45ccb1`) as a P0 companion recovery path for Facebook in-app browser users, while keeping the blank battlefield renderer as the underlying P0 defect. Notice is not live; runtime loader integration and physical Facebook/Android link tests remain outstanding. Battle Report contrast, own-order skin, Field Reel and Army Codex follow in order; Codex plate trigger remains deferred.
 
 ## Current review experiments
 

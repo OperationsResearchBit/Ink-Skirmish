@@ -10,11 +10,12 @@ function orderStrip(lines){
     e.dataset.key=key;
     e.replaceChildren(...lines.map(([txt,c])=>{const d=document.createElement('div');d.textContent=txt;d.style.color=c;return d}));
   }
+  const lift=h=>document.documentElement.style.setProperty('--strip',h+'px');lift(0);
   if(!lines.length)return;
   // Short screens: the strip would reach HQ (sheet y 690, plus its label), so it goes under the top bar.
   e.style.top='auto';e.style.bottom='calc(128px + env(safe-area-inset-bottom,0px))';
   const b=view.getBoundingClientRect(),y=pick({clientX:b.left+b.width/2,clientY:e.getBoundingClientRect().top})?.[1];
-  if(y<740){e.style.bottom='auto';e.style.top=$('htop').getBoundingClientRect().bottom+4+'px'}
+  if(y<740){e.style.bottom='auto';e.style.top=$('htop').getBoundingClientRect().bottom+4+'px'}else lift(e.offsetHeight);
 }
 function labelX(x,w,mark=26){
   const box=view.getBoundingClientRect(),at=cx=>pick({clientX:cx,clientY:box.top+box.height/2})?.[0];

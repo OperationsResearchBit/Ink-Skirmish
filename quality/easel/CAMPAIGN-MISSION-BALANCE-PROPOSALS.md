@@ -17,7 +17,7 @@ The candidate setups were exhaustively enumerated against the current Campaign c
 The current `docs/game/camp-res.js` resolves each objective index (i) as:
 
 - Player captures objective (i) when `playerAttack[i] > rivalDefense[i]`.
-- Rival captures objective (i) when `rivalAttack[i] > playerDefense[i]).
+- Rival captures objective (i) when `rivalAttack[i] > playerDefense[i]`.
 - The side with more captured objectives wins; equal counts produce a stalemate.
 - A player win awards `min(3, 1 + (playerCaptures - rivalCaptures > 1) + (rivalCaptures === 0))` stars. A tie or loss awards zero.
 
@@ -33,8 +33,8 @@ Scout: `ad` = both rival arrays reported; `a` = rival attackers reported; `d` = 
 
 | Ch. | A / D | `ea` | `ed` | Scout | Legal allocations | Win | Tie | Loss | 1★ | 2★ | 3★ |
 |---|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| I | 1 / 1 | [1,0,0] | [0,0,0] | ad | 9 | 3 | 6 | 0 | 3 | 0 | 0 |
-| II | 1 / 1 | [0,0,1,0] | [0,0,0,0] | a | 16 | 4 | 12 | 0 | 4 | 0 | 0 |
+| I | 1 / 1 | [1,0,0] | [0,0,0] | ad | 9 | 3 | 6 | 0 | 0 | 3 | 0 |
+| II | 1 / 1 | [0,0,1,0] | [0,0,0,0] | a | 16 | 4 | 12 | 0 | 0 | 4 | 0 |
 | III | 2 / 1 | [1,0,0,0] | [0,1,0,0] | ad | 40 | 19 | 21 | 0 | 9 | 7 | 3 |
 | IV | 2 / 2 | [1,0,0,1] | [0,0,1,0] | ad | 100 | 28 | 51 | 21 | 18 | 7 | 3 |
 | V | 2 / 2 | [2,0,0,0] | [0,1,0,0] | a | 100 | 37 | 63 | 0 | 27 | 7 | 3 |
@@ -196,3 +196,31 @@ These are candidate data, not permission to change production files. Before runt
 ## Design ownership
 
 ChatGPT currently covers Easel visual-design files by user instruction, until the user assigns another Easel AI. Ship Claude owns runtime implementation, tests, and implementation commits. No production Campaign code, player save, or game behavior is changed by this proposal.
+
+
+## Static verification update — 2026-12-29
+
+The design-side enumeration was rerun against the current Campaign capture and star formula before handoff. This is a static calculation, not a production JavaScript test or a human playtest.
+
+| Chapter | Legal allocations | Wins | Ties | Losses | 1★ | 2★ | 3★ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| I | 9 | 3 | 6 | 0 | 0 | 3 | 0 |
+| II | 16 | 4 | 12 | 0 | 0 | 4 | 0 |
+| III | 40 | 19 | 21 | 0 | 9 | 7 | 3 |
+| IV | 100 | 28 | 51 | 21 | 18 | 7 | 3 |
+| V | 100 | 37 | 63 | 0 | 27 | 7 | 3 |
+| VI | 700 | 420 | 231 | 49 | 301 | 91 | 28 |
+| VII | 700 | 325 | 291 | 84 | 266 | 36 | 23 |
+| VIII | 2,450 | 916 | 1,010 | 524 | 714 | 148 | 54 |
+
+**Correction made:** the original candidate-summary rows for Chapters I and II placed all wins in the 1★ column. The formula awards two stars for a 1–0 result because the rival captures zero objectives. Their rows now correctly show 0 one-star, 3 / 4 two-star, and 0 three-star wins. The perfect-play examples already stated two stars and were consistent with the formula.
+
+All eight representative perfect-play allocations were checked against their stated player order totals, rival arrays and claimed capture totals. Each consumes exactly the specified attack/defense pools and produces its stated 1–0, 2–0 or 3–0 result and star count.
+
+The board/coordinate cross-check also confirms:
+- Eight boards and 32 objective centers total.
+- The objective-coordinate table matches the SVG board centers in all eight chapters and preserves their order.
+- Every center lies inside the 600 × 380 map space.
+- The minimum within-board center spacing is 130 map units, greater than the current 88-unit combined diameter of two 44-unit tap radii.
+
+This does not prove mobile label legibility or touch behavior. Ship Claude must still reproduce the resolver results in a pure test against the production logic and run the full runtime regression suite before using any values in Campaign records.

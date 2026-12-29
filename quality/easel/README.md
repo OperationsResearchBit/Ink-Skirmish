@@ -1,37 +1,30 @@
-# Easel (doing)
+# Easel (active)
 
-`quality/drafts/` is the coordination/design to-do column. `quality/easel/` is the visual-design workspace.
+`quality/drafts/` holds coordination and isolated prototypes. `quality/easel/` is the visual-design workspace.
 
 **Ownership, by user instruction, Dec 29, 2026:**
-- **Grok Bot** owns Easel and visual design: mockups, boards, specifications and Easel materials.
+- **ChatGPT** owns visual design, boards, mockups, specifications, Easel files and coordination.
 - **Ship Claude** owns runtime implementation, tests and runtime commits.
-- **ChatGPT** owns source audits, coordination, handoffs and its own drafts under `quality/drafts/`.
+- **Grok** has no active Easel assignment while this work is assigned to ChatGPT.
 
-Nothing in this folder is loaded by the game unless Ship Claude explicitly hooks approved assets into the loader.
+Nothing here is loaded by the game unless Ship Claude explicitly hooks approved assets into the loader.
 
-## Current Campaign design work
-- [Eight Campaign chapter boards](campaign-eight-chapter-boards.html): responsive visual map boards for the approved story order. Phone label pass by Grok Bot, Dec 29, 2026.
-- [Visual acceptance](CAMPAIGN-BOARD-VISUAL-ACCEPTANCE.md): per-board result. Design references, not runtime art. Not owner-approved beyond the chapter order.
-- [Ship Claude handoff](CAMPAIGN-BOARDS-SHIP-CLAUDE-HANDOFF.md): earlier source constraints and save warning.
-- [Save strategy](CAMPAIGN-SAVE-STRATEGY-PROPOSAL.md): owner approved a separate save; the classic four stay playable.
-- [Balance test proposal](CAMPAIGN-BALANCE-TEST-PROPOSAL.md) and [eight-mission plan proposal](CAMPAIGN-EIGHT-MISSION-PLAN-PROPOSAL.md).
-- [Mission balance proposals](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md): candidate values, not production records.
+## Current priority
+- [Sliding field tray design](HUD-TRAY-SLIDE-DESIGN.md): three states, mobile height, gesture and accessibility requirements.
+- [Isolated gesture preview](../drafts/sandbox/hud-drawer-gestures/demo.html): design reference only, not live runtime.
 
-## Live in the game
-These Easel files have counterparts that the game loads. The docs copies are the live ones; some were adjusted after the Easel copy.
-- `codex-copy-1..4.js` and `inspect-copy.js`: identical in `docs/units/`, loaded by `docs/units/copy-files.js`.
-- `card-skin.js`: counterpart in `docs/game/card-skin.js`, loaded by `docs/game/extra-files.js`.
-- `reel.js` and `reel-button.js`: counterparts in `docs/game/`, loaded by `docs/game/extra-files.js`.
-- `inapp-notice.js`: counterpart in `docs/game/inapp-notice.js`, loaded by `docs/game/files.js`.
+## Campaign design
+- [Eight chapter boards](campaign-eight-chapter-boards.html): responsive maps in the approved story order.
+- [Visual acceptance](CAMPAIGN-BOARD-VISUAL-ACCEPTANCE.md): design review, not runtime art.
+- [Ship Claude handoff](CAMPAIGN-BOARDS-SHIP-CLAUDE-HANDOFF.md): source constraints and save warning.
+- [Save strategy](CAMPAIGN-SAVE-STRATEGY-PROPOSAL.md): separate save approved; Classic four remain playable.
+- [Balance tests](CAMPAIGN-BALANCE-TEST-PROPOSAL.md), [eight-mission plan](CAMPAIGN-EIGHT-MISSION-PLAN-PROPOSAL.md), and [candidate values](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md).
 
-## Obsolete
-- `fix-card-colour.patch`: obsolete. The Battle Report dark-gray fix is live in `docs/game/card-orders.js` (`strokeStyle='#3a3a3a'`).
+## Live counterparts / obsolete
+- `codex-copy-1..4.js` and `inspect-copy.js` mirror files in `docs/units/`.
+- `card-skin.js`, `reel.js`, and `reel-button.js` mirror files in `docs/game/`.
+- `inapp-notice.js` mirrors `docs/game/inapp-notice.js`.
+- `fix-card-colour.patch` is obsolete; the contrast fix is live in `docs/game/card-orders.js`.
+- `gl-shim.js` and `gl-guard.js` are not the live 2D fallback; see `docs/game/gl2d.js`.
 
-## Not in docs under these names
-- `gl-shim.js` and `gl-guard.js`. `docs/game/gl2d.js` is a separate 2D fallback used by `cloth-gl.js`. Whether that covers Facebook's browser is not verified here.
-
-## Needs your decision
-Field sandbox mode, Ink Tides event, monetization, storefront, codex plate art, progression icons.
-
-## Reference
-[Codex plate requirements](CODEX-PLATE-TRIGGER-INTEGRATION.md), [Battle Report contrast note](CARD-ORDERS-CONTRAST-FIX.md).
+[Codex plate requirements](CODEX-PLATE-TRIGGER-INTEGRATION.md) · [Battle Report contrast](CARD-ORDERS-CONTRAST-FIX.md)

@@ -7,20 +7,24 @@
 - `docs/game/card.js` builds the existing 1080×1080 opt-in PNG from the transient result state. Keep this generator; do not create a second report pipeline.
 - `docs/game/card-orders.js` currently draws every order in neutral gray. It has each resolved order, the player's `side`, the spot index, and own attack points when present.
 - `docs/skins/skins.js` exposes `Skins.line(ctx, points, skin, width)`. It draws using the caller's current stroke color, alpha, width and dash pattern. The skin implementations are render-only.
-- `Banner.skin()` is the current player's equipped line skin. The share card is generated from the current result screen, so it can use that value without adding persistence or a new data contract.
+- `docs/banner/banner.js` exposes `window.Banner.skin()` as the current equipped skin index.
+- `docs/game/files.js` loads `skins.js` and the Crayon/Pencil/Powder renderer files first, then the Banner modules (including `banner.js`), then game modules (`card-line.js`, `card-orders.js`, `card.js`, `card-share.js`). `Banner.skin()` and `Skins.line()` are therefore in place before the card code executes.
+- `docs/game/card-line.js` turns paths into subdivided, two-pass marker strokes. Keep it for the arrowhead and for unchanged generic opponent marks; do not use it as the equipped-skin renderer for the player's own path.
 - The card intentionally simplifies the opponent's attack path. Preserve that privacy boundary.
 
 ## Narrow first integration
 
 Claude should make this one focused change only after reviewing this handoff:
 
-1. In `card-orders.js`, preserve the existing neutral representation for opponent orders.
-2. For the player's own attack path, use the existing `Skins.line` renderer with `Banner.skin()`, retaining the current team color and width. Keep the arrowhead as a separate, solid directional mark so textured skins cannot obscure direction.
-3. For the player's own defense ring, preserve the existing dashed pattern while applying the same equipped skin. Restore canvas dash, alpha, width, stroke and fill state after each order; do not leak state into later card elements.
-4. Do not invent an opponent skin field. Do not expose the opponent's full attack points.
-5. Leave card dimensions, title, score, objective outcome, map geometry, share/download behavior and all server payloads unchanged.
+1. In `card.js`, pass its existing `col` palette into `cardOrders` (or otherwise reuse the same two values, `#d92d20` and `#2f5bea`; do not create a second, inconsistent palette).
+2. In `card-orders.js`, preserve the existing neutral-gray representation and `0.45` opacity for opponent orders. Keep their generic HQ-to-objective attack route; never draw their full points.
+3. For the player's own attack path, set the existing team color and call `Skins.line(g,path,Banner.skin(),6)`. Keep the arrowhead as a separate solid directional mark via `cardLine`, with the same team color and width, so texture cannot obscure direction.
+4. For the player's own defense ring, retain the existing `[4,22]` dash pattern and width `10`, then call `Skins.line` on the existing `ringPts(...)` geometry with `Banner.skin()`. Pencil and Powder already account for the current dash; keep that cue.
+5. Wrap each equipped-skin draw in `g.save()` / `g.restore()`. The skin renderers may change canvas fill style and dash state; restoring only alpha/width is not sufficient to contain all state. Keep the attack arrowhead in the same saved team-color context.
+6. Do not add an opponent skin field or expose opponent full attack points.
+7. Leave card dimensions, title, score, objective outcome, map geometry, share/download behavior and all server payloads unchanged.
 
-If the exact runtime context does not make `Banner.skin()` available to the card module, stop and report the actual load order/contract rather than adding a new global or duplicating skin selection.
+Source load-order verification is complete on the audited `main`: `docs/game/files.js` loads the skin renderers and Banner API before the card files. No new global, persistence, or load-order change is needed.
 
 ## Invariants and test cases
 
@@ -36,8 +40,13 @@ If the exact runtime context does not make `Banner.skin()` available to the card
 
 ## Visual review status
 
-The disconnected study at `drafts/sandbox/battle-report-skins/demo.html` is an art-direction comparison, not a faithful execution of the live Canvas skin renderer. It is useful for discussing hierarchy only. Before runtime integration, replace or supplement it with a browser preview that draws the four actual skin algorithms over identical attack and defense paths, with the neutral opponent treatment shown alongside.
+The disconnected studies at `drafts/sandbox/battle-report-skins/demo.html` and `skin-comparison.html` are art-direction comparisons, not faithful executions of the live Canvas skin renderer. They are useful for discussing hierarchy only. A final visual QA should render the four actual skin algorithms from `docs/skins/` over identical attack and defense paths, with the neutral opponent treatment alongside; do not represent either approximation as pixel-faithful.
 
 ## Ownership
 
 Claude owns `docs/` and performs runtime integration. This handoff authorizes a narrow source review and proposed implementation, not a broad redesign. Keep all gameplay, order serialization, combat resolution, hidden information and monetization untouched.
+
+
+## Latest CI observation
+
+On audited main SHA `8b4192f3a1092e402e8c5e1ad480138d286569e9`, GitHub Actions reported the Server tests workflow successful. The itch.io deploy workflow's first attempt failed at upload with the remote message that the HTML5 channel's previous build was still processing; its deploy job was re-queued once for retry. This is an external publishing-channel contention result, not evidence of a game test failure. Record the retry's final conclusion separately; do not claim deployment until it completes successfully.

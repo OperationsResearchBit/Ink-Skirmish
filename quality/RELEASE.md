@@ -1,5 +1,5 @@
 # Release checklist
-- [x] `node server/test/run.js` passes — GitHub Actions run [52416083372](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52416083372), commit `92c497e`
+- [x] `node server/test/run.js` passes — GitHub Actions run [52422544735](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52422544735), commit `2678e63`
 - [ ] Every step in [quality/PLAYTEST.md](PLAYTEST.md) done on a real phone
 - [ ] GATE.md scored for each changed feature
 - [ ] No console errors
@@ -34,7 +34,7 @@ Work in this order. A stage is done only when every line is checked. No new mech
 - [ ] Choice of dot looks never changes a result.
 
 ### Muster pre-match introductions
-- [x] `node server/test/run.js` passes, including `muster.test.js` — CI run [52416083372](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52416083372).
+- [x] Server tests, including `muster.test.js`, pass — CI run [52422544735](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52422544735), commit `2678e63`.
 - [ ] Confirm both five-player lineups, actual painter nicknames, banners, available ladder tiers, earned distinctions and grounded playstyles.
 - [ ] Confirm bot names are marked as bots and bots receive no fabricated progression.
 - [ ] Verify roster projection excludes tokens, recovery data, coins, XP and private wallet history.
@@ -45,10 +45,17 @@ Work in this order. A stage is done only when every line is checked. No new mech
 ### Ship
 - [ ] Every item in the checklist above, on a real phone and a live 5v5 room.
 
+## Deployment evidence
+| Target | Result | Evidence |
+|---|---|---|
+| GitHub Pages | PASS | [Build and deployment run 52422542699](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52422542699), commit `2678e63` |
+| itch.io | PASS | [Deploy run 52422544817](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52422544817), commit `2678e63` |
+| Server tests | PASS | [CI run 52422544735](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52422544735), commit `2678e63` |
+
 ## Ladder release evidence
 | Check | Result |
 |---|---|
-| Server tests | PASS — CI run 52416083372 on `92c497e` |
+| Server tests | PASS — CI run 52422544735 on `2678e63` |
 | Two-browser Quick play, bot match, 5v5 room (local server) | PASS |
 | Emulated 390px portrait and landscape | PASS (headless Chrome) |
 | Real phone | NOT TESTED |

@@ -33,6 +33,7 @@ The existing campaign is an offline/local progression flow:
 - The campaign result resolver returns current battle spot outcomes and awards up to three stars.
 - Chapter star values are persisted under the localStorage key inkCamp.
 - The campaign map animation is an authored hand-drawn map reveal, not a record of a past battle.
+- The chapter's scout availability and briefing are authored in `CAMP` data; use `campHint` rather than inventing additional intel.
 
 The existing saved record does **not** contain a timestamp, seed, exact historical attack/defense placements, step-by-step movement, or a battle replay. Therefore:
 

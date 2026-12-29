@@ -1,11 +1,18 @@
-/* Campaign chapter list: a chapter opens after you win the one before. */
+/* System: UI. Campaign mission list: a chapter opens after you win the one before. */
+const SCOUT={ad:'Full scout report',a:'Attackers scouted',d:'Defenders scouted','':'No scout report'};
+function campCard(s,i,sv,d){
+  const ok=i===0||sv[i-1]>0,st=sv[i]||0,b=document.createElement('button');
+  b.style.cssText=`display:block;width:100%;margin:8px 0;padding:10px 12px;text-align:left;color:#2b2b2b;border:2px solid ${ok?'#2b2b2b':'#b5ad9d'};border-radius:12px;background:${ok?'#fffdf7':'#e8e1d2'};font:14px Nunito,sans-serif`;
+  b.disabled=!ok;
+  b.innerHTML=`<b style="font:17px 'Permanent Marker',cursive">${ok?'':'🔒 '}${i+1}. ${s.n}</b><span style="float:right">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><br>`
+    +(ok?`${s.t}<br><small>${s.sp.length} spots · ${s.a} attack, ${s.d} defend · ${SCOUT[s.sc]}</small>`:`<small>Win mission ${i} to unlock</small>`);
+  b.onclick=()=>{d.close();campPlay(i)};return b;
+}
 function campMenu(){
-  const d=document.createElement('dialog'),sv=campSave();
+  const d=document.createElement('dialog'),sv=campSave(),won=CAMP.filter((_,i)=>sv[i]>0).length;
   d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;width:min(92vw,360px)';
-  d.innerHTML='<h2 style="font-family:\'Permanent Marker\',cursive;margin:0 0 8px">Campaign</h2>';
-  CAMP.forEach((s,i)=>{const b=document.createElement('button'),ok=i===0||sv[i-1]>0,st=sv[i]||0;
-    b.style.cssText='display:block;width:100%;margin:6px 0;padding:10px;text-align:left';b.disabled=!ok;
-    b.textContent=`${ok?'':'🔒 '}${i+1}. ${s.n}  ${'★'.repeat(st)}${'☆'.repeat(3-st)}`;b.onclick=()=>{d.close();campPlay(i)};d.append(b)});
+  d.innerHTML=`<h2 style="font-family:'Permanent Marker',cursive;margin:0">Missions</h2><small>${won} of ${CAMP.length} won. Take more spots than your rival.</small>`;
+  CAMP.forEach((s,i)=>d.append(campCard(s,i,sv,d)));
   const x=document.createElement('button');x.textContent='Close';x.onclick=()=>d.close();d.append(x);
   d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }

@@ -18,6 +18,10 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 - `drafts/sandbox/campaign-reels/`: documentary field-dispatch preview for the four existing campaign chapters. It shows chapter maps and briefings only; no historical match replay or remote progress is claimed.
 - `drafts/sandbox/muster-briefing/`: staged pre-match briefing with the existing scout hint and rule-grounded lane advice; roster details are on demand. It is not integrated.
 - `drafts/sandbox/stroke-confirmation/`: working interaction preview for suppressing redundant first-placement toasts while preserving replacement, error, READY and battle-result messages. Presentation model only; not integrated.
+- `drafts/sandbox/flank-angle/`: distance-based final-60px approach-angle geometry preview; no combat bonus is applied.
+- `drafts/sandbox/ink-economy/`: illustrative path-length cost/delay comparison; coefficients are not tuned and no order is charged.
+- `drafts/sandbox/sightline-intelligence/`: fog-safe presence/observation report aging; no hidden position, identity, health, or order is shown.
+- `drafts/game/FLANK-ANGLE-SYSTEM.md`, `INK-ECONOMY.md`, and `SIGHTLINE-INTELLIGENCE.md`: research proposals with release-freeze boundaries and validation requirements.
 - `drafts/game/STROKE-CONFIRMATION-HIERARCHY.md`: remove duplicate success feedback so the on-map target/side label stays readable; preserve meaningful error and replacement feedback.
 - These experiments are review material, not integrated game features or completed missions.
 

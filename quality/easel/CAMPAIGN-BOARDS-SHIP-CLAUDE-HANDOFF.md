@@ -13,6 +13,8 @@ Eight responsive, map-first boards are committed here:
 
 Open the [Eight Campaign Chapter Boards](campaign-eight-chapter-boards.html) in the repository.
 
+Candidate order pools, rival attack/defense arrays, scout modes, representative perfect-play placements and exhaustive resolver-model counts are in [Campaign Mission Balance Proposals](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md). Those setups are proposals, not production values; Ship Claude should reproduce the counts with a pure test.
+
 The boards contain:
 - All eight chapters in the user's exact approved story order.
 - The approved hook and viewer decision on each chapter.
@@ -51,11 +53,11 @@ Initial balance direction only; Ship Claude should test these against the actual
 | III | 2 | 1 |
 | IV | 2 | 2 |
 | V | 2 | 2 |
-| VI | 3 | 2 |
-| VII | 3 | 2 |
-| VIII | 3 | 3 |
+| VI | 4 | 3 |
+| VII | 4 | 3 |
+| VIII | 4 | 3 |
 
-Enemy attack/defense arrays (`ea` / `ed`) have deliberately not been finalized in this visual handoff. Each array must align exactly with the objective list. Do not invent adaptive rival behavior or change the Campaign resolver to force the target difficulty.
+Candidate enemy attack/defense arrays (`ea` / `ed`) are now listed in `CAMPAIGN-MISSION-BALANCE-PROPOSALS.md`, aligned to the objective order in the boards. They remain unapproved candidate data until Ship Claude independently reproduces the balance counts and reports any degenerate or unfair setups. Do not invent adaptive rival behavior or change the Campaign resolver to force the target difficulty.
 
 ## Source-grounded constraints
 
@@ -95,7 +97,7 @@ This is the next implementation handoff. Please use the visual board file as the
 1. Confirm the current `main` HEAD and inspect the HTML board file.
 2. Confirm all 32 objective centers are within the 600 × 380 area and the minimum spacing is compatible with the 44-unit tap radius. Verify labels/order counters will fit at actual mobile scaling.
 3. Audit the four current mission records, menu, unlock flow, `campPlay`, resolver, star calculation and `inkCamp` persistence against the eight-chapter story. Focus first on save-safe progression options; do not modify runtime files yet.
-4. Review the proposed player order pools and recommend enemy `ea`/`ed` arrays for each chapter. Explain the intended winning approach and test for trivial, impossible, or degenerate setups using the existing resolver. Keep the result as a proposed balance table until design/owner approval.
+4. Reproduce the candidate order-pool and `ea`/`ed` analysis in `CAMPAIGN-MISSION-BALANCE-PROPOSALS.md` using a pure test against the existing resolver. Report any mismatch, trivial solution, impossible setup, or unintended star cap. Keep the values as proposed until design/owner approval.
 5. Report whether the current menu can fit eight cards plus drill/reel controls on a narrow phone and identify the smallest required scroll/height treatment.
 6. Confirm whether any new card/banner asset hook is actually necessary. The board HTML is design documentation, not a production banner asset.
 7. Return a concise technical decision: save strategy, mission data plan, required runtime files, regression tests, and risks.

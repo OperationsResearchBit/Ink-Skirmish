@@ -1,6 +1,6 @@
 /* System: Strategy. When an attack path touches a defender. NOT wired into combat yet.
    Aggressive dots engage from farther out; cautious dots must get closer. */
-const HQ=[360,690];
+const {HQ}=require('../config');
 const reach=d=>{const a=d?d.origin.aggression+d.drift.aggression:50;return Math.max(40,Math.min(80,60+(a-50)*.6))};
 // Distance walked along the path until the defender at `at` is within r; null if never.
 function contact(pts,at,r){

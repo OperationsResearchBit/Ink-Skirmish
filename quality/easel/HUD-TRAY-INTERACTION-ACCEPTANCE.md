@@ -23,9 +23,15 @@ The existing drawer has three visual states, but the implementation does not yet
 6. **Cancel / capture loss:** restore the prior stable state, clear drag styling and release gesture state. Do not reinterpret cancellation as a completed swipe.
 7. **Pen interruption:** duck the tray during a real stroke; restore to Peek only if it was open before. If it was collapsed, leave it collapsed.
 8. **Motion/accessibility:** state label and expanded state stay in sync; honor reduced motion; all controls and handle remain at least 44px high.
+9. **Color hierarchy:** Units is the tray's strongest visual anchor, using restrained gold/ochre parchment, a clearer edge or header rule and legible dark-ink text. Radio stays muted blue-grey; My dots muted green; Ability stays quiet until available/actionable. Keep inactive sections subdued. Do not change battlefield allegiance colors, and never use color as the only state cue.
+
+## Visual reference
+
+- [Color hierarchy board](HUD-TRAY-COLOR-HIERARCHY.html) shows the intended expanded-tray emphasis.
+- [Sliding field tray design](HUD-TRAY-SLIDE-DESIGN.md) defines the three states and gesture behavior.
 
 ## Verification gate
 
-Test pointer up, cancel and lost capture; tap after swipe; repeated quick swipes; pen start/end/cancel; resize while Peek/Expanded; portrait and landscape; keyboard activation and screen-reader state. Report automated/headless and physical-device results separately.
+Test pointer up, cancel and lost capture; tap after swipe; repeated quick swipes; pen start/end/cancel; resize while Peek/Expanded; portrait and landscape; keyboard activation and screen-reader state. Check text contrast and that Units remains the first visual read without overwhelming the battlefield. Report automated/headless and physical-device results separately.
 
 **No runtime change or test is claimed by this design review.**

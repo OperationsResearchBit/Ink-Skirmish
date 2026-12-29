@@ -174,3 +174,15 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Performance | NOT TESTED | Not measured |
 | Simplicity | PASS | Existing media query scoped to portrait; no new component or state |
 | Regression | NOT TESTED | Awaiting CI after commit |
+
+## Fighter art compressed (fighters.png to fighters.webp)
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | PASS | Looks only; no game logic changed |
+| Readability | PASS | Enlarged before/after comparison shows no visible difference; transparency identical, mean colour difference 1.26 of 255 |
+| Balance | PASS | No rule or server files changed |
+| Visual identity | PASS | Same art |
+| Mobile | NOT TESTED | No real phone |
+| Performance | NOT TESTED | 1,474 KB to 168 KB; load time on a phone not measured |
+| Simplicity | PASS | One file swapped (`docs/units/runner.js`) |
+| Regression | NOT TESTED | Quick Play and 5v5 pages load and draw it in headless Chrome; server tests pass |

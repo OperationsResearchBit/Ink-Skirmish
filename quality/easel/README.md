@@ -21,6 +21,7 @@ Nothing here is loaded by the game unless Ship Claude explicitly hooks approved 
 ## Campaign design
 - [Eight chapter boards](campaign-eight-chapter-boards.html): responsive maps in the approved story order.
 - [Visual acceptance](CAMPAIGN-BOARD-VISUAL-ACCEPTANCE.md): design review, not runtime art.
+- [Production-art inventory](CAMPAIGN-PRODUCTION-ASSET-INVENTORY.md): current runtime asset audit and proposed chapter-background contract.
 - [Ship Claude handoff](CAMPAIGN-BOARDS-SHIP-CLAUDE-HANDOFF.md): source constraints and save warning.
 - [Save strategy](CAMPAIGN-SAVE-STRATEGY-PROPOSAL.md): separate save approved; Classic four remain playable.
 - [Balance tests](CAMPAIGN-BALANCE-TEST-PROPOSAL.md), [eight-mission plan](CAMPAIGN-EIGHT-MISSION-PLAN-PROPOSAL.md), and [candidate values](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md).

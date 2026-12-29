@@ -1,5 +1,5 @@
 /* Cloth */
-const gl=view.getContext('webgl',{alpha:true,antialias:true});
+const gl=view.getContext('webgl',{alpha:true,antialias:true})||flatGL();
 const sh=(t,c)=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);return s};
 const pr=gl.createProgram();
 gl.attachShader(pr,sh(35633,'attribute vec2 p,t;attribute float l;varying vec2 v;varying float s;void main(){gl_Position=vec4(p,0,1);v=t;s=l;}'));

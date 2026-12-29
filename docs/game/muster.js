@@ -1,3 +1,4 @@
+/* System: UI. Pre-match Muster card. */
 /* Dismissible pre-match roster. It is an informational overlay; the uncovered board stays interactive. */
 (()=> {
   const root=document.createElement('div');
@@ -23,6 +24,14 @@
 .muster-foot{margin:6px 2px 0;text-align:center;font-size:10px;color:#66543d}
 #muster-reopen{pointer-events:auto;position:absolute;top:8px;right:8px;border:2px solid #8b6a3f;border-radius:18px;background:#f4e8cb;color:#2b1a10;padding:6px 11px;font:900 11px Georgia,serif}
 @media(orientation:landscape){#muster-card{top:6px}#muster-teams{gap:12px}.muster-player{min-height:43px}}
+@media(orientation:landscape) and (max-height:500px){
+#muster-card{width:min(96vw,760px);top:4px;max-height:calc(100% - 6px);padding:3px 6px}
+#muster-card header{top:-3px;font-size:12px;padding:0 2px 2px}#muster-card header button{height:28px;width:44px;font-size:18px}
+#muster-teams{gap:8px;padding-top:3px}.muster-team{padding:1px 5px}.muster-team h3{margin:0;font-size:10px}
+.muster-player{min-height:0;height:23px;padding:0;gap:4px}.muster-player canvas{width:14px;height:19px}
+.muster-copy{flex:1;display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.muster-name{font-size:11px;flex:none}.muster-meta,.muster-style{margin:0;font-size:9px;overflow:hidden;text-overflow:ellipsis;min-width:0}.muster-style{flex:none}
+.muster-foot{display:none}}
 @media(max-width:340px){#muster-card{width:96vw;padding:6px}.muster-team{padding:3px}.muster-player{gap:3px}.muster-player canvas{width:21px;height:30px}.muster-name{font-size:11px}}
 `;
   document.head.append(style);

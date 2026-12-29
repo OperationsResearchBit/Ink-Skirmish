@@ -63,7 +63,7 @@ body.inking .commands{opacity:.35}
 <script>
 (()=>{
 const drawer=document.getElementById('drawer'),inner=document.getElementById('drawerInner'),tab=document.getElementById('tab'),field=document.getElementById('field'),status=document.getElementById('status');
-let state='collapsed',gesture=null,stroke=null,restore=null;
+let state='collapsed',gesture=null,stroke=null,suppressClick=false;
 const heights=()=>({collapsed:0,peek:Math.min(inner.scrollHeight,74),expanded:inner.scrollHeight});
 function report(message){status.innerHTML='<b>'+message+'</b>'}
 function set(next){
@@ -87,6 +87,7 @@ function finishGesture(e,cancelled){
  if(!gesture||gesture.id!==e.pointerId)return;
  const g=gesture;gesture=null;drawer.classList.remove('drag');
  if(cancelled){set(state);report('Swipe cancelled — drawer returned to '+state+'.');return}
+ if(g.moved)suppressClick=true;
  const delta=g.y-e.clientY;
  if(g.moved){set(Math.abs(delta)<=25?state:Math.abs(delta)<=80?'peek':delta>0?'expanded':'collapsed');report('Swipe settled — '+state+'.')}
 }
@@ -94,6 +95,7 @@ tab.addEventListener('pointerup',e=>finishGesture(e,false));
 tab.addEventListener('pointercancel',e=>finishGesture(e,true));
 tab.addEventListener('lostpointercapture',e=>{if(gesture&&gesture.id===e.pointerId)finishGesture(e,true)});
 tab.addEventListener('click',()=>{
+ if(suppressClick){suppressClick=false;return}
  if(gesture)return;
  if(state==='collapsed')set('expanded');else set('collapsed');
  report('Tab activated — '+state+'.');

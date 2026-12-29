@@ -1,7 +1,7 @@
 /* System: UI. Opens a local Codex reference plate in an accessible lightbox. */
 (function(global){
   function show(src,caption,alt){
-    const u=new URL(src,location.href);
+    let u;try{u=new URL(src,location.href)}catch(e){return}
     if(u.origin!==location.origin||!(/\.(webp|svg)$/i).test(u.pathname))return;
     const old=document.getElementById('ink-codex-plate');if(old)old.remove();
     if(!document.getElementById('ink-codex-css')){
@@ -11,7 +11,7 @@
     }
     const d=document.createElement('dialog');d.id='ink-codex-plate';d.setAttribute('aria-label','Tactical Codex reference');
     const img=document.createElement('img');img.src=u.href;img.alt=alt||'Tactical Codex illustration';img.decoding='async';img.style.cssText='display:block;max-width:92vw;max-height:78vh;margin:auto';
-    const p=document.createElement('p');p.textContent=caption||'Tactical reference';p.style.cssText='text-align:center;font:600 13px Georgia,serif';
+    const p=document.createElement('p');p.id='ink-codex-caption';p.textContent=caption||'Tactical reference';p.style.cssText='text-align:center;font:600 13px Georgia,serif';d.setAttribute('aria-describedby',p.id);
     const b=document.createElement('button');b.type='button';b.textContent='Close';b.autofocus=true;b.onclick=()=>d.close();
     d.append(img,p,b);d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>d.remove();
     document.body.append(d);d.showModal();

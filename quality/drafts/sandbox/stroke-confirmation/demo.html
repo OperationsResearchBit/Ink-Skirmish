@@ -1,0 +1,8 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stroke confirmation study</title>
+<style>body{font:15px system-ui;max-width:520px;margin:20px auto;padding:14px;background:#201e1b;color:#f4ead5}button{min-height:44px;margin:4px;padding:9px 12px;background:#e8d7b2;color:#241b12;border:1px solid #9b7944;border-radius:8px}article{margin:12px 0;padding:14px;border:1px solid #92784e;border-radius:10px}#map{font: bold 16px Georgia;color:#f1d18a}#toast{min-height:40px;color:#f4ead5}small{color:#bfae91}</style>
+<h2>ORDER CONFIRMATION</h2><small>Choose an event. Valid placement uses the map label; other messages are reserved for meaningful changes or failures.</small>
+<p><button data-e="placed">First placement</button><button data-e="moved">Replacement</button><button data-e="short">Too short</button><button data-e="locked">Locked</button><button data-e="ready">READY</button><button data-e="blocked">Blocked</button><button data-e="breakthrough">Breakthrough</button></p>
+<article><small>PERSISTENT MAP LABEL</small><p id="map">Attacking: Bridge · Left</p></article><article><small>TRANSIENT STATUS</small><p id="toast">No duplicate success toast.</p></article>
+<script src="stroke-confirmation.js"></script><script>
+document.querySelectorAll("button").forEach(function(b){b.onclick=function(){var e=b.dataset.e,m=InkStrokeConfirm.message(e,"Bridge","Village");map.textContent=e==="placed"?"Attacking: Village · Centre":e==="moved"?"Attacking: Village · Centre":map.textContent;toast.textContent=m.show?m.text:"(suppressed) No toast — read the map label.";};});
+</script>

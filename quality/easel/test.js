@@ -8,4 +8,8 @@ for(const f of fs.readdirSync(__dirname).filter(f=>f.endsWith('.js'))){
 }
 const names=vm.runInContext(read('docs/units/cd.js')+read('docs/units/cm.js')+';DOTS.map(d=>d[0])',box);
 assert.deepStrictEqual(Object.keys(box.window.UNIT_COPY).sort(),[...names].sort());
+const reel={};vm.createContext(reel);
+vm.runInContext(['docs/game/camp-a.js','docs/game/camp-b.js','quality/easel/reel.js'].map(read).join('\n')+
+  ";const SCOUT={ad:1,a:2,d:3,'':4};this.pages=CAMP.map((_,i)=>reelPage(i))",reel);
+for(const p of reel.pages)assert(p.title&&p.spots&&p.scout&&/^M[\d ]+( L[\d ]+)+$/.test(p.route),'bad reel '+p.title);
 console.log('easel ok:',names.length,'units');

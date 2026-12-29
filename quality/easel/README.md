@@ -2,16 +2,19 @@
 
 `quality/drafts/` is the to-do column (ChatGPT edits it). This folder is work in progress (Claude). Nothing here is loaded by the game.
 
-## Doing
-- **Unit copy in the Army inspect view.** Done when: tagline and description show for the inspected unit, fit a 390 px phone, add no stat claims, and the tests pass.
+## Bug in the live game (needs a change in `docs/`)
+- Battle Report orders draw near-white: `card-orders.js` inherits the spot-name outline colour. Fix: set `g.strokeStyle='#3a3a3a'` per order.
 
-## Done
-- **Codex unit copy checked against the glyphs** (`codex-copy-1..4.js`); six entries rewritten. Ink has no glyph, so its text stays general.
+## Ready to hook into the game (tried in a scratch copy at 390 px)
+Each file names its hook in the header.
+- `codex-copy-1..4.js` + `inspect-copy.js`: unit description in the Army shelf.
+- `card-skin.js`: own order in the equipped skin on the Battle Report. Includes the colour fix hook. Check that textures read at card size.
+- `reel.js`: campaign field reel. Still needs a button on each mission card.
 
-## Next, can be built client-side
-1. Cosmetic skin on the Battle Report image (`BATTLE-REPORT-SKIN-INTEGRATION.md`).
-2. Order replaced message, "Order moved · Ridge → Village" (`STROKE-CONFIRMATION-HIERARCHY.md`).
-3. Campaign field reels (`CAMPAIGN-FIELD-REELS.md`).
+Hooking in also means adding the files to `docs/game/files.js`.
+
+## Next
+Re-check `drafts/` for new cards.
 
 ## Needs server work or balance testing first
 Contact and intercept, flank angle, arrival order, ink economy, sightline reports, command feedback for blocked or breakthrough.
@@ -20,7 +23,7 @@ Contact and intercept, flank angle, arrival order, ink economy, sightline report
 Field Sandbox mode, Ink Tides event, monetization and premium checkout, storefront, codex plate art, progression icons.
 
 ## Already in the game
-Muster card, HUD fading while drawing, short-stroke notes.
+Muster card, HUD fading while drawing, short-stroke notes, "order replaced" message.
 
 ## Reference or tools
 Balance gate, industry ideas, monetization and ink style audits, personality engagement review.

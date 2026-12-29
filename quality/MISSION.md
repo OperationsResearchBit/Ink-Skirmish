@@ -75,3 +75,8 @@ This is the product and gameplay mission, including sustainable commercial opera
 ChatGPT may edit `quality/drafts/units/`, `quality/drafts/game/`, and `quality/drafts/sandbox/`. Claude owns `docs/`, `server/`, `unity/` and `.github/`; Claude ports approved proposals into the game. The release checklist is authoritative for evidence; do not mark an item complete from a prototype or emulation alone.
 
 No gameplay mission is marked complete by these sandbox commits. Mission 5 has an audit, disconnected storefront preview, and commerce design, but no payment integration, paid product, or storefront is live. Cosmetic visibility and Battle Report are validation proposals only. Mission 6 has a disconnected prototype and design handoff; a live Sandbox entry and mode are not implemented. Missions 7–9 are future design missions only; no event, bluffing mechanic or asynchronous mode is live.
+
+
+## Current draft-owner handoff (2026-12-29)
+
+- `drafts/game/WEBGL-TO-2D-PRESENTATION-HANDOFF.md`: source-checked P0 implementation brief for Claude. It defines the null-WebGL startup branch using the existing `src` painter and the existing `fit(W,H)` geometry, separates post-acquisition context loss from startup fallback, and lists renderer/interaction/release acceptance checks. This is a draft only; no `docs/` files changed and no Android device test is claimed.

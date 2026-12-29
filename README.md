@@ -115,6 +115,12 @@ Without those variables the server falls back to `wallets.json` (or the file nam
 
 On Render's free plan the server sleeps when idle, so the first visit can take about a minute. Wallets are not affected by sleeping or redeploys once Supabase is set up.
 
+## Contribute and report
+
+- [Contributing guide](CONTRIBUTING.md): architecture boundaries, local testing, and pull request expectations.
+- [Report a bug](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/new?template=bug_report.yml) or [request a feature](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/new?template=feature_request.yml). Please do not include recovery codes or wallet tokens in public reports.
+- [Report a security vulnerability privately](https://github.com/OperationsResearchBit/Ink-Skirmish/security/advisories/new).
+
 ## Roadmap
 
 - Arrow paths and defense lines that affect the battle

@@ -37,6 +37,7 @@ This is the product and gameplay mission, including sustainable commercial opera
 - `drafts/game/STROKE-CONFIRMATION-HIERARCHY.md`: remove duplicate success feedback so the on-map target/side label stays readable; preserve meaningful error and replacement feedback.
 - `drafts/game/MONETIZATION-MISSION.md` and `MONETIZATION-AUDIT.md`: commercial roadmap and source audit.
 
+- `drafts/sandbox/battle-report-skins/`: sub-2KB disconnected visual study of Ink/Crayon/Pencil/Powder on a result card; enemy paths remain simplified. It is illustrative, not connected to live match data.
 - `drafts/game/INK-STYLE-AND-BATTLE-REPORT-AUDIT.md`: source audit confirms Ink/Crayon/Pencil/Powder are existing render-only line skins and an opt-in Battle Report PNG already exists. The report currently uses neutral gray strokes; a disconnected style-preserving preview is the next safe experiment. No runtime or match-history changes.
 - `drafts/game/COSMETIC-VISIBILITY-AND-BATTLE-REPORT.md`: separates free ink-type simulation semantics from render-only paid/earned ink styles; defines simulation invariants, an opt-in privacy-safe Battle Report hypothesis, validation gates, and a source-audit handoff. No live renderer or match-history changes.
 - `drafts/game/PREMIUM-COSMETIC-COMMERCE-DESIGN.md`: secure one-time cosmetic purchase, webhook, entitlement, refund and recovery design; no provider or runtime integration selected.

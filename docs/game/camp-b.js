@@ -7,5 +7,5 @@ CAMP.push(
   sp:[['Pass',90,290],['Cabin',100,150],['Lake',210,60],['Summit',330,200],['Mine',470,290],['Fort',510,100]],
   art:[['h',140,230],['h',260,300],['h',400,140],['h',320,60],['p',[[90,290],[330,200],[510,100]]],['p',[[100,150],[330,200],[470,290]]],['t',40,60],['t',550,230],['t',580,320]]}
 );
-const campHint=s=>{const nm=(v)=>s.sp.filter((_,i)=>v[i]).map(p=>p[0]).join(', ');
+const campHint=s=>{const nm=(v)=>s.sp.filter((_,i)=>v[i]).map(p=>p[0]).join(', ')||'nothing';
   return s.sc==='ad'?`Scout: they attack ${nm(s.ea)} and defend ${nm(s.ed)}.`:s.sc==='a'?`Scout: their attackers go to ${nm(s.ea)}.`:s.sc==='d'?`Scout: they defend ${nm(s.ed)}.`:'No scout report. Their attackers go west, their defenders east.'};

@@ -13,7 +13,8 @@ function campMenu(){
   d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;width:min(92vw,360px)';
   d.innerHTML=`<h2 style="font-family:'Permanent Marker',cursive;margin:0">Missions</h2><small>${won} of ${CAMP.length} won. Take more spots than your rival.</small>`;
   d.append(drillButton(),labButton());
+  if(typeof campUse==='function'){const w=document.createElement('button');w.textContent=campKey==='inkCamp8'?'Classic missions':'Eight chapters';w.style.minHeight='44px';w.onclick=()=>{campUse(campKey!=='inkCamp8');d.close();campMenu()};d.append(w)}
   CAMP.forEach((s,i)=>d.append(campCard(s,i,sv,d),reelButton(i)));
-  const x=document.createElement('button');x.textContent='Close';x.onclick=()=>d.close();d.append(x);
+  const x=document.createElement('button');x.textContent='Close';x.onclick=()=>d.close();x.style.minHeight='44px';d.append(x);
   d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }

@@ -13,7 +13,7 @@ Nothing in this folder is loaded by the game unless Ship Claude explicitly hooks
 - [Eight Campaign chapter boards](campaign-eight-chapter-boards.html): responsive visual map boards for the approved story order. Phone label pass by Grok Bot, Dec 29, 2026.
 - [Visual acceptance](CAMPAIGN-BOARD-VISUAL-ACCEPTANCE.md): per-board result. Design references, not runtime art. Not owner-approved beyond the chapter order.
 - [Ship Claude handoff](CAMPAIGN-BOARDS-SHIP-CLAUDE-HANDOFF.md): earlier source constraints and save warning.
-- [Save strategy proposal](CAMPAIGN-SAVE-STRATEGY-PROPOSAL.md): needs the owner's decision before runtime work.
+- [Save strategy](CAMPAIGN-SAVE-STRATEGY-PROPOSAL.md): owner approved a separate save; the classic four stay playable.
 - [Balance test proposal](CAMPAIGN-BALANCE-TEST-PROPOSAL.md) and [eight-mission plan proposal](CAMPAIGN-EIGHT-MISSION-PLAN-PROPOSAL.md).
 - [Mission balance proposals](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md): candidate values, not production records.
 
@@ -31,7 +31,7 @@ These Easel files have counterparts that the game loads. The docs copies are the
 - `gl-shim.js` and `gl-guard.js`. `docs/game/gl2d.js` is a separate 2D fallback used by `cloth-gl.js`. Whether that covers Facebook's browser is not verified here.
 
 ## Needs your decision
-Campaign save strategy, field sandbox mode, Ink Tides event, monetization, storefront, codex plate art, progression icons.
+Field sandbox mode, Ink Tides event, monetization, storefront, codex plate art, progression icons.
 
 ## Reference
 [Codex plate requirements](CODEX-PLATE-TRIGGER-INTEGRATION.md), [Battle Report contrast note](CARD-ORDERS-CONTRAST-FIX.md).

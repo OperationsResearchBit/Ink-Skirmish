@@ -39,12 +39,12 @@ Issues in the supplied snippet:
 - There is no explicit close button, accessible image description, focus management or reduced-motion handling.
 - It does not constrain image URLs to local assets.
 
-The repository already uses native `<dialog>` and `showModal()` in its lesson and post-match UI. The sandbox helper therefore uses a native modal dialog, creates DOM nodes directly, assigns `img.src` only after same-origin and file-type checks, sets captions with `textContent`, supplies alternative text and a close button, supports the browser's Escape/focus behavior, and disables its 220ms animation for reduced-motion users.
+The repository already uses native `<dialog>` and `showModal()` in its lesson and post-match UI. The sandbox helper therefore uses a native modal dialog, creates DOM nodes directly, catches malformed URLs, assigns `img.src` only after same-origin and file-type checks, sets captions with `textContent` and `aria-describedby`, supplies alternative text and a close button, supports the browser's Escape/focus behavior, and disables its 220ms animation for reduced-motion users.
 
 ## 4. Prototype files and limits
 
 - `drafts/sandbox/codex-plate/codex-plate.svg`: small vector Codex illustration, 2,945 bytes.
-- `drafts/sandbox/codex-plate/codex-plate.js`: isolated lightbox helper, 1,726 bytes; classic script, no imports.
+- `drafts/sandbox/codex-plate/codex-plate.js`: isolated lightbox helper, 1,811 bytes; classic script, no imports.
 - `drafts/sandbox/codex-plate/demo.html`: preview page.
 
 The SVG is a sandbox reference, not a final production asset or a pixel-perfect runtime screenshot. Generated raster art selected for `docs/` should be compressed to WebP and remain below 150 KB, with dimensions chosen for the actual mobile display. Keep large originals out of the live client directory.
@@ -72,4 +72,4 @@ Claude owns `docs/`. Before integration:
 
 ## 7. Current verification
 
-The sandbox helper was checked with `node --check` and measured at 1,726 bytes. This confirms syntax and source-size only; it does not prove browser interaction, screen-reader behavior, physical-phone layout, or production integration.
+The sandbox helper was checked with `node --check` after URL and caption hardening and measured at 1,811 bytes. This confirms syntax and source-size only; it does not prove browser interaction, screen-reader behavior, physical-phone layout, or production integration.

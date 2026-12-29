@@ -1,2 +1,15 @@
 var assert=require("assert");
 var F=require("./flank-angle/flank-angle.js");
+var E=require("./ink-economy/ink-economy.js");
+var S=require("./sightline-intelligence/sightline-intelligence.js");
+var curve=[{x:0,y:0},{x:30,y:0},{x:30,y:30}];
+assert(Math.abs(F.angle(curve,{x:0,y:1})-45)<.01,"final 60px uses whole-window chord");
+assert(Math.abs(F.angle([{x:0,y:0},{x:60,y:0}],{x:1,y:0}))<.01,"frontal is zero");
+assert(Math.abs(F.angle([{x:0,y:0},{x:60,y:0}],{x:-1,y:0})-180)<.01,"rear is 180");
+assert.strictEqual(F.angle([{x:1,y:1},{x:1,y:1}],{x:1,y:0}),null,"zero path is invalid");
+assert.strictEqual(F.angle([{x:0,y:0},{x:60,y:0}],null),null,"missing facing is invalid");
+assert.strictEqual(E.length([{x:0,y:0},{x:3,y:4}]),5,"path length");
+assert.strictEqual(E.compare([{x:0,y:0},{x:80,y:0}],400).share,20,"budget share");
+assert.strictEqual(S.report("presence",40),"Contact report expired","presence expires");
+assert.strictEqual(S.report("observed",4),"Visible unit observed","fresh observation");
+console.log("9 strategy prototype assertions passed");

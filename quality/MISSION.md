@@ -2,7 +2,10 @@
 
 This is the product and gameplay mission, including sustainable commercial operation.
 
-## Mission order
+## Mission
+
+- `drafts/game/MOBILE-BATTLEFIELD-BLANK-DESK-INVESTIGATION.md`: screenshot-backed Android/Facebook in-app-browser rendering blocker. HUD controls appear while the parchment battlefield is absent and desk texture dominates. Records verified renderer facts, diagnostic probes, a safe fallback direction and physical-device acceptance checks. Root cause unproven; Claude owns runtime fix.
+ order
 
 1. **Minimal architecture boundaries** — preserve classic scripts, hitboxes/scaling, capture rules, equal deployment budget, max two bonds and phase isolation. No file splits before 1.0.
 2. **Codex battlefield and command loop** — make ATTACK, DEFEND and READY unmistakable; teach drawing, acknowledge and lock orders; explain blocked/breakthrough outcomes without sound; validate first-match comprehension.

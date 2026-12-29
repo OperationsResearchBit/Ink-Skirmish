@@ -1,5 +1,5 @@
 /* Cloth */
-const gl=view.getContext('webgl',{alpha:true,antialias:true})||flatGL();
+const raw=view.getContext('webgl',{alpha:true,antialias:true}),gl=raw&&!raw.isContextLost()?raw:flatGL();
 const sh=(t,c)=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);return s};
 const pr=gl.createProgram();
 gl.attachShader(pr,sh(35633,'attribute vec2 p,uv;attribute float l;varying vec2 v;varying float s;void main(){gl_Position=vec4(p,0,1);v=uv;s=l;}'));
@@ -17,7 +17,7 @@ void main(){
   c.rgb+=r*ink*glint*.3;
   gl_FragColor=vec4(c.rgb*s*c.a,c.a);
 }`));
-gl.linkProgram(pr);gl.useProgram(pr);
+gl.linkProgram(pr);flatGuard(gl,pr);gl.useProgram(pr);
 const N=30,M=36,data=new Float32Array((N+1)*(M+1)*5),idx=[];
 for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;idx.push(a,a+1,b,a+1,b+1,b)}
 const vb=gl.createBuffer();gl.bindBuffer(34962,vb);

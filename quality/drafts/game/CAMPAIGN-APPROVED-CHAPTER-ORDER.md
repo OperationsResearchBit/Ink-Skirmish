@@ -1,6 +1,6 @@
 # Campaign — approved chapter order and difficulty targets
 
-**Status:** User-approved story order; difficulty is a proposed design target. Easel boards are still pending.  
+**Status:** User-approved story order; difficulty is a proposed design target. Eight visual boards and candidate mission-balance proposals are now committed; runtime implementation remains gated on Ship Claude's save/progression audit and production-aligned balance tests.  
 **Prepared:** 2026-12-29  
 **Purpose:** Give Ship Claude the approved narrative sequence and an initial difficulty curve while keeping implementation gated on Easel's map/visual boards.
 
@@ -43,12 +43,18 @@ Resolved by the user:
 Proposed here:
 - Initial difficulty target for each chapter, on a 1–5 scale.
 
-Still required from Easel:
-- Eight chapter visual boards/storyboards.
-- For each playable map: objective names, approximate coordinates, and which features are terrain decoration versus tappable objectives.
-- Clarification of which scenes reuse or modify existing map geometry and which need new maps.
-- A distinct tactical visual identity for repeated bridge and harbor settings.
-- Mobile menu/card treatment and any chapter-banner asset budget.
+Visual design package now supplied by ChatGPT while temporarily covering Easel:
+- Eight responsive chapter boards: `quality/easel/campaign-eight-chapter-boards.html`.
+- 32 named objective centers with explicit coordinates on the 600 × 380 canvas.
+- Decorative terrain is distinguished from tappable objectives; the board notes that dashed composition guides are not movement paths.
+- Bridge and harbor chapters have separate map compositions and tactical identities.
+- Proposed difficulty targets and candidate rival setups are in `quality/easel/CAMPAIGN-MISSION-BALANCE-PROPOSALS.md`.
+
+Still requiring visual/device QA:
+- Actual browser rendering and label fit at narrow mobile widths.
+- Real touch-target verification on a phone/tablet.
+- Human playtests to calibrate the proposed difficulty curve.
+- Any production chapter-banner asset decision; the HTML board is design documentation, not an optimized game asset.
 
 ## Compatibility warning: do not equate this story sequence with current record indexes
 
@@ -72,18 +78,28 @@ The current `inkCamp` save is an index-based star array. Therefore:
 
 **Approved story order:** use the eight rows above, exactly in that sequence.  
 **Difficulty targets:** use the 1/5 through 5/5 curve above as design intent.  
-**Easel boards:** not yet supplied; do not finalize map coordinates, art arrays, or runtime records before they arrive.
+**Visual boards:** supplied in `quality/easel/campaign-eight-chapter-boards.html`; use those named objectives and coordinates as the design reference. Candidate balance setups are in `quality/easel/CAMPAIGN-MISSION-BALANCE-PROPOSALS.md`. Neither file is a production runtime module or proof of mobile/touch QA.
 
 Please:
 1. Acknowledge the chapter order and proposed difficulty scale in the implementation plan.
-2. Wait for Easel's eight boards and exact spot maps before implementing mission data.
-3. Audit and propose a save-safe mapping from the current four mission records to this approved eight-chapter sequence. Report whether a migration or separate legacy progression treatment is required.
-4. Once boards arrive, turn each mission into a valid Campaign record using the current data contract (`n,t,a,d,ea,ed,sc,sp,art`), ensuring `ea.length === ed.length === sp.length`.
-5. Preserve existing battle rules, star scoring, unlock semantics, and unrelated tutorial/multiplayer behavior unless a separately approved design explicitly changes them.
-6. Test fresh and existing saves, all unlock transitions, win/tie/loss, Retry, Next, all eight records, and narrow mobile Campaign-menu scrolling. Report tests against the exact implementation commit SHA.
+2. Use the committed eight boards and objective coordinate atlas; do not infer new objective spots from decorative landmarks.
+3. Audit and propose a save-safe mapping from the current four mission records to this approved eight-chapter sequence. Report whether a migration or separate legacy progression treatment is required before touching runtime progression.
+4. Reproduce the candidate balance tables and all eight perfect-play examples in a pure test against the production resolver. Chapter I and II star-count corrections are recorded in the balance proposal; report any further mismatch or degenerate setup.
+5. Once the owner approves the save strategy and candidate rival setups, turn each mission into a valid Campaign record using the current data contract (`n,t,a,d,ea,ed,sc,sp,art`), ensuring `ea.length === ed.length === sp.length`.
+6. Preserve existing battle rules, star scoring, unrelated tutorial/multiplayer behavior, and other saved keys unless separately approved.
+7. Test fresh and existing saves, all unlock transitions, win/tie/loss, Retry, Next, all eight records, and narrow mobile Campaign-menu scrolling. Report tests against the exact implementation commit SHA.
 
 Do not infer mission coordinates from the concept art. A visual landmark is not an objective unless the board labels it as tappable.
 
 ## Handoff boundaries
 
-ChatGPT owns this coordination document. Easel owns visual boards and its design/ticket files. Ship Claude owns runtime implementation, tests, and implementation commits. This document records the user's approved narrative order; it does not change runtime code, Campaign records, saved progress, map art, or UI.
+ChatGPT owns this coordination document and is temporarily covering Easel's visual-design responsibilities, including the committed board and balance proposal files, until the user assigns a replacement Easel AI. Ship Claude owns runtime implementation, tests, mobile/runtime verification and implementation commits. This document records the user's approved narrative order; it does not change runtime code, Campaign records, saved progress, map art, or UI.
+
+
+## Current board and verification links
+
+- [Eight responsive chapter boards](../easel/campaign-eight-chapter-boards.html)
+- [Candidate mission balance and objective coordinates](../easel/CAMPAIGN-MISSION-BALANCE-PROPOSALS.md)
+- [Ship Claude technical handoff and static verification update](../easel/CAMPAIGN-BOARDS-SHIP-CLAUDE-HANDOFF.md)
+
+The design-side static review confirms 32 objective centers, exact coordinate agreement between the board and coordinate atlas, and corrected Chapter I/II star columns. It does **not** replace Ship Claude's production-resolver tests, actual browser/mobile rendering, touch checks or human balance playtests.

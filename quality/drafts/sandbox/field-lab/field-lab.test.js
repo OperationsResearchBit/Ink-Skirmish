@@ -11,4 +11,4 @@ a.throws(()=>resolve([3,0,0],[0,0,0],[0,0,0],[0,0,0]));
 a.throws(()=>resolve([2,1,0],[0,0,0],[0,0,0],[0,0,0]));
 a.throws(()=>resolve([-1,0,0],[0,0,0],[0,0,0],[0,0,0]));
 a.throws(()=>resolve([1,0],[0,0,0],[0,0,0],[0,0,0]));
-console.log('Field Sandbox: 14 assertions passed');
+console.log('Field Sandbox: 18 assertions passed');

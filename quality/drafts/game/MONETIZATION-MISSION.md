@@ -9,6 +9,8 @@ This mission follows the 1.0 launch gates. Discovery, pricing research, art dire
 ## Product principles
 
 - Sell expression, identity, convenience, and support — never a competitive win rate.
+- Prioritize cosmetics players and opponents can actually see during play; catalogue presence alone is not product value.
+- Separate free ink-type simulation semantics from render-only ink style. Paid style must never change hitboxes, semantic width, timing, path geometry, collision, or resolver inputs.
 - Keep core competitive play fair: no paid damage, health, speed, deployment budget, hidden information, or exclusive combat abilities.
 - Clearly disclose what is purchased, whether it is consumable or permanent, and any refund/expiry restrictions.
 - Preserve earned progression. Paid cosmetics may complement, not erase, the earned coin/XP path.
@@ -20,13 +22,15 @@ This mission follows the 1.0 launch gates. Discovery, pricing research, art dire
 
 ## Delivery order
 
-1. **Premium cosmetic catalogue** — define new banner collections, heraldry, emblems, ink trails, victory presentation, commander portraits, and seasonal insignia. Audit current shop ownership and unlock flows before adding products. Do not convert existing earned-currency items into paid-only products.
-2. **First direct-to-consumer product** — launch one transparent, one-time, non-consumable cosmetic collection (working SKU: `founders-field-kit-v1`). Keep it separate from coins and XP. No permanent XP multiplier, paid combat benefit, or paid mode access.
-3. **Storefront and fulfilment** — choose a payment provider; implement hosted checkout, server-verified signed webhooks, idempotency, entitlement grants, retries, refunds, chargebacks, restore and reconciliation.
+1. **Cosmetic visibility audit** — inspect the actual ink type, line skin and renderer code. Define which properties are simulation semantics and which are render-only. Do not assume crayon/pencil/powder mechanics from their names.
+2. **Visible style validation** — prototype two or three render-only ink styles and test opponent recognition and attack/defense readability at phone scale. Keep existing ink types and their gameplay semantics free.
+3. **Battle Report feasibility** — audit post-match stroke/result data and privacy boundaries; prototype an opt-in, accurate share card only if the source retains the required facts. Measure actual exports/shares before investing in report frames or a broad catalogue.
+4. **First direct-to-consumer product** — only after visibility validation, launch a small transparent, one-time, non-consumable cosmetic collection. Candidate SKUs include a visible ink style and a report frame; exact contents and price require owner approval. Keep it separate from coins and XP. No XP multiplier, paid combat benefit, or paid mode access.
+5. **Storefront and fulfilment** — choose a payment provider; implement hosted checkout, server-verified signed webhooks, idempotency, entitlement grants, retries, refunds, chargebacks, restore and reconciliation.
 4. **Supporter products** — consider a clearly described supporter tier or community sponsorship after one-time fulfilment is proven. Do not promise recurring rewards until renewals and cancellation are supported.
 5. **Optional coin packs** — evaluate only after the premium entitlement and refund pipeline is proven and the owner approves the economy impact. Coin packs must not include XP multipliers or combat power.
 6. **Launch and measure** — test purchase, restore/recovery, refund, failure, and support flows on real devices; measure conversion, refund rate, repeat purchase, and player sentiment without pay-to-win incentives.
-7. **Later experiments** — consider rewarded ads outside the match loop and additional platforms only when player experience and economics justify them.
+8. **Later experiments** — consider opt-in rewarded cosmetic trials outside the match loop only after ad-provider, privacy, age, regional, fraud and platform-policy review. Starter packs with XP boosts are not approved; coin packs and advertising are not assumed fallback businesses.
 
 ## Existing foundation — audit completed
 
@@ -55,7 +59,7 @@ The AGPL-3.0 license does not by itself prohibit commercial activity. Preserve r
 
 ## Industry proposal review
 
-See `INDUSTRY-IDEAS-REVIEW.md` for the decisions on starter packs, XP multipliers, direct-to-consumer cosmetics, paid Async Duel, randomized drops, Ink Tides, and reward-table experiments. The first paid product remains a single transparent cosmetic collection. Coin packs and subscriptions are not the first launch.
+See `INDUSTRY-IDEAS-REVIEW.md` for the decisions on starter packs, XP multipliers, direct-to-consumer cosmetics, paid Async Duel, randomized drops, Ink Tides, and reward-table experiments. See `COSMETIC-VISIBILITY-AND-BATTLE-REPORT.md` for the ink-style taxonomy, simulation invariants, report-card hypothesis and validation sequence. The first paid product is not locked until visible-style recognition and report feasibility are tested. Coin packs, subscriptions and rewarded ads are not assumed first-launch products.
 
 ## Next implementation brief
 

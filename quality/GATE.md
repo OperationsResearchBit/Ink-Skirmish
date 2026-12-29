@@ -202,11 +202,15 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 
 
 ## Architecture size rule: 2 KB per JavaScript module
-The source-module target is **2,048 bytes maximum per JavaScript file**. The earlier 10 KB threshold was incorrect and must not be used as the architecture acceptance criterion. Split by responsibility, preserve classic-script load order and shared global bindings, and do not split blindly where it would create fragile coupling.
+
+The accepted scope is **all JavaScript modules under `docs/`**, with a maximum of **2,048 bytes per file**. The `server/` directory is explicitly exempt in `ARCHITECTURE.md`; the former full-repository count incorrectly included exempt server files.
 
 | Check | Result | Evidence |
 |---|---|---|
-| Full-repository JavaScript inventory | NOT PASSING | Audit of commit `242d2d4`: 243 JavaScript files; 40 remain above 2,048 bytes across `docs/` and `server/` |
-| Unit runner decomposition | PASS | `runner.js` split into `runner-data.js`, `runner-signature.js`, `figure-sheet.js`, `figure-cutout.js`, `figure.js`, and a small `runner.js`; all six are below 2,048 bytes |
-| Load order | NOT TESTED | `docs/game/files.js` now loads the runner modules in dependency order; browser smoke test and full CI still required |
-| Remaining oversized modules | OPEN | Prioritize UI files by responsibility, then server modules and test files; do not mark the 2 KB rule complete until every in-scope JavaScript file is at or below the limit or has an explicitly documented exception |
+| Docs JavaScript inventory | PASS | Commit `dbf9c48`: 260 JavaScript files under `docs/`, zero above 2,048 bytes (recursive Git tree file sizes) |
+| Unit disk, unlock and link splits | PASS | `docs/units/disk-data.js`, `disk-face.js`, `unlock-card.js`, `link-draw.js`, `link-plan.js`; entry files remain below limit |
+| Ink and live presentation splits | PASS | `docs/ink-flow/glue-frame.js`, `docs/game/live-render.js` |
+| Drawer and battle-story splits | PASS | `docs/game/drawers-gear.js`, `drawers-playback.js`, `battle-story.js` |
+| Helper load order | NOT TESTED | `docs/units/splits.js` loads helpers after shared libraries and before their public modules; a browser runtime smoke test is still required |
+| Real-device behavior | NOT TESTED | No physical Android/iOS device validation was performed |
+| Server modules | EXEMPT | Server JavaScript is outside the documented 2,048-byte client-module scope |

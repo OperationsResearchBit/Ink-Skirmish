@@ -10,7 +10,7 @@ function disk(color,tier,unit,seed,k,hop){
   paint(cy+6,r,edge,'#2b1405',2.5); // thickness, with a dark sepia outline so tan wood never melts into parchment
   paint(cy,r,color,'#2b1405',2.5);  // team rim
   paint(cy,r-4.5,wood,'#2b1405',1.2);
-  diskFace(ctx,seed,unit,lv,color,ink0,circle,cy,r);
+  diskFace(ctx,seed,unit,lv,color,grain,ink0,circle,cy,r);
   if(lv===3)paint(cy,r-6.5,null,'#f3d27a',1.4); // gold-leaf ring
   // order mark on the lower rim: shield to hold, arrowhead to attack
   ctx.translate(14,cy+14);paint(0,8,'#fbf8f1','#2b1405',1.5);

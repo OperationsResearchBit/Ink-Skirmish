@@ -1,5 +1,5 @@
 /* System: unit presentation. Draw a disk's emblem or miniature. */
-function diskFace(ctx,seed,unit,lv,color,ink0,circle,cy,r){
+function diskFace(ctx,seed,unit,lv,color,grain,ink0,circle,cy,r){
 ctx.save();circle(cy,r-5);ctx.clip();
   ctx.strokeStyle=grain;ctx.lineWidth=1;ctx.globalAlpha=.7;
   for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(-r,cy+i*7);ctx.quadraticCurveTo(0,cy+i*7+(i&1?4:-3),r,cy+i*7+1);ctx.stroke()}

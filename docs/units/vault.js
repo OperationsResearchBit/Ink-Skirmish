@@ -56,14 +56,19 @@
     el('button','Close',top).onclick=()=>d.close();
     const title=el('div',`Codex vault · ${UNITS.length} units · ${wallet.coins|0} coins`,top);title.style.cssText='width:100%;text-align:center;font-weight:700';
     if(!armyOpen()){el('p',`Choosing units opens after ${armyLeft()} more finished ${armyLeft()>1?'matches':'match'}.`,d);return}
-    formation(d,render);\n    const grid=el('div','',d);grid.className='grid';
+    formation(d,render);
+    const grid=el('div','',d);grid.className='grid';
     UNITS.forEach((u,i)=>{
       const open=wallet.xp>=u.xp;if(filter!=='All'&&open!==(filter==='Unlocked'))return;
       card(u,i,grid,()=>{const y=d.scrollTop;render();d.scrollTop=y});
     });
   }
   function card(u,i,parent,redraw){
-    const c=el('div','',parent);c.className='card';c.append(portrait(u,'atk',56,false));el('div',u.n,c).style.fontWeight=700;ribbon(c,u);\n    const field=el('button',deployed.includes(i)?'Remove from six':'Add to six',c);\n    field.disabled=wallet.xp<u.xp||(!deployed.includes(i)&&deployed.length>=6);\n    field.setAttribute('aria-pressed',String(deployed.includes(i)));\n    field.onclick=()=>toggleDeploy(i,redraw);
+    const c=el('div','',parent);c.className='card';c.append(portrait(u,'atk',56,false));el('div',u.n,c).style.fontWeight=700;ribbon(c,u);
+    const field=el('button',deployed.includes(i)?'Remove from six':'Add to six',c);
+    field.disabled=wallet.xp<u.xp||(!deployed.includes(i)&&deployed.length>=6);
+    field.setAttribute('aria-pressed',String(deployed.includes(i)));
+    field.onclick=()=>toggleDeploy(i,redraw);
     if(wallet.xp<u.xp){el('small',`Unlocks at ${u.xp} XP`,c);return}
     for(const [k,label] of [['atk','Attack'],['def','Guard']]){
       const b=el('button',label,c);b.setAttribute('aria-pressed',unitFor(k)===u);
@@ -77,7 +82,8 @@
     el('button',`Open vault (${UNITS.length}) · ${wallet.coins|0} coins`,top).onclick=()=>{tray.hidden=true;render();d.showModal()};
     el('button','Close',top).onclick=()=>{tray.hidden=true};
     if(!armyOpen()){el('p',`Choosing units opens after ${armyLeft()} more finished ${armyLeft()>1?'matches':'match'}.`,tray);return}
-    formation(tray,renderTray);\n    const strip=el('div','',tray);strip.className='strip';
+    formation(tray,renderTray);
+    const strip=el('div','',tray);strip.className='strip';
     UNITS.forEach((u,i)=>card(u,i,strip,renderTray));strip.scrollLeft=x;
   }
   const open=document.createElement('button');open.id='vault-open';open.textContent='Units';

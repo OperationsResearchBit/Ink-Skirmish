@@ -1,13 +1,13 @@
 # 1.0 release gap register
 
-Snapshot: 2a541ce32a0975317ccd35b48d5111d31151e5d2. This is a documentation-only assessment of quality/RELEASE.md and quality/GATE.md; it does not certify runtime behavior.
+Snapshot: b85c5fbcc816e3abceff4fa7711e72c4ae373bec. This is a documentation-only assessment of quality/RELEASE.md and quality/GATE.md; it does not certify runtime behavior.
 
 ## Stop-ship gaps
 
 | Priority | Gap | Evidence required | Owner / boundary |
 |---|---|---|---|
-| P0 | Quick Play end-to-end stability | On one recorded commit SHA, start Quick Play, pass countdown, enter planning, confirm both teams fill, finish the battle, and reach results without console errors. Record browser, viewport, and result. | Claude owns runtime stabilization. No parallel runtime edits. |
-| P0 | Full server suite and client-module guard | node server/test/run.js completes successfully on the same SHA used for the Quick Play test. Preserve the 2,048-byte docs/**/*.js guard. | Claude owns runtime stabilization. |
+| P0 | Quick Play end-to-end stability | **Partial evidence:** Claude reports one human plus nine bots completed a match to results on `b85c5fb` in emulated 390px portrait and landscape, with no page errors; Ready was marked immediately without drawing orders. Still required: physical phone, drawn-order path, 5v5, and live full match. | Claude owns `docs/`, `server/`, `unity/`, and `.github/`; ChatGPT edits documentation only. |
+| P0 | Full server suite and client-module guard | **FAIL:** server tests fail locally and in CI; `muster.test.js` contains a literal escaped `\\n` between statements and throws `SyntaxError: Invalid or unexpected token`. Claude owns the fix and full rerun. Preserve the 2,048-byte docs/**/*.js guard. | Claude owns `server/` and `.github/`. |
 | P0 | Deployment matches tested SHA | Deploy that exact SHA, then complete a live smoke match and confirm the result screen. | After P0 test evidence exists. |
 | P0 | Real-device release validation | Complete the playtest on a physical phone; emulation is not a substitute. Confirm no console errors using remote debugging where available. | Release owner / device tester. |
 
@@ -48,7 +48,7 @@ Snapshot: 2a541ce32a0975317ccd35b48d5111d31151e5d2. This is a documentation-only
 
 ## Safe parallel-work boundary
 
-Until Claude confirms Quick Play works, parallel contributions may change only documentation under quality/ or disconnected art proposals. Do not change docs/game/, docs/units/ or server/. Do not split files before 1.0.
+Claude now reports Quick Play works in emulation, but ownership remains explicit: ChatGPT may edit `quality/`, `ARCHITECTURE.md`, `README.md`, and disconnected art proposals only. Do not edit `docs/`, `server/`, `unity/`, or `.github/`. Pull first, commit small changes to `main` only, and do not create branches. Do not split files before 1.0.
 
 Before every runtime push, Claude's required sequence is:
 1. Run the complete server test suite.

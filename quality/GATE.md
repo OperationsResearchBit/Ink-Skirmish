@@ -214,3 +214,19 @@ The accepted scope is **all JavaScript modules under `docs/`**, with a maximum o
 | Helper load order and JS syntax | PASS | `server/test/client-modules.test.js` parses all client JS, checks the 2,048-byte cap and confirms all split-loader helper paths exist; actual browser execution remains NOT TESTED |
 | Real-device behavior | NOT TESTED | No physical Android/iOS device validation was performed |
 | Server modules | EXEMPT | Server JavaScript is outside the documented 2,048-byte client-module scope |
+
+
+## File-split load and planning regression (3070b54)
+
+Claude reports that the load and planning crashes introduced around the file splits were resolved by commit [3070b54](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/3070b54). This records that specific regression as resolved; it does not certify the full release gate or replace current server/browser/device evidence.
+
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | PASS (limited) | Load and planning crashes from the file splits reported resolved in `3070b54`; later Quick Play emulation on `b85c5fb` reached results. |
+| Readability | NOT TESTED | No new-player comprehension evidence. |
+| Balance | NOT TESTED | No balance evidence is established by a crash fix. |
+| Visual identity | NOT TESTED | No visual validation recorded for this fix. |
+| Mobile | PARTIAL | Quick Play reached results in emulated 390px portrait and landscape on `b85c5fb`; no physical-device test. |
+| Performance | NOT TESTED | No input-lag or performance measurement. |
+| Simplicity | NOT TESTED | No independent architecture review recorded. |
+| Regression | PARTIAL | Quick Play emulation passed, but the current server suite is failing; 5v5 and live full-match checks remain open. |

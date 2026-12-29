@@ -4,6 +4,4 @@ const look=(b,on)=>b.style.cssText=`min-width:44px;min-height:40px;font:900 15px
 
     pause.textContent=paused?'▶':'❚❚';pause.setAttribute('aria-label',paused?'Play':'Pause');look(pause,paused);
     [...bar.children].slice(1).forEach(b=>look(b,false));rates.forEach(([r,b])=>look(b,r===speed));
-  }
-
 }

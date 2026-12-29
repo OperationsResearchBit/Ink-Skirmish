@@ -38,3 +38,10 @@ Pillars: command with ink, personality-driven dots, tactical strategy.
 
 ## Team model
 Five players per team (bots fill seats), one attack and one defense order each. There is no five-dot roster.
+
+
+## Balance evidence requiring an owner decision
+
+The release evidence currently records a possible owner-harming arrival-speed interaction: with a 2% speed bonus, the dot was stopped (wounded and lost a rank) in 36.1% versus 32.5% of 5v5 random matches, and 19.8% versus 19.1% of 2v2 random matches (100,000 random matches). This is a warning signal, not proof that every speed bonus is harmful in every matchup. Keep the finding open for an explicit owner decision; do not silently tune, remove, or expand the bonus from documentation work. Record the tested commit, simulation setup, sample size, and comparison whenever this evidence is rerun.
+
+The current 10,000-match trained-versus-new evidence reports a highest trained win rate of 50.7% against a 52% ceiling, but commander abilities were not simulated. Do not describe that result as complete balance validation until the missing interactions are either included or explicitly scoped out by the release owner.

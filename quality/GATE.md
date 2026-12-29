@@ -137,3 +137,15 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Performance | NOT TESTED | Not measured |
 | Simplicity | PASS | Code moved into `docs/practice/frame.js`, `docs/units/unlock.js`, `docs/game/tapmarch.js` |
 | Regression | NOT TESTED | `node server/test/run.js` passes; no live match; march tap tested with stubbed march data |
+
+## Muster card fits between status bar and tray (plus loader split: boot.js, files.js)
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | No playtest |
+| Readability | PASS | Before: card header hidden under the status bar. After: title and rosters shown (headless Chrome screenshots, local Quick Play) |
+| Balance | PASS | No rule or server files changed |
+| Visual identity | NOT TESTED | Without web fonts |
+| Mobile | NOT TESTED | Emulated 390x844, 320x568, 844x390, 768x1024: close and reopen are hit-testable. Landscape card is short and scrolls. No real phone |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | Same card (`docs/game/muster.js`), sized from `#htop` and `#hdock` |
+| Regression | NOT TESTED | Server tests pass; Quick Play and 5v5 pages load the same scripts in the same order; 5v5 room not played |

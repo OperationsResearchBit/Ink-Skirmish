@@ -7,9 +7,9 @@
   const style=document.createElement('style');
   style.textContent=`
 #muster-layer{position:fixed;inset:0;z-index:4;pointer-events:none;color:#2b1a10;font:700 12px Nunito,sans-serif}
-#muster-card{pointer-events:auto;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(94vw,520px);max-height:min(68vh,570px);overflow:auto;background:#f4e8cb;border:3px solid #8b6a3f;border-radius:15px;box-shadow:0 7px 24px #24170e66;padding:8px}
+#muster-card{pointer-events:auto;position:absolute;top:8px;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(94vw,520px);max-height:min(calc(100% - 16px),570px);overflow:auto;background:#f4e8cb;border:3px solid #8b6a3f;border-radius:15px;box-shadow:0 7px 24px #24170e66;padding:8px}
 #muster-card[hidden],#muster-reopen[hidden]{display:none}
-#muster-card header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #b08935;padding:1px 2px 6px;font:900 16px Georgia,serif;letter-spacing:1.2px}
+#muster-card header{position:sticky;top:-8px;background:#f4e8cb;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #b08935;padding:1px 2px 6px;font:900 16px Georgia,serif;letter-spacing:1.2px}
 #muster-card header button{pointer-events:auto;border:0;border-radius:8px;background:#2b1a10;color:#fff8e8;font-size:22px;width:34px;height:32px}
 #muster-teams{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:7px}
 .muster-team{min-width:0;background:#fbf7ed;border:1px solid #c6a875;border-radius:10px;padding:5px}
@@ -21,8 +21,8 @@
 .muster-meta,.muster-style{font-size:10px;color:#5c4a34;margin-top:2px;overflow-wrap:anywhere}
 .muster-bot{display:inline-block;background:#ded0b5;border-radius:4px;padding:1px 4px;font-size:9px;margin-left:3px}
 .muster-foot{margin:6px 2px 0;text-align:center;font-size:10px;color:#66543d}
-#muster-reopen{pointer-events:auto;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;border:2px solid #8b6a3f;border-radius:18px;background:#f4e8cb;color:#2b1a10;padding:6px 11px;font:900 11px Georgia,serif}
-@media(orientation:landscape){#muster-card{max-height:76vh;top:6px}#muster-teams{gap:12px}.muster-player{min-height:43px}}
+#muster-reopen{pointer-events:auto;position:absolute;top:8px;right:8px;border:2px solid #8b6a3f;border-radius:18px;background:#f4e8cb;color:#2b1a10;padding:6px 11px;font:900 11px Georgia,serif}
+@media(orientation:landscape){#muster-card{top:6px}#muster-teams{gap:12px}.muster-player{min-height:43px}}
 @media(max-width:340px){#muster-card{width:96vw;padding:6px}.muster-team{padding:3px}.muster-player{gap:3px}.muster-player canvas{width:21px;height:30px}.muster-name{font-size:11px}}
 `;
   document.head.append(style);
@@ -58,9 +58,18 @@
       teams.append(group);
     });
   }
+  // Keep the card and its buttons between the status bar and the order tray, which sit above this layer.
+  let watch;
+  function place(){
+    const top=document.getElementById('htop'),dock=document.getElementById('hdock');
+    root.style.top=(top?.offsetHeight||0)+'px';
+    root.style.bottom=(dock?.offsetHeight?dock.offsetHeight+24:0)+'px'; // 24px: the tray tab sticks up
+  }
   function show(roster){
     if(!Array.isArray(roster))return;
     active=true;render(roster);card.hidden=false;reopen.hidden=true;
+    if(!watch){watch=new ResizeObserver(place);for(const id of ['htop','hdock']){const e=document.getElementById(id);if(e)watch.observe(e)}}
+    place();
   }
   function hide(){active=false;card.hidden=true;reopen.hidden=true}
   close.onclick=()=>{card.hidden=true;reopen.hidden=false};

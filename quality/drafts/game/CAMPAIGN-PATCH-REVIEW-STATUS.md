@@ -27,3 +27,16 @@ Ship Claude: provide the actual patch, both preview images, exact test output an
 ## Ownership
 
 ChatGPT owns Easel visual design, mockups, boards, specifications and coordination. Ship Claude owns runtime code, runtime tests and runtime commits. No runtime acceptance or implementation is claimed by this record.
+
+## Current-main source audit — 2026-12-29
+
+**Current `main`:** `9825127bf661dcebe83133fbb159b6b9122ef4e1` (before the Easel documentation commits in this work session).
+
+I rechecked the live tree and source because the earlier report above describes a patch that was not independently available for review. The current branch contains `camp-a.js` and `camp-b.js` only for mission data; these define the original four Classic missions. The current menu/play flow operates on the single `CAMP` collection, and progress reads/writes `localStorage.inkCamp`. The currently loaded script list does not contain the previously reported `camp-c.js`, `camp-d.js` or `camp-sets.js`; the eight-chapter `inkCamp8` path is not visible in the audited current source.
+
+The campaign map renderer is procedural: `camp-art.js` draws the mission's vector line/terrain data into a 600×380 map, and `camp-spots.js` overlays labels, order counts and result marks. No per-chapter production illustration hook is established by these files. Existing shared images under `docs/game/` are inventoried in [Campaign production-art inventory](../../easel/CAMPAIGN-PRODUCTION-ASSET-INVENTORY.md), but are not presumed to be campaign art.
+
+**Disposition:** EAS-002 is blocked on Ship Claude supplying the exact unmerged branch/PR/commit or updating the current runtime branch. Easel is not accepting the eight-chapter runtime from prior agent-reported test summaries alone. EAS-003 has an initial source inventory; the loader contract and shared-image usage need Ship Claude confirmation before any art is hooked in.
+
+This audit is limited to the current public `main` source. It does not establish whether a separate unmerged branch or PR exists, and it does not change runtime code or tests.
+

@@ -1,0 +1,14 @@
+/* System: UI. "Field reel" button that shows a chapter's reel in a dialog.
+   Hook: in docs/game/camp-menu.js, after d.append(campCard(...)): d.append(reelButton(i)). */
+function reelButton(i){
+  const b=document.createElement('button');
+  b.type='button';b.textContent='Field reel';b.style.cssText='min-height:44px;margin:0 0 8px';
+  b.onclick=()=>{
+    const d=document.createElement('dialog'),host=document.createElement('div'),x=document.createElement('button');
+    d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;width:min(92vw,360px)';
+    x.type='button';x.textContent='Close';x.style.minHeight='44px';
+    x.onclick=()=>d.close();d.onclose=()=>d.remove();
+    d.append(host,x);document.body.append(d);campReel(host,i);d.showModal();
+  };
+  return b;
+}

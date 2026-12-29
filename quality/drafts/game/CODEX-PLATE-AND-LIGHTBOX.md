@@ -72,4 +72,4 @@ Claude owns `docs/`. Before integration:
 
 ## 7. Current verification
 
-The sandbox helper was checked with `node --check` after URL and caption hardening and measured at 1,811 bytes. This confirms syntax and source-size only; it does not prove browser interaction, screen-reader behavior, physical-phone layout, or production integration.
+The sandbox helper was checked with `node --check` after URL and caption hardening and measured at 1,811 bytes. A temporary mocked-DOM smoke harness passed six checks: cross-origin rejection, non-image scheme rejection, malformed URL rejection, same-origin WebP opening, caption/alt text assignment, and one-time style insertion. These checks do not prove native browser dialog behavior, screen-reader behavior, physical-phone layout, or production integration.

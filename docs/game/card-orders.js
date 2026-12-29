@@ -1,6 +1,6 @@
 /* System: Presentation. Share card: the orders. Attacks are arrows to a spot, defenses are a dashed ring round it. Gray marker, except your own order in an equipped line skin. */
 function cardOrders(g,M){
-  battle.orders.forEach((o,n)=>{
+  [...battle.orders].sort((a,b)=>isMyOrder(a)-isMyOrder(b)).forEach((o,n)=>{ // yours last, on top
     const ours=o.team===side,s=SPOTS[o.i],home=[360,ours?690:275];
     g.globalAlpha=ours?1:.45;g.strokeStyle='#3a3a3a'; // else the lines take the spot-name outline colour
     if(o.k==='atk'){

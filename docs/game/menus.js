@@ -6,7 +6,7 @@
 #hmore>div:has(#mpanel:not(:empty)) #vault-tray{display:none}
 #mpanel{max-height:28vh;overflow:auto;max-width:560px;margin:0 auto 8px}#mpanel p{margin:4px 0}#mpanel #dotpage button{min-height:44px;margin:2px;padding:4px 10px}
 #hmore>div:has(#mpanel:not(:empty)) :is(#htext,#hzoom){display:none}
-#htab.unread::after{content:'';position:absolute;right:42px;top:6px;width:9px;height:9px;border-radius:50%;background:#b8292f}`;
+#htab.unread::after{content:'';position:absolute;right:9px;top:6px;width:9px;height:9px;border-radius:50%;background:#b8292f}`;
   document.head.append(css);
   $('hmore').firstElementChild.insertAdjacentHTML('beforeend','<div id="mbar"></div><div id="mpanel"></div>');
   const bar=$('mbar'),panel=$('mpanel'),tab=$('htab');

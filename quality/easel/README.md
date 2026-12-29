@@ -1,41 +1,37 @@
 # Easel (doing)
 
-`quality/drafts/` is the coordination/design to-do column. `quality/easel/` is the visual-design workspace. **Current visual-design owner: ChatGPT, temporarily, by user instruction, until the user assigns a replacement Easel AI.**
+`quality/drafts/` is the coordination/design to-do column. `quality/easel/` is the visual-design workspace.
 
-Ship Claude continues to own runtime implementation and tests. Nothing in this folder is loaded by the game unless Ship Claude explicitly hooks approved assets into `docs/game/files.js`.
+**Ownership, by user instruction, Dec 29, 2026:**
+- **Grok Bot** owns Easel and visual design: mockups, boards, specifications and Easel materials.
+- **Ship Claude** owns runtime implementation, tests and runtime commits.
+- **ChatGPT** owns source audits, coordination, handoffs and its own drafts under `quality/drafts/`.
+
+Nothing in this folder is loaded by the game unless Ship Claude explicitly hooks approved assets into the loader.
 
 ## Current Campaign design work
-- [Eight Campaign chapter boards](campaign-eight-chapter-boards.html): responsive visual map boards for the approved story order; 32 proposed objective spots, coordinates, chapter hooks and difficulty targets.
-- [Ship Claude handoff](CAMPAIGN-BOARDS-SHIP-CLAUDE-HANDOFF.md): source constraints, objective spacing check, save/progression decision and next technical tasks.
-- [Mission balance proposals](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md): candidate player budgets, rival arrays, scout modes, perfect-play examples and exhaustive resolver-model counts for all eight chapters.
-- Design-only status: no Campaign runtime records, save keys, art assets or UI have been changed.
+- [Eight Campaign chapter boards](campaign-eight-chapter-boards.html): responsive visual map boards for the approved story order. Phone label pass by Grok Bot, Dec 29, 2026.
+- [Visual acceptance](CAMPAIGN-BOARD-VISUAL-ACCEPTANCE.md): per-board result. Design references, not runtime art. Not owner-approved beyond the chapter order.
+- [Ship Claude handoff](CAMPAIGN-BOARDS-SHIP-CLAUDE-HANDOFF.md): earlier source constraints and save warning.
+- [Save strategy proposal](CAMPAIGN-SAVE-STRATEGY-PROPOSAL.md): needs the owner's decision before runtime work.
+- [Balance test proposal](CAMPAIGN-BALANCE-TEST-PROPOSAL.md) and [eight-mission plan proposal](CAMPAIGN-EIGHT-MISSION-PLAN-PROPOSAL.md).
+- [Mission balance proposals](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md): candidate values, not production records.
 
-When the user assigns a new Easel AI, hand over this workspace and stop making changes to Easel-owned design files.
+## Live in the game
+These Easel files have counterparts that the game loads. The docs copies are the live ones; some were adjusted after the Easel copy.
+- `codex-copy-1..4.js` and `inspect-copy.js`: identical in `docs/units/`, loaded by `docs/units/copy-files.js`.
+- `card-skin.js`: counterpart in `docs/game/card-skin.js`, loaded by `docs/game/extra-files.js`.
+- `reel.js` and `reel-button.js`: counterparts in `docs/game/`, loaded by `docs/game/extra-files.js`.
+- `inapp-notice.js`: counterpart in `docs/game/inapp-notice.js`, loaded by `docs/game/files.js`.
 
+## Obsolete
+- `fix-card-colour.patch`: obsolete. The Battle Report dark-gray fix is live in `docs/game/card-orders.js` (`strokeStyle='#3a3a3a'`).
 
-## Live bugs (fixes need `docs/`)
-- **P0, blank desk in Facebook's browser.** No WebGL gives the same bare desk (`cloth-gl.js` throws); not confirmed on the device. `gl-shim.js` draws in 2D instead (load before `cloth-gl`; a match draws and takes orders with WebGL off); `gl-guard.js` warns if drawing still fails; `inapp-notice.js` points to Chrome.
-- Battle Report orders draw near-white: [`CARD-ORDERS-CONTRAST-FIX.md`](CARD-ORDERS-CONTRAST-FIX.md), `git apply quality/easel/fix-card-colour.patch`.
-
-## Ready to hook into the game (tried in a scratch copy at 390 px)
-Each file names its hook in the header.
-- `codex-copy-1..4.js` + `inspect-copy.js`: unit description in the Army shelf.
-- `card-skin.js`: own order in the equipped skin on the Battle Report. Includes the colour fix hook. Check that textures read at card size.
-- `reel.js` + `reel-button.js`: campaign field reel and its button.
-
-Hooking in also means adding the files to `docs/game/files.js`.
-
-## Next
-Owner OK to hook `gl-shim.js` and the notices into `docs/`, then a phone test in Facebook.
-
-## Needs server work or balance testing first
-Contact and intercept, flank angle, arrival order, ink economy, sightline reports, command feedback for blocked or breakthrough.
+## Not in docs under these names
+- `gl-shim.js` and `gl-guard.js`. `docs/game/gl2d.js` is a separate 2D fallback used by `cloth-gl.js`. Whether that covers Facebook's browser is not verified here.
 
 ## Needs your decision
-Field Sandbox mode, Ink Tides event, monetization and premium checkout, storefront, codex plate art, progression icons.
-
-## Already in the game
-Muster card, HUD fading while drawing, short-stroke notes, "order replaced" message.
+Campaign save strategy, field sandbox mode, Ink Tides event, monetization, storefront, codex plate art, progression icons.
 
 ## Reference
-Balance gate, idea, monetization, ink style and engagement reviews; [codex plate requirements](CODEX-PLATE-TRIGGER-INTEGRATION.md).
+[Codex plate requirements](CODEX-PLATE-TRIGGER-INTEGRATION.md), [Battle Report contrast note](CARD-ORDERS-CONTRAST-FIX.md).

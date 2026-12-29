@@ -5,7 +5,6 @@ This is the product and gameplay mission, including sustainable commercial opera
 ## Mission
 
 - `drafts/game/MOBILE-BATTLEFIELD-BLANK-DESK-INVESTIGATION.md`: screenshot-backed Android/Facebook in-app-browser rendering blocker. Source audit confirms `cloth-gl.js` has no null-WebGL guard and `fallback.js` only paints the hidden source canvas; it is not a visible 2D fallback. WebGL denial/context loss is now the leading hypothesis, not a proven device cause. Includes renderer-selection/fallback handoff and physical-device acceptance checks; Claude owns runtime fix.
- order
 
 1. **Minimal architecture boundaries** — preserve classic scripts, hitboxes/scaling, capture rules, equal deployment budget, max two bonds and phase isolation. No file splits before 1.0.
 2. **Codex battlefield and command loop** — make ATTACK, DEFEND and READY unmistakable; teach drawing, acknowledge and lock orders; explain blocked/breakthrough outcomes without sound; validate first-match comprehension.
@@ -16,6 +15,8 @@ This is the product and gameplay mission, including sustainable commercial opera
 7. **Ink Tides live event** — after 1.0 and mode stability, run a bounded, manually operated community event with temporary visual treatment, a free challenge, a verified community milestone and an illustrated dispatch. Optional cosmetics only; no combat changes, random paid drops or pressure mechanics. Follow `drafts/game/INK-TIDES-EVENT.md`.
 8. **Readable bluffing systems** — research explicit, counterable feints only after the 1.0 combat freeze. Preserve trust in the ordinary drawing interface; do not make normal attack arrows secretly fake. Follow `drafts/game/INDUSTRY-IDEAS-REVIEW.md`.
 9. **Async Duel** — assess durable turn state, order locking, deadlines, recovery, notifications and abandonment rules after current mode work. If built, keep the social mode free. Follow `drafts/game/INDUSTRY-IDEAS-REVIEW.md`.
+
+- `drafts/game/EASEL-NEXT-QUEUE.md`: source-checked priority queue for the current Easel README: P0 mobile battlefield rendering diagnosis, P1 Battle Report contrast correction, P2 equipped own-order skin, P3 Campaign Field Reel, P4 Army Codex copy, with Codex plate trigger deferred behind its safety requirements. Draft/handoff only; Claude owns runtime integration.
 
 ## Current review experiments
 

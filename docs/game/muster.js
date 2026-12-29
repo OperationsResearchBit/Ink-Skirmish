@@ -7,12 +7,12 @@
   const card=root.querySelector('#muster-card'),teams=root.querySelector('#muster-teams'),close=root.querySelector('#muster-close'),reopen=root.querySelector('#muster-reopen');
   let active=false,side=0,watch;
   const more=root.querySelector('#muster-more');
-  const brief=on=>{card.classList.toggle('brief',on);more.textContent=on?'View full roster':'Hide roster'};
+  const brief=on=>{card.classList.toggle('brief',on);more.textContent=on?'Rules and roster':'Show less'};
   more.onclick=()=>brief(!card.classList.contains('brief'));
   function place(){const top=document.getElementById('htop'),dock=document.getElementById('hdock');root.style.top=(top?.offsetHeight||0)+'px';root.style.bottom=(dock?.offsetHeight?dock.offsetHeight+24:0)+'px'}
-  function show(roster,mine=0){
+  function show({muster:roster,team:mine=0,hint}){
     if(!Array.isArray(roster))return;
-    active=true;side=mine;INK.musterRender(teams,roster,side);brief(true);
+    active=true;side=mine;INK.musterRender(teams,roster,side);INK.musterBrief(teams,hint);brief(true);
     const low=innerHeight<=500;card.hidden=low;reopen.hidden=!low; // short screens: the card would cover the map
     if(!watch){watch=new ResizeObserver(place);for(const id of ['htop','hdock']){const e=document.getElementById(id);if(e)watch.observe(e)}}
     place();

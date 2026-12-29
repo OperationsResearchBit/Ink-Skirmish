@@ -27,3 +27,6 @@ Muster card, HUD fading while drawing, short-stroke notes, "order replaced" mess
 
 ## Reference or tools
 Balance gate, industry ideas, monetization and ink style audits, personality engagement review.
+
+## Codex plate proposal
+- Source-checked integration requirements: [`CODEX-PLATE-TRIGGER-INTEGRATION.md`](CODEX-PLATE-TRIGGER-INTEGRATION.md). Existing `codex.js` is battlefield styling, and `#how` already launches the interactive tutor. Do not add the trigger until the dialog API, image optimization, active-drawing guard, and mobile placement are implemented and tested.

@@ -7,6 +7,7 @@ Ship Claude continues to own runtime implementation and tests. Nothing in this f
 ## Current Campaign design work
 - [Eight Campaign chapter boards](campaign-eight-chapter-boards.html): responsive visual map boards for the approved story order; 32 proposed objective spots, coordinates, chapter hooks and difficulty targets.
 - [Ship Claude handoff](CAMPAIGN-BOARDS-SHIP-CLAUDE-HANDOFF.md): source constraints, objective spacing check, save/progression decision and next technical tasks.
+- [Mission balance proposals](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md): candidate player budgets, rival arrays, scout modes, perfect-play examples and exhaustive resolver-model counts for all eight chapters.
 - Design-only status: no Campaign runtime records, save keys, art assets or UI have been changed.
 
 When the user assigns a new Easel AI, hand over this workspace and stop making changes to Easel-owned design files.

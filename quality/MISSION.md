@@ -16,6 +16,7 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 - `drafts/sandbox/balance-gate/`: aggregate trained-cohort gate helper. Draws count as half a win in this draft; confirm the canonical simulator's convention before using it. It consumes simulation results and does not run matches.
 - `drafts/sandbox/documentary-hud/`: map-first parchment HUD preview with explicit snapshot updates, pointer ghosting, action pills, and illustrative counters. It is not live-bound or integrated.
 - `drafts/sandbox/campaign-reels/`: documentary field-dispatch preview for the four existing campaign chapters. It shows chapter maps and briefings only; no historical match replay or remote progress is claimed.
+- `drafts/sandbox/muster-briefing/`: staged pre-match briefing with the existing scout hint and rule-grounded lane advice; roster details are on demand. It is not integrated.
 - These experiments are review material, not integrated game features or completed missions.
 
 ## Release-critical evidence before closing 1.0

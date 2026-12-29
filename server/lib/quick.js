@@ -1,9 +1,10 @@
-/* Quick play: join the open lobby room (created on demand); it starts when full or after the lobby timer. */
+/* Quick play: join one lobby; a short cap prevents stale server settings stranding solo players. */
 const G=require('./state'),{LOBBY}=require('./config'),{all}=require('./net'),{tick,start}=require('./match'),{join:sit}=require('./seat');
+const WAIT=Math.max(1,Math.min(8,LOBBY||8)); // Quick Play fills with bots within 8 seconds, even if Render retains LOBBY=40.
 module.exports=function join(p){
   if(p.room)return;
   if(!G.open){
-    const r=G.open={seats:Array(10).fill(null),phase:'lobby',secs:LOBBY};
+    const r=G.open={seats:Array(10).fill(null),phase:'lobby',secs:WAIT};
     r.timer=setInterval(()=>tick(r),1000);
   }
   const r=G.open;

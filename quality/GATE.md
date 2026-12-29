@@ -211,6 +211,6 @@ The accepted scope is **all JavaScript modules under `docs/`**, with a maximum o
 | Unit disk, unlock and link splits | PASS | `docs/units/disk-data.js`, `disk-face.js`, `unlock-card.js`, `link-draw.js`, `link-plan.js`; entry files remain below limit |
 | Ink and live presentation splits | PASS | `docs/ink-flow/glue-frame.js`, `docs/game/live-render.js` |
 | Drawer and battle-story splits | PASS | `docs/game/drawers-gear.js`, `drawers-playback.js`, `battle-story.js` |
-| Helper load order | NOT TESTED | `docs/units/splits.js` loads helpers after shared libraries and before their public modules; a browser runtime smoke test is still required |
+| Helper load order and JS syntax | PASS | `server/test/client-modules.test.js` parses all client JS, checks the 2,048-byte cap and confirms all split-loader helper paths exist; actual browser execution remains NOT TESTED |
 | Real-device behavior | NOT TESTED | No physical Android/iOS device validation was performed |
 | Server modules | EXEMPT | Server JavaScript is outside the documented 2,048-byte client-module scope |

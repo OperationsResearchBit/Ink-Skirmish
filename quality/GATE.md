@@ -125,3 +125,15 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Performance | NOT TESTED | Not measured |
 | Simplicity | PASS | Code moved as is (`docs/game/netnotice.js`, loaded before `net.js` by `boot.js`) |
 | Regression | NOT TESTED | `node server/test/run.js` passes; simulated refused connection shows no page errors; no live match |
+
+## File splits (practice frame, army unlock buttons, march tap)
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | PASS | Headless Chrome: march tap sends the same messages; practice dot is stopped by the guard as before |
+| Readability | PASS | Army builder markup and screenshot identical before and after |
+| Balance | PASS | No rule, combat or server files changed |
+| Visual identity | NOT TESTED | No real device, without web fonts |
+| Mobile | NOT TESTED | Emulated 390x844 only |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | Code moved into `docs/practice/frame.js`, `docs/units/unlock.js`, `docs/game/tapmarch.js` |
+| Regression | NOT TESTED | `node server/test/run.js` passes; no live match; march tap tested with stubbed march data |

@@ -10,9 +10,10 @@
 Nothing here is loaded by the game unless Ship Claude explicitly hooks approved assets into the loader.
 
 ## Current priority
-- [Sliding field tray design](HUD-TRAY-SLIDE-DESIGN.md): three states, mobile height and gesture direction.
+- [Sliding field tray design](HUD-TRAY-SLIDE-DESIGN.md): three states, mobile height, gestures and Units-first color hierarchy.
+- [Color hierarchy board](HUD-TRAY-COLOR-HIERARCHY.html): expanded tray visual reference; Units gold, Radio blue-grey, My Dots green, conditional Ability muted.
 - [Tray interaction acceptance](HUD-TRAY-INTERACTION-ACCEPTANCE.md): source-reviewed runtime gaps and the verification gate.
-- [Isolated gesture preview](../drafts/sandbox/hud-drawer-gestures/demo.html): design reference only, not live runtime.
+- [Isolated gesture preview](../drafts/sandbox/hud-drawer-gestures/demo.html): gesture reference only, not live runtime.
 
 ## Campaign design
 - [Eight chapter boards](campaign-eight-chapter-boards.html): responsive maps in the approved story order.

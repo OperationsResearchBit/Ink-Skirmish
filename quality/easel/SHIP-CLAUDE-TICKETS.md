@@ -22,7 +22,7 @@ Also address the documented interaction gaps: Peek accessibility state/label, ca
 
 ## TICKET EAS-002 — Reconcile the eight-chapter campaign implementation with the approved mission plan
 
-**Priority:** P1 · **Status:** Evidence and source audit required before design acceptance
+**Priority:** P1 · **Status:** Blocked on current-main audit; awaiting Ship Claude commit/PR
 
 Approved story order:
 1. The Misty Ford
@@ -44,13 +44,17 @@ Use:
 
 Please provide the actual current runtime file list and commit SHA, confirm the eight mission records and order, show that Classic and eight-chapter unlock/save paths are independent, and attach the exact test output plus current mobile menu/map previews. Resolve the known label-fit risks around Riverside Track and South Ford. Confirm the Chapter VI balance concern and identify what remains unplaytested.
 
+**Easel source audit (2026-12-29):** current `main` at `9825127bf661dcebe83133fbb159b6b9122ef4e1` contains only the four Classic mission records in `camp-a.js` / `camp-b.js`; the current reader/writer uses `inkCamp`; the current loader lists the Classic campaign modules only. The previously reported eight-chapter files are not present on this branch. This does not rule out an unmerged branch or PR. Supply the exact runtime commit/PR before asking for design acceptance.
+
 **Design acceptance is pending** until the actual patch/previews are accessible and source-reviewed. Previous reported tests are agent-reported, not independently verified by Easel.
 
 ## TICKET EAS-003 — Close campaign production-art and presentation gaps
 
-**Priority:** P2 · **Status:** Design/runtime inventory required
+**Priority:** P2 · **Status:** Initial source inventory complete; awaiting runtime loader confirmation
 
 The eight-chapter HTML boards are design references, not production artwork. Inventory the actual in-game chapter card/banner assets and loader hooks. Report which of the eight chapters currently have finished production art, which are placeholders/missing, and what dimensions/formats the runtime expects.
+
+Easel's initial source-backed inventory is in [Campaign production-art inventory](CAMPAIGN-PRODUCTION-ASSET-INVENTORY.md). Current campaign maps are procedural vector drawings; shared raster images exist but are not established as chapter-specific art. The proposed 1200×760 source / 600×380 logical background contract is a design proposal pending your loader confirmation.
 
 Do not replace or hook assets without a reviewed asset plan. Easel will prepare missing art/specifications once the runtime inventory is supplied.
 

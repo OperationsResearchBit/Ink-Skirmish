@@ -5,10 +5,12 @@ const plans=FieldLab.SCENARIOS;
 plans.forEach((s,i)=>$('scenario').add(new Option(s.name,i)));
 function render(){
  const s=plans[+$('scenario').value||0];
- $('spots').innerHTML=FieldLab.SPOTS.map((n,i)=>'<article><h3>'+n+'</h3><p>Rival: '+s.a[i]+' attack · '+s.d[i]+' defend</p><button data-k="atk" data-i="'+i+'">Attack +1 ('+atk[i]+')</button><button data-k="def" data-i="'+i+'">Defend +1 ('+def[i]+')</button>'+(result?'<b>'+(result.mine[i]?'You take it':result.theirs[i]?'Rival takes it':'Contested / held')+'</b>':'')+'</article>').join('');
+ $('spots').innerHTML=FieldLab.SPOTS.map((n,i)=>'<article><h3>'+n+'</h3><p>Rival: '+s.a[i]+' attack · '+s.d[i]+' defend</p><button data-k="atk" data-i="'+i+'">Attack + ('+atk[i]+')</button><button data-k="def" data-i="'+i+'">Defend + ('+def[i]+')</button><button data-k="remove" data-i="'+i+'">Remove one</button>'+(result?'<b>'+(result.mine[i]?'You take it':result.theirs[i]?'Rival takes it':'Contested / held')+'</b>':'')+'</article>').join('');
  $('spots').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  if(result)return;const arr=b.dataset.k==='atk'?atk:def,i=+b.dataset.i;
-  if(sum(arr)<2){arr[i]++;render()}else say('Both '+b.dataset.k+' orders are allocated. Reset to try another plan.');
+  if(result)return;const i=+b.dataset.i,k=b.dataset.k;
+  if(k==='remove'){if(atk[i])atk[i]--;else if(def[i])def[i]--;else say('No order on this front to remove.')}
+  else{const arr=k==='atk'?atk:def;if(sum(arr)<2)arr[i]++;else say('Both '+k+' orders are allocated. Remove one or reset.')}
+  render();
  });
  $('resolve').disabled=!!result||sum(atk)!==2||sum(def)!==2;
  $('status').textContent=result?result.result+': '+result.a+' fronts taken, '+result.b+' lost. Nothing was saved.':sum(atk)+'/2 attacks · '+sum(def)+'/2 defenses allocated.';

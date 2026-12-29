@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efe2c5">
+<title>Ink Skirmish — Radio Traffic Replay Timeline Lab</title>
+<style>
+:root{color-scheme:light;--ink:#2b1a10;--muted:#755f49;--paper:#fbf6e9;--paper2:#efe2c5;--gold:#b08935;--gold2:#d4af37;--red:#b8292f;--blue:#3159ba;--line:#cdbb95;--shadow:0 12px 30px #39271318}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#fff9e9,#ddcba6 75%);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif;padding:clamp(10px,3vw,28px)}
+button,input{font:inherit}button{color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.shell{max-width:920px;margin:auto;background:var(--paper);border:1px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.mast{padding:22px clamp(16px,4vw,34px) 14px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(#fffaf0,#f4ead3)}
+.kicker{font:900 10px/1.2 Arial,sans-serif;letter-spacing:.24em;color:var(--muted)}
+h1{font-size:clamp(23px,5vw,34px);line-height:1.1;margin:7px 0 5px;letter-spacing:.025em}
+.sub{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
+.content{padding:clamp(14px,3vw,28px)}
+.statusrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.status{font:900 11px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#68471c}
+.clock{font:800 13px/1.2 ui-monospace,monospace;background:#f0e3c6;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-variant-numeric:tabular-nums}
+.field{position:relative;min-height:208px;border:1px solid #d6c49c;border-radius:14px;background:linear-gradient(145deg,#f5ebd5,#eee0c0);overflow:hidden;padding:20px 13px 16px}
+.field:before,.field:after{content:"";position:absolute;pointer-events:none;border:1px solid #d7c69f;border-radius:50%;opacity:.45}
+.field:before{width:340px;height:180px;left:-110px;top:30px;transform:rotate(-18deg)}
+.field:after{width:390px;height:185px;right:-130px;top:4px;transform:rotate(18deg)}
+.route{position:absolute;left:9%;right:9%;top:93px;height:4px;background:#c6ad7d;border-radius:10px;box-shadow:0 1px 0 #fff8}
+.routefill{height:100%;width:0;background:var(--gold);border-radius:10px;transition:width .12s linear}
+.stops{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;z-index:1}
+.stop{display:flex;align-items:center;flex-direction:column;min-width:0;text-align:center}
+.node{width:24px;height:24px;border:2px solid #846b43;background:#fff8e9;border-radius:50%;display:grid;place-items:center;font:900 10px Arial,sans-serif;box-shadow:0 2px 0 #c3ad82;margin:61px 0 9px;transition:transform .12s,background .12s,color .12s}
+.stop.active .node{background:var(--ink);border-color:var(--ink);color:#fff8e9;transform:scale(1.16)}
+.stop.passed .node{background:var(--gold2);border-color:#8e6a19;color:var(--ink)}
+.stop strong{font:900 10px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.stop small{font:11px Arial,sans-serif;color:var(--muted);margin-top:3px}
+.marker{position:absolute;top:83px;left:9%;z-index:2;width:24px;height:24px;border:3px solid #fff9e9;border-radius:50%;background:var(--red);box-shadow:0 1px 5px #24160855;transform:translateX(-50%);transition:left .12s linear;pointer-events:none}
+.units{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;flex-wrap:wrap;font:11px Arial,sans-serif;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap}.swatch{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.swatch.red{background:var(--red)}.swatch.blue{background:var(--blue)}
+.event{margin:17px 0 12px;border-left:4px solid var(--gold);padding:9px 12px;background:#f4ead5;border-radius:0 9px 9px 0;min-height:58px}
+.event .label{display:block;font:900 10px Arial,sans-serif;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.event strong{font-size:16px;font-weight:700}
+.rangehead{display:flex;justify-content:space-between;gap:12px;align-items:center;font:900 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;margin:18px 2px 5px}
+.rangehead output{font:12px ui-monospace,monospace;letter-spacing:0;color:var(--muted)}
+input[type=range]{display:block;width:100%;accent-color:var(--gold);min-height:32px;cursor:ew-resize}
+.tickrow{position:relative;height:25px;margin:0 5px 5px;font:10px Arial,sans-serif;color:var(--muted)}
+.tick{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tick:before{content:"";display:block;margin:0 auto 4px;width:1px;height:6px;background:var(--gold)}
+.tick.first{transform:none}.tick.last{transform:translateX(-100%)}
+.controls{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ctrl{min-height:44px;padding:9px 13px;border:2px solid var(--ink);border-radius:10px 8px 11px 8px;background:#fffaf0;font:900 12px Arial,sans-serif;letter-spacing:.03em}
+.ctrl.primary{background:var(--ink);color:#fff8e9;min-width:92px}
+.ctrl[aria-pressed=true]{background:#e6d4a8;border-color:#8e6a19}
+.ctrl:disabled{opacity:.4;cursor:not-allowed}
+.jump{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:5px}
+.jump .ctrl{min-height:38px;padding:7px 10px;font-size:10px}
+.note{margin:19px 0 0;padding-top:13px;border-top:1px solid var(--line);font:11px/1.55 Arial,sans-serif;color:var(--muted)}
+.note strong{color:var(--ink)}
+.foot{padding:10px 15px;background:#eee1c4;text-align:center;font:10px Arial,sans-serif;color:#6d583e;letter-spacing:.04em}
+.test{display:none;margin:10px;padding:10px;border:1px solid #28704b;background:#e4f5ea;color:#174b31;font:12px monospace;white-space:pre-wrap}.test.fail{border-color:#9b262b;background:#fae4e3;color:#791c20}
+@media(max-width:520px){body{padding:8px}.mast{padding-top:18px}.field{min-height:196px;padding-inline:5px}.route{top:88px;left:8%;right:8%}.node{margin-top:57px;width:21px;height:21px}.marker{top:78px;left:8%}.stop strong{font-size:9px}.stop small{font-size:9px}.controls{gap:6px}.ctrl{padding:8px 10px}.ctrl.primary{min-width:76px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <div class="kicker">INK SKIRMISH · FIELD RECORD</div>
+    <h1>Radio Traffic</h1>
+    <div class="sub">A replay timeline study · local presentation only</div>
+  </header>
+  <section class="content">
+    <div class="statusrow">
+      <div id="phase" class="status">HQ briefing</div>
+      <div id="clock" class="clock">00:00.0 / 00:17.4</div>
+    </div>
+    <div class="field" aria-label="Illustrative replay sequence">
+      <div class="route"><div id="routefill" class="routefill"></div></div>
+      <div class="stops" id="stops">
+        <div class="stop active" data-index="0"><span class="node">HQ</span><strong>Orders</strong><small>Start</small></div>
+        <div class="stop" data-index="1"><span class="node">I</span><strong>Ridge</strong><small>Spot 1</small></div>
+        <div class="stop" data-index="2"><span class="node">II</span><strong>Bridge</strong><small>Spot 2</small></div>
+        <div class="stop" data-index="3"><span class="node">III</span><strong>Village</strong><small>Spot 3</small></div>
+        <div class="stop" data-index="4"><span class="node">IV</span><strong>Result</strong><small>Match</small></div>
+      </div>
+      <div id="marker" class="marker" aria-hidden="true"></div>
+      <div class="units"><span class="legend"><span><i class="swatch red"></i>Red force</span><span><i class="swatch blue"></i>Blue force</span></span><span>Illustrative route · no live squad positions</span></div>
+    </div>
+    <div class="event" aria-live="polite">
+      <span class="label" id="eventlabel">Current moment</span>
+      <strong id="eventtitle">HQ orders received</strong>
+    </div>
+    <div class="rangehead"><label for="seek">Replay position</label><output id="position">0%</output></div>
+    <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek through battle replay">
+    <div class="tickrow" aria-hidden="true">
+      <span class="tick first" style="left:0%">HQ</span>
+      <span class="tick" style="left:14.94%">Ridge</span>
+      <span class="tick" style="left:29.89%">Bridge</span>
+      <span class="tick" style="left:44.83%">Village</span>
+      <span class="tick" style="left:59.77%">Result</span>
+      <span class="tick last" style="left:100%">End</span>
+    </div>
+    <div class="controls" aria-label="Playback controls">
+      <button class="ctrl" id="restart" type="button" aria-label="Restart replay">↺ Restart</button>
+      <button class="ctrl primary" id="play" type="button" aria-label="Play replay">▶ Play</button>
+      <button class="ctrl" data-rate="0.5" type="button" aria-pressed="false">0.5×</button>
+      <button class="ctrl" data-rate="1" type="button" aria-pressed="true">1×</button>
+      <button class="ctrl" data-rate="2" type="button" aria-pressed="false">2×</button>
+    </div>
+    <div class="jump" aria-label="Jump between replay moments">
+      <button class="ctrl" id="previous" type="button">← Previous moment</button>
+      <button class="ctrl" id="next" type="button">Next moment →</button>
+    </div>
+    <p class="note"><strong>Timing model:</strong> The prototype uses the server's default <code>STEP=2600ms</code>. Objective reports are scheduled at 1×, 2× and 3× STEP; the result is sent at 4× STEP; the client replay clock continues for another 7,000ms to let the ink settle. Deployment may override STEP. These are navigation checkpoints, not timestamps attached to the Radio text log.</p>
+    <div id="testresult" class="test" role="status"></div>
+  </section>
+  <footer class="foot">DESIGN LAB ONLY · NO COMMANDS · NO SERVER OR MATCH STATE</footer>
+</main>
+<script>
+(()=>{
+  'use strict';
+  const DEFAULT_STEP=2600;
+  const requestedStep=Number(new URLSearchParams(location.search).get('step'));
+  const STEP=Number.isFinite(requestedStep)&&requestedStep>=250&&requestedStep<=10000?requestedStep:DEFAULT_STEP;
+  const MATCH_END=STEP*4,END=MATCH_END+7000;
+  const moments=[
+    {at:0,name:'HQ orders received',phase:'HQ briefing',detail:'Orders received. All squads moving.'},
+    {at:STEP,name:'Ridge objective resolved',phase:'Ridge report',detail:'First objective checkpoint.'},
+    {at:STEP*2,name:'Bridge objective resolved',phase:'Bridge report',detail:'Second objective checkpoint.'},
+    {at:STEP*3,name:'Village objective resolved',phase:'Village report',detail:'Third objective checkpoint.'},
+    {at:MATCH_END,name:'Match result',phase:'Result',detail:'The server completes the match at this checkpoint.'},
+    {at:END,name:'Replay end',phase:'Ink settling complete',detail:'The presentation-only finish has completed.'}
+  ];
+  const $=id=>document.getElementById(id);
+  const seek=$('seek'),play=$('play'),phase=$('phase'),clock=$('clock'),position=$('position'),title=$('eventtitle'),label=$('eventlabel');
+  let time=0,rate=1,running=false,last=0,raf=0;
+  const clamp=n=>Math.max(0,Math.min(END,n));
+  const fmt=n=>{const s=n/1000;return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+Math.floor((s%1)*10)};
+  const nearestIndex=()=>{let i=0;for(let n=0;n<moments.length;n++)if(time>=moments[n].at)i=n;return i};
+  function render(){
+    const ratio=END?time/END:0,pct=Math.round(ratio*1000)/10,i=nearestIndex(),m=moments[i];
+    seek.value=String(Math.round(ratio*1000));
+    position.value=pct.toFixed(1)+'%';
+    clock.textContent=fmt(time)+' / '+fmt(END);
+    phase.textContent=m.phase;
+    title.textContent=m.name;
+    label.textContent=i===0?'Opening transmission':i===moments.length-1?'Replay complete':'Checkpoint '+i+' of 4';
+    $('routefill').style.width=(ratio*100)+'%';
+    $('marker').style.left=(8+ratio*84)+'%';
+    document.querySelectorAll('.stop').forEach((el,n)=>{
+      el.classList.toggle('active',n===Math.min(i,4));
+      el.classList.toggle('passed',n<i);
+    });
+    play.textContent=running?'❚❚ Pause':'▶ Play';
+    play.setAttribute('aria-label',running?'Pause replay':'Play replay');
+    $('previous').disabled=time<=0;
+    $('next').disabled=time>=END;
+  }
+  function pause(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;render()}
+  function seekTo(n,stop=true){if(stop)pause();time=clamp(n);render()}
+  function nextMoment(){const m=moments.find(x=>x.at>time+1);seekTo(m?m.at:END)}
+  function previousMoment(){let m=moments[0];for(const x of moments)if(x.at<time-1)m=x;seekTo(m.at)}
+  function frame(now){if(!running)return;if(!last)last=now;const dt=Math.min(250,now-last);last=now;time=clamp(time+dt*rate);if(time>=END){pause();return}render();raf=requestAnimationFrame(frame)}
+  function start(){if(time>=END)time=0;running=true;last=0;render();raf=requestAnimationFrame(frame)}
+  $('restart').addEventListener('click',()=>{pause();time=0;render()});
+  play.addEventListener('click',()=>running?pause():start());
+  $('previous').addEventListener('click',previousMoment);
+  $('next').addEventListener('click',nextMoment);
+  seek.addEventListener('input',()=>seekTo(END*(Number(seek.value)/1000)));
+  document.querySelectorAll('[data-rate]').forEach(b=>b.addEventListener('click',()=>{
+    rate=Number(b.dataset.rate);document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();
+  }));
+  render();
+  // Small deterministic smoke-test surface; only runs when opened with ?test=1.
+  const api=window.ReplayTimelineLab={get time(){return time},get end(){return END},get step(){return STEP},get rate(){return rate},get running(){return running},seekTo,nextMoment,previousMoment,pause,start,render};
+  if(new URLSearchParams(location.search).has('test')){
+    const result=$('testresult');result.style.display='block';const passed=[];
+    function check(name,ok){if(!ok)throw Error(name);passed.push(name)}
+    try{
+      check('timeline begins at zero',time===0);
+      check('three objective checkpoints plus result exist',moments.length===6&&moments[1].at===STEP&&moments[3].at===STEP*3&&moments[4].at===STEP*4);
+      seekTo(STEP);check('seek selects Ridge checkpoint',phase.textContent==='Ridge report');
+      nextMoment();check('next advances to Bridge',time===STEP*2);
+      previousMoment();check('previous returns to Ridge',time===STEP);
+      seekTo(END);check('seek clamps at replay end',time===END&&phase.textContent==='Ink settling complete');
+      seekTo(MATCH_END);check('match result precedes presentation finish',time===MATCH_END&&phase.textContent==='Result');
+      check('slider reflects current position',Number(seek.value)===Math.round(MATCH_END/END*1000));
+      result.textContent='PASS · '+passed.length+' checks\n'+passed.map(x=>'✓ '+x).join('\n');
+    }catch(e){result.classList.add('fail');result.textContent='FAIL · '+e.message+'\n'+passed.join('\n')}
+    pause();
+  }
+})();
+</script>
+</body>
+</html>

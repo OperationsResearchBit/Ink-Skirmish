@@ -149,3 +149,15 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Performance | NOT TESTED | Not measured |
 | Simplicity | PASS | Same card (`docs/game/muster.js`), sized from `#htop` and `#hdock` |
 | Regression | NOT TESTED | Server tests pass; Quick Play and 5v5 pages load the same scripts in the same order; 5v5 room not played |
+
+## Compact Muster card in phone landscape
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | No playtest |
+| Readability | NOT TESTED | 844x390, 667x375, 932x430: all ten rows visible, no text cut with long test names. Meta text is 9px; no real phone |
+| Balance | PASS | No rule or server files changed |
+| Visual identity | NOT TESTED | Without web fonts |
+| Mobile | NOT TESTED | Emulation only. 568x320 shows 6 of 10 and cuts labels; 320x568 portrait shows 8 of 10; both scroll |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | CSS only (`docs/game/muster.js`) |
+| Regression | NOT TESTED | Server tests pass; close button hit-testable at seven sizes; no live 5v5 |

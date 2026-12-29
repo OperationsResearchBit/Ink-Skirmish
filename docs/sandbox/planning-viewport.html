@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ink Skirmish — Planning viewport sandbox</title>
+<style>
+:root{color-scheme:light;--ink:#2b1a10;--paper:#f4e8cb;--line:#8b6a3f;--gold:#b08935}
+*{box-sizing:border-box}body{margin:0;background:#e8dcc4;color:var(--ink);font:15px system-ui,sans-serif}
+header{padding:18px clamp(14px,3vw,28px);background:var(--paper);border-bottom:3px solid var(--line)}
+h1{font:900 22px Georgia,serif;margin:0 0 5px}p{margin:5px 0 0;line-height:1.4}
+main{padding:14px;max-width:1200px;margin:auto}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button,a{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff8e8;color:var(--ink);font-weight:750;text-decoration:none;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff8e8}
+.frame-wrap{overflow:auto;padding:12px;background:#cbb998;border:2px solid var(--line);border-radius:12px}
+.frame-label{font-weight:800;margin:0 0 8px}
+iframe{display:block;border:3px solid #4d3825;border-radius:7px;background:#fff;box-shadow:0 5px 18px #2b1a1040;max-width:none}
+.notes{margin-top:14px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px}
+label{display:flex;gap:8px;align-items:flex-start;padding:8px;background:#fff8e8;border:1px solid #d3bd94;border-radius:7px}
+input{margin-top:3px;accent-color:#5c713d}
+small{display:block;color:#69543a;margin-top:8px}
+@media(max-width:520px){main{padding:8px}.toolbar button,.toolbar a{flex:1}}
+</style>
+</head>
+<body>
+<header>
+<h1>Planning viewport sandbox</h1>
+<p>Loads the real Quick Play game inside a resizable viewport. Use it to inspect planning and Muster layout; it is not a substitute for physical touch testing.</p>
+</header>
+<main>
+<div class="toolbar" role="group" aria-label="Viewport presets">
+<button data-w="390" data-h="844" aria-pressed="true">Phone portrait · 390×844</button>
+<button data-w="320" data-h="568" aria-pressed="false">Small phone · 320×568</button>
+<button data-w="844" data-h="390" aria-pressed="false">Phone landscape · 844×390</button>
+<button data-w="768" data-h="1024" aria-pressed="false">Tablet · 768×1024</button>
+<a href="../index.html" target="_blank" rel="noopener">Open game directly ↗</a>
+</div>
+<p class="frame-label" id="frame-label">Quick Play · 390×844 CSS pixels</p>
+<div class="frame-wrap"><iframe id="game" title="Live Ink Skirmish Quick Play preview" src="../index.html" width="390" height="844"></iframe></div>
+<section class="notes">
+<strong>Planning validation checklist</strong>
+<div class="checks">
+<label><input type="checkbox"> Muster shows both teams and five seats each.</label>
+<label><input type="checkbox"> Human names, banners and tiers are legible; bots are marked.</label>
+<label><input type="checkbox"> Close and reopen Muster; outside-board controls remain tappable.</label>
+<label><input type="checkbox"> ATTACK, DEFEND and READY are visible and understandable.</label>
+<label><input type="checkbox"> Objective names/rings do not obscure strokes or one another.</label>
+<label><input type="checkbox"> Draw attack and defense; feedback is responsive and fog stays correct.</label>
+<label><input type="checkbox"> Planning remains usable in portrait and landscape.</label>
+<label><input type="checkbox"> No horizontal clipping, overlapping controls or console errors.</label>
+</div>
+<small>Check an item only after observing it. Record actual-device checks separately in quality/PLAYTEST.md; this page cannot certify physical-device behavior.</small>
+</section>
+</main>
+<script>
+const frame=document.querySelector('#game'),label=document.querySelector('#frame-label');
+document.querySelectorAll('[data-w]').forEach(button=>button.addEventListener('click',()=>{
+  const w=+button.dataset.w,h=+button.dataset.h;
+  frame.width=w;frame.height=h;frame.style.width=w+'px';frame.style.height=h+'px';
+  label.textContent='Quick Play · '+w+'×'+h+' CSS pixels';
+  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+}));
+</script>
+</body>
+</html>

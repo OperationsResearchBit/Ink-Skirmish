@@ -1,6 +1,6 @@
 # Release checklist
 - [x] `node server/test/run.js` passes — GitHub Actions run [52416083372](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52416083372), commit `92c497e`
-- [ ] Every step in PLAYTEST.md done on a real phone
+- [ ] Every step in [quality/PLAYTEST.md](PLAYTEST.md) done on a real phone
 - [ ] GATE.md scored for each changed feature
 - [ ] No console errors
 - [ ] Wallets from the previous version still load

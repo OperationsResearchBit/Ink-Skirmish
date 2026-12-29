@@ -111,29 +111,5 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Mobile | NOT TESTED | Responsive CSS authored for portrait and landscape; no device validation |
 | Performance | NOT TESTED | No browser performance measurement |
 | Simplicity | PASS | Uses existing nick, banner, ladder tier, earned labels, doctrine and synergy data |
-| Regression | PASS | Full server suite including `muster.test.js` passed in GitHub Actions run [52416083372](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52416083372), commit `92c497e` |
+| Regression | NOT TESTED | Focused test added; full server suite not yet executed |
 | Data exposure | PASS | Server sends an allowlisted roster projection; no token, coins, XP, wallet history or recovery data |
-
-## Connection notice split (net.js into net.js and netnotice.js)
-| Standard | Result | Evidence |
-|---|---|---|
-| Gameplay | NOT TESTED | No behavior change intended; no playtest |
-| Readability | PASS | Notice markup identical before and after in headless Chrome |
-| Balance | PASS | No combat, capture or server files changed |
-| Visual identity | NOT TESTED | No real device, without web fonts |
-| Mobile | NOT TESTED | Emulated 390x844 only |
-| Performance | NOT TESTED | Not measured |
-| Simplicity | PASS | Code moved as is (`docs/game/netnotice.js`, loaded before `net.js` by `boot.js`) |
-| Regression | NOT TESTED | `node server/test/run.js` passes; simulated refused connection shows no page errors; no live match |
-
-## File splits (practice frame, army unlock buttons, march tap)
-| Standard | Result | Evidence |
-|---|---|---|
-| Gameplay | PASS | Headless Chrome: march tap sends the same messages; practice dot is stopped by the guard as before |
-| Readability | PASS | Army builder markup and screenshot identical before and after |
-| Balance | PASS | No rule, combat or server files changed |
-| Visual identity | NOT TESTED | No real device, without web fonts |
-| Mobile | NOT TESTED | Emulated 390x844 only |
-| Performance | NOT TESTED | Not measured |
-| Simplicity | PASS | Code moved into `docs/practice/frame.js`, `docs/units/unlock.js`, `docs/game/tapmarch.js` |
-| Regression | NOT TESTED | `node server/test/run.js` passes; no live match; march tap tested with stubbed march data |

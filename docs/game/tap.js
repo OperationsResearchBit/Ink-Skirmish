@@ -1,8 +1,13 @@
-/* System: UI. Pen-down and button taps on the battlefield. */
 let pen=null,ghost=null;
 view.onpointerdown=e=>{
   const p=pick(e);
-  if(battleMarch&&!battleMarch.tap&&inside(p,30,245,660,500))return marchTap(p); // one tap per march
+  if(battleMarch&&!battleMarch.tap&&inside(p,30,245,660,500)){ // one tap: nearer your attacker sprints, nearer your guard braces
+    const mine=['atk','def'].map(ownMarch).filter(Boolean);
+    const far=o=>{const [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x,SPOTS[o.i].y];return Math.hypot(x-p[0],y-p[1])};
+    const o=mine.sort((a,b)=>far(a)-far(b))[0];
+    if(o){battleMarch.tap=o.k;tx({t:'tap',k:o.k});Sound.tap()}
+    return;
+  }
   if(state==='home'&&inside(p,100,702,520,112)){Sound.tap();play()}
   else if(state==='home'&&inside(p,35,390,315,108)){Sound.tap();campMenu()}
   else if(state==='home'&&inside(p,370,390,315,108)){Sound.tap();lessons()}

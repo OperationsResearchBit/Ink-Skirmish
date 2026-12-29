@@ -17,11 +17,12 @@ This is the gameplay mission, not a list of supporting marketing tasks.
 - `drafts/sandbox/documentary-hud/`: map-first parchment HUD preview with explicit snapshot updates, pointer ghosting, action pills, and illustrative counters. It is not live-bound or integrated.
 - `drafts/sandbox/campaign-reels/`: documentary field-dispatch preview for the four existing campaign chapters. It shows chapter maps and briefings only; no historical match replay or remote progress is claimed.
 - `drafts/sandbox/muster-briefing/`: staged pre-match briefing with the existing scout hint and rule-grounded lane advice; roster details are on demand. It is not integrated.
+- `drafts/game/STROKE-CONFIRMATION-HIERARCHY.md`: remove duplicate success feedback so the on-map target/side label stays readable; preserve meaningful error and replacement feedback.
 - These experiments are review material, not integrated game features or completed missions.
 
 ## Recent live-runtime progress (Claude-owned files)
 
-- `docs/game/hud-duck.js` now fades the top/action bars and calls `Muster.tuck()` when a planning stroke starts; `docs/game/muster.js` exposes the tuck/reopen behavior. This clears the board during drawing but does not add the missing opening tactical briefing.
+- `docs/game/hud-duck.js` now fades the top/action bars and calls `Muster.tuck()` when a planning stroke starts; `docs/game/muster.js` exposes the tuck/reopen behavior. Claude reports a 390px headless Quick Play test: card tucks on first stroke and reopens from Muster, no page errors; real phone, landscape, 5v5 and live-site checks remain open. The opening tactical briefing is still missing.
 - `docs/game/camp-menu.js` now presents campaign chapters as mission cards with spot counts, attack/defense budgets, and scout-report availability. The field-reel proposal builds on this existing menu information.
 
 ## Release-critical evidence before closing 1.0

@@ -9,10 +9,10 @@ const { choose, active } = require('../../../server/lib/strategy/synergies');
 const { boost } = require('../../../server/lib/strategy/effects');
 
 const known = Object.keys(SYNERGIES).sort();
-assert.deepEqual(known, ['anvil','breakthrough','flexible','flank','loose','rally','timing','warning']);
+assert.deepEqual(known, ['anvil','breakthrough','flank','flexible','loose','rally','timing','warning']);
 assert.deepEqual([...FIGHT].sort(), ['anvil','breakthrough','rally']);
 const personality = known.filter(id => !FIGHT.includes(id));
-assert.deepEqual(personality, ['flexible','flank','loose','timing','warning']);
+assert.deepEqual(personality, ['flank','flexible','loose','timing','warning']);
 
 function sample(id, n = 1) {
   const wallet = { dots: { synergies: { [id]: { n } } } };

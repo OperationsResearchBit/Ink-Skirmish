@@ -24,9 +24,13 @@ This mission follows the 1.0 launch gates. Discovery, pricing research, art dire
 5. **Launch and measure** — test purchase, restore/recovery, refund, failure, and support flows on real devices; measure conversion, refund rate, repeat purchase, and player sentiment without pay-to-win incentives.
 6. **Later experiments** — consider rewarded ads outside the match loop, community sponsorship, creator bundles, and additional platforms only when player experience and economics justify them.
 
-## Existing foundation to audit
+## Existing foundation — audit completed
 
-The game already has a virtual economy and cosmetic shop surfaces: wallet/XP/coin state, server-side shop purchase validation, and banner/shop UI. Reuse these where sound; do not create a parallel currency or entitlement system. Before implementation, map each current item to earned, premium, or supporter status and verify server authority for all grants.
+The source audit is recorded in `MONETIZATION-AUDIT.md`. The game already has an earned-currency shop covering banner colors, patterns, emblems, line skins, and Army cast/painter faces. Match and achievement rewards fund it; `shopop.js` validates coin/XP purchases server-side; wallets persist through Supabase when configured.
+
+There is no real-money checkout, payment provider dependency, webhook/receipt verification, dedicated purchase ledger, paid-entitlement record, refund state, or payment restore flow in the current source reviewed. The existing recovery code is a bearer credential, so paid-wallet recovery needs an explicit identity/transfer decision.
+
+Do not replace the earned shop or add a second coin system. Keep premium entitlements separate from earned currency and award them only after verified payment fulfilment.
 
 ## Release gates
 
@@ -45,6 +49,8 @@ Claude owns runtime implementation in `docs/`, `server/`, `unity/`, and `.github
 
 The AGPL-3.0 license does not by itself prohibit commercial activity. Preserve required license/source obligations for covered modified versions and obtain specialist advice for payment, consumer, tax, platform, and any third-party asset/licensing questions. This document is a product plan, not legal advice.
 
-## First implementation brief
+## Next implementation brief
 
-Start with a read-only audit of the current catalogue, wallet, purchase validation, persistence, and UI. Return a table of existing item types, current earn/spend paths, server-authoritative checks, missing purchase/restore capabilities, and the smallest safe supporter/cosmetic MVP. Do not wire a payment provider or alter runtime code in that audit.
+Claude should now produce a technical design for the single cosmetic collection (see `MONETIZATION-AUDIT.md`): choose a provider and checkout flow, define raw-body webhook signature verification, design purchase and entitlement tables with unique provider-event IDs, specify atomic grant/refund handling, map entitlements to wallet recovery, and provide local test fixtures for duplicate events, failed delivery, refund, chargeback, device restore, and interrupted checkout.
+
+This is a design/review task. Do not wire a live provider, collect money, or alter runtime wallet/shop code until the owner approves the provider and the release boundary permits implementation.

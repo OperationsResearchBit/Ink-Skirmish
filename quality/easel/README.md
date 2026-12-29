@@ -1,6 +1,16 @@
 # Easel (doing)
 
-`quality/drafts/` is the to-do column (ChatGPT edits it). This folder is work in progress (Claude). Nothing here is loaded by the game.
+`quality/drafts/` is the coordination/design to-do column. `quality/easel/` is the visual-design workspace. **Current visual-design owner: ChatGPT, temporarily, by user instruction, until the user assigns a replacement Easel AI.**
+
+Ship Claude continues to own runtime implementation and tests. Nothing in this folder is loaded by the game unless Ship Claude explicitly hooks approved assets into `docs/game/files.js`.
+
+## Current Campaign design work
+- [Eight Campaign chapter boards](campaign-eight-chapter-boards.html): responsive visual map boards for the approved story order; 32 proposed objective spots, coordinates, chapter hooks and difficulty targets.
+- [Ship Claude handoff](CAMPAIGN-BOARDS-SHIP-CLAUDE-HANDOFF.md): source constraints, objective spacing check, save/progression decision and next technical tasks.
+- Design-only status: no Campaign runtime records, save keys, art assets or UI have been changed.
+
+When the user assigns a new Easel AI, hand over this workspace and stop making changes to Easel-owned design files.
+
 
 ## Live bugs (fixes need `docs/`)
 - **P0, blank desk in Facebook's browser.** No WebGL gives the same bare desk (`cloth-gl.js` throws); not confirmed on the device. `gl-shim.js` draws in 2D instead (load before `cloth-gl`; a match draws and takes orders with WebGL off); `gl-guard.js` warns if drawing still fails; `inapp-notice.js` points to Chrome.

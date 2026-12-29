@@ -18,6 +18,8 @@ This gate prevents concurrent pushes from invalidating a Quick Play test. Leave 
 
 **Temporary ownership boundary:** while Claude owns Quick Play stabilization, parallel contributions stay in `quality/` documentation or disconnected visual proposals. Do not push changes to `docs/game/`, `docs/units/`, or `server/` until Claude confirms the stabilization gate is met. Keep each checkbox open until its specific evidence is recorded.
 
+**Current observed CI blocker:** Server Tests run [52445992485](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52445992485) on commit `c6e92d6` failed at `server/test/muster.test.js:5`: a literal escaped newline appears between statements and causes `SyntaxError: Invalid or unexpected token`. The suite did not complete. The earlier passing run on `2678e63` is historical evidence, not a pass for the current code. The runtime owner should correct this test source and rerun the complete suite before checking the server-test box above.
+
 ## Release target 1.0
 One sentence: a new player finishes a Quick play match on a phone without help, understands the result, and can start another.
 

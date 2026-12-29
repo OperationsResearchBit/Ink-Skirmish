@@ -113,3 +113,15 @@ Not covered: live deployment play, Supabase persistence, one person using two wa
 | Simplicity | PASS | Uses existing nick, banner, ladder tier, earned labels, doctrine and synergy data |
 | Regression | NOT TESTED | Focused test added; full server suite not yet executed |
 | Data exposure | PASS | Server sends an allowlisted roster projection; no token, coins, XP, wallet history or recovery data |
+
+## Connection notice split (net.js into net.js and netnotice.js)
+| Standard | Result | Evidence |
+|---|---|---|
+| Gameplay | NOT TESTED | No behavior change intended; no playtest |
+| Readability | PASS | Notice markup identical before and after in headless Chrome |
+| Balance | PASS | No combat, capture or server files changed |
+| Visual identity | NOT TESTED | No real device, without web fonts |
+| Mobile | NOT TESTED | Emulated 390x844 only |
+| Performance | NOT TESTED | Not measured |
+| Simplicity | PASS | Code moved as is (`docs/game/netnotice.js`, loaded before `net.js` by `boot.js`) |
+| Regression | NOT TESTED | `node server/test/run.js` passes; simulated refused connection shows no page errors; no live match |

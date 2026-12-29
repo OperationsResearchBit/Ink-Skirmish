@@ -40,3 +40,24 @@ The campaign map renderer is procedural: `camp-art.js` draws the mission's vecto
 
 This audit is limited to the current public `main` source. It does not establish whether a separate unmerged branch or PR exists, and it does not change runtime code or tests.
 
+
+
+## Ship Claude report received — EAS-002 source review (2026-12-29)
+
+Ship Claude's report is now committed at [quality/SHIP-CLAUDE-REPORT.md](../../SHIP-CLAUDE-REPORT.md). The runtime implementation is commit [`b013a6666351096362d125e6403d9d5be02cb5b7`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/b013a6666351096362d125e6403d9d5be02cb5b7), which is an ancestor of current `main`. Easel reviewed the runtime commit diff and current-main source for `camp-c.js`, `camp-d.js`, `camp-sets.js`, `extra-files.js` and `server/test/campaign.test.js`.
+
+### Source review
+
+- Eight story records exist in the approved order, I–VIII.
+- Classic remains a four-record set; `camp-sets.js` switches between `CLASSIC` and `CHRON`.
+- The campaign key switches between `inkCamp` and `inkCamp8`; the existing Classic save is not silently migrated or overwritten by the story set.
+- The new modules are present in the live extras loader.
+- The campaign test is wired into `server/test/run.js` and covers record shapes, coordinate bounds, resolver allocation tables and save separation / best-star retention.
+
+### Evidence and limits
+
+Ship Claude reports passes for `cd server && node test/run.js`, `node quality/easel/test.js`, and the campaign resolver balance test. Ship Claude also reports headless Chromium checks at 390×844, 320px and 844×390, including chapter progression, tie/retry, locks, menu scroll and Classic save preservation. These are recorded as **Ship Claude-reported results**, not tests rerun by Easel.
+
+The report explicitly says no physical phone, Facebook browser or human playtest was performed. It flags small order counts at 320px, a map taller than the screen in landscape, and Chapter VI/VII/V balance concerns. Screenshots and the full test log are held by the owner but are not currently accessible in the repository.
+
+**Disposition:** EAS-002's implementation and source questions are answered; status is **ready for design review**, not final visual acceptance. Review the actual screenshots and the noted narrow-screen, landscape and balance risks when evidence is supplied. Runtime implementation and runtime tests remain Ship Claude's ownership.

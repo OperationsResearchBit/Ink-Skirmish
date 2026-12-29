@@ -60,3 +60,11 @@ Work in this order. A stage is done only when every line is checked. No new mech
 | Emulated 390px portrait and landscape | PASS (headless Chrome) |
 | Real phone | NOT TESTED |
 | Live deployment match and Supabase persistence | NOT TESTED |
+
+## Balance evidence (stage 4, boxes left open)
+| Check | Result |
+|---|---|
+| `node server/test/balance.js 10000`, 2v2 and 5v5 | Highest trained win rate 50.7% (limit 52%). Commander abilities not simulated |
+| Arrival-speed bonuses (Mountain, Breakthrough, trait speed) | Never change who takes a spot without commander abilities |
+| Do they hurt their owner? | YES: with 2%, the dot is stopped (wounded, loses a rank) 36.1% vs 32.5% in 5v5, 19.8% vs 19.1% in 2v2 (100,000 random matches). Owner decision needed |
+| Doctrines | No battle effect |

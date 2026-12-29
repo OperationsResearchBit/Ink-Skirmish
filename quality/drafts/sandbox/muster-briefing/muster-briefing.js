@@ -1,15 +1,15 @@
 /* System: UI. Turn pre-match roster and scout hint into a short field briefing. */
 (function(g){
 function briefing(roster,mine,hint){
-var teams=Array.isArray(roster)?roster:[];
-var side=teams[mine]||{},foe=teams[1-mine]||{};
-var count=t=>{var p=t.players||[];return{humans:p.filter(x=>!x.bot).length,bots:p.filter(x=>x.bot).length,total:p.length}};
-var rival=count(foe),text=String(hint||'').replace(/^(Ranked match\. |Unranked\. )/,'').trim();
-var advice='A defender guards one approach side. Your attack path chooses its side, so vary the approach or coordinate pressure when a lane looks covered.';
-if(/all out on attack/i.test(text))advice='Scout expects aggressive AI pressure. Keep a defense order available for a lane you cannot afford to leave open.';
-else if(/dig in and guard/i.test(text))advice='Scout expects defensive AI. Avoid repeating one approach lane; change the attack path or coordinate another squad.';
-else if(/spread their squads/i.test(text))advice='Scout expects distributed AI orders. Avoid leaving every objective uncontested; choose the objective that matters most to your plan.';
-return{you:count(side),rival:rival,scout:text||'No scout report. Do not assume a lane is open.',advice:advice};
+var t=Array.isArray(roster)?roster:[],a=t[mine]||{},b=t[1-mine]||{};
+var count=x=>{var p=x.players||[];return{humans:p.filter(v=>!v.bot).length,bots:p.filter(v=>v.bot).length,total:p.length}};
+var rival=count(b),scout=String(hint||'').replace(/^(Ranked match\. |Unranked\. )/,'').trim(),counter='No reliable opponent tendency reported. Do not assume an objective is open.';
+if(/all out on attack/i.test(scout))counter='Aggressive AI tendency: keep a defense order for a lane you cannot leave open.';
+else if(/dig in and guard/i.test(scout))counter='Defensive AI tendency: vary your approach side instead of repeating one lane.';
+else if(/spread their squads/i.test(scout))counter='Distributed AI tendency: choose a priority objective; avoid leaving every objective open.';
+return{you:count(a),rival:rival,scout:scout||'No scout report. Do not assume a lane is open.',
+rule:'Your attack path chooses its approach side; your defense path chooses the side it guards. Vary the lane or coordinate pressure. Hills and boosts can strengthen a defense.',
+counter:counter};
 }
 g.InkMusterBriefing={briefing:briefing};
 })(window);

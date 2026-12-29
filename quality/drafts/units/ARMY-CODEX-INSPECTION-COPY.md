@@ -1,19 +1,28 @@
 # Army Codex inspection copy — Claude integration handoff
 
-**Status:** ready-to-review presentation draft. The copy and helper are in `quality/drafts/units/`; no runtime files or unit stats are changed.
+**Status:** presentation draft, not runtime-integrated. The helper and copy files live in `quality/drafts/units/`.
 
-## Why this is the next safe improvement
+## Source correction
 
-The live Army shelf already lets players tap a unit, inspect its portrait and name, and field it as attacker or defender. The inspection panel currently has no short explanation of the unit's visual identity. A tagline plus one sentence gives the player useful context without adding stats, new abilities, unlocks, or combat promises.
+The portrait sheet has 32 illustrated names in `docs/units/figure-sheet.js`, but that is not the complete current Army registry. `docs/units/runner-data.js` defines 37 signature names in `SIG`; `docs/units/catalog.js` builds the active `UNITS` list from the DOTS registry. The descriptions must cover all 37 current unit names, not just the 32 portrait-sheet names.
+
+The added `codex-copy-5.js` covers the five names missing from the first four copy files: Mine, Yin-Yang, Light, Blessing and Doom.
 
 ## Draft files
 
-- `codex-copy-1.js` through `codex-copy-4.js`: 32 entries in `window.UNIT_COPY`, keyed by the existing display names.
-- `inspect-copy.js`: creates a text-only, DOM-safe description block through `textContent`.
+- `codex-copy-1.js` through `codex-copy-5.js`: 37 tagline/description pairs keyed to the current `SIG` names.
+- `inspect-copy.js`: creates a text-only description block through `textContent`.
+- `codex-copy.test.js`: Node regression check; loads the live `runner-data.js` registry and requires exact key parity with the copy entries.
+
+Run from the repository root:
+
+```sh
+node quality/drafts/units/codex-copy.test.js
+```
 
 ## Source-verified hook
 
-The audited `docs/units/army-shelf.js` has this exact inspection sequence inside `inspect(u,i)`:
+The inspected `docs/units/army-shelf.js` builds the selected unit panel in `inspect(u,i)`:
 
 ```js
 const open=xp>=u.xp,name=document.createElement('b');
@@ -21,40 +30,28 @@ name.textContent=open?u.n:`${u.n} · unlocks at ${u.xp} XP`;
 info.replaceChildren(name,document.createElement('br'),portrait(u,'atk',64,false),portrait(u,'atk',64,true));
 ```
 
-Claude can add the description immediately after the name and before the portraits:
+Append `unitBlurb(u.n)` after the name and before the portraits. Preserve the unlock suffix and existing field controls.
 
-```js
-const blurb=unitBlurb(u.n);
-info.replaceChildren(name,blurb,document.createElement('br'),
-  portrait(u,'atk',64,false),portrait(u,'atk',64,true));
-```
+## Loader order
 
-Keep the unlock suffix in the heading; the description should not replace or obscure it. If the helper returns an empty div for an unknown name, it is safe to insert.
+Add `codex-copy-1.js` through `codex-copy-5.js` before `inspect-copy.js`, and both before `army-shelf.js`, using the existing classic-script list in `docs/game/files.js`. Do not create a second loader or use ES modules.
 
-## Required loader order
+## Guardrails
 
-The four `codex-copy-N.js` files must load before `inspect-copy.js`, and both must load before `army-shelf.js`. Add them to the existing classic-script list in `docs/game/files.js` only during Claude's runtime integration. Do not create a second loader or use ES modules.
+- Flavor text describes the visible emblem only. It never implies a combat ability, stat, rank or unlock.
+- Preserve all existing unit names and XP thresholds.
+- Locked units may show descriptions but must retain their unlock threshold and disabled field actions.
+- Unknown future names must return an empty neutral block, not invented text.
+- Keep text short and readable at 390px. Use text nodes only.
+- Do not change unit data, synergies, combat, storage or balance.
 
-## Content guardrails
+## Acceptance
 
-- Descriptions are flavor text about the mark's visible shape, not combat abilities.
-- Never imply that a unit's emblem changes attack strength, defense, speed, range, targeting, or unlock status.
-- Preserve exact display-name keys from the existing unit registry. Add a neutral fallback for future names; do not guess a description for an unknown unit.
-- Keep the text concise enough for the existing shelf at 390px.
-- Use text nodes only; no HTML strings, external fonts, network requests, or images.
-- The text should remain visible for locked units too, while the XP requirement remains explicit.
+1. `node quality/drafts/units/codex-copy.test.js` passes all 37 names.
+2. Every current unit shows a tagline and description.
+3. Unknown names fail safely.
+4. Locked and unlocked states, attacker/defender selection and persistence are unchanged.
+5. Run syntax checks, full suite and 2,048-byte client-module guard on one SHA.
+6. Test a physical phone before claiming mobile acceptance.
 
-## Acceptance checks
-
-1. Every current `UNITS` display name has exactly one copy entry; no duplicate or orphan keys.
-2. An unknown future name produces no broken panel and no invented copy.
-3. Inspecting each unit shows name, tagline, one-sentence description and the existing two portraits.
-4. Locked units still show their unlock threshold and do not gain Field buttons.
-5. Open units retain the existing Field as attacker/defender actions and persistence unchanged.
-6. At 390px, the copy wraps without clipping, pushes the portraits naturally, and does not cover action buttons.
-7. No changes to XP thresholds, unit data, battle effects, roster balance or storage.
-8. Run syntax checks, full test suite and the 2,048-byte client-module guard on one SHA. Test a physical phone before claiming mobile acceptance.
-
-## Ownership
-
-ChatGPT maintains these drafts. Claude owns `docs/` and ports the approved helper/copy into the runtime. This is a presentation enhancement only.
+Claude owns runtime integration. These are drafts only.

@@ -9,6 +9,9 @@
 
 Nothing here is loaded by the game unless Ship Claude explicitly hooks approved assets into the loader.
 
+## Ship Claude implementation queue
+- [Implementation tickets and handoff](SHIP-CLAUDE-TICKETS.md): tray implementation, eight-chapter campaign audit, campaign production art, Battle Report regression evidence, and future fog/targeting discovery.
+
 ## Current priority
 - [Sliding field tray design](HUD-TRAY-SLIDE-DESIGN.md): three states, mobile height, gestures and Units-first color hierarchy.
 - [Color hierarchy board](HUD-TRAY-COLOR-HIERARCHY.html): expanded tray visual reference; Units gold, Radio blue-grey, My Dots green, conditional Ability muted.

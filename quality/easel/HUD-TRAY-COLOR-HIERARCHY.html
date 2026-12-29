@@ -7,6 +7,7 @@
 main{max-width:520px;margin:auto}.map{height:130px;border:3px solid #806543;border-radius:12px;background:repeating-linear-gradient(30deg,#e6d8b7 0 18px,#d9c69d 19px 20px);display:grid;place-items:center;font:900 22px Georgia}
 .commands,.tray{margin-top:9px;padding:10px;border:2px solid var(--gold);border-radius:12px;background:var(--paper);box-shadow:0 3px #765b32}
 .commands{display:flex;gap:7px}.commands b{flex:1;text-align:center;padding:11px 2px;border:1px solid #856a45;border-radius:7px;background:#fff1d0;font-size:12px}
+.switch{display:flex;gap:6px;margin:12px 0}.switch button{flex:1;min-height:42px;border:1px solid #8b704b;border-radius:7px;background:#f5e8c9;color:var(--ink);font-weight:800}.switch button[aria-pressed=true]{background:#b78a3d;color:#fff9e8;border:2px solid #76521c}
 .grip{text-align:center;font-size:11px;letter-spacing:.14em;padding:2px 0 10px}
 section{margin:7px 0;padding:10px;border-radius:8px;border:1px solid #b8a98a}
 h2{margin:0 0 8px;font:900 15px Georgia;letter-spacing:.06em}
@@ -16,15 +17,22 @@ h2{margin:0 0 8px;font:900 15px Georgia;letter-spacing:.06em}
 .radio{background:#e3e7e5;border-color:#aab7bc}.radio h2{color:#516c7c}.radio p,.dots p,.ability p{margin:0;font-size:12px;line-height:1.4}
 .dots{background:#e4e8dc;border-color:#b2bea7}.dots h2{color:#586d53}
 .ability{background:#ece0d8;border-color:#c7a99e}.ability h2{color:#895b50}.muted{opacity:.72}
+.tray[data-state=collapsed] .content,.tray[data-state=collapsed] .grip{display:none}
+.tray[data-state=peek] .secondary{display:none}
+.tray[data-state=collapsed]{padding:0}.tray[data-state=collapsed] .grip{display:block;padding:13px}
 .note{margin:10px 3px;color:#574831;font-size:11px;line-height:1.4}
 </style>
 <main><h1 style="font:900 20px Georgia;margin:2px 0 10px">FIELD TRAY · COLOR STUDY</h1>
 <div class="map">BATTLEFIELD</div>
 <div class="commands" aria-label="Fixed commands"><b>ATTACK</b><b>READY</b><b>DEFEND</b></div>
-<div class="tray"><div class="grip">⌃ &nbsp; FIELD TRAY · EXPANDED</div>
+<div class="switch" role="group" aria-label="Preview tray state"><button type="button" data-state="collapsed" aria-pressed="false">COLLAPSED</button><button type="button" data-state="peek" aria-pressed="true">PEEK</button><button type="button" data-state="expanded" aria-pressed="false">EXPANDED</button></div>
+<div class="tray" id="tray" data-state="peek"><div class="grip" id="grip">⌃ &nbsp; FIELD TRAY · PEEK</div><div class="content">
 <section class="units"><h2>UNITS <span class="count">3 SQUADS</span></h2><div class="row"><span class="chip">Vanguard</span><span class="chip">Rangers</span><span class="chip">Reserve</span></div></section>
-<section class="radio"><h2>RADIO</h2><p>Bridge approach contested. Awaiting next order.</p></section>
-<section class="dots"><h2>MY DOTS</h2><p>Friendly unit markers and status stay readable, but visually secondary.</p></section>
-<section class="ability muted"><h2>ABILITY · UNAVAILABLE</h2><p>Quiet until the commander ability is ready; then show its distinct action state.</p></section>
-</div><p class="note">Design reference only — not loaded by the game. Gold gives Units the first read; blue-grey and green carry supporting information; Ability gains emphasis only when actionable. Never rely on color alone.</p></main>
+<section class="radio secondary"><h2>RADIO</h2><p>Bridge approach contested. Awaiting next order.</p></section>
+<section class="dots secondary"><h2>MY DOTS</h2><p>Friendly unit markers and status stay readable, but visually secondary.</p></section>
+<section class="ability secondary muted"><h2>ABILITY · UNAVAILABLE</h2><p>Quiet until the commander ability is ready; then show its distinct action state.</p></section>
+</div></div><p class="note">Design reference only — not loaded by the game. Gold gives Units the first read; blue-grey and green carry supporting information; Ability gains emphasis only when actionable. Never rely on color alone. Use the controls above to compare all three tray states.</p></main>
+<script>
+(()=>{const tray=document.getElementById('tray'),grip=document.getElementById('grip'),buttons=[...document.querySelectorAll('[data-state]')];function set(state){tray.dataset.state=state;grip.textContent=state==='collapsed'?'⌃  FIELD TRAY · OPEN':state==='peek'?'⌃  FIELD TRAY · PEEK':'⌃  FIELD TRAY · EXPANDED';buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.state===state)));}buttons.forEach(b=>b.addEventListener('click',()=>set(b.dataset.state)));})();
+</script>
 </html>

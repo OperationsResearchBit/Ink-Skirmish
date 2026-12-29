@@ -4,3 +4,4 @@ var InkEconomy=(function(){
  function compare(p,b){var d=length(p),v=Math.max(1,b||400);return {distance:Math.round(d),share:Math.round(d/v*100),delay:Math.round(Math.max(0,d-v*.25)*.02)};}
  return {length:length,compare:compare};
 }());
+if(typeof module!=="undefined")module.exports=InkEconomy;

@@ -37,7 +37,7 @@ The source defines eight synergies. Three are in `FIGHT` and have direct battle 
 | Synergy | Discovery condition | Direct effect when selected |
 |---|---|---|
 | **Anvil & Hammer** | A guard blocks while a partner's attack gets through. | On a linked attack, a small per-level chance gives the guard line one extra stop. The resolver reads `d.extra` as capacity 2 instead of 1. |
-| **Breakthrough** | A linked pair gets through a guarded spot. | A linked attack arrives sooner: 1% per mastery level, up to level 3. The current code multiplies the haste factor by 1.5 for a Road-affinity attack, so have the balance owner confirm the final player-facing number before publishing it. |
+| **Breakthrough** | A linked pair gets through a guarded spot. | A linked attack arrives sooner: 1% per mastery level (up to 3%) normally; the current code applies a 1.5 multiplier when the attack has Road affinity (up to 4.5% at level 3). Verify this combined rate in the balance gate before using a numeric player-facing claim. |
 | **Rallying Bond** | A linked pair both gets through while one of the pair is wounded. | A wounded linked attacker has a 2%-per-level chance to rally. The resolver then requires two guard capacity to stop that attacker instead of one. |
 
 These are small, capped effects. Avoid words such as “double damage,” “guaranteed breakthrough” or “invincible.”
@@ -127,6 +127,7 @@ The numbers above are illustrative layout content, not a real wallet snapshot. P
 ### Source and regression
 
 - Keep the existing strategy tests in `server/test/dots.test.js`; they already cover discovery, drift, default battle-synergy selection, one explicit Breakthrough selection, invalid choices and capped effects.
+- Run the supplemental source probe `node quality/drafts/sandbox/war-council-validation.test.js`. It asserts the three-versus-five classification, one-slot replacement behavior, all three selected battle-effect branches, invalid selection rejection and preview touch/disclosure markers. It is deliberately outside the default server test runner; it reads current server modules but does not edit them.
 - Add regression coverage for selecting each personality-only synergy as the explicit active choice, and confirm the three direct battle effects are not simultaneously applied.
 - Confirm a chosen synergy survives save/reload and the wallet response updates the marker.
 - Confirm locked Codex units cannot be assigned to Attack or Guard; unlocked selection persists after reopening.

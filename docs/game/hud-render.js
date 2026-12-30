@@ -29,6 +29,6 @@ INK.hudRender=function(base,$,getState,set,sheet,acts,ART,drawer){
       b.className=(side?'side':{Attack:'atk',Defend:'def',Ready:'ready'}[n]||'')+(sel?' on':'')+(seal?' seal':'');
       if(seal&&n!=='Ready')b.setAttribute('aria-pressed',!!sel);
       if(n==='⚙')b.setAttribute('aria-label','Options');
-      b.onclick=()=>{Sound.tap();f()};return b}));
+      b.onclick=()=>{(seal?SND.thud:Sound.tap)();f()};return b}));
   };
 };

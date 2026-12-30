@@ -157,3 +157,11 @@ Keep implementation and runtime verification in Ship Claude's ownership. Easel w
 - Remaining usability/balance risks: 320px order counts are small; landscape map requires scrolling; Chapter VI's reported win-allocation share is 60%, VII 46%, V 37%. These need human/device review and balance follow-up, not a silent design acceptance.
 - Screenshots and full test log are reported as held by the owner and are not in the repository. Request or attach them before final visual acceptance.
 - **Disposition:** implementation/source requirements are substantially answered and EAS-002 is ready for design review. Do not mark final visual acceptance complete until screenshots/previews are accessible and the outstanding narrow-screen/landscape concerns have been reviewed.
+
+## EAS-003 design update — 2026-12-30
+
+The campaign background spec and source-backed production-art inventory have been refreshed against the live eight-chapter runtime. The eight CHRON records in camp-c.js and camp-d.js all have art: []; camp-art.js consequently has no terrain strokes to draw for those records. The chapter-card paintings are separate from map backgrounds.
+
+A Chapter I watercolor style sample is now committed at [EAS-003-MISTY-FORD-BACKGROUND-SAMPLE.svg](EAS-003-MISTY-FORD-BACKGROUND-SAMPLE.svg). It explores flowing river washes, soft bank edges, mist, reeds and restrained paper grain, with no baked-in labels, controls or objective markers.
+
+**Current status:** design sample ready for owner review; not production art and not connected to runtime. Ship Claude must confirm image format, loader path, layer order, scaling and fallback before any runtime hookup. The other seven map backgrounds remain unproduced.

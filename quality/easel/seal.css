@@ -8,5 +8,5 @@
 .seal:disabled{color:#6b6257;cursor:default}
 .seal:disabled svg{transform:none;filter:grayscale(1) opacity(.45)}
 .seal:disabled span{text-decoration:line-through}
-.seal:focus-visible,.tab:focus-visible{outline:3px solid #2b1a10;outline-offset:2px}
+.seal:focus-visible,.side:focus-visible{outline:3px solid #2b1a10;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.seal svg{transition:none}.seal:active svg,.seal.pressed svg{transform:none;filter:brightness(.75)}}

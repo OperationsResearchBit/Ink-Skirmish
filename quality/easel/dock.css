@@ -1,0 +1,6 @@
+/* System: UI. The live bottom row around the seals (EAS-019 proposal). */
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#f4e8cb;color:#2b1a10;font:15px Georgia,serif}
+main{flex:1;min-height:0;display:grid;place-items:center;text-align:center;padding:8px}
+nav.dock{display:flex;justify-content:center;align-items:flex-end;gap:16px;padding:12px 8px calc(8px + env(safe-area-inset-bottom));border-top:1.5px solid #6e543c}
+.side{flex:0 0 48px;height:48px;border:2px solid #6e543c;border-radius:14px;background:#f9f3e4;color:#2b1a10;font:700 11px Georgia,serif}
+@media (max-width:360px){nav.dock{gap:4px}}

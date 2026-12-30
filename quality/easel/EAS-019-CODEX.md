@@ -1,17 +1,17 @@
-# EAS-019 — Wax seals and Codex tabs (Dec 30, 2026)
+# EAS-019 — Wax seals (Dec 30, 2026)
 
-Proposal. Preview: open `seal-board.html` (`?state=pressed`, `?state=disabled`).
-Files: `seal-art.js`, `seal.css`, `tabs.css`, `seal-board.js`.
+Proposal. Open `seal-board.html` (`?state=pressed`, `?state=disabled`).
+Files: `seal-art.js`, `seal.css`, `dock.css`, `seal-board.js`.
 
+- Row stays Units, Attack, Ready, Defend, Options, at the bottom in
+  portrait and sideways.
 - Attack: red sword. Ready: copper fleur-de-lis. Defend: blue shield.
-- Seals are 56px drawings in 64px targets. Tabs are 88x46px or larger.
-- Selected: lift, gold edge and ink underline. Not color alone.
-- Pressed: sinks 3px. Reduced motion: darkens instead.
-- Disabled: grey and struck-through name.
-- Sideways (height up to 500px): seals form a 92px right rail.
-- Units and Options buttons stay as they are.
+- 56px drawings, 64px targets; 4px gaps at 360px wide or less.
+- Attack and Defend show selection (lift, gold edge, underline) and set
+  `aria-pressed`. Ready is an action, never a toggle.
+- Pressed sinks 3px; reduced motion darkens. Disabled is greyed and
+  struck through.
 
-Open for the owner:
-- Map tab: larger-map overview, see [EAS-020](EAS-020-MAP-TAB.md).
-- The concept image is not in the repo, so this was not compared with it.
-- River: follow EAS-016; not part of this board.
+Changed after the Ink-Drafts review (E2-010): tabs and the sideways rail
+are dropped. Map is [EAS-020](EAS-020-MAP-TAB.md).
+Open: owner approval of the look.

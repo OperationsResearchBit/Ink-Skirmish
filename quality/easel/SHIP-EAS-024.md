@@ -18,5 +18,4 @@ raised at the same moment.
 
 **Owner decided:** limit is 1 per dot, per battle.
 
-Now live (EAS-017): Perfect Timing needs only a linked pair getting
-through. This ticket replaces that rule when built.
+Now (EAS-017): neither reward is awarded until this ticket is built.

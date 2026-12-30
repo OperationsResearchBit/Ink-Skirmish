@@ -15,10 +15,14 @@ const replay=document.querySelector('button[aria-label="Replay"]');
   tab.onclick=()=>{if(!swiped)set(!open);swiped=false};
   document.body.append(wrap);wrap.append(bar,tab);
   const sync=()=>{
+    // sideways: sit beside the #htop rail
+    const h=document.getElementById('htop'),rail=h&&h.offsetWidth<=innerWidth*.9?h.offsetWidth:0;
+    wrap.style.left=rail+'px';wrap.style.clipPath=rail?'inset(0 -100vw 0 0)':'';
     if(wrap.style.top!==bar.style.top)wrap.style.top=bar.style.top;
     const show=bar.style.display==='none'?'none':'flex';
     if(wrap.style.display!==show){wrap.style.display=show;if(show==='flex')set(false)}
   };
   new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['style']});
+  addEventListener('resize',()=>requestAnimationFrame(sync));
   sync();
 };

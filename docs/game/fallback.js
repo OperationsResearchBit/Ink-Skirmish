@@ -14,7 +14,7 @@ function paintFallback(){
   document.documentElement.classList.toggle('menu',menu);
   if(menu)menuFrame();
   // once a battle starts, the field is drawn under it, faded so the fighters stand out
-  if(FIELD.complete&&FIELD.naturalWidth&&(state==='radio'||state==='done'||(battleMarch&&!battle))){ctx.globalAlpha=.6;ctx.drawImage(FIELD,30,245,660,500);ctx.globalAlpha=1}
+  if(FIELD.complete&&FIELD.naturalWidth&&(state==='radio'||state==='done'||(battleMarch&&!battle))){ctx.globalAlpha=.6;const h=FIELD.naturalWidth*500/660;ctx.drawImage(FIELD,0,(FIELD.naturalHeight-h)/2,FIELD.naturalWidth,h,30,245,660,500);ctx.globalAlpha=1}
   drawFallbackElements(menu);
   if(!menu)parchment();
   if(state!=='home'&&state!=='lobby')spotRings();

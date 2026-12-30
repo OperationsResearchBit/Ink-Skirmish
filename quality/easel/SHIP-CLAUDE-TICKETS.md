@@ -7,7 +7,7 @@
 
 ## TICKET EAS-001 — Implement sliding field tray and Units shelf hierarchy
 
-**Priority:** P1 · **Status:** Ready for implementation
+**Priority:** P1 · **Status:** Shell done, see [review](EAS-001-REVIEW.md); shelf moved to EAS-006
 
 Use:
 - [Tray visual board](HUD-TRAY-COLOR-HIERARCHY.html)
@@ -22,7 +22,7 @@ Also address the documented interaction gaps: Peek accessibility state/label, ca
 
 ## TICKET EAS-002 — Reconcile the eight-chapter campaign implementation with the approved mission plan
 
-**Priority:** P1 · **Status:** Ready for design review; runtime commit source-checked, visual evidence pending
+**Priority:** P1 · **Status:** Accepted with P3 follow-ups, see [review](EAS-002-VISUAL-REVIEW.md); EAS-007
 
 Approved story order:
 1. The Misty Ford
@@ -76,6 +76,20 @@ The player-facing goals are:
 - Keep targeting strokes and feedback readable without adding battlefield clutter.
 
 Before coding, report current authoritative visibility/targeting behavior and relevant server validation paths. Propose a rules-safe UX and test matrix. Do not leak hidden information, bypass server authority, or change combat rules without owner approval.
+
+## TICKET EAS-006 — Six-dot Units shelf
+
+**Priority:** P2 · **Status:** Ready for implementation
+
+Build [the six-dot design](HUD-TRAY-UNITS-SHELF-REVISION.md). First reply with what the six change in battle today, and whether dots have a permanent ID. Do not invent XP, drift or identity data; do not change combat rules.
+
+## TICKET EAS-007 — Small presentation follow-ups
+
+**Priority:** P3 · **Status:** Ready for implementation
+
+- Battle Report: legend for your lines vs opponent; keep rings visible over capture ink.
+- Chapter cards: stars on their own line; style Close like other buttons.
+- Campaign: one side for spot labels; fit 568x320 without scrolling.
 
 ## Reply format
 

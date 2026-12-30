@@ -189,8 +189,34 @@ p{margin:0}
  <div class="footer">Decorative samples do not become controls. Chapter actions must still be identifiable, keyboard and touch accessible, and visibly distinguish locked from available states.</div>
 </section>
 
+
+<section class="sheet" id="live-ink">
+ <div class="section-head"><div><div class="eyebrow">07 · Existing ink engine</div><h2>Use the ink already in the game</h2></div><p>This panel runs the repository's own Ink Tides renderer, not a second hand-made imitation.</p></div>
+ <div class="content" style="display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:22px;align-items:center">
+  <div style="background:#eee7d6;border:1px solid #c5b99f;padding:8px">
+   <canvas id="tide-engine" width="160" height="200" role="img" aria-label="Animated red and blue Ink Tides spreading and swirling together on paper" style="display:block;width:100%;height:auto;background:#fffdf4"></canvas>
+  </div>
+  <div>
+   <div class="eyebrow">Ink Tides · live source preview</div>
+   <h3>Soft fronts. Shared pigment. Paper grain.</h3>
+   <p class="mode-note">The canvas uses the existing noise, pixel and Ink Tides modules. The small choices below change the tide's target progress directly; they are semantic controls styled as printed tabs.</p>
+   <div class="route-tabs" role="group" aria-label="Ink Tides preview state" style="padding:0;margin-top:12px">
+    <button class="route-tab" data-tide="0.2" aria-pressed="false">Bare</button>
+    <button class="route-tab" data-tide="0.48" aria-pressed="true">Meeting</button>
+    <button class="route-tab" data-tide="0.78" aria-pressed="false">Full tide</button>
+   </div>
+   <p class="annotation">The source palette is intentionally red and blue for opposing team ink. Keep this effect for its current team-tide role; use a separate muted blue-green river wash so water is not mistaken for team ownership.</p>
+   <p class="annotation"><a class="quiet-link" href="../../docs/ink-tides/">Open the original Ink Tides preview</a></p>
+  </div>
+ </div>
+ <div class="footer">Source path: docs/ink-tides/noise.js → pixel.js → ink-tides.js. Already loaded by docs/game/files.js and painted into the home/lobby canvas by docs/game/r.js.</div>
+</section>
+
 <footer class="footer">EAS-016 design study · Not a production runtime screenshot · Sample modes, names and ratings are illustrative. Reference artifacts supplied by the owner are linked in the accompanying handoff; their contents could not be fetched from this session.</footer>
 </main>
+<script src="../../docs/ink-tides/noise.js"></script>
+<script src="../../docs/ink-tides/pixel.js"></script>
+<script src="../../docs/ink-tides/ink-tides.js"></script>
 <script>
 (() => {
  const tabs=['campaign','player','archive'];
@@ -212,6 +238,18 @@ p{margin:0}
    else if(e.key==='End')next=tabs[tabs.length-1];
    if(next){e.preventDefault();selectTab(next,true);}
   });
+ }
+
+ const tideCanvas=document.getElementById('tide-engine');
+ if(tideCanvas&&window.InkTides){
+  const tideCtx=tideCanvas.getContext('2d'),tide=InkTides.create({w:160,h:200}),tideChoices=[...document.querySelectorAll('[data-tide]')];
+  tide.set(.48);
+  tideChoices.forEach(button=>button.addEventListener('click',()=>{
+   tide.set(Number(button.dataset.tide));
+   tideChoices.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  }));
+  function drawTide(now){tide.frame(now);tide.paint(tideCtx,tideCanvas.width,tideCanvas.height);if(!tide.still||tide.moving())requestAnimationFrame(drawTide);}
+  requestAnimationFrame(drawTide);
  }
  const notes={casual:['A quick casual battle. Bot matches do not affect competitive rating.','Play cooperatively with friends. Co-op is unranked and does not affect competitive rating.'],competitive:['Qualifying human-v-human games change rating. Friendly invite rooms remain unranked in the current design.','A private match with friends. Invite rooms remain unranked unless a separate ranked-challenge rule is approved.']};
  const labels={casual:'casual-note',competitive:'competitive-note'};

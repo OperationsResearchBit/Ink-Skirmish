@@ -1,13 +1,8 @@
-/* Unit vault: all dot types as folio cards. Looks only; uses the army's own XP unlocks and saved picks. */
+/* System: units. Unit vault: all dot types as folio cards. Looks only; uses the army's own XP unlocks and saved picks. */
 (function(){
   let filter='All';
-  let deployed=[];
-  try{
-    const saved=JSON.parse(localStorage.getItem('inkDeploy')||'[]');
-    deployed=[...new Set(saved.filter(i=>Number.isInteger(i)&&UNITS[i]))].slice(0,6); // wallet loads later
-  }catch(e){}
-  const saveDeploy=()=>{try{localStorage.setItem('inkDeploy',JSON.stringify(deployed))}catch(e){}};
-
+  const deployed=INK.vaultSave.load(); // wallet loads later
+  const saveDeploy=()=>INK.vaultSave.save(deployed);
 
   const css=document.createElement('style');
   css.textContent=VAULT_CSS;

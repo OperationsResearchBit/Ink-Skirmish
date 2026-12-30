@@ -3,7 +3,7 @@
    Each row: name, ink colour, glyph (drawn in a -8..8 box). */
 
 /* First six are free; each later dot costs 20 more XP. */
-UNITS.splice(0,UNITS.length,...DOTS.map(([n,c,g],i)=>({n,c,g,xp:Math.max(0,i-5)*20})));
+UNITS.splice(0,UNITS.length,...DOTS.map(([n,c,g],i)=>({id:n.toLowerCase(),n,c,g,xp:Math.max(0,i-5)*20})));
 /* The Army list names a look per unit, so give the new rows one without changing the rank ladder. */
 Object.setPrototypeOf(TIERS,Object.assign(Object.create(Array.prototype),Object.fromEntries(DOTS.map((d,i)=>[i,{n:'Dot'}]).slice(4))));
 

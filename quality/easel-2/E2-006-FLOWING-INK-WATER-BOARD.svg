@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">E2-006 — Flowing ink and water language</title>
+<desc id="d">A visual design board for Ink Skirmish showing a watercolor river battlefield, expressive tapered order strokes, miniature-like squad marks, and map-native command annotations without conventional button chrome.</desc>
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f6f0e2"/><stop offset="1" stop-color="#e6dac2"/></linearGradient>
+ <linearGradient id="water" x2=".15" y2="1"><stop stop-color="#9abbb0" stop-opacity=".12"/><stop offset=".38" stop-color="#6d9b9b" stop-opacity=".42"/><stop offset=".7" stop-color="#8eb5a8" stop-opacity=".31"/><stop offset="1" stop-color="#537f86" stop-opacity=".16"/></linearGradient>
+ <linearGradient id="wash2" x2="1" y2=".2"><stop stop-color="#d3e0cb" stop-opacity=".05"/><stop offset=".5" stop-color="#b1cbc0" stop-opacity=".45"/><stop offset="1" stop-color="#e5e6d2" stop-opacity=".08"/></linearGradient>
+ <radialGradient id="bloom"><stop stop-color="#e7eee0" stop-opacity=".72"/><stop offset="1" stop-color="#a8c7bd" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="13"/></filter>
+ <filter id="papergrain"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" seed="14"/><feColorMatrix values="1 0 0 0 .1 0 1 0 0 .08 0 0 1 0 .04 0 0 0 .10 0"/></filter>
+ <filter id="inksoft"><feGaussianBlur stdDeviation="3"/></filter>
+ <pattern id="fibres" width="38" height="31" patternUnits="userSpaceOnUse"><path d="M2 8l10-1m14 16l8-2M17 3l3 1" stroke="#8b7655" opacity=".12" stroke-width=".7"/></pattern>
+</defs>
+<rect width="1200" height="760" rx="18" fill="url(#paper)"/>
+<rect width="1200" height="760" rx="18" fill="url(#fibres)" opacity=".5"/>
+<rect width="1200" height="760" rx="18" filter="url(#papergrain)" opacity=".22"/>
+<!-- map border and marginal notes -->
+<path d="M35 42Q260 25 470 39T870 38T1165 44L1160 712Q900 724 690 713T310 717L38 708Z" fill="none" stroke="#8d795b" stroke-width="1.5" opacity=".36"/>
+<g fill="#6d5b43" font-family="Georgia,serif"><text x="66" y="84" font-size="13" letter-spacing="3">INK SKIRMISH / FIELD ATLAS</text><text x="1130" y="84" font-size="12" text-anchor="end" letter-spacing="2">PLATE 06</text></g>
+<!-- quiet terrain washes -->
+<g opacity=".6">
+ <path d="M70 160Q180 92 310 151T560 141Q710 91 835 151T1110 133L1110 245Q970 278 850 228T600 239Q400 286 270 224T70 254Z" fill="#a9b69a" opacity=".22" filter="url(#blur)"/>
+ <path d="M110 500Q230 440 355 490T590 480Q760 430 900 500T1090 480L1090 620Q920 660 780 614T520 624Q330 676 180 610Z" fill="#b8a77e" opacity=".17" filter="url(#blur)"/>
+ <path d="M130 318Q245 280 355 317T560 310Q740 270 850 321T1080 300" fill="none" stroke="#8a9d7f" stroke-width="45" opacity=".10" filter="url(#blur)"/>
+</g>
+<!-- water blooms behind river -->
+<ellipse cx="390" cy="360" rx="260" ry="105" fill="url(#bloom)" filter="url(#blur)"/>
+<ellipse cx="830" cy="390" rx="280" ry="120" fill="url(#bloom)" filter="url(#blur)"/>
+<!-- broad river wash -->
+<path d="M-20 345C115 260 210 316 318 350S492 425 610 364 790 266 900 330 1060 414 1225 332L1225 480C1080 550 1000 455 892 440S700 505 590 490 405 406 310 430 120 390 -20 490Z" fill="url(#water)" filter="url(#blur)"/>
+<path d="M-20 356C115 271 210 327 318 361S492 436 610 375 790 277 900 341 1060 425 1225 343" fill="none" stroke="#6d9996" stroke-width="70" opacity=".15" stroke-linecap="round"/>
+<path d="M-20 360C115 275 210 331 318 365S492 440 610 379 790 281 900 345 1060 429 1225 347" fill="none" stroke="url(#wash2)" stroke-width="34" opacity=".78" stroke-linecap="round"/>
+<path d="M-20 331C115 246 210 302 318 336S492 411 610 350 790 252 900 316 1060 400 1225 318" fill="none" stroke="#e5e8d5" stroke-width="10" opacity=".58" stroke-linecap="round"/>
+<path d="M-20 414C115 329 210 385 318 419S492 494 610 433 790 335 900 399 1060 483 1225 401" fill="none" stroke="#527f83" stroke-width="4" opacity=".22" stroke-linecap="round"/>
+<!-- water edge blooms -->
+<path d="M90 302C180 272 248 322 324 337S456 399 520 393" fill="none" stroke="#dce7d7" stroke-width="28" opacity=".5" filter="url(#blur)"/>
+<path d="M688 330C780 285 837 300 905 345S1040 408 1120 376" fill="none" stroke="#e4ead9" stroke-width="32" opacity=".48" filter="url(#blur)"/>
+<!-- ripples -->
+<g fill="none" stroke="#f7f1df" stroke-width="2.4" stroke-linecap="round" opacity=".76"><path d="M175 370q27-10 55 0m-40 13q18-6 36 0"/><path d="M735 389q33-12 66 0m-42 15q22-7 43 0"/><path d="M1000 424q22-8 45 0"/></g>
+<!-- groves and village -->
+<g fill="#72866a" opacity=".42"><path d="M150 184l18-36 18 36-9-4 14 25h-46l14-25zM204 207l15-31 16 31-8-3 12 22h-39l12-22zM980 180l19-38 19 38-9-4 14 26h-48l14-26zM1030 208l15-30 16 30-8-3 12 22h-38l12-22z"/></g>
+<g stroke="#826e50" stroke-width="2" fill="#d6c6a4"><path d="M880 170l32-19 33 19v42h-65z"/><path d="M892 170v-18l20-14 22 14v18" fill="#b99d70"/><path d="M930 180h11v15h-11z" fill="#6c604a"/></g>
+<!-- objective marks -->
+<g font-family="Georgia,serif" fill="#4b4030">
+ <g transform="translate(220 270)"><circle r="25" fill="#e9dfc9" stroke="#766448" stroke-width="2.5"/><circle r="17" fill="none" stroke="#a18b65" stroke-width="1.2"/><path d="M-7 0h14M0-7v14" stroke="#766448" stroke-width="1.4"/><text x="36" y="6" font-size="19">North Ridge</text></g>
+ <g transform="translate(735 540)"><circle r="25" fill="#e9dfc9" stroke="#766448" stroke-width="2.5"/><circle r="17" fill="none" stroke="#a18b65" stroke-width="1.2"/><path d="M-7 0h14M0-7v14" stroke="#766448" stroke-width="1.4"/><text x="36" y="6" font-size="19">Old Bridge</text></g>
+</g>
+<!-- miniature-like squad tokens -->
+<g transform="translate(340 238)">
+ <ellipse cy="19" rx="31" ry="10" fill="#4a3c2d" opacity=".18" filter="url(#inksoft)"/>
+ <path d="M-28 3Q-24-15 0-17Q23-14 28 3Q19 17 0 17Q-20 15-28 3Z" fill="#d8c8a8" stroke="#4e4030" stroke-width="2.5"/>
+ <path d="M-17 0Q-13-10 0-11Q13-10 17 0Q10 10 0 10Q-10 9-17 0Z" fill="#8d5947" stroke="#493b30" stroke-width="1.5"/>
+ <path d="M-7-6l7-7 7 7-2 11H-5Z" fill="#d9c9a7" stroke="#51432f" stroke-width="1.5"/>
+ <path d="M0-14q-5-11 3-16q8 6 2 15" fill="#b49a68" stroke="#51432f" stroke-width="1.3"/>
+ <text x="0" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#51432f">SPEAR / II</text>
+</g>
+<g transform="translate(820 470)">
+ <ellipse cy="18" rx="30" ry="9" fill="#4a3c2d" opacity=".17" filter="url(#inksoft)"/>
+ <path d="M-27 2Q-23-15 0-17Q22-14 27 2Q18 16 0 16Q-19 14-27 2Z" fill="#d8c8a8" stroke="#4e4030" stroke-width="2.5"/>
+ <path d="M-16 0Q-12-10 0-11Q12-10 16 0Q9 9 0 10Q-9 8-16 0Z" fill="#536f82" stroke="#493b30" stroke-width="1.5"/>
+ <path d="M-8-4l8-10 8 10-3 10H-5Z" fill="#d9c9a7" stroke="#51432f" stroke-width="1.5"/>
+ <path d="M0-14q-6-11 3-16q8 6 2 15" fill="#b49a68" stroke="#51432f" stroke-width="1.3"/>
+ <text x="0" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#51432f">GUARD / I</text>
+</g>
+<!-- fluid order stroke: shadow, body, tapered highlight -->
+<path d="M365 242C448 263 496 304 565 334S681 376 786 448" fill="none" stroke="#46372b" stroke-width="12" opacity=".13" stroke-linecap="round" filter="url(#inksoft)"/>
+<path d="M365 242C448 263 496 304 565 334S681 376 786 448" fill="none" stroke="#514333" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M365 242C448 263 496 304 565 334S681 376 786 448" fill="none" stroke="#a48a61" stroke-width="1.4" opacity=".72" stroke-linecap="round"/>
+<path d="M765 428q15 9 21 20q-16-2-25 7" fill="none" stroke="#514333" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- brush annotation -->
+<g transform="translate(480 205)" font-family="Georgia,serif" fill="#493d2d"><path d="M0 0q56-15 116-2" fill="none" stroke="#8b6d4a" stroke-width="3.2" stroke-linecap="round"/><text x="4" y="-12" font-size="16" font-style="italic">advance</text></g>
+<!-- map-native contextual fan -->
+<g transform="translate(965 555)" font-family="Georgia,serif" fill="#4c4030">
+ <path d="M-8 0Q15-66 87-82M-8 0Q48-20 118 3M-8 0Q18 55 87 77" fill="none" stroke="#8c7551" stroke-width="2.8" opacity=".8" stroke-linecap="round"/>
+ <path d="M4-4Q34-52 88-68" fill="none" stroke="#46392c" stroke-width="5" stroke-linecap="round"/>
+ <text x="96" y="-72" font-size="18">Strike</text><text x="126" y="9" font-size="18">Hold</text><text x="94" y="84" font-size="18">Scout</text>
+ <circle r="10" fill="#e6d9bd" stroke="#66543c" stroke-width="2"/>
+</g>
+<!-- bottom painted command ledger, not button row -->
+<path d="M75 644Q225 618 370 641T670 638T940 640T1124 631" fill="none" stroke="#a78c61" stroke-width="38" opacity=".22" stroke-linecap="round" filter="url(#blur)"/>
+<path d="M75 641Q225 615 370 638T670 635T940 637T1124 628" fill="none" stroke="#c4ae84" stroke-width="24" opacity=".78" stroke-linecap="round"/>
+<path d="M78 634Q225 608 370 631T670 628T940 630T1120 621" fill="none" stroke="#66543d" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+<g font-family="Georgia,serif" font-size="20" fill="#3e3428"><text x="130" y="631">ORDERS</text><text x="400" y="626">FRONTS</text><text x="695" y="627">RADIO TRAFFIC</text><text x="990" y="620">END TURN</text></g>
+<path d="M128 642q52 4 103-8" fill="none" stroke="#44382a" stroke-width="4.5" stroke-linecap="round"/>
+<g font-family="Arial,sans-serif" fill="#806d50" font-size="10" letter-spacing="2"><text x="65" y="688">WET PIGMENT / TAPERED INK / TABLETOP TOKENS / VISIBLE COMMANDS</text><text x="1135" y="688" text-anchor="end">E2-006 · DESIGN STUDY</text></g>
+</svg>

@@ -11,3 +11,4 @@ Tickets: [SHIP-CLAUDE-TICKETS.md](SHIP-CLAUDE-TICKETS.md).
 - All open tickets in one place: [TICKETS.md](TICKETS.md).
 - EAS-017 hold lifted: [answer](SHIP-EAS-017-HOLD.md).
 - EAS-019 cleared to build after 018: [gate](EAS-019-GATE.md).
+- New: [TICKETS-FX](TICKETS-FX.md). EAS-024 cap is 1 per dot.

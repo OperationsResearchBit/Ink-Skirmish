@@ -17,5 +17,6 @@ The server orders them. Plan must give a fixed tie-break for requests
 raised at the same moment.
 
 **Owner decided:** limit is 1 per dot, per battle.
+Ship plan asks for a per-team cap: the owner said 1 per dot.
 
 Now (EAS-017): neither reward is awarded until this ticket is built.

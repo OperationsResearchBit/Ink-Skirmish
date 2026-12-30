@@ -1,0 +1,12 @@
+# Concept art and Gemini tickets (Dec 30, 2026)
+
+| Ticket | P | State |
+|---|---|---|
+| [029 concept map art](EAS-029-CONCEPT-MAP.md) | 2 | Easel to design |
+| [025 squad wakes](SHIP-EAS-025.md) | 3 | plan first |
+| [026 lock surge](SHIP-EAS-026.md) | 3 | after 025 |
+| [027 river current](SHIP-EAS-027.md) | 3 | ready |
+| [028 pen ripple](EAS-028-DRAG-RIPPLE.md) | 3 | blocked |
+| [030 banner and tabs](EAS-030-HEADER-TABS.md) | 3 | waits for 020 |
+| [031 ink fade](SHIP-EAS-031.md) | 3 | test first, before 025 |
+| [032 sound cues](SHIP-EAS-032.md) | 3 | after 019 |

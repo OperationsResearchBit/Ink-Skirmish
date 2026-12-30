@@ -14,3 +14,5 @@
 
 Test: 390x844, 320x568, 844x390, 568x320; Quick Play; one order of each
 kind; Ready. Report phone testing separately.
+
+Owner may change the look: [concept compare](EAS-019-CONCEPT-DIFF.md).

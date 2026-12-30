@@ -1,15 +1,15 @@
 # Ticket index (Dec 30, 2026)
 
-Ship Claude's order: 018, then the rest by priority.
+Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 
 | Ticket | P | State |
 |---|---|---|
 | [017 no march tap](SHIP-EAS-017-HOLD.md) | 1 | done, redeploy Render |
-| [015 Player vs ladder](SHIP-CLAUDE-TICKETS.md) | 1 | needs Ship audit |
-| [018 dot reports](SHIP-CLAUDE-TICKETS.md) | 2 | ready |
-| [024 dots get requests](SHIP-EAS-024.md) | 2 | after 018, plan first |
-| [019 wax seals](SHIP-EAS-019.md) | 2 | ready after 018 |
-| [021 stretched field art](SHIP-EAS-021.md) | 2 | ready |
+| [015 Player vs ladder](SHIP-CLAUDE-TICKETS.md) | 1 | [plan in](../SHIP-CLAUDE-EAS-015-PLAN.md) |
+| [018 dot reports](SHIP-CLAUDE-TICKETS.md) | 2 | done, redeploy Render |
+| [024 dots get requests](SHIP-EAS-024.md) | 2 | [plan in](../SHIP-CLAUDE-EAS-024-PLAN.md) |
+| [019 wax seals](SHIP-EAS-019.md) | 2 | ready |
+| [021 stretched field art](SHIP-EAS-021.md) | 2 | built, needs game check |
 | [016 ink and water](SHIP-CLAUDE-TICKETS.md) | 2 | design direction |
 | [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | ready, not started |
 | [023 tray access checks](SHIP-EAS-023.md) | 3 | ready |

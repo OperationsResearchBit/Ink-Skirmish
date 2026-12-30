@@ -11,9 +11,9 @@ function campCard(s,i,sv,d){
 function campMenu(){
   const d=document.createElement('dialog'),sv=campSave(),won=CAMP.filter((_,i)=>sv[i]>0).length,story=campKey==='inkCamp8';
   d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;width:min(92vw,360px)';
-  d.innerHTML=`<h2 style="font-family:'Permanent Marker',cursive;margin:0">${story?'Story Campaign: 8 chapters':'Classic: 4 missions'}</h2><small>${won} of ${CAMP.length} won. Take more spots than your rival.</small>`;
+  d.innerHTML=`<h2 style="font-family:'Permanent Marker',cursive;margin:0">${story?'Story Campaign — 8 chapters.':'Classic Campaign — 4 missions.'}</h2><small>${won} of ${CAMP.length} won. Take more spots than your rival.</small>`;
   d.append(drillButton(),labButton());
-  if(typeof campUse==='function'){const w=document.createElement('button');w.textContent=story?'Switch to Classic (4 missions)':'Switch to Story (8 chapters)';w.style.minHeight='44px';w.onclick=()=>{campUse(!story);d.close();campMenu()};d.append(w)}
+  if(typeof campUse==='function'){const w=document.createElement('button');w.textContent=story?'Switch to Classic Campaign — 4 missions':'Switch to Story Campaign — 8 chapters';w.style.minHeight='44px';w.onclick=()=>{campUse(!story);d.close();campMenu()};d.append(w)}
   CAMP.forEach((s,i)=>d.append(campCard(s,i,sv,d),reelButton(i)));
   const x=document.createElement('button');x.textContent='Close';x.onclick=()=>d.close();x.style.minHeight='44px';d.append(x);
   d.onclose=()=>d.remove();document.body.append(d);d.showModal();

@@ -10,8 +10,8 @@ ctx.campUse(true);vm.createContext(ctx);vm.runInContext(read('camp-menu.js'),ctx
 const cards=()=>dialog.kids.filter(k=>k.disabled!==undefined).length;
 const toggle=()=>dialog.kids.find(k=>String(k.textContent).startsWith('Switch'));
 ctx.campMenu();
-for(const [title,n,next] of [['Story Campaign: 8 chapters',8,'Classic (4'],['Classic: 4 missions',4,'Story (8'],['Story Campaign: 8 chapters',8,'Classic (4']]){
+for(const [title,n,next] of [['Story Campaign — 8 chapters.',8,'Classic Campaign — 4 missions'],['Classic Campaign — 4 missions.',4,'Story Campaign — 8 chapters'],['Story Campaign — 8 chapters.',8,'Classic Campaign — 4 missions']]){
   assert.ok(dialog.innerHTML.includes(title));assert.strictEqual(cards(),n);assert.ok(toggle().textContent.includes(next));toggle().onclick();
 }
-assert.ok(read('homeextra.js').includes('8 story chapters'));
+assert.ok(read('homeextra.js').includes('8 story chapters · Drawing Drills included.'));
 console.log('campaign menu ok');

@@ -2,7 +2,7 @@
 (function(B){
 B.mount=function(parent,o){
   B.sendFn=o&&o.send;B.onch=o&&o.onchange;
-  const st=document.createElement('style');st.textContent=B.css;document.head.append(st);
+  if(!B.style){B.style=document.createElement('style');B.style.textContent=B.css;document.head.append(B.style)}
   const P={};for(const n of ['play','banner','army','awards','account'])P[n]=parent.querySelector('#p-'+n);
   const tabs=[...parent.querySelectorAll('.tabs button')];
   tabs.forEach(t=>t.onclick=()=>{tabs.forEach(u=>u.setAttribute('aria-selected',String(u===t)));for(const n in P)P[n].hidden=n!==t.dataset.p});

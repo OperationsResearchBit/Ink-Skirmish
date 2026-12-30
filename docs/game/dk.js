@@ -10,7 +10,7 @@ function skinBox(e,x,y,w,h){
     text(`${wallet.coins} coins`,x+w/2+22,y+h/2+1,24,'#2b1a10');
   }else if(has('lvl')){
     panel(x,y,w,h,22,'#fbf4e0','#b08935',4);
-    text(`Level ${1+Math.floor(wallet.xp/100)}, ${wallet.xp%100}/100 XP`,x+w/2,y+18,19,'#2b1a10');
+    text(`Level ${Banner.level(wallet.xp)}, ${wallet.xp%100}/100 XP`,x+w/2,y+18,19,'#2b1a10');
     panel(x+22,y+31,w-44,9,4,'#d8ccae','#5a4a30',1);ctx.fillStyle='#2b1a10';ctx.fillRect(x+23,y+32,(w-46)*(wallet.xp%100)/100,7);
     text(`Painter: ${ladderText()}`,x+w/2,y+53,12,'#4a3a22');
   }else if(has('note')){panel(x+20,y,w-40,h,4,'#f8efd6','#8a6c43');ctx.restore();return false}

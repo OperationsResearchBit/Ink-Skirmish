@@ -6,5 +6,5 @@ function rankText(){
 (()=>{
   if(FIVE)return;
   const lobby=Mode.lobby;
-  Mode.lobby=function(){return lobby()+box(30,600,660,110,'',rankText()+'\nTeams fill by headcount, not skill.\n'+(ranked?'Player vs: rated with a real opponent.':'Play Now is unranked.')+'',21,'line-height:32px')};
+  Mode.lobby=function(){return lobby()+box(30,600,660,110,'',rankText()+'\nTeams fill by headcount, not skill.\n'+(ranked?'Rated only if a person joins the other team.\nBots only on the other side: unrated.':'Play Now is unranked.'),21,'line-height:32px')};
 })();

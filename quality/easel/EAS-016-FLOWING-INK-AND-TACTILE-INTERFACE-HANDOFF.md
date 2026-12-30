@@ -94,3 +94,21 @@ For the ladder UI, preserve the current server-authoritative rating model and pr
 - No runtime/gameplay acceptance is implied by this board.
 
 **Status:** Design direction is committed for owner review. The four supplied Claude artifacts remain uninspected until their contents are made accessible as images/files.
+
+
+## Repository implementation opportunity — source audit added
+
+DeepSeek supplied repository references to `docs/ink-tides/` and `docs/ink-flow/`. Easel independently checked the current `main` sources and recorded the exact reuse plan in [EAS-016 Ink Engine Reuse Plan](EAS-016-INK-ENGINE-REUSE-PLAN.md).
+
+Verified:
+- Ink Tides is already loaded by `docs/game/files.js`, instantiated in `docs/game/dom.js`, given state by `docs/game/render.js`, painted into the menu/lobby backdrop in `docs/game/r.js`, and advanced by `docs/game/frame.js`.
+- The renderer's current red/blue/violet blend is team-tide pigment, not neutral water.
+- Ink Flow is a 64×80 grid simulation connected to the cloth shader and a mask derived from the shared `RIVER` coordinates. It is not a general-purpose UI-widget engine.
+- The current river is drawn in `docs/game/r.js` as bank/water strokes and dashed current lines. This is the best target for the next chapter-map/water material study.
+- The game uses a hybrid DOM/canvas presentation: `box()` creates positioned DOM elements, `render.js` writes them into the sheet, and the fallback renderer paints their boxes/text onto the source canvas. Canvas cannot literally contain native HTML elements.
+
+**Pointer interaction caution:** `docs/ink-flow/hand.js` defines a result-screen drag handler, but no invocation of `FLOW.hand()` was found in the current init/load path. Treat this handler as a hook pending Ship Claude's invocation and device check, not as a verified live UI capability.
+
+The design board now includes a live canvas sample running the existing Ink Tides modules, alongside the separate muted blue-green river material study. The existing team palette is left untouched.
+
+The next implementation should reuse TIDE's smooth/noise technique for a separate neutral river palette, keep the shared RIVER path as the single geometry source, and preserve the DOM semantic-control layer. Any canvas-painted controls must retain aligned semantic DOM controls, keyboard/focus behavior, screen-reader labels and 44px touch targets.

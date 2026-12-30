@@ -248,3 +248,28 @@ Four Claude artifacts were supplied on 2026-12-30:
 Their contents were not accessible from this session. The committed design direction is based on the explicit written brief; do not claim a visual comparison or direct reproduction of those artifacts until their screenshots/exports are available.
 
 **Boundary:** Easel owns design files, mockups and visual review. Ship Claude owns runtime implementation and tests in docs/ and server/. This ticket authorizes no runtime edits by Easel.
+
+## EAS-016 implementation evidence update — reuse existing ink systems
+
+Easel reviewed the actual runtime paths after DeepSeek identified `docs/ink-tides/` and `docs/ink-flow/`. See [EAS-016 Ink Engine Reuse Plan](EAS-016-INK-ENGINE-REUSE-PLAN.md).
+
+**Confirmed current wiring**
+- `docs/game/files.js` loads Ink Tides modules and Ink Flow modules.
+- `docs/game/dom.js` creates `InkTides`; `render.js` sets its progress; `r.js` paints it into the home/lobby background; `frame.js` advances it.
+- Ink Tides already performs smooth value-noise / FBM blending and a smoothed 2D canvas paint. Its current red/blue/violet colors represent team ink, not neutral river water.
+- `docs/ink-flow/` simulates 64×80 velocity/displacement fields and connects a river mask to the cloth shader. Keep it within its existing purpose unless a separate controlled experiment is approved.
+- `docs/game/r.js` currently draws the river as a bank stroke, water stroke and dashed current lines. Use the shared `RIVER` path as the single geometry source for a new softer filled water treatment.
+- The visible presentation is a DOM/canvas hybrid. The DOM sheet provides positioned elements; the fallback paints their boxes/text into the source canvas. Canvas cannot literally host native HTML.
+
+**Important verification caveat:** `docs/ink-flow/hand.js` defines `FLOW.hand()`, but Easel did not find a call to that function in the current init path. Confirm invocation and actual drag behavior before relying on it.
+
+### Requested implementation proposal
+
+1. Propose a separate muted blue-green river palette using TIDE's existing smoothing/noise technique; do not mutate the red/blue team-ink constants.
+2. Build one river-mask background pilot following the existing `RIVER` coordinates, behind all objective/order UI. Keep the vector river as fallback.
+3. Keep Ink Flow as the established cloth/page displacement layer; do not warp menu controls or dropdowns wholesale.
+4. Restyle menu controls as text-led tabs, ink underlines, engraved seals and stamped actions first. Keep native semantic DOM controls for interaction.
+5. Any later canvas-painted controls must have aligned focusable DOM controls/hit regions, keyboard operation, screen-reader labels, visible focus feedback and 44px targets.
+6. Return exact runtime allowlist, tests, reduced-motion behavior, 320/390/landscape evidence and one physical-device result before requesting design acceptance.
+
+No runtime change is authorized by this design update.

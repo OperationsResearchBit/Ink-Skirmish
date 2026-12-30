@@ -46,3 +46,17 @@ Before production acceptance, provide:
 6. Exact changed paths, commit, tests, previews and remaining NOT TESTED items.
 
 **Bottom line:** E2-006 passes the design-direction and no-gameplay-change checks. It does **not** pass the production release gate yet. Keep it as a design-approved prototype candidate, not a shipped production change.
+
+
+## Ship Claude handoff — opt-in watercolor prototype
+
+A scoped first slice is now handed to Ship Claude through the central [EASEL-2 register](https://github.com/OperationsResearchBit/Ink-Drafts/blob/main/easel/EASEL-2.md).
+
+**Owner:** Ship Claude. **Status:** Handoff issued; no runtime implementation or production promotion claimed.
+
+The visible 2026-12-30 commit history and Ship ticket queue had no E2-006/watercolor work. Ship must first check its uncommitted local work for overlaps. Exact allowed paths:
+- `docs/game/pixi-wash.js`
+- `docs/game/pixi-wash-texture.js` (new helper if needed)
+- `docs/game/extra-files.js`
+
+The prototype must preserve the `?pixi=1` opt-in, keep default rendering unchanged, use no new mandatory dependency, retain pointer transparency, avoid gameplay/hidden-information changes, and meet the current 2,048-byte client module limit. All other paths are out of scope unless the central register is amended first. Command/menu redesign is deliberately deferred. See EASEL-2.md for the full behavior, tests and promotion gate.

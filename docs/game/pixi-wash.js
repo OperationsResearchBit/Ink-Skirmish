@@ -21,7 +21,7 @@ const PixiWash=(()=>{
     PixiWashTexture.draw(cv,line,side);tex.source.update();
   }
   function tick(){
-    const show=!!battle&&!!line&&(state==='radio'||state==='done');
+    const show=!!battle&&!!line&&state==='radio'; // result plaques stay untinted
     app.canvas.style.display=show?'block':'none';
     if(!show)return;
     const r=view.getBoundingClientRect(),{s,ox,oy,sy=s}=fit(view.clientWidth,view.clientHeight);

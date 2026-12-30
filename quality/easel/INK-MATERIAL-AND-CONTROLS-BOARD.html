@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink Skirmish — Flowing Ink & Tactile Controls</title>
+<style>
+:root{color-scheme:light;--paper:#f4efdf;--paper2:#e9e1ce;--page:#d6cebd;--ink:#292a25;--muted:#696653;--rule:#c5b99f;--gold:#aa8045;--blue:#668e99;--green:#70856e;--red:#9d574c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+main{max-width:1120px;margin:auto;padding:22px}
+.kicker{font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7c6b4d}
+h1{font-size:clamp(34px,5.7vw,62px);line-height:.94;letter-spacing:-.035em;margin:8px 0 12px;max-width:620px}
+h2{font-size:26px;line-height:1.08;margin:0 0 8px}
+h3{font-size:19px;margin:0 0 5px}
+p{margin:0}
+.intro{max-width:690px;font:14px/1.6 system-ui,sans-serif;color:var(--muted)}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid #b9ad94;min-height:330px;margin-bottom:18px;box-shadow:0 6px 18px #342c2017}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.hero-copy{position:relative;z-index:1;padding:30px 32px;max-width:680px;text-shadow:0 1px #f4efdf}
+.hero-copy .intro{color:#383a31;max-width:580px}
+.sheet{background:var(--paper);border:1px solid #b9ad94;box-shadow:0 4px 13px #342c2012;margin:16px 0}
+.section-head{padding:18px 20px 12px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:14px;align-items:end}
+.section-head p{font:11px/1.45 system-ui,sans-serif;color:var(--muted);max-width:420px}
+.content{padding:18px 20px}
+.eyebrow{font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#89744e;margin-bottom:6px}
+.route-tabs{display:flex;gap:26px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:0 20px}
+.route-tab{position:relative;appearance:none;background:none;border:0;color:#6a6658;font:700 16px Georgia,serif;padding:14px 2px 15px;min-height:48px;cursor:pointer}
+.route-tab[aria-selected=true]{color:var(--ink)}
+.route-tab[aria-selected=true]:after{content:"";position:absolute;bottom:5px;left:-4px;right:-5px;height:7px;border-bottom:3px solid #8d774d;border-radius:50%;transform:rotate(-1.5deg)}
+.route-tab:focus-visible,.choice:focus-visible,.stamp:focus-visible,.quiet-link:focus-visible{outline:3px solid #b18a4e;outline-offset:4px}
+.route-panel{display:none}.route-panel.active{display:block}
+.choices{display:flex;gap:20px;flex-wrap:wrap;margin:9px 0 16px}
+.choice{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:4px 6px 4px 0;background:none;border:0;color:#5f5c50;font:700 15px Georgia,serif;cursor:pointer}
+.choice .seal{width:24px;height:24px;border:1px solid #9d9278;border-radius:50%;display:inline-grid;place-items:center;color:#85704b;font:700 11px Georgia,serif}
+.choice[aria-pressed=true]{color:var(--ink)}
+.choice[aria-pressed=true] .seal{background:#e6d7b8;border:2px solid #987744}
+.choice[aria-pressed=true] .choice-label{border-bottom:2px solid #937749;padding-bottom:3px}
+.mode-note{font:12px/1.5 system-ui,sans-serif;color:var(--muted);max-width:640px}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:17px}
+.stamp{appearance:none;position:relative;background:#e5d6b8;border:1px solid #a78a5b;color:#342e21;padding:12px 19px;min-height:48px;font:700 13px system-ui,sans-serif;letter-spacing:.035em;cursor:pointer;clip-path:polygon(2% 5%,97% 0,100% 12%,98% 91%,95% 97%,4% 100%,0 89%,1% 18%)}
+.stamp:before{content:"";position:absolute;inset:3px;border:1px solid #c4ad81;pointer-events:none}
+.quiet-link{min-height:44px;display:inline-flex;align-items:center;color:#5c5748;text-decoration:none;border-bottom:1px solid #9c8a68;font:700 13px system-ui,sans-serif;padding:0 2px}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.water-card{overflow:hidden}
+.water-card img{display:block;width:100%;height:auto;aspect-ratio:900/360;object-fit:cover}
+.card-copy{padding:14px 17px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.swatch{height:35px;min-width:80px;border:1px solid #a99c82;padding:9px 10px;font:10px system-ui,sans-serif;color:#34352d}
+.texture-notes{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:13px}
+.texture-notes p{font:12px/1.45 system-ui,sans-serif;color:var(--muted);border-top:1px solid var(--rule);padding-top:7px}
+.texture-notes strong{color:var(--ink)}
+.ladder{width:100%;border-collapse:collapse;text-align:left}
+.ladder th{padding:9px 10px;color:#817050;font:700 9px system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #b9ad94}
+.ladder td{padding:12px 10px;border-bottom:1px solid #ddd3c0;font:13px system-ui,sans-serif}
+.ladder tr:last-child td{border-bottom:0}
+.rankno{font:italic 17px Georgia,serif;color:#8a744e}
+.tier{font:700 10px system-ui,sans-serif;color:#746143;border-bottom:1px solid #b8a57f;padding-bottom:2px;white-space:nowrap}
+.rating{font:800 14px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.rise{color:#567451;font:700 11px system-ui,sans-serif}
+.drop{color:var(--red);font:700 11px system-ui,sans-serif}
+.you td{background:#eee5d2}
+.annotation{font:11px/1.55 system-ui,sans-serif;color:var(--muted);margin-top:12px}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.chapter{position:relative;padding:14px 13px 15px;border-right:1px solid var(--rule);min-height:112px}
+.chapter:last-child{border-right:0}
+.chapter .num{font:italic 20px Georgia,serif;color:#927849}
+.chapter h3{font-size:17px;margin:5px 0}
+.chapter p{font:11px/1.4 system-ui,sans-serif;color:var(--muted)}
+.inkline{height:6px;margin:10px 0 0;background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 8%22%3E%3Cpath d=%22M2 5 Q35 0 70 4 T135 3 T178 3%22 fill=%22none%22 stroke=%22%238d774d%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E') center/100% 8px no-repeat}
+.footer{padding:13px 18px;border-top:1px solid var(--rule);font:11px/1.5 system-ui,sans-serif;color:var(--muted)}
+@media(max-width:760px){main{padding:12px}.hero{min-height:300px}.hero-copy{padding:22px 18px}.two-col{grid-template-columns:1fr}.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter:nth-child(2){border-right:0}.chapter:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+@media(max-width:420px){.route-tabs{gap:18px}.route-tab{font-size:14px}.choices{gap:9px}.choice{font-size:14px}.content{padding:15px}.section-head{padding:14px}.chapters{grid-template-columns:1fr}.chapter{border-right:0;border-bottom:1px solid var(--rule);min-height:0}.chapter:last-child{border-bottom:0}.ladder th,.ladder td{padding:10px 6px;font-size:11px}.tier{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <img src="EAS-016-FLOWING-WATER-INK-SAMPLE.svg" alt="" aria-hidden="true">
+ <div class="hero-copy">
+  <div class="kicker">Easel · Material & interface study · EAS-016</div>
+  <h1>Let the ink flow.<br>Let the water breathe.</h1>
+  <p class="intro">A more physical visual language for Ink Skirmish: connected watercolor terrain, smooth and tapered strokes, quiet paper controls, and choices that feel printed into a field journal rather than dropped onto a web page.</p>
+ </div>
+</header>
+
+<section class="sheet" aria-label="Navigation and action control study">
+ <div class="section-head"><div><div class="eyebrow">01 · Navigation</div><h2>Choices, not dropdowns</h2></div><p>Use direct, visible options when the choice set is small. Navigation is ink on a ruled page, not a row of boxed web buttons.</p></div>
+ <div class="route-tabs" role="tablist" aria-label="Mockup section">
+  <button class="route-tab" id="tab-campaign" role="tab" aria-selected="true" aria-controls="panel-campaign">Campaign</button>
+  <button class="route-tab" id="tab-player" role="tab" aria-selected="false" aria-controls="panel-player">Player vs.</button>
+  <button class="route-tab" id="tab-archive" role="tab" aria-selected="false" aria-controls="panel-archive">Field archive</button>
+ </div>
+ <div class="content route-panel active" id="panel-campaign" role="tabpanel" aria-labelledby="tab-campaign">
+  <div class="eyebrow">Campaign folio · Chapter I</div><h3>The Misty Ford</h3>
+  <p class="mode-note">A first crossing through pale mist. Chapter cards remain illustrated, while the map itself carries a softer wash beneath live objective rings and labels.</p>
+  <div class="actions"><button class="stamp" type="button">Open chapter folio</button><a class="quiet-link" href="#chapters">Browse all chapters</a></div>
+ </div>
+ <div class="content route-panel" id="panel-player" role="tabpanel" aria-labelledby="tab-player">
+  <div class="eyebrow">Competitive roll · PvP</div><h3>The Painter Ladder</h3>
+  <p class="mode-note">Public standings and a dedicated ranked queue. Keep this route visibly distinct from bot and co-op play.</p>
+  <div class="actions"><button class="stamp" type="button">Find a ranked match</button><a class="quiet-link" href="#standings">View standings</a></div>
+ </div>
+ <div class="content route-panel" id="panel-archive" role="tabpanel" aria-labelledby="tab-archive">
+  <div class="eyebrow">Field archive</div><h3>Dispatches and records</h3>
+  <p class="mode-note">Secondary destinations stay quiet. The primary routes should always remain easy to find and understand.</p>
+  <div class="actions"><a class="quiet-link" href="#standings">Recent ladder movement</a><a class="quiet-link" href="#chapters">Campaign chapters</a></div>
+ </div>
+</section>
+
+<section class="sheet">
+ <div class="section-head"><div><div class="eyebrow">02 · Mode choice</div><h2>Show the choices in the open</h2></div><p>Do not hide Bots, Co-op or Player vs. inside a dropdown. Each option can be a small engraved choice with a clear status.</p></div>
+ <div class="content">
+  <div class="eyebrow">Play now · Unranked</div>
+  <div class="choices" role="group" aria-label="Casual mode sample">
+   <button class="choice" data-group="casual" aria-pressed="true"><span class="seal">B</span><span class="choice-label">Against bots</span></button>
+   <button class="choice" data-group="casual" aria-pressed="false"><span class="seal">C</span><span class="choice-label">Co-op</span></button>
+  </div>
+  <p class="mode-note" id="casual-note">A quick casual battle. Bot matches do not affect competitive rating.</p>
+  <div class="inkline"></div>
+  <div class="eyebrow" style="margin-top:14px">Player vs. · Ranked</div>
+  <div class="choices" role="group" aria-label="Competitive route">
+   <button class="choice" data-group="competitive" aria-pressed="true"><span class="seal">R</span><span class="choice-label">Ranked ladder</span></button>
+   <button class="choice" data-group="competitive" aria-pressed="false"><span class="seal">F</span><span class="choice-label">Friendly challenge</span></button>
+  </div>
+  <p class="mode-note" id="competitive-note">Qualifying human-v-human games change rating. Friendly invite rooms remain unranked in the current design.</p>
+ </div>
+ <div class="footer">Controls remain real, keyboard-operable controls with visible focus and at least 44px interaction height. The visual treatment removes the generic web-button appearance, not accessibility or clarity.</div>
+</section>
+
+<div class="two-col">
+ <section class="sheet water-card">
+  <img src="EAS-016-FLOWING-WATER-INK-SAMPLE.svg" alt="Layered blue-green river wash with smooth current strokes and soft watercolor banks">
+  <div class="card-copy"><div class="eyebrow">03 · Water material</div><h2>Water as a continuous wash</h2>
+   <div class="texture-notes">
+    <p><strong>Layer:</strong> broad translucent body and overlapping pigment.</p>
+    <p><strong>Current:</strong> long, tapered strokes following the river bend.</p>
+    <p><strong>Edge:</strong> soft banks, broken brushwork, no polygon outlines.</p>
+    <p><strong>Detail:</strong> quiet texture; clear space around objectives.</p>
+   </div>
+   <div class="swatches"><span class="swatch" style="background:#a9c2bd">Mist wash</span><span class="swatch" style="background:#7fa9ae">Deep water</span><span class="swatch" style="background:#c1c3a2">Bank pigment</span><span class="swatch" style="background:#e9e1ce">Paper</span></div>
+  </div>
+ </section>
+ <section class="sheet">
+  <div class="card-copy"><div class="eyebrow">04 · Ink language</div><h2>Smoother strokes, quieter marks</h2>
+   <svg viewBox="0 0 480 220" role="img" aria-label="Examples of a broad ink wash, tapered brush line, delicate route stroke and subtle objective ring" style="width:100%;height:auto;margin-top:8px">
+    <path d="M22 36 C95 9 149 57 219 32 S355 10 456 38" fill="none" stroke="#537d83" stroke-width="18" opacity=".18" stroke-linecap="round"/>
+    <path d="M24 37 C96 10 151 57 220 32 S355 10 454 38" fill="none" stroke="#507980" stroke-width="4" stroke-linecap="round"/>
+    <path d="M28 91 C110 61 170 114 244 89 S374 67 451 93" fill="none" stroke="#544d3e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M28 91 C110 61 170 114 244 89 S374 67 451 93" fill="none" stroke="#a38d65" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+    <path d="M28 148 C106 126 178 165 251 143 S376 128 451 150" fill="none" stroke="#668e99" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9"/>
+    <circle cx="75" cy="192" r="13" fill="#f4efdf" stroke="#4a4d42" stroke-width="2.4"/>
+    <circle cx="75" cy="192" r="8" fill="none" stroke="#9b845c" stroke-width="1" opacity=".9"/>
+    <text x="106" y="197" font-size="12" fill="#625d4e" font-family="system-ui">Objective marker stays crisp over the wash</text>
+   </svg>
+   <div class="texture-notes">
+    <p><strong>Flow:</strong> continuous curves, natural taper.</p>
+    <p><strong>Weight:</strong> use width and opacity, not glow.</p>
+    <p><strong>Hand:</strong> gentle irregularity; no jagged noise.</p>
+    <p><strong>Hierarchy:</strong> gameplay marks remain sharp.</p>
+   </div>
+  </div>
+ </section>
+</div>
+
+<section class="sheet" id="standings">
+ <div class="section-head"><div><div class="eyebrow">05 · PvP public roll</div><h2>Standings written into the page</h2></div><p>Thin ruled lines and typographic hierarchy replace dashboard cards and heavy table chrome.</p></div>
+ <div class="content">
+  <table class="ladder">
+   <thead><tr><th>#</th><th>Painter</th><th>Tier</th><th>Rating</th><th>Recent</th></tr></thead>
+   <tbody>
+    <tr><td class="rankno">01</td><td><strong>Hokusai48</strong></td><td><span class="tier">Grand Strategist</span></td><td class="rating">1,782</td><td class="rise">+42</td></tr>
+    <tr><td class="rankno">02</td><td><strong>Monet27</strong></td><td><span class="tier">Grand Strategist</span></td><td class="rating">1,711</td><td class="rise">+18</td></tr>
+    <tr><td class="rankno">03</td><td><strong>Frida63</strong></td><td><span class="tier">Marshal</span></td><td class="rating">1,592</td><td class="rise">+31</td></tr>
+    <tr class="you"><td class="rankno">—</td><td><strong>You</strong> <span class="eyebrow" style="display:inline;margin-left:4px">Placement</span></td><td><span class="tier">Field Captain</span></td><td class="rating">1,147</td><td class="drop">3 / 5 games</td></tr>
+   </tbody>
+  </table>
+  <p class="annotation">Illustrative values only. The public ladder remains a server-owned feature proposal; this material study changes neither rating eligibility nor data privacy.</p>
+ </div>
+</section>
+
+<section class="sheet" id="chapters">
+ <div class="section-head"><div><div class="eyebrow">06 · Campaign route index</div><h2>Chapter names as field notes</h2></div><p>Small engraved chapter numbers and quiet ink rules. Avoid turning each chapter into a large generic button tile.</p></div>
+ <div class="chapters">
+  <article class="chapter"><span class="num">I</span><h3>The Misty Ford</h3><p>First crossing · pale river wash</p><div class="inkline"></div></article>
+  <article class="chapter"><span class="num">II</span><h3>The Sunlit Ridge</h3><p>High ground · warm earth pigment</p><div class="inkline"></div></article>
+  <article class="chapter"><span class="num">III</span><h3>Hold the Timber Span</h3><p>Chokepoint · timber and current</p><div class="inkline"></div></article>
+  <article class="chapter"><span class="num">IV</span><h3>Crimson Banners at Dusk</h3><p>Stone bridge · evening wash</p><div class="inkline"></div></article>
+ </div>
+ <div class="footer">Decorative samples do not become controls. Chapter actions must still be identifiable, keyboard and touch accessible, and visibly distinguish locked from available states.</div>
+</section>
+
+<footer class="footer">EAS-016 design study · Not a production runtime screenshot · Sample modes, names and ratings are illustrative. Reference artifacts supplied by the owner are linked in the accompanying handoff; their contents could not be fetched from this session.</footer>
+</main>
+<script>
+(() => {
+ const tabs=['campaign','player','archive'];
+ for(const id of tabs){
+  document.getElementById('tab-'+id).addEventListener('click',()=>{
+   for(const key of tabs){
+    const active=id===key,tab=document.getElementById('tab-'+key),panel=document.getElementById('panel-'+key);
+    tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;panel.classList.toggle('active',active);
+   }
+  });
+ }
+ const notes={casual:['A quick casual battle. Bot matches do not affect competitive rating.','Play cooperatively with friends. Co-op is unranked and does not affect competitive rating.'],competitive:['Qualifying human-v-human games change rating. Friendly invite rooms remain unranked in the current design.','A private match with friends. Invite rooms remain unranked unless a separate ranked-challenge rule is approved.']};
+ const labels={casual:'casual-note',competitive:'competitive-note'};
+ for(const group of Object.keys(notes)){
+  const items=[...document.querySelectorAll('[data-group="'+group+'"]')];
+  items.forEach((button,i)=>button.addEventListener('click',()=>{
+   items.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   document.getElementById(labels[group]).textContent=notes[group][i];
+  }));
+ }
+})();
+</script>
+</body>
+</html>

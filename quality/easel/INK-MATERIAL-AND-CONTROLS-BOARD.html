@@ -37,7 +37,7 @@ p{margin:0}
 .choice[aria-pressed=true] .choice-label{border-bottom:2px solid #937749;padding-bottom:3px}
 .mode-note{font:12px/1.5 system-ui,sans-serif;color:var(--muted);max-width:640px}
 .actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:17px}
-.stamp{appearance:none;position:relative;background:#e5d6b8;border:1px solid #a78a5b;color:#342e21;padding:12px 19px;min-height:48px;font:700 13px system-ui,sans-serif;letter-spacing:.035em;cursor:pointer;clip-path:polygon(2% 5%,97% 0,100% 12%,98% 91%,95% 97%,4% 100%,0 89%,1% 18%)}
+.stamp{appearance:none;position:relative;display:inline-flex;align-items:center;text-decoration:none;background:#e5d6b8;border:1px solid #a78a5b;color:#342e21;padding:12px 19px;min-height:48px;font:700 13px system-ui,sans-serif;letter-spacing:.035em;cursor:pointer;clip-path:polygon(2% 5%,97% 0,100% 12%,98% 91%,95% 97%,4% 100%,0 89%,1% 18%)}
 .stamp:before{content:"";position:absolute;inset:3px;border:1px solid #c4ad81;pointer-events:none}
 .quiet-link{min-height:44px;display:inline-flex;align-items:center;color:#5c5748;text-decoration:none;border-bottom:1px solid #9c8a68;font:700 13px system-ui,sans-serif;padding:0 2px}
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -93,12 +93,12 @@ p{margin:0}
  <div class="content route-panel active" id="panel-campaign" role="tabpanel" aria-labelledby="tab-campaign">
   <div class="eyebrow">Campaign folio · Chapter I</div><h3>The Misty Ford</h3>
   <p class="mode-note">A first crossing through pale mist. Chapter cards remain illustrated, while the map itself carries a softer wash beneath live objective rings and labels.</p>
-  <div class="actions"><button class="stamp" type="button">Open chapter folio</button><a class="quiet-link" href="#chapters">Browse all chapters</a></div>
+  <div class="actions"><a class="stamp" href="#chapters">Open chapter folio</a><a class="quiet-link" href="#chapters">Browse all chapters</a></div>
  </div>
  <div class="content route-panel" id="panel-player" role="tabpanel" aria-labelledby="tab-player">
   <div class="eyebrow">Competitive roll · PvP</div><h3>The Painter Ladder</h3>
   <p class="mode-note">Public standings and a dedicated ranked queue. Keep this route visibly distinct from bot and co-op play.</p>
-  <div class="actions"><button class="stamp" type="button">Find a ranked match</button><a class="quiet-link" href="#standings">View standings</a></div>
+  <div class="actions"><a class="stamp" href="#standings">Find a ranked match</a><a class="quiet-link" href="#standings">View standings</a></div>
  </div>
  <div class="content route-panel" id="panel-archive" role="tabpanel" aria-labelledby="tab-archive">
   <div class="eyebrow">Field archive</div><h3>Dispatches and records</h3>
@@ -194,12 +194,23 @@ p{margin:0}
 <script>
 (() => {
  const tabs=['campaign','player','archive'];
- for(const id of tabs){
-  document.getElementById('tab-'+id).addEventListener('click',()=>{
-   for(const key of tabs){
-    const active=id===key,tab=document.getElementById('tab-'+key),panel=document.getElementById('panel-'+key);
-    tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;panel.classList.toggle('active',active);
-   }
+ function selectTab(id,moveFocus=false){
+  for(const key of tabs){
+   const active=id===key,tab=document.getElementById('tab-'+key),panel=document.getElementById('panel-'+key);
+   tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;panel.classList.toggle('active',active);
+  }
+  if(moveFocus)document.getElementById('tab-'+id).focus();
+ }
+ for(let i=0;i<tabs.length;i++){
+  const id=tabs[i],tab=document.getElementById('tab-'+id);
+  tab.addEventListener('click',()=>selectTab(id));
+  tab.addEventListener('keydown',e=>{
+   let next=null;
+   if(e.key==='ArrowRight')next=tabs[(i+1)%tabs.length];
+   else if(e.key==='ArrowLeft')next=tabs[(i+tabs.length-1)%tabs.length];
+   else if(e.key==='Home')next=tabs[0];
+   else if(e.key==='End')next=tabs[tabs.length-1];
+   if(next){e.preventDefault();selectTab(next,true);}
   });
  }
  const notes={casual:['A quick casual battle. Bot matches do not affect competitive rating.','Play cooperatively with friends. Co-op is unranked and does not affect competitive rating.'],competitive:['Qualifying human-v-human games change rating. Friendly invite rooms remain unranked in the current design.','A private match with friends. Invite rooms remain unranked unless a separate ranked-challenge rule is approved.']};

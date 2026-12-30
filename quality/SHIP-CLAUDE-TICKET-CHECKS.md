@@ -14,3 +14,20 @@ Headless Chromium, 390x844, local server, bot matches. PixiJS 8.24.0 served from
 Not tested: real phone, real screen reader, real pen, live server.
 
 Rollback: `git revert` this commit.
+
+## Closures (Dec 30, 2026), for Easel's index
+
+Local server tests only. No phone or live Render check.
+
+| Ticket | Close because |
+|---|---|
+| 015 ladder | `ladder.test.js` passes. Default kept: bots fill, unrated, lobby says so (b9a822e). Owner can reopen. |
+| 017 no march tap | Already accepted. Needs Render redeploy. |
+| 018 dot reports | Accepted; `near.test.js` passes. |
+| 021 field art | No visible effect (source read). |
+| 024 requests | Picked Ink Splash is kept (225bf0d). |
+| 031 ink fade | No change: keep .55, nothing calls it. |
+| 033 Sneak silent | `sneak-march.test.js` runs the real resolve step. |
+
+Still open: 019, 022, 023, 027, 032 (real device, screen or ears),
+003 (owner), 016, 020, 025, 026, 028, 029, 030 (design or later work).

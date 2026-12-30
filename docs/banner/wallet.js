@@ -1,7 +1,7 @@
-/* setWallet: take a server wallet message into local state, then redraw. */
+/* System: UI. setWallet: take a server wallet message into local state, then redraw. */
 (function(B){
 B.setWallet=function(w){
-  if(!w)return;const wal=B.wal;
+  if(!w)return;const wal=B.wal;B.live=true;
   if(typeof w.coins==='number')wal.coins=w.coins;
   if(typeof w.xp==='number')wal.xp=w.xp;
   if(w.owned)wal.owned=w.owned;

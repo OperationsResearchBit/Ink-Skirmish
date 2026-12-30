@@ -7,6 +7,7 @@ function connect(){
   ws=new WebSocket(SERVER||location.origin.replace(/^http/,'ws'));
   ws.onopen=()=>{tx({t:'hello',token});render()};
   ws.onclose=e=>{
+    Banner.offline();
     if(state!=='done')state='home';
     if(tries<RETRY.length){retryTimer=setTimeout(connect,RETRY[tries++]*1000);if(WHY[e.code])netNotice(WHY[e.code]+' Retrying...')}
     else{offline=true;netNotice((WHY[e.code]||'Could not reach the server.')+' Close other game tabs or wait a moment, then try again.',retry)}

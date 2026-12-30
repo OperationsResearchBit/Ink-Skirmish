@@ -1,4 +1,4 @@
-/* One choice chip (color, pattern, emblem or skin) with its label or price. */
+/* System: UI. One choice chip (color, pattern, emblem or skin) with its label or price. */
 (function(B){
 B.chip=function(k,i,own,p){
   const P=B.PAL[B.cfg.color],b=document.createElement('button');
@@ -9,8 +9,8 @@ B.chip=function(k,i,own,p){
     else{x.fillStyle=P.c;x.fillRect(0,0,40,40);
       if(k==='pattern'){x.fillStyle=x.strokeStyle=P.p.replace(/[\d.]+\)$/,'.45)');B.drawPat(x,i,40,40,.45)}
       else{x.fillStyle=P.t;x.translate(20,20);B.emblem(x,i,13)}}}));
-  const t=document.createElement('span'),wal=B.wal;
-  t.textContent=own?B.LIST[k][i]:p&&wal.xp<p[1]?'🔒 '+p[1]+' XP':p[0]+' coins';
+  const t=document.createElement('span');
+  t.textContent=own?B.LIST[k][i]:B.priceLabel(p);
   b.append(t);return b;
 };
 })(window.BN);

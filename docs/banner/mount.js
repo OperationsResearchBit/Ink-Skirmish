@@ -1,4 +1,4 @@
-/* mount: attach the Options panes (play, banner, awards, account) and wire the tabs. */
+/* System: UI. mount: attach the Options panes (play, banner, awards, account) and wire the tabs. */
 (function(B){
 B.mount=function(parent,o){
   B.sendFn=o&&o.send;B.onch=o&&o.onchange;
@@ -10,7 +10,7 @@ B.mount=function(parent,o){
   B.draw=()=>{
     B.paneAcct(acct);
     const sec=P.banner;sec.textContent='';
-    sec.append(B.who(B.wal.shop?`${B.wal.coins} coins · ${B.wal.xp} XP. Tap to buy or equip.`:'Connect to the server to unlock more.'));
+    sec.append(B.who(!B.wal.shop?'Connect to the server to unlock more.':B.live?`${B.wal.coins} coins · ${B.wal.xp} XP. Tap to buy or equip.`:'Offline. Picks reset when you reconnect.'));
     B.paneChips(sec);B.paneNext(sec);B.paneAwards(P.awards);
   };
   B.draw();

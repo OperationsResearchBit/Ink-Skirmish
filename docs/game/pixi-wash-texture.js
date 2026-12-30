@@ -12,10 +12,10 @@ function draw(cv,pts,side){
     for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],m=(a[0]+b[0])/2;g.bezierCurveTo(m,a[1],m,b[1],b[0],b[1])}
     g.lineTo(W+30,p.at(-1)[1]);g.lineTo(W+30,edge);g.closePath();g.clip();
     const lg=g.createLinearGradient(0,y0,0,edge);
-    lg.addColorStop(0,rgba(C[t],.15));lg.addColorStop(1,rgba(C[t],.06));
+    lg.addColorStop(0,rgba(C[t],.26));lg.addColorStop(1,rgba(C[t],.12));
     g.fillStyle=lg;g.fillRect(-30,-30,W+60,H+60);
     for(let i=0;i<9;i++){
-      const bx=10+r()*640,by=k?y0+20+r()*270:y0-20-r()*270,rad=45+r()*85,a=.035+r()*.05,rg=g.createRadialGradient(bx,by,0,bx,by,rad);
+      const bx=10+r()*640,by=k?y0+20+r()*270:y0-20-r()*270,rad=45+r()*85,a=.05+r()*.07,rg=g.createRadialGradient(bx,by,0,bx,by,rad);
       rg.addColorStop(0,rgba(r()<.5?D[t]:C[t],a));rg.addColorStop(1,rgba(C[t],0));
       g.fillStyle=rg;g.beginPath();g.arc(bx,by,rad,0,7);g.fill();
     }

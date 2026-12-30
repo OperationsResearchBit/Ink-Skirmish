@@ -105,21 +105,34 @@ Move spots with y above 270 so names fit below them (estimate; retest all 8 chap
 
 ## TICKET EAS-010 — Keep the Army shelf regression test
 
-**Priority:** P3 · **Status:** Ready for implementation
+**Priority:** P3 · **Status:** Done, [accepted](EAS-011-REVIEW.md)
 
 Adopt `quality/drafts/units/army-shelf-live.test.js` into the server test run. Easel ran it: 3 pass. Test only.
 
 ## TICKET EAS-011 — Radio lines follow replay speed
 
-**Priority:** P3 · **Status:** Ready for implementation
+**Priority:** P3 · **Status:** Done, [accepted](EAS-011-REVIEW.md); live server needs redeploy
 
 At 0.5x or 2x, radio lines drift from the animation. Follow `quality/drafts/game/RADIO-TRAFFIC-SEEK-INTEGRATION.md`: additive replay events after orders lock, reuse the playback controls. No rule changes, no new hidden data.
 
 ## TICKET EAS-012 — Say where a replaced order moved
 
-**Priority:** P3 · **Status:** Ready for implementation
+**Priority:** P3 · **Status:** Withdrawn: a drawn order locks (Easel error)
 
 Today: "Attack order replaced: Village". When the spot changes, say "Attack moved · Bridge → Village". Keep first placement quiet; keep the screen-reader announcement. Check 390px portrait and landscape.
+
+## TICKET EAS-013 — Explain the Chapter VI outcome mismatch
+
+**Priority:** P2 · **Status:** Ready for implementation (investigation only)
+
+`../SHIP-CLAUDE-BANNER.md`: the resolver gives 700 = 420 win, 231 tie, 49 loss; a documented set reads 700/217/140/15. Find where that set comes from and what each number counts, then say which is right and why. Add a test that pins the current counts. No balance changes.
+
+## TICKET EAS-014 — Replay screen leftovers
+
+**Priority:** P3 · **Status:** Ready for implementation
+
+- Sideways layout (`?landscape=1`): Replay tab still covered.
+- Header reads "Facing: · 0 HUMAN / 5 BOTS": remove the stray dot.
 
 ## Design team (`easel-2`)
 

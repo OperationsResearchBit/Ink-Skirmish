@@ -5,7 +5,7 @@ function campPlay(i){
     me={a:sc.sp.map(()=>0),d:sc.sp.map(()=>0)},sum=campSum;
   let mode='a',res=null,t0=performance.now(),tr=0,on=true;
   d.style.cssText='background:#fbf8f1;color:#2b2b2b;border:3px solid #2b2b2b;border-radius:14px;width:min(92vw,640px)';
-  cv.width=600;cv.height=380;cv.style.cssText='width:100%;border:2px solid #2b2b2b;touch-action:manipulation';
+  cv.width=600;cv.height=380;cv.style.cssText='display:block;margin:auto;width:min(100%,80vh);box-sizing:border-box;border:2px solid #2b2b2b;touch-action:manipulation';
   const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;b.style.margin='4px 4px 0 0';b.style.minHeight='44px';bar.append(b);return b};
   const left=()=>sc.a-sum(me.a)||sc.d-sum(me.d);
   function ui(){

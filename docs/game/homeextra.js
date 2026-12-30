@@ -1,6 +1,6 @@
 /* Home menu: four hand-lettered buttons and the fighter ladder. Army stays locked until a few matches are played. */
 const FIVE=INK.mode.startsWith('5v5');
-const MENU=[[35,390,'Campaign','4 chapters, one map each'],[370,390,'Learn to play','4 short lessons'],[35,578,FIVE?'Quick play':'5v5 with friends','Play on a team'],[370,578,'Army','']];
+const MENU=[[35,390,'Campaign','8 story chapters + Classic 4'],[370,390,'Learn to play','4 short lessons'],[35,578,FIVE?'Quick play':'5v5 with friends','Play on a team'],[370,578,'Army','']];
 function menuBox([x,y,t,s],i){
   const lock=i===3&&!armyOpen();if(i===3)s=lock?`Unlocks after ${ARMY_GAMES} matches (${gamesPlayed()} of ${ARMY_GAMES})`:'Build and buy your dot fighters';
   return box(x,y,315,108,'soft','',20,`border-radius:14px;${lock?'background:#e8e1d2':''}`)

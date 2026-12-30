@@ -1,0 +1,23 @@
+<!doctype html><!-- System: presentation. EAS-022 opt-in wash preview; not loaded by the game. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EAS-022 watercolor wash (opt-in ?pixi=1)</title>
+<style>
+body{margin:0;background:#efe4cf;color:#2b1a10;font:600 13px/1.4 Georgia,serif}
+main{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:14px}
+figure{margin:0}figcaption{padding:4px 2px}
+canvas{width:min(88vw,420px);height:auto;display:block;background:#e9dcc0;border:2px solid #51432f;border-radius:6px}
+</style>
+<main>
+<figure><canvas id="a" width="660" height="500"></canvas><figcaption>Before: flat 22% fill</figcaption></figure>
+<figure><canvas id="b" width="660" height="500"></canvas><figcaption>After: EAS-022 wash (static)</figcaption></figure>
+</main>
+<script src="EAS-022-wash-texture.js"></script>
+<script>
+const pts=[[40,350],[170,350],[360,500],[550,350],[680,350]];
+{const g=a.getContext('2d'),p=pts.map(([x,y])=>[x-30,y-245]),col=['#d92d20','#2f5bea'];
+for(const [edge,i] of [[-40,1],[540,0]]){
+g.beginPath();g.moveTo(-40,edge);g.lineTo(-40,p[0][1]);g.lineTo(...p[0]);
+for(let j=1;j<p.length;j++){const [ax,ay]=p[j-1],[bx,by]=p[j],mx=(ax+bx)/2;g.bezierCurveTo(mx,ay,mx,by,bx,by)}
+g.lineTo(700,p.at(-1)[1]);g.lineTo(700,edge);g.closePath();g.globalAlpha=.22;g.fillStyle=col[i];g.fill()}}
+PixiWashTexture.draw(b,pts,0);
+</script>

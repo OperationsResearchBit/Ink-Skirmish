@@ -11,7 +11,7 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 | [019 wax seals](SHIP-EAS-019.md) | 2 | ready |
 | [021 stretched field art](SHIP-EAS-021.md) | 2 | built, needs game check |
 | [016 ink and water](SHIP-CLAUDE-TICKETS.md) | 2 | design direction |
-| [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | ready, not started |
+| [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | prototype in easel folder, waits for Ship |
 | [023 tray access checks](SHIP-EAS-023.md) | 3 | ready |
 | [020 Map tab overview](EAS-020-MAP-TAB.md) | 3 | waits for larger maps |
 

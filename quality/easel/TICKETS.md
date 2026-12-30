@@ -5,15 +5,15 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 | Ticket | P | State |
 |---|---|---|
 | [017 no march tap](EAS-017-018-REVIEW.md) | 1 | accepted, redeploy Render |
-| [033 Sneak stays silent](SHIP-EAS-033.md) | 2 | ready |
-| [015 Player vs ladder](SHIP-CLAUDE-TICKETS.md) | 1 | [plan in](../SHIP-CLAUDE-EAS-015-PLAN.md) |
-| [018 dot reports](EAS-017-018-REVIEW.md) | 2 | accepted; gap in 033 |
-| [024 dots get requests](SHIP-EAS-024.md) | 2 | [plan in](../SHIP-CLAUDE-EAS-024-PLAN.md) |
-| [019 wax seals](SHIP-EAS-019.md) | 2 | ready |
-| [021 stretched field art](SHIP-EAS-021.md) | 2 | built, needs game check |
+| [033 Sneak stays silent](SHIP-EAS-033.md) | 2 | built 114c5e6; [review](EAS-REVIEW-022-033.md), live check open |
+| [015 Player vs ladder](SHIP-CLAUDE-TICKETS.md) | 1 | built 203b8cc; [review](EAS-REVIEW-015-024.md), live and owner check open |
+| [018 dot reports](EAS-017-018-REVIEW.md) | 2 | accepted; gap fix built in 114c5e6 |
+| [024 dots get requests](SHIP-EAS-024.md) | 2 | built 203b8cc; [review](EAS-REVIEW-015-024.md), owner decision open |
+| [019 wax seals](SHIP-EAS-019.md) | 2 | built; [review](EAS-REVIEW-019-032.md), phone check open |
+| [021 stretched field art](SHIP-EAS-021.md) | 2 | checked, no visible effect; suggest close |
 | [016 ink and water](SHIP-CLAUDE-TICKETS.md) | 2 | design direction |
-| [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | prototype in easel folder, waits for Ship |
-| [023 tray access checks](SHIP-EAS-023.md) | 3 | ready |
+| [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | built ee8db76 behind ?pixi=1; [review](EAS-REVIEW-022-033.md), screen check open |
+| [023 tray access checks](SHIP-EAS-023.md) | 3 | emulated pass; real screen reader and pen open |
 | [020 Map tab overview](EAS-020-MAP-TAB.md) | 3 | waits for larger maps |
 
 Older: 003 waits for the owner (spot moves). 001 shell, 002, 004-011,

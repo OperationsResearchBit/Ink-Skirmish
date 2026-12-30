@@ -4,7 +4,7 @@
   let deployed=[];
   try{
     const saved=JSON.parse(localStorage.getItem('inkDeploy')||'[]');
-    deployed=[...new Set(saved.filter(i=>Number.isInteger(i)&&UNITS[i]&&wallet.xp>=UNITS[i].xp))].slice(0,6);
+    deployed=[...new Set(saved.filter(i=>Number.isInteger(i)&&UNITS[i]))].slice(0,6); // wallet loads later
   }catch(e){}
   const saveDeploy=()=>{try{localStorage.setItem('inkDeploy',JSON.stringify(deployed))}catch(e){}};
 

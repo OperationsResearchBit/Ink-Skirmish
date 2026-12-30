@@ -6,7 +6,8 @@ module.exports=function resolve(r){
   const affinity=require('./strategy/affinity'),wallets=require('./state').wallets;
   affinity.prepare(r.seats,wallets,r.terrain);
   link.pairs(r.seats);
-  [0,1].forEach(t=>mates(r,t,{t:'march',step:STEP,heard:war.heard(r,t),orders:r.seats.filter(s=>s.team===t).flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,i:o.i,side:o.pts?sideOf(k,o.i,o.pts):o.side,pts:o.pts,link:o.link,knot:o.knot})))}));
+  const near=require('./near'),march=[0,1].map(t=>({t:'march',step:STEP,heard:war.heard(r,t),orders:r.seats.filter(s=>s.team===t).flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,i:o.i,side:o.pts?sideOf(k,o.i,o.pts):o.side,pts:o.pts,link:o.link,knot:o.knot})))}));
+  r.seats.forEach(s=>{const n=!s.bot&&near(s,r.seats,wallets);send(s,{...march[s.team],...n});if(n)send(s,{t:'radio',line:`HQ: “${n.say}”`})}); // owner only
   r.loot=cabins.collect(r.seats,r.styles);
   setTimeout(()=>fight(r),STEP);
 };

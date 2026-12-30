@@ -17,6 +17,8 @@ function drawMarch(){
     ctx.save();ctx.translate(x,y);ctx.scale(1.25,1.25);runner(0,0,o.k,col[o.team],o.team===side?myTier():1,o.team===side?unitFor(o.k):UNITS[0],n*13+(calm?0:performance.now()/160|0),o.vet,0);ctx.restore();
     CREST=false;
   });
+  const mine=battleMarch.near&&ownMarch(battleMarch.near); // one report, on your own dot
+  if(mine){const [x,y]=mine.k==='atk'?along(pathOf(mine),marchF()):[SPOTS[mine.i].x,SPOTS[mine.i].y+50];bubble(x,y+44,battleMarch.say)}
   SquadLinks.draw(ctx,tied,calm?0:performance.now()/1000);
   for(const o of battleMarch.orders)if(o.knot&&o.team===side)SquadLinks.knot(ctx,o.knot);
   ctx.restore();

@@ -10,6 +10,7 @@
   let saved;try{saved=+localStorage.getItem('inkZoom')}catch(e){}
   zoom(saved>=1&&saved<=1.4?saved:1.15);range.oninput=()=>zoom(range.value);
   const drawer=INK.hudDrawer($,dock,tab),set=drawer.set;
+  INK.hudKeys(tab,set,drawer.state);
   // Peek while drawing: menus duck when a stroke starts and come back when the finger lifts.
   INK.hudDucking(view,()=>pen,set,drawer.state);
 

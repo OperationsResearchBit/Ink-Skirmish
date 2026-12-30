@@ -16,4 +16,4 @@ Plan must say: who can request, which abilities, what decides yes or no
 The server orders them. Plan must give a fixed tie-break for requests
 raised at the same moment.
 
-**Open:** how many can be granted per team per battle.
+**Owner decided:** limit is 1 per dot, per battle.

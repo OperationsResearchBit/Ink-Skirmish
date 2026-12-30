@@ -1,12 +1,12 @@
 # Ticket index (Dec 30, 2026)
 
-Ship Claude's order: 017, 018, then the rest by priority.
+Ship Claude's order: 018, then the rest by priority.
 
 | Ticket | P | State |
 |---|---|---|
-| [017 no march tap](SHIP-EAS-017-HOLD.md) | 1 | cleared to push |
+| [017 no march tap](SHIP-EAS-017-HOLD.md) | 1 | done, redeploy Render |
 | [015 Player vs ladder](SHIP-CLAUDE-TICKETS.md) | 1 | needs Ship audit |
-| [018 dot reports](SHIP-CLAUDE-TICKETS.md) | 2 | after 017 |
+| [018 dot reports](SHIP-CLAUDE-TICKETS.md) | 2 | ready |
 | [024 dots get requests](SHIP-EAS-024.md) | 2 | after 018, plan first |
 | [019 wax seals](SHIP-EAS-019.md) | 2 | owner to approve look |
 | [021 stretched field art](SHIP-EAS-021.md) | 2 | ready |

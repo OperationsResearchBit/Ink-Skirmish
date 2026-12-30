@@ -7,7 +7,13 @@ Headless Chromium at 320x568, all 8 chapters opened with no page errors. Not a p
 **Follow-ups for Ship Claude**
 1. P2: labels sit above some rings, below or beside others. Use one side (below), with exceptions only to avoid collisions.
 2. P2: labels and "atk 0 def 0" are very small. Aim for 12px or more; test collisions again.
-3. P3: rings look about 24px. Confirm the tap area is at least 44px.
+3. Closed: tap circle measures about 43px at 320 wide, 53px at 390.
 4. P3: the scout and help text is one dense block. Put the help sentence on its own line.
 
-**Not reviewed:** 390x844, landscape, placed orders, results screen.
+## Second pass: chapter 8, orders placed and resolved
+320x568 and 390x844: orders, buttons and result fit; no page errors.
+
+**P1, landscape 844x390:** the chapter opens scrolled to the bottom. Title, briefing, scout report and the top of the map are hidden.
+Fix (tried on a scratch copy, no scrolling needed): `git apply quality/easel/fix-campaign-landscape.patch`
+
+**Not reviewed:** chapters 1-7 results, landscape with that fix on other chapters, a physical phone.

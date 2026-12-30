@@ -103,6 +103,24 @@ At 390px the defence ink and dot cover "Bridge" (see `../SHIP-CLAUDE-QUICKPLAY.m
 
 Move spots with y above 270 so names fit below them (estimate; retest all 8 chapters at 568x320 and 320x568). Campaign presentation only.
 
+## TICKET EAS-010 — Keep the Army shelf regression test
+
+**Priority:** P3 · **Status:** Ready for implementation
+
+Adopt `quality/drafts/units/army-shelf-live.test.js` into the server test run. Easel ran it: 3 pass. Test only.
+
+## TICKET EAS-011 — Radio lines follow replay speed
+
+**Priority:** P3 · **Status:** Ready for implementation
+
+At 0.5x or 2x, radio lines drift from the animation. Follow `quality/drafts/game/RADIO-TRAFFIC-SEEK-INTEGRATION.md`: additive replay events after orders lock, reuse the playback controls. No rule changes, no new hidden data.
+
+## TICKET EAS-012 — Say where a replaced order moved
+
+**Priority:** P3 · **Status:** Ready for implementation
+
+Today: "Attack order replaced: Village". When the spot changes, say "Attack moved · Bridge → Village". Keep first placement quiet; keep the screen-reader announcement. Check 390px portrait and landscape.
+
 ## Design team (`easel-2`)
 
 Tickets: [CHATGPT-TICKETS.md](CHATGPT-TICKETS.md). Nothing completed yet.

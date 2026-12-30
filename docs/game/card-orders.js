@@ -11,6 +11,10 @@ function cardOrders(g,M){
     }else{
       const [x,y]=M([s.x,s.y]);
       g.setLineDash([4,22]);
+      if(!ours){ // thin light edge keeps their ring readable over a capture blot
+        g.globalAlpha=.85;g.strokeStyle='#fbf8f1';cardLine(g,ringPts(x,y,78+n*6,78+n*6),16,n);
+        g.globalAlpha=.45;g.strokeStyle='#3a3a3a';
+      }
       cardPath(g,o,ringPts(x,y,78+n*6,78+n*6),10,n);
       g.setLineDash([]);
     }

@@ -8,6 +8,7 @@ function cardMake(){
   g.font="68px 'Permanent Marker',cursive,sans-serif";g.fillText(gain.title,540,115);
   g.font="900 32px Nunito,sans-serif";
   g.fillText(`${battle.took[side].filter(Boolean).length} of 3 spots taken`,540,170);
+  g.font="900 26px Nunito,sans-serif";g.fillText('Bold lines: your team. Faded: opponent.',540,220);
   cardLine(g,[[45,250],[1035,250],[1035,1000],[45,1000],[45,250]],5,3);
   SPOTS.forEach((s,i)=>{
     const [x,y]=M([s.x,s.y]),w=[0,1].filter(k=>battle.took[k][i]);

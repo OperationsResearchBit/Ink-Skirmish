@@ -26,7 +26,7 @@ console.log('dots pass');
 }
 {
   const o=(i,x={})=>({i,...x}),run=(mine,theirs,guard,tap)=>{
-    const w={},p={team:0,tap,orders:mine},m={team:0,name:'Bo',tap,orders:theirs},e={team:1,orders:{def:o(guard)}};
+    const w={},grant=tap&&{k:tap},p={team:0,grant,orders:mine},m={team:0,name:'Bo',grant,orders:theirs},e={team:1,orders:{def:o(guard)}};
     D.record(w,p,[p,m,e]);return{got:Object.keys(w.dots.synergies),w};
   };
   let r=run({atk:o(0,{link:0})},{atk:o(0,{link:0})},2,'atk');assert(r.got.includes('timing'));

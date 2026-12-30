@@ -7,16 +7,16 @@ function view(w){
   const l=get(w),i=TIERS.filter(t=>l.r>=t[0]).length-1,next=TIERS[i+1];
   return {r:l.r,games:l.games,tier:TIERS[i][1],next:next?next[1]:null,need:next?next[0]-l.r:0,provisional:l.games<PLACEMENT,hist:l.hist.slice(-5)};
 }
-// Quick rooms only (5v5 invite rooms have a code), with a different wallet on each side.
+// Player vs rooms only (never Play Now or invite rooms), with a different wallet on each side.
 function eligible(r){
   const side=t=>r.seats.filter(s=>s&&!s.bot&&s.team===t).map(s=>s.token);
   const a=side(0),b=side(1);
-  return !r.code&&a.length>0&&b.length>0&&!a.some(t=>b.includes(t));
+  return !!r.pvp&&!r.code&&a.length>0&&b.length>0&&!a.some(t=>b.includes(t));
 }
 // Returns one result line per human player. Call once per match, before the results are sent.
 function settle(r,score){
   const out=new Map(),humans=r.seats.filter(s=>!s.bot);
-  if(!r.rated){for(const p of humans)out.set(p,r.code?'':'Ladder rating unchanged: no real opponent');return out}
+  if(!r.rated){for(const p of humans)out.set(p,r.code?'':'Ladder rating unchanged: '+(r.pvp?'no real opponent':'Play Now is unranked'));return out}
   const of=p=>get(G.wallets[p.token]);
   const avg=[0,1].map(t=>{const s=humans.filter(p=>p.team===t);return s.reduce((n,p)=>n+of(p).r,0)/s.length}); // before any change
   for(const p of humans){

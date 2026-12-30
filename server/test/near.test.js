@@ -5,5 +5,6 @@ assert.deepStrictEqual(near(me,[me,foe(1)],{}),{near:'def',say:'Something is nea
 assert.strictEqual(near(me,[me,foe(0)],{}).near,'atk');
 assert.strictEqual(near(me,[me,foe(2)],{}),null);
 assert.strictEqual(near(me,[me,{team:0,orders:{atk:{i:1}}}],{}),null);
-assert.match(near(me,[me,foe(1)],{t:{dots:{def:{xp:300}}}}).say,/I could Rally/);
+assert.match(near(me,[me,foe(1)],{t:{xp:200,dots:{def:{xp:300}}}}).say,/I could Rally/);
+assert.strictEqual(near(me,[me,foe(1)],{t:{xp:0,dots:{def:{xp:300}}}}).say,'Something is near'); // Rally locked
 console.log('near ok');

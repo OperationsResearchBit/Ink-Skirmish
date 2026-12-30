@@ -2,7 +2,8 @@
 let pen=null,ghost=null;
 view.onpointerdown=e=>{
   const p=pick(e);
-  if(state==='home'&&inside(p,100,702,520,112)){Sound.tap();play()}
+  if(state==='home'&&!FIVE&&inside(p,440,702,245,112)){Sound.tap();pvpHub()}
+  else if(state==='home'&&inside(p,FIVE?100:35,702,FIVE?520:390,112)){Sound.tap();play()}
   else if(state==='home'&&inside(p,35,390,315,108)){Sound.tap();campMenu()}
   else if(state==='home'&&inside(p,370,390,315,108)){Sound.tap();lessons()}
   else if(state==='home'&&inside(p,35,578,315,108)){Sound.tap();goMode()}

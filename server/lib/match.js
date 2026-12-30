@@ -7,6 +7,7 @@ function tick(r){
 }
 function start(r){
   if(G.open===r)G.open=null;
+  if(G.ranked===r)G.ranked=null;
   r.phase='plan';r.secs=PLAN;
   r.seats.forEach((s,i)=>{
     if(!s)r.seats[i]={bot:true,team:i<5?0:1,name:NAMES[i],orders:{}};

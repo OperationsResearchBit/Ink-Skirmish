@@ -1,5 +1,5 @@
 /* Fog of war and squad history (veterans and wounds). */
-const crypto=require('crypto'),G=require('./state'),{SPOTS}=require('./config'),{mates,send}=require('./net'),{fix,pub}=require('./wallet'),{sideOf}=require('./rules');
+const {LEVEL,level}=require('./strategy/data'),crypto=require('crypto'),G=require('./state'),{SPOTS}=require('./config'),{mates,send}=require('./net'),{fix,pub}=require('./wallet'),{sideOf}=require('./rules');
 const jit=n=>crypto.randomInt(2*n+1)-n;
 // The enemy only gets noisy ink blots, never the drawn points. Redrawing the same order repeats the same noise.
 function fog(r,p,k,o){
@@ -16,8 +16,7 @@ function fog(r,p,k,o){
 }
 const squad=w=>w.squad??={atk:{r:0,hurt:false},def:{r:0,hurt:false}};
 // Commander level comes from XP. Keep guard from level 1, Rally from 3, Ink Splash from 5.
-const LEVEL={guard:1,rally:3,splash:5};
-const ability=(cmd,xp)=>Object.hasOwn(LEVEL,cmd)&&1+Math.floor((xp||0)/100)>=LEVEL[cmd]?cmd:'guard';
+const ability=(cmd,xp)=>Object.hasOwn(LEVEL,cmd)&&level(xp)>=LEVEL[cmd]?cmd:'guard';
 // Where enemy attackers can be heard while marching: rough start and end only. Sneaking or forest cover is silent.
 const heard=(r,team)=>r.seats.filter(s=>s.team!==team&&s.orders.atk).map(s=>s.orders.atk)
   .filter(o=>o.style!=='sneak'&&(!r.terrain?.some(t=>t.k==='forest'&&t.i===o.i)||r.seats.some(s=>s.team===team&&!s.bot&&G.wallets[s.token]?.dots?.affinity==='forest')))
@@ -26,7 +25,7 @@ const heard=(r,team)=>r.seats.filter(s=>s.team!==team&&s.orders.atk).map(s=>s.or
 function mark(seats){
   for(const p of seats)if(!p.bot&&G.wallets[p.token])for(const k in p.orders){
     const w=G.wallets[p.token],s=squad(w)[k];delete p.orders[k].cmd;
-    if(k==='def')p.orders[k].cmd=ability(p.cmd,w.xp);p.orders[k].vet=s.r>=2&&!s.hurt;p.orders[k].hurt=s.hurt;
+    if(k==='def')p.orders[k].cmd=p.grant?.cmd||ability(p.cmd,w.xp);p.orders[k].vet=s.r>=2&&!s.hurt;p.orders[k].hurt=s.hurt;
   }
 }
 // After the fight: success adds a rank, a beating removes one and wounds the squad for the next match.

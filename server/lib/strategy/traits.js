@@ -13,4 +13,10 @@ function equip(w,k,id){
   if(!d||d.xp<VETERAN||!Object.hasOwn(DOCTRINES,id))return false;
   d.doctrine=id;return true;
 }
-module.exports={fixDots,applyDrift,equip};
+// Permission for a veteran dot to ask for abilities. Off until the player turns it on.
+function ask(w,k,on){
+  const d=(k==='atk'||k==='def')&&fixDots(w)[k];
+  if(!d||d.xp<VETERAN)return false;
+  d.ask=on===true;return true;
+}
+module.exports={fixDots,applyDrift,equip,ask};

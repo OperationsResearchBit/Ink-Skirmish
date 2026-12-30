@@ -4,13 +4,14 @@ const port=4900+Math.floor(Math.random()*90),file=path.join(os.tmpdir(),'ink-rul
 process.env.WALLETS=own;delete process.env.SUPABASE_URL;
 const G=require('../lib/state'),L=require('../lib/ladder'),finish=require('../lib/finish');
 const human=(token,team,sent=true)=>({token,team,orders:sent?{atk:{i:0}}:{}});
-const room=(seats,code)=>{const r={seats,code};r.rated=L.eligible(r);return r};
+const room=(seats,code)=>{const r={seats,code,pvp:true};r.rated=L.eligible(r);return r};
 function units(){
   G.wallets={x:{coins:0,xp:0},y:{coins:0,xp:0}};
   a.equal(L.eligible(room([human('x',0),human('y',1)])),true);
   a.equal(L.eligible(room([human('x',0),human('y',0),{bot:true,team:1}])),false,'humans on one side only');
   a.equal(L.eligible(room([human('x',0),human('x',1)])),false,'same wallet on both sides');
   a.equal(L.eligible(room([human('x',0),human('y',1)],'ROOM42')),false,'5v5 room');
+  a.equal(L.eligible({seats:[human('x',0),human('y',1)]}),false,'Play Now is never rated');
   const r=room([human('x',0),human('y',1)]);finish(r,[2,1]);finish(r,[2,1]);
   a.deepEqual([G.wallets.x.ladder.r,G.wallets.y.ladder.r,G.wallets.x.ladder.games],[1016,984,1],'result counted once');
   const five=room([human('x',0),human('y',1)],'ROOM42');finish(five,[0,3]);a.equal(G.wallets.x.ladder.r,1016);
@@ -25,11 +26,11 @@ const client=token=>new Promise(res=>{const w=new WS('ws://localhost:'+port),got
   await new Promise(res=>srv.stdout.on('data',d=>/on http/.test(d)&&res()));
   try{
     const p=await client(),token=(await p.wait('hello')).token,twin=await client(token);await twin.wait('hello');
-    p.send({t:'join'});twin.send({t:'join'});await p.wait('plan');
+    p.send({t:'join',mode:'pvp'});twin.send({t:'join',mode:'pvp'});await p.wait('plan');
     a.equal(twin.got.some(m=>m.t==='plan'||m.t==='lobby'),false,'one seat per wallet');
     p.send({t:'ready'});await p.wait('end');
     const [h,q]=[await client(),await client()],hello=await q.wait('hello');await h.wait('hello');
-    h.send({t:'join'});q.send({t:'join'});await h.wait('plan');await q.wait('plan');
+    h.send({t:'join',mode:'pvp'});q.send({t:'join',mode:'pvp'});await h.wait('plan');await q.wait('plan');
     q.w.close();await new Promise(r=>setTimeout(r,200));
     for(const k of ['atk','def'])h.send({t:'order',k,pts:[[100,300],[560,340]]});h.send({t:'ready'});
     await h.wait('end');

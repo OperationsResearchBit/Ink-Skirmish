@@ -46,3 +46,11 @@ See [E2-004 direction](E2-004-INK-FIRST-DIRECTION.md). Design-only on `easel-2`;
 - Added E2-006-GUARDRAIL-REVIEW.md after checking quality/GATE.md, quality/PLAYTEST.md, architecture and current Ship activity.
 - Design-direction and no-gameplay-change checks pass; production gate is NOT CLEARED because integrated readability, real-device mobile/touch, performance, accessibility behavior and runtime regression evidence are not available.
 - Disposition: retain as a design-approved prototype candidate for Ship Claude review. No production/runtime paths changed; Ship retains runtime implementation and tests.
+
+
+## E2-006 — Ship handoff prepared — 2026-12-30
+
+- Latest visible Ship commit/ticket checks showed no E2-006 or watercolor-treatment work; Ship's latest report covered EAS-010–012. Local uncommitted work remains unknown and must be checked by Ship before editing.
+- Handed Ship Claude an isolated, opt-in watercolor prototype scope through the central Ink-Drafts/easel/EASEL-2.md register.
+- Exact runtime allowlist: docs/game/pixi-wash.js, new docs/game/pixi-wash-texture.js if required, and docs/game/extra-files.js. docs/game/files.js is explicitly excluded because it is already at the 2,048-byte ceiling.
+- Prototype only, gated by ?pixi=1; no gameplay/default rendering/deployment changes authorized. Ship owns implementation and tests; Easel owns design review.

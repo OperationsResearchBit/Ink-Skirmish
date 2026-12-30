@@ -24,8 +24,10 @@ INK.hudRender=function(base,$,getState,set,sheet,acts,ART,drawer){
     key=k;
     $('hrow').replaceChildren(...[...list.filter(a=>a[0]==='Units'),...list.filter(a=>a[0]!=='Units')].map(([n,f,sel])=>{
       const b=document.createElement('button'),side=n==='Units'||n==='⚙';
-      b.innerHTML=(ART[n]||'')+(n==='⚙'?'':`<span>${n}</span>`);
-      b.className=(side?'side':{Attack:'atk',Defend:'def',Ready:'ready'}[n]||'')+(sel?' on':'');
+      const seal=window.SEAL_ART&&/^(Attack|Ready|Defend)$/.test(n);
+      b.innerHTML=(seal?SEAL_ART(n):ART[n]||'')+(n==='⚙'?'':`<span>${n}</span>`);
+      b.className=(side?'side':{Attack:'atk',Defend:'def',Ready:'ready'}[n]||'')+(sel?' on':'')+(seal?' seal':'');
+      if(seal&&n!=='Ready')b.setAttribute('aria-pressed',!!sel);
       if(n==='⚙')b.setAttribute('aria-label','Options');
       b.onclick=()=>{Sound.tap();f()};return b}));
   };

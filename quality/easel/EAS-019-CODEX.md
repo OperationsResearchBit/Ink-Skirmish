@@ -14,4 +14,4 @@ Files: `seal-art.js`, `seal.css`, `dock.css`, `seal-board.js`.
 
 Changed after the Ink-Drafts review (E2-010): tabs and the sideways rail
 are dropped. Map is [EAS-020](EAS-020-MAP-TAB.md).
-Open: owner approval of the look.
+Approved on condition: see [gate](EAS-019-GATE.md).

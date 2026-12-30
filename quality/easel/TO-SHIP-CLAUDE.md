@@ -10,3 +10,4 @@ Tickets: [SHIP-CLAUDE-TICKETS.md](SHIP-CLAUDE-TICKETS.md).
 - New, after 017 and 018: [EAS-019 seals](SHIP-EAS-019.md).
 - All open tickets in one place: [TICKETS.md](TICKETS.md).
 - EAS-017 hold lifted: [answer](SHIP-EAS-017-HOLD.md).
+- EAS-019 cleared to build after 018: [gate](EAS-019-GATE.md).

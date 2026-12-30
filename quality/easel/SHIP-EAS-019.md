@@ -1,7 +1,7 @@
 # TICKET EAS-019 — Seal buttons (P2)
 
-**Status:** waiting for the owner to approve the look. See
-[design](EAS-019-CODEX.md). EAS-017 and EAS-018 come first.
+**Status:** ready after 018. Owner approved if guardrails pass; see
+[gate](EAS-019-GATE.md). Not done until device checks are marked.
 
 - Seals only, in the bottom HUD row. No tabs, no sideways rail.
 - Copy `seal-art.js` into `docs/game/` and list it in `files.js`.

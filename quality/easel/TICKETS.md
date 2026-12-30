@@ -8,7 +8,7 @@ Ship Claude's order: 018, then the rest by priority.
 | [015 Player vs ladder](SHIP-CLAUDE-TICKETS.md) | 1 | needs Ship audit |
 | [018 dot reports](SHIP-CLAUDE-TICKETS.md) | 2 | ready |
 | [024 dots get requests](SHIP-EAS-024.md) | 2 | after 018, plan first |
-| [019 wax seals](SHIP-EAS-019.md) | 2 | owner to approve look |
+| [019 wax seals](SHIP-EAS-019.md) | 2 | ready after 018 |
 | [021 stretched field art](SHIP-EAS-021.md) | 2 | ready |
 | [016 ink and water](SHIP-CLAUDE-TICKETS.md) | 2 | design direction |
 | [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | ready, not started |

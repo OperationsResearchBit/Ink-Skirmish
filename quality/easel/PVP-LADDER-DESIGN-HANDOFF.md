@@ -133,3 +133,18 @@ Acceptance tests:
 - UI checks at 320×568, 390×844, 844×390 and desktop; keyboard and screen reader; one physical phone test distinguished from emulation.
 
 **Ownership:** Easel owns this design board and handoff. Ship Claude owns every change under `docs/` and `server/`, the queue/data implementation, runtime tests and live verification. This ticket does not authorize Easel to change runtime code.
+
+
+## EAS-016 visual language update
+
+The Player vs. board now follows the shared [Flowing Ink and Tactile Controls board](INK-MATERIAL-AND-CONTROLS-BOARD.html) and [EAS-016 material handoff](EAS-016-FLOWING-INK-AND-TACTILE-INTERFACE-HANDOFF.md).
+
+- Use a watercolor river wash as a subtle page/header atmosphere, not a distracting background under the standings.
+- Use text-led Play Now / Player vs. navigation with a flowing ink underline instead of boxed dashboard tiles.
+- Keep Standings / Rising / How it works as semantic tabs, visually rendered as printed headings with a hand-drawn active underline.
+- Treat the public roll as a lightly ruled page. Use typography and spacing before borders, capsules or cards.
+- Present the player's standing with one restrained wash and engraved tier seal; preserve clear provisional status.
+- Style Find a ranked match as an ink-stamped action, while keeping it an actual accessible link/button with visible focus and a minimum 44px target.
+- Mode choices should be visible directly rather than hidden in a dropdown. Keep Play Now casual and Player vs. ranked visibly distinct.
+
+This is a visual treatment only. It does not authorize changing server rating eligibility, matchmaking, Elo, tier thresholds, standings privacy or save behavior.

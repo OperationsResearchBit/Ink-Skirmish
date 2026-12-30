@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="t d"><title id="t">Misty Ford background style test</title><desc id="d">Quiet pale parchment and muted ford wash. No labels, rings or arrows.</desc><defs>
+<linearGradient id="p" x2=".9" y2="1"><stop stop-color="#f4efdf"/><stop offset="1" stop-color="#e9e2d2"/></linearGradient>
+<linearGradient id="w" x2="0" y2="1"><stop stop-color="#d2d8d0" stop-opacity=".42"/><stop offset=".55" stop-color="#bfc9c0" stop-opacity=".35"/><stop offset="1" stop-color="#e4e4d8" stop-opacity=".16"/></linearGradient>
+<linearGradient id="m" x2="1" y2="0"><stop stop-color="#fffdf5" stop-opacity=".2"/><stop offset=".5" stop-color="#fffdf5" stop-opacity=".72"/><stop offset="1" stop-color="#fffdf5" stop-opacity=".18"/></linearGradient></defs>
+<rect width="600" height="380" fill="url(#p)"/>
+<path d="M0 142C95 161 145 149 220 164S360 181 430 164 535 149 600 158V244C510 232 464 251 390 238S240 222 170 241 64 248 0 232Z" fill="url(#w)"/>
+<path d="M0 92C90 104 140 91 214 104S350 119 430 105 534 95 600 105V145C520 135 465 151 388 140S232 126 158 144 58 148 0 137Z" fill="url(#m)"/>
+<path d="M0 264C92 252 151 266 220 254S368 244 444 257 537 269 600 256" fill="none" stroke="#fffdf5" stroke-width="24" opacity=".28"/>
+<g fill="none" stroke="#a9a58f" stroke-linecap="round" opacity=".18" stroke-width="3"><path d="M22 28q18-15 34 0m-22 8q17-14 31 0M540 346q19-16 36 0m-24 10q17-13 31 0"/></g>
+<rect width="600" height="380" fill="url(#m)" opacity=".12"/></svg>

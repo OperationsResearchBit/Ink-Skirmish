@@ -8,7 +8,7 @@ module.exports=function resolve(r){
   link.pairs(r.seats);
   const near=require('./near'),march=[0,1].map(t=>({t:'march',step:STEP,heard:war.heard(r,t),orders:r.seats.filter(s=>s.team===t).flatMap(s=>Object.entries(s.orders).map(([k,o])=>({team:s.team,k,i:o.i,side:o.pts?sideOf(k,o.i,o.pts):o.side,pts:o.pts,link:o.link,knot:o.knot})))}));
   const request=require('./strategy/request');
-  r.seats.forEach(s=>{const n=!s.bot&&near(s,r.seats,wallets);s.grant=n?request(s,r.seats,wallets,n):null; // always reset: seats are reused
+  r.seats.forEach(s=>{const n=!s.bot&&near(s,r.seats,wallets,r.terrain);s.grant=n?request(s,r.seats,wallets,n):null; // always reset: seats are reused
     const got=s.grant&&{guard:'Keep guard',rally:'Rally',splash:'Ink Splash'}[s.grant.cmd];
     if(got)n.say=`Something is near. Requesting ${got}.`; // name what is really asked for
     send(s,{...march[s.team],...n});if(n)send(s,{t:'radio',line:`HQ: “${n.say}”`});

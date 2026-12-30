@@ -10,7 +10,7 @@
   const draw=INK.vaultRenderTray,p=(text,css)=>{const e=document.createElement('p');e.textContent=text;e.style.cssText=css;return e};
   INK.vaultRenderTray=(tray,...a)=>{
     draw(tray,...a);
-    if(!armyOpen()){tray.append(p(`${gamesPlayed()} of ${ARMY_GAMES} matches`,''));return}
+    if(!armyOpen()){tray.lastChild.before(p(`${gamesPlayed()} of ${ARMY_GAMES} matches`,''));return} // above Open vault
     const top=tray.querySelector('.top'),six=tray.querySelector(':scope>section');
     const row=p(`ATTACKER: ${unitFor('atk').n} · DEFENDER: ${unitFor('def').n}`,'margin:4px 0;padding:6px 8px;border:2px solid #9a7422;border-radius:10px;background:#fdfaf2;font:700 13px Georgia,serif');
     top.after(row);

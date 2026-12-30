@@ -72,3 +72,21 @@ The campaign menu should feel like a field journal or campaign folio, not a web 
 - Physical-device checks are reported separately from emulation.
 
 **Status:** Chapter I style sample prepared for owner review. Production set and runtime hookup are not approved.
+
+
+## Shared EAS-016 material update — 2026-12-30
+
+The campaign art direction now shares the material system in [EAS-016 Flowing Ink and Tactile Interface Handoff](EAS-016-FLOWING-INK-AND-TACTILE-INTERFACE-HANDOFF.md) and [the interactive design board](INK-MATERIAL-AND-CONTROLS-BOARD.html).
+
+Use [EAS-016 flowing water and ink sample](EAS-016-FLOWING-WATER-INK-SAMPLE.svg) as the preferred material reference for smooth, layered water:
+- one continuous water body shaped to the geography;
+- two or three translucent pigment passes;
+- long, tapered current strokes and diffuse blooms;
+- soft, broken shoreline edges rather than outlined polygons;
+- quiet space around all live objective centers and label lanes.
+
+The earlier Misty Ford background sample remains useful as a chapter-specific study, but the EAS-016 sample supersedes it as the shared water-material reference.
+
+The campaign folio should use text-led chapter navigation, ink-underlined active states, engraved seals and restrained stamped actions. Replace generic rectangular controls and short fixed-choice dropdowns with direct visible choices. Keep semantic controls, 44px targets, keyboard focus and screen-reader names. Never weaken Attack, Defend, Ready or objective affordances to achieve a softer look.
+
+The four Claude artifact links supplied on 2026-12-30 are listed in the EAS-016 handoff; their contents could not be accessed from this session. The specific design changes above are grounded in the owner's written direction and the committed material study, not a claim to have inspected those external artifacts.

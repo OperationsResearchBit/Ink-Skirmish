@@ -30,7 +30,7 @@ Local server tests only. No phone or live Render check.
 | 033 Sneak silent | `sneak-march.test.js` runs the real resolve step. |
 
 Closed by the owner as pushed, not checked on a device, screen or by ear:
-019, 023, 027, 032. 022 reopened: wash too faint, strengthened. Reopen if main looks wrong.
+019, 023, 027, 032. 022 closed: owner says it works. Reopen if main looks wrong.
 
 Still open: 003 (owner), 016, 020, 025, 026, 028, 029, 030.
 003: owner approved the sample; it is now Chapter I. II-VIII keep

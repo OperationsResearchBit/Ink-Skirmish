@@ -1,6 +1,6 @@
 /* System: presentation. Orders. */
 function drawPreview(){
-    const pulse=6*Math.sin(performance.now()/180),A=strokeSpot('atk'),D=strokeSpot('def');
+    const pulse=calm?0:6*Math.sin(performance.now()/180),A=strokeSpot('atk'),D=strokeSpot('def');
     if(tutOn){
       if(!(A&&A.i===2)){ctx.strokeStyle='#d92d20';ctx.lineWidth=5;ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(SPOTS[2].x,SPOTS[2].y,58+pulse,0,7);ctx.stroke()}
       if(!(D&&D.i===1)){ctx.strokeStyle='#2f5bea';ctx.lineWidth=5;ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(SPOTS[1].x,SPOTS[1].y,58+pulse,0,7);ctx.stroke()}

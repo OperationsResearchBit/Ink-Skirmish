@@ -197,3 +197,42 @@ Use:
 **Acceptance:** bot/co-op rating unchanged; eligible human PvP rating settles once; invite rooms remain unranked; provisional players see their own placement but do not occupy placed public rank positions; sorting/ties/paging/own-row pinning/recent-gain are tested; public response allowlist is tested; mobile and physical-device checks are reported separately.
 
 **Boundary:** ChatGPT/Easel owns the design files and this ticket. Ship Claude owns all `docs/` and `server/` implementation, matchmaking/rating changes, tests and runtime commits.
+
+## EAS-016 design update — Flowing ink, water material and tactile controls
+
+**Priority:** P2 · **Status:** Design system committed; apply in future visual integrations and reviews.
+
+Use:
+- [Flowing ink and tactile controls board](INK-MATERIAL-AND-CONTROLS-BOARD.html)
+- [EAS-016 design handoff](EAS-016-FLOWING-INK-AND-TACTILE-INTERFACE-HANDOFF.md)
+- [Flowing water and ink sample](EAS-016-FLOWING-WATER-INK-SAMPLE.svg)
+
+Owner direction: smoother ink, richer water texture, fewer HTML-looking buttons and dropdown menus.
+
+### Design requirements
+
+- Water is a connected watercolor wash with layered pigment, long tapered current strokes, soft banks and restrained blooms—not outlined polygons or repeated thin stripes.
+- Ink uses smooth curved flow, variable width, tapered ends and clean joins. Use irregularity in pigment edges, not noisy wobble.
+- Controls use the field-journal language: text-led navigation, hand-drawn active underlines, engraved seals, ruled pages and stamped primary actions.
+- Present short fixed mode lists directly (for example Bots / Co-op) instead of hiding them in dropdowns. Keep long or hierarchical selections accessible.
+- Preserve actual semantic controls, visible focus, screen-reader labels and 44px minimum touch targets.
+- Maintain strong command hierarchy for Attack, Defend, Ready and objective interactions.
+- Apply the shared system to Campaign, Player vs. / ladder and future menu revisions. Do not change combat behavior or data semantics as a styling task.
+
+### Related design updates
+
+- EAS-003 background spec aligned with the flowing-water sample.
+- EAS-015 Player vs. ladder handoff aligned with text-led navigation, quiet standings, and ink-stamped action language.
+- Player vs. mockup updated to use watercolor atmosphere and non-boxed route tabs.
+
+### External references
+
+Four Claude artifacts were supplied on 2026-12-30:
+- https://claude.ai/artifact/WEmmb18oUbyCSkYyB1JMiB
+- https://claude.ai/artifact/7cCNqKnoFSoib9SuNLB3vk
+- https://claude.ai/artifact/J6x28oudNk3GYzmq6dV7KL
+- https://claude.ai/artifact/CxxmVRwFgSmV9xB7XFsjbf
+
+Their contents were not accessible from this session. The committed design direction is based on the explicit written brief; do not claim a visual comparison or direct reproduction of those artifacts until their screenshots/exports are available.
+
+**Boundary:** Easel owns design files, mockups and visual review. Ship Claude owns runtime implementation and tests in docs/ and server/. This ticket authorizes no runtime edits by Easel.

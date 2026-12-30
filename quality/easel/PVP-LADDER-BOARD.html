@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink Skirmish — Player vs Ladder</title>
+<style>
+:root{color-scheme:light;--paper:#f4efdf;--page:#d9d0bd;--ink:#292820;--muted:#6d6655;--line:#c7b99e;--gold:#b78a49;--red:#a84e43;--blue:#547d91;--green:#71866b;--pale:#e9e0cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+main{max-width:1080px;margin:0 auto;padding:24px}
+.kicker{font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#7e6a48}
+h1{font-size:clamp(32px,5vw,52px);line-height:.98;margin:8px 0 10px}
+h2{font-size:25px;margin:0 0 8px}
+p{margin:0}
+.intro{font:14px/1.6 system-ui,sans-serif;color:var(--muted);max-width:720px}
+.modebar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.mode{position:relative;display:block;text-decoration:none;color:inherit;text-align:left;background:#eee7d6;border:1px solid #bbae95;padding:14px 16px;min-height:94px;box-shadow:0 3px 0 #bbae95}
+.mode small{display:block;font:700 10px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#7b6d55;margin-bottom:7px}
+.mode strong{display:block;font-size:23px}
+.mode span{display:block;font:12px/1.4 system-ui,sans-serif;color:var(--muted);margin-top:4px}
+.mode.active{background:#f9f4e7;border:2px solid var(--gold);box-shadow:0 3px 0 #a7834b}
+.mode.active:after{content:"CURRENT SECTION";position:absolute;right:12px;top:12px;font:700 9px system-ui,sans-serif;letter-spacing:.1em;color:#8b6a35}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+.paper{background:var(--paper);border:1px solid #bbae95;box-shadow:0 5px 16px #40352318}
+.card{padding:18px}
+.overline{font:700 10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8c754f}
+.your-rank{margin-top:9px;padding:16px;background:#e8e0cd;border-left:4px solid var(--gold)}
+.rank-name{font-size:27px;margin:5px 0}
+.rating{font:700 35px/1 system-ui,sans-serif;letter-spacing:-.04em}
+.rating small{font:700 11px system-ui,sans-serif;color:var(--muted);letter-spacing:.08em}
+.progress{height:7px;background:#d0c5ae;margin:13px 0 7px;overflow:hidden}
+.progress i{display:block;width:32%;height:100%;background:var(--gold)}
+.meta{font:12px/1.5 system-ui,sans-serif;color:var(--muted)}
+.seal{display:inline-block;border:1px solid #b6a27c;border-radius:50%;width:35px;height:35px;line-height:33px;text-align:center;font:700 11px/33px Georgia,serif;color:#816c48;vertical-align:middle;margin-right:7px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.action{display:inline-block;padding:10px 13px;border:1px solid #8c7856;background:#f7f1e3;color:var(--ink);font:700 12px system-ui,sans-serif;text-decoration:none;letter-spacing:.03em}
+.action.primary{background:#e1d1ac;border-color:#9d7b44}
+.smallnote{font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:11px}
+.boardhead{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:17px 18px 11px;border-bottom:1px solid var(--line)}
+.boardhead p{font:11px/1.4 system-ui,sans-serif;color:var(--muted)}
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:0 18px}
+.tab{appearance:none;border:0;border-bottom:3px solid transparent;background:none;padding:13px 1px 10px;color:var(--muted);font:700 12px system-ui,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{border-color:var(--gold);color:var(--ink)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;min-width:530px}
+th{padding:10px 13px;background:#e9e1d0;color:#786b55;font:700 9px system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+td{padding:11px 13px;border-bottom:1px solid #ded4c1;font:13px system-ui,sans-serif}
+tr:last-child td{border-bottom:0}
+td.rankno{font:italic 17px Georgia,serif;color:#8c754f;width:45px}
+.painter{font-weight:700}
+.tier{display:inline-block;padding:4px 7px;border:1px solid #c7b99e;background:#f3ecdc;color:#6d5d40;font:700 9px system-ui,sans-serif;white-space:nowrap}
+.score{font-weight:800;font-variant-numeric:tabular-nums}
+.gain{font:700 11px system-ui,sans-serif;color:#527451;white-space:nowrap}
+.riser-list{display:none;padding:8px 18px 16px}
+.riser{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:9px;align-items:center;padding:12px 0;border-bottom:1px solid #ded4c1}
+.riser:last-child{border-bottom:0}
+.riser .delta{font:800 16px system-ui,sans-serif;color:#527451}
+.yourow{background:#f0e6cf}
+.yourpin{font:700 9px system-ui,sans-serif;letter-spacing:.1em;color:#8a6734;margin-left:6px}
+.how{display:none;padding:16px 18px;font:13px/1.55 system-ui,sans-serif;color:var(--muted)}
+.how strong{color:var(--ink)}
+.footer{margin-top:16px;font:11px/1.6 system-ui,sans-serif;color:#625b4d}
+.stamp{display:inline-block;border:1px solid #9c8050;color:#876b3d;padding:5px 8px;transform:rotate(-2deg);font:700 9px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){main{padding:14px}.grid{grid-template-columns:1fr}.modebar{gap:8px}.mode{padding:12px;min-height:100px}.mode strong{font-size:19px}.mode.active:after{position:static;display:block;margin-top:8px}.boardhead{padding:14px}.card{padding:15px}}
+@media(max-width:390px){.modebar{grid-template-columns:1fr}.mode{min-height:auto}.mode strong{font-size:20px}.tabs{gap:14px}.tab{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">Ink Skirmish · Competitive play</div>
+    <h1>Player vs.<br>The Painter Ladder</h1>
+    <p class="intro">Meet other commanders, see who is rising, and earn your place through real-player matches. Your XP painter level and your competitive rating are separate.</p>
+  </header>
+
+  <nav class="modebar" aria-label="Play mode">
+    <a class="mode" href="#play-now">
+      <small>Casual play · No ladder rating</small>
+      <strong>Play now</strong>
+      <span>Choose a battle against bots or play co-op with friends.</span>
+    </a>
+    <a class="mode active" href="#player-vs" aria-current="page">
+      <small>Competitive · Public standings</small>
+      <strong>Player vs.</strong>
+      <span>Find human opponents and climb the ranked ladder.</span>
+    </a>
+  </nav>
+
+  <section class="grid" id="player-vs" aria-label="Player versus ladder">
+    <aside class="paper card">
+      <div class="overline">Your standing</div>
+      <div class="your-rank">
+        <div><span class="seal">FC</span><span class="stamp">Provisional</span></div>
+        <div class="rank-name">Field Captain</div>
+        <div class="rating">1,147 <small>RATING</small></div>
+        <div class="progress" role="img" aria-label="Illustrative progress toward Commander tier"><i></i></div>
+        <p class="meta">103 points to Commander · 3 of 5 placement matches</p>
+      </div>
+      <div class="actions">
+        <a class="action primary" href="#ranked-queue">Find a ranked match</a>
+      </div>
+      <p class="smallnote">Ratings change only in eligible player-versus-player matches. Bot battles and co-op do not affect this standing.</p>
+    </aside>
+
+    <section class="paper" aria-label="Public standings">
+      <div class="boardhead">
+        <div><div class="overline">The public roll</div><h2>Commanders in the field</h2><p>Illustrative sample standings · not live player data</p></div>
+        <span class="stamp">Ranked</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Ladder views">
+        <button class="tab" id="tab-standings" role="tab" aria-selected="true" aria-controls="panel-standings">Standings</button>
+        <button class="tab" id="tab-risers" role="tab" aria-selected="false" aria-controls="panel-risers">Rising</button>
+        <button class="tab" id="tab-how" role="tab" aria-selected="false" aria-controls="panel-how">How it works</button>
+      </div>
+      <div id="panel-standings" role="tabpanel" aria-labelledby="tab-standings" class="tablewrap">
+        <table>
+          <thead><tr><th>#</th><th>Painter</th><th>Tier</th><th>Rating</th><th>Last 20</th></tr></thead>
+          <tbody>
+            <tr><td class="rankno">01</td><td class="painter">Hokusai48</td><td><span class="tier">Grand Strategist</span></td><td class="score">1,782</td><td class="gain">+42</td></tr>
+            <tr><td class="rankno">02</td><td class="painter">Monet27</td><td><span class="tier">Grand Strategist</span></td><td class="score">1,711</td><td class="gain">+18</td></tr>
+            <tr><td class="rankno">03</td><td class="painter">Frida63</td><td><span class="tier">Marshal</span></td><td class="score">1,592</td><td class="gain">+31</td></tr>
+            <tr><td class="rankno">04</td><td class="painter">Turner19</td><td><span class="tier">Marshal</span></td><td class="score">1,486</td><td class="gain">+12</td></tr>
+            <tr><td class="rankno">05</td><td class="painter">Klimt52</td><td><span class="tier">Commander</span></td><td class="score">1,374</td><td class="gain">−4</td></tr>
+            <tr class="yourow"><td class="rankno">—</td><td class="painter">You <span class="yourpin">PROVISIONAL</span></td><td><span class="tier">Field Captain</span></td><td class="score">1,147</td><td class="meta">3 matches</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="panel-risers" class="riser-list" role="tabpanel" aria-labelledby="tab-risers">
+        <p class="smallnote">Largest rating gains across each painter's latest 20 rated matches. Values below are illustrative.</p>
+        <div class="riser"><span class="rankno">01</span><span><b>Hokusai48</b><br><span class="meta">Grand Strategist · latest 20 ranked matches</span></span><span class="delta">+42</span></div>
+        <div class="riser"><span class="rankno">02</span><span><b>Frida63</b><br><span class="meta">Marshal · latest 20 ranked matches</span></span><span class="delta">+31</span></div>
+        <div class="riser"><span class="rankno">03</span><span><b>Monet27</b><br><span class="meta">Grand Strategist · latest 20 ranked matches</span></span><span class="delta">+18</span></div>
+      </div>
+      <div id="panel-how" class="how" role="tabpanel" aria-labelledby="tab-how">
+        <p><strong>Start:</strong> every player begins at 1,000 rating as a Recruit. Complete five eligible player-versus-player matches to finish provisional placement.</p>
+        <p style="margin-top:9px"><strong>Rise:</strong> match results and the opposing team's rating determine rating movement. The server remains authoritative.</p>
+        <p style="margin-top:9px"><strong>Keep it fair:</strong> bot matches and co-op are unranked. Invite-code rooms stay unranked unless a separate, explicit rule is approved.</p>
+        <p style="margin-top:9px"><strong>Painter XP:</strong> unlocks and cosmetic painter levels are not competitive rating.</p>
+      </div>
+    </section>
+  </section>
+  <p class="footer" id="ranked-queue"><strong>Prototype note:</strong> this is a design board, not a live leaderboard. Names, ratings, placements and gains are sample values for layout only. The current server has private player ratings but no public standings feed. The ranked-match action awaits a Ship-owned implementation.</p>
+  <p class="footer" id="play-now"><strong>Mode boundary:</strong> Play Now remains the casual bot/co-op route; Player vs. owns ranked competition and public progression.</p>
+</main>
+<script>
+(() => {
+  const tabs=[['standings','Standings'],['risers','Rising'],['how','How it works']];
+  function select(name){
+    for(const [id] of tabs){
+      const tab=document.getElementById('tab-'+id),panel=document.getElementById('panel-'+id),active=id===name;
+      tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
+      panel.style.display=active?(id==='standings'?'block':id==='risers'?'block':'block'):'none';
+    }
+  }
+  for(const [id] of tabs)document.getElementById('tab-'+id).addEventListener('click',()=>select(id));
+  select('standings');
+})();
+</script>
+</body>
+</html>

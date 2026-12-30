@@ -22,9 +22,9 @@
 <path d="M50 220C118 232 154 239 218 227S323 217 385 235 484 245 550 230" fill="none" stroke="#527d83" stroke-width="2" opacity=".38" stroke-linecap="round"/>
 <!-- shallow stones at the ford, kept visually quiet -->
 <g fill="#c7c2a7" stroke="#8b9587" stroke-width="2" opacity=".8">
- <path d="M263 185q13-9 24 0l7 8q-9 10-25 6l-9-7z"/>
- <path d="M290 202q12-8 24 0l5 8q-11 8-25 3l-7-5z"/>
- <path d="M320 187q11-8 21 0l6 7q-8 9-22 5l-8-6z"/>
+ <path d="M382 230q13-9 24 0l7 8q-9 10-25 6l-9-7z"/>
+ <path d="M410 245q12-8 24 0l5 8q-11 8-25 3l-7-5z"/>
+ <path d="M438 228q11-8 21 0l6 7q-8 9-22 5l-8-6z"/>
 </g>
 <!-- mist ribbons -->
 <g fill="#f7f3e8" opacity=".48" filter="url(#soft)">

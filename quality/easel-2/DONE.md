@@ -31,3 +31,11 @@ See [E2-004 direction](E2-004-INK-FIRST-DIRECTION.md). Design-only on `easel-2`;
 - Interaction treatment: continuous ink order path, painted command ribbon and visible map-native contextual fan; selection uses pressure and underline rather than a box.
 - Four supplied Claude artifact URLs were inaccessible to this environment. This is based on written direction and existing repository style, not a claimed reproduction.
 - Design-only. No runtime, gameplay, server, or production assets changed.
+
+
+## E2-006 — flowing ink and water visual language — 2026-12-30
+
+- Added E2-006-FLOWING-INK-WATER-BOARD.svg and E2-006-FLOWING-INK-WATER-BOARD.md as a paired concept board and implementation acceptance brief.
+- Develops the direction with broad layered river washes, pigment blooms, tapered continuous order strokes, tabletop-style squad tokens, handwritten map annotations and a painted command ledger.
+- Four supplied Claude artifact URLs were attempted but remain inaccessible; no claim is made that their contents were inspected or reproduced.
+- Design-only. No runtime, gameplay, server, balance, or production assets changed. Not production-approved.

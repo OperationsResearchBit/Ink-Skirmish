@@ -4,9 +4,9 @@ Ship Claude's order: 017, 018, then the rest by priority.
 
 | Ticket | P | State |
 |---|---|---|
-| [017 no march tap](SHIP-CLAUDE-TICKETS.md) | 1 | ready, not started |
+| [017 no march tap](SHIP-EAS-017-HOLD.md) | 1 | **owner decision** |
 | [015 Player vs ladder](SHIP-CLAUDE-TICKETS.md) | 1 | needs Ship audit |
-| [018 dot reports](SHIP-CLAUDE-TICKETS.md) | 2 | after 017 |
+| [018 dot reports](SHIP-CLAUDE-TICKETS.md) | 2 | waits on 017 |
 | [019 wax seals](SHIP-EAS-019.md) | 2 | owner to approve look |
 | [021 stretched field art](SHIP-EAS-021.md) | 2 | ready |
 | [016 ink and water](SHIP-CLAUDE-TICKETS.md) | 2 | design direction |

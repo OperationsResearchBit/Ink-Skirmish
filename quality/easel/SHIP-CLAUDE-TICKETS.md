@@ -136,7 +136,7 @@ Today: "Attack order replaced: Village". When the spot changes, say "Attack move
 
 ## TICKET EAS-017 — Remove the march tap
 
-**Priority:** P1 · **Status:** Ready for implementation (owner approved Dec 30)
+**Priority:** P1 · **Status:** Blocked on owner, see [hold](SHIP-EAS-017-HOLD.md)
 
 **Owner rule: no taps, automated.** After orders lock, the skirmish takes no player input that changes the fight (replay and view controls stay). Remove the sprint/brace tap: prompts, `tapmarch.js`, the server `tap` message, and any tutorial copy about it. Keep boosts that come from abilities. This changes combat (`rules.js` uses boost): run the balance tests and simulations, report before/after, and change no other rule.
 

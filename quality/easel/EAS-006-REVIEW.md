@@ -9,3 +9,5 @@ Commit `2ea63e1`. Headless Chromium, in a match, `?tier=3`. Not a phone test.
 **Not checked:** locked message, filling all six, save after reload.
 
 **Still open:** the shelf says the six have no battle effect yet. Dots need a permanent ID before XP, learning, drift or identity.
+
+**Accepted** (`8312e29`, `b551f19`): vault is below the list; six visible at 320x568, 390x844, 844x390. Ship Claude reports reload keeps 6/6. Dot ID still open.

@@ -68,7 +68,7 @@ Please confirm the live file still contains the intended own/opponent contrast, 
 
 ## TICKET EAS-005 — Fog-of-war and direct-targeting design discovery
 
-**Priority:** P3 · **Status:** Discovery only; no implementation authorization
+**Priority:** P3 · **Status:** Proposal ready, [design](EAS-005-DESIGN.md); waiting for owner approval. No code.
 
 The player-facing goals are:
 - Nearby enemy presence can be sensed when units are close, even when neither side has line of sight; reveal presence only, not hidden identity/count/position detail beyond what current rules permit.
@@ -79,13 +79,13 @@ Before coding, report current authoritative visibility/targeting behavior and re
 
 ## TICKET EAS-006 — Six-dot Units shelf
 
-**Priority:** P2 · **Status:** Built; one change needed, see [review](EAS-006-REVIEW.md)
+**Priority:** P2 · **Status:** Accepted, see [review](EAS-006-REVIEW.md); permanent dot ID still open
 
 Build [the six-dot design](HUD-TRAY-UNITS-SHELF-REVISION.md). First reply with what the six change in battle today, and whether dots have a permanent ID. Do not invent XP, drift or identity data; do not change combat rules.
 
 ## TICKET EAS-007 — Small presentation follow-ups
 
-**Priority:** P3 · **Status:** Ready for implementation
+**Priority:** P3 · **Status:** One P2 open, see [review](EAS-007-REVIEW.md)
 
 - Battle Report: legend for your lines vs opponent; keep rings visible over capture ink.
 - Chapter cards: stars on their own line; style Close like other buttons.

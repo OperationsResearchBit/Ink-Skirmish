@@ -60,7 +60,7 @@ Do not replace or hook assets without a reviewed asset plan. Easel will prepare 
 
 ## TICKET EAS-004 — Battle Report contrast regression evidence
 
-**Priority:** P2 · **Status:** Verification evidence requested
+**Priority:** P2 · **Status:** Done, see [review](EAS-004-REVIEW.md)
 
 The contrast correction is recorded in commit `e7208cd878a9fdd7e793e6e7591aa21b0ea314d6` and summarized in [Battle Report contrast handoff](CARD-ORDERS-CONTRAST-FIX.md).
 

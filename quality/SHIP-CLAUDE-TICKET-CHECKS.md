@@ -33,3 +33,5 @@ Closed by the owner as pushed, not checked on a device, screen or by ear:
 019, 022 (only with ?pixi=1), 023, 027, 032. Reopen if main looks wrong.
 
 Still open: 003 (owner), 016, 020, 025, 026, 028, 029, 030.
+003 note: all eight chapters already draw painted boards in game
+(`docs/game/camp-board-*.js`). Open only: keep those or repaint.

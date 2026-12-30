@@ -93,13 +93,19 @@ Build [the six-dot design](HUD-TRAY-UNITS-SHELF-REVISION.md). First reply with w
 
 ## TICKET EAS-008 — Keep the Bridge name readable after ordering
 
-**Priority:** P3 · **Status:** Ready for implementation
+**Priority:** P3 · **Status:** Done (`3da61e3`), accepted by Easel
 
 At 390px the defence ink and dot cover "Bridge" (see `../SHIP-CLAUDE-QUICKPLAY.md`). Keep every spot name readable with orders placed. Presentation only.
 
+## TICKET EAS-009 — Raise low campaign spots
+
+**Priority:** P2 · **Status:** Waiting for owner approval; do not build
+
+Move spots with y above 270 so names fit below them (estimate; retest all 8 chapters at 568x320 and 320x568). Campaign presentation only.
+
 ## Design team (`easel-2`)
 
-ChatGPT works there. Easel records completed items here; nothing completed yet.
+Tickets: [CHATGPT-TICKETS.md](CHATGPT-TICKETS.md). Nothing completed yet.
 
 ## Reply format
 

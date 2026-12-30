@@ -1,6 +1,6 @@
 # TICKET EAS-029 — Concept battlefield art (P2)
 
-**Status:** Easel to design. From the owner's concept image (not in repo).
+**Status:** designed, see [ticket](SHIP-EAS-029.md). From the owner's concept image (not in repo).
 
 - Parchment sheet on a wood desk, knotwork title banner.
 - Watercolor river, stone bridge, compass.

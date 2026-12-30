@@ -22,7 +22,8 @@ const Playback=(()=>{
       const show=!!battle&&(state==='radio'||state==='done');
       bar.style.display=show?'flex':'none';
       if(!show)return;
-      bar.style.top=view.getBoundingClientRect().top+8+'px';
+      const h=$('htop'),under=h&&h.offsetWidth>innerWidth*.9?h.offsetHeight:0; // a side rail does not count
+      bar.style.top=Math.max(view.getBoundingClientRect().top,under)+8+'px';
       if(battle!==seen){seen=battle;paused=false;battle.clock=0;battle.said={};battle.sel=battle.sel||'atk';paintPlayback(pause,paused,rates,speed,bar)}
       else if(!paused)battle.clock=Math.min(battle.clock+dt*speed,battle.step*4+7000);
     },

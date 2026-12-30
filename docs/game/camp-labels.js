@@ -1,6 +1,6 @@
 /* System: Presentation. Places campaign spot labels so they stay readable and do not collide. */
 function campLabels(c,sc,big){
-  const s=600/(c.canvas.clientWidth||600),fn=Math.max(big?20:17,12*s),fa=Math.max(big?16:13,11*s),
+  const s=600/(c.canvas.clientWidth||600),fn=Math.max(big?20:17,12*s),fa=Math.max(big?16:13,12*s),
     h=fn+2*fa+6,used=sc.sp.map(p=>[p[1]-28,p[2]-28,56,56]),
     hit=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
   const at=sc.sp.map(([n,x,y])=>{

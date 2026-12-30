@@ -1,23 +1,22 @@
-# Units shelf revision (design, EAS-001)
+# Units shelf: your six dots (design, EAS-001)
 
-Replaces the squad-row items in `HUD-TRAY-INTERACTION-ACCEPTANCE.md`. The game has no squad strength or condition; do not invent them.
+**Owner direction:** players field their six dots. Later each dot gets its own XP, learning, drift and identity. The six are the heart of the tray.
 
-## Seen (headless Chromium, `?tier=3`, in a match)
-Order: vault button, "six-dot formation" (six empty slots, "display only"), then units with "Add to six", Attack and Guard.
-- 320x568: no unit is visible without scrolling; empty slots fill the shelf.
-- 844x390: only the header and the top of the slots show.
+## Now (P2)
+1. First row: all six, compact (six across at 390px+, 3x2 below). Each at least 44px, with name. Empty: "Add".
+2. Filled slot: unit mark and name. Selected: gold edge plus "SELECTED".
+3. Below: the unit list for filling slots. Internal scroll.
+4. Small landscape: the six stay visible without scrolling.
+5. "Collection display only" reads as if the six do not count. Ship Claude: confirm what they change in battle, then word it truthfully.
 
-## Proposed (P2)
-1. First row: current **ATTACKER** and **DEFENDER**, in words, gold edge.
-2. Then the units with their Attack / Guard buttons.
-3. In a match, move the six-dot formation out of the tray; it changes nothing in battle ("display only").
-4. Landscape: show the attacker / defender row without scrolling.
+## Room to grow (do not show yet)
+Tapping a dot opens its own card: identity on top, then XP, learning and drift. Show a section only when real data exists. No zeros or placeholder bars.
 
-## Locked (new player)
-Keep the unlock line, add "0 of 3 matches". No disabled buttons.
+## Data needed later
+A stable ID per owned dot, so growth follows the dot and not the slot or unit type.
 
 ## Keep
-Gold Units anchor, quiet other sections, 44px targets, allegiance colors, order buttons uncovered.
+Gold Units anchor, 44px targets, state readable without color, order buttons uncovered.
 
-## Owner decision
-Should Attack / Guard change your fighters during a match, or be view only? Design follows that answer.
+## Open
+Can the six change during a match, or only before it?

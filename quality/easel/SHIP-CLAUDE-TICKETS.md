@@ -68,7 +68,7 @@ Please confirm the live file still contains the intended own/opponent contrast, 
 
 ## TICKET EAS-005 — Fog-of-war and direct-targeting design discovery
 
-**Priority:** P3 · **Status:** Intercept dropped; see [dot requests](DOT-REQUESTS-RESPONSE.md). Waiting for owner. No code.
+**Priority:** P3 · **Status:** Owner decided (Dec 30): intercept dropped; continued in EAS-017 and EAS-018
 
 The player-facing goals are:
 - Nearby enemy presence can be sensed when units are close, even when neither side has line of sight; reveal presence only, not hidden identity/count/position detail beyond what current rules permit.
@@ -133,6 +133,18 @@ Today: "Attack order replaced: Village". When the spot changes, say "Attack move
 
 - Sideways layout (`?landscape=1`): Replay tab still covered.
 - Header reads "Facing: · 0 HUMAN / 5 BOTS": remove the stray dot.
+
+## TICKET EAS-017 — Remove the march tap
+
+**Priority:** P1 · **Status:** Ready for implementation (owner approved Dec 30)
+
+The skirmish runs itself. Remove the sprint/brace tap: prompts, `tapmarch.js`, the server `tap` message, and any tutorial copy about it. Keep boosts that come from abilities. This changes combat (`rules.js` uses boost): run the balance tests and simulations, report before/after, and change no other rule.
+
+## TICKET EAS-018 — Dots report what is near (words only)
+
+**Priority:** P2 · **Status:** Ready for implementation, after EAS-017 (owner approved Dec 30)
+
+After orders lock, if the enemy attacks your dot's spot, that dot says "Something is near". A veteran (300 XP) adds what it could do, e.g. "I could Rally". No effect, no button, one bubble at a time, owner only, plus one radio line. Server decides; never send enemy ID, count or path. See [the response](DOT-REQUESTS-RESPONSE.md). Permission settings and real effects are a later ticket.
 
 ## Design team (`easel-2`)
 

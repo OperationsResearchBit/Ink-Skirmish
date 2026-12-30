@@ -3,9 +3,9 @@
 `quality/drafts/` holds coordination and isolated prototypes. `quality/easel/` is the visual-design workspace.
 
 **Ownership, by user instruction, Dec 29, 2026:**
-- **ChatGPT** owns visual design, boards, mockups, specifications, Easel files and coordination.
+- **Claude** is Easel: visual design, boards, specifications, Easel files and coordination.
+- **ChatGPT** fills in on Easel only when Claude runs out of tokens.
 - **Ship Claude** owns runtime implementation, tests and runtime commits.
-- **Grok** has no active Easel assignment while this work is assigned to ChatGPT.
 
 Nothing here is loaded by the game unless Ship Claude explicitly hooks approved assets into the loader.
 
@@ -19,6 +19,7 @@ Nothing here is loaded by the game unless Ship Claude explicitly hooks approved 
 - [Isolated gesture preview](../drafts/sandbox/hud-drawer-gestures/demo.html): gesture reference only, not live runtime.
 
 ## Campaign design
+- [EAS-002 visual review](EAS-002-VISUAL-REVIEW.md): accepted at 320px with follow-ups.
 - [Eight chapter boards](campaign-eight-chapter-boards.html): responsive maps in the approved story order.
 - [Visual acceptance](CAMPAIGN-BOARD-VISUAL-ACCEPTANCE.md): design review, not runtime art.
 - [Production-art inventory](CAMPAIGN-PRODUCTION-ASSET-INVENTORY.md): current runtime asset audit and proposed chapter-background contract.

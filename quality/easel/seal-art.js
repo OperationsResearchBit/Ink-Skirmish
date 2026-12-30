@@ -5,8 +5,8 @@ const ink='fill="none" stroke="#fdf6e6" stroke-width="3" stroke-linecap="round" 
 const mark={
   Attack:`<path d="M44 15l-1 8-18 19-7-7 19-18zM15 33l16 16M21 43l-8 8" ${ink}/>`,
   Defend:`<path d="M32 15l15 5v11c0 10-15 18-15 18S17 41 17 31V20zM32 21v21M23 29h18" ${ink}/>`,
-  Ready:`<path d="M32 13c-7 9-7 17 0 26 7-9 7-17 0-26zM28 39c-2-13-17-13-15-2 1 6 9 5 8 0M36 39c2-13 17-13 15-2-1 6-9 5-8 0M22 41h20M32 42v9" ${ink}/>`
+  Ready:`<g transform="rotate(-28 32 32)"><path d="M28 17a5 5 0 1 1 8 0c-2 3-2 8-1 12h7v8H22v-8h7c1-4 1-9-1-12zM19 43h26" ${ink}/></g><path d="M15 46l-4 4M22 49l-2 5" ${ink}/>`
 };
-const tone={Attack:'#a9242b',Defend:'#1f4f94',Ready:'#8a4a24'};
-window.SEAL_ART=name=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path class="wax" d="${wax}" fill="${tone[name]}"/><circle cx="32" cy="32" r="23" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2"/>${mark[name]}</svg>`;
+const tone={Attack:'#a9242b',Defend:'#1f4f94',Ready:'#a4551f'};
+window.SEAL_ART=name=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path class="wax" d="${wax}" fill="${tone[name]}" stroke="#fdf6e6" stroke-opacity=".55" stroke-width="1.5"/><circle cx="32" cy="32" r="23" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3"/><path d="M12 25C16 13 28 7 40 10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>${mark[name]}</svg>`;
 })();

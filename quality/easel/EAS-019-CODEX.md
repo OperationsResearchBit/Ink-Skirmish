@@ -5,7 +5,8 @@ Files: `seal-art.js`, `seal.css`, `dock.css`, `seal-board.js`.
 
 - Row stays Units, Attack, Ready, Defend, Options, at the bottom in
   portrait and sideways.
-- Attack: red sword. Ready: copper fleur-de-lis. Defend: blue shield.
+- Attack: red sword. Ready: copper stamp. Defend: blue shield.
+- Glossy wax on a wooden tray, as in the concept.
 - 56px drawings, 64px targets; 4px gaps at 360px wide or less.
 - Attack and Defend show selection (lift, gold edge, underline) and set
   `aria-pressed`. Ready is an action, never a toggle.

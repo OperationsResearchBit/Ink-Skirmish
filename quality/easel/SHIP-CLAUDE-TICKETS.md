@@ -165,3 +165,35 @@ The campaign background spec and source-backed production-art inventory have bee
 A Chapter I watercolor style sample is now committed at [EAS-003-MISTY-FORD-BACKGROUND-SAMPLE.svg](EAS-003-MISTY-FORD-BACKGROUND-SAMPLE.svg). It explores flowing river washes, soft bank edges, mist, reeds and restrained paper grain, with no baked-in labels, controls or objective markers.
 
 **Current status:** design sample ready for owner review; not production art and not connected to runtime. Ship Claude must confirm image format, loader path, layer order, scaling and fallback before any runtime hookup. The other seven map backgrounds remain unproduced.
+
+## TICKET EAS-015 — Public Player vs ladder and ranked mode separation
+
+**Priority:** P1 · **Status:** Design board and handoff ready for Ship technical audit.
+
+Use:
+- [Player vs Ladder Board](PVP-LADDER-BOARD.html)
+- [Public Player vs ladder design handoff](PVP-LADDER-DESIGN-HANDOFF.md)
+
+**Owner direction:** Play Now is for unranked bot and co-op play. Player vs. is the competitive PvP route and owns public ladder progression. Players need to see other painters' standings and recent climbs, not only their own private rating.
+
+### Source findings
+
+- Server-side rating already exists in `server/lib/ladder.js`: team Elo, starting 1,000, K=32, floor 100, five placement games, tiers Recruit / Field Captain / Commander / Marshal / Grand Strategist.
+- `docs/game/rank.js` only appends the current player's rating text to the non-5v5 lobby. No public standings UI or leaderboard read path was found in the source reviewed.
+- The current home menu has no Player vs entry. Play Now starts the existing queue directly.
+- Current Quick Play can become rated when real humans appear on both teams, even though the queue fills empty seats with bots.
+- Invite-code rooms are currently excluded from rating.
+
+### Requested Ship response
+
+1. Trace the exact Play Now, co-op, Player vs and invite-room paths.
+2. Propose the smallest server-authoritative separation so Play Now bot/co-op matches never change rating, and qualifying Player vs matches do.
+3. Keep invite-code rooms unranked by default unless the owner separately approves rated private challenges.
+4. Design a public standings projection from authoritative wallets. Expose only public nickname, position, rating, tier, rated-game count and an aggregate recent-gain value; never expose tokens, recovery codes, currency, XP, inventory, purchase data or another player's raw match history.
+5. Treat the last-20-match gain as a last-20-match aggregate, not as a week or season. No season model was found.
+6. Preserve the existing Elo formula and tier thresholds in this first pass.
+7. Return runtime file list, endpoint/message contract, test plan, performance/pagination approach and risks before implementing.
+
+**Acceptance:** bot/co-op rating unchanged; eligible human PvP rating settles once; invite rooms remain unranked; provisional players see their own placement but do not occupy placed public rank positions; sorting/ties/paging/own-row pinning/recent-gain are tested; public response allowlist is tested; mobile and physical-device checks are reported separately.
+
+**Boundary:** ChatGPT/Easel owns the design files and this ticket. Ship Claude owns all `docs/` and `server/` implementation, matchmaking/rating changes, tests and runtime commits.

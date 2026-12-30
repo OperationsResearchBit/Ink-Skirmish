@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">The Misty Ford — campaign background style sample</title>
+<desc id="desc">A quiet hand-painted river crossing with layered blue-green water, parchment banks, mist, reeds and a pale stone ford. No labels, controls, objective rings or routes.</desc>
+<defs>
+  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#eee8d8"/><stop offset="1" stop-color="#e5dfcf"/></linearGradient>
+  <linearGradient id="water" x2=".15" y2="1"><stop stop-color="#a9c5c4"/><stop offset=".48" stop-color="#91b4b6"/><stop offset="1" stop-color="#789fa6"/></linearGradient>
+  <linearGradient id="bank" x2="0" y2="1"><stop stop-color="#c8c6a5"/><stop offset="1" stop-color="#aeb79a"/></linearGradient>
+  <filter id="soft" x="-15%" y="-30%" width="130%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .34 0 0 0 0 .28 0 0 0 .11 0"/></filter>
+</defs>
+<rect width="600" height="380" fill="url(#paper)"/>
+<!-- distant woodland and soft bank washes -->
+<path d="M0 0H600V86C530 105 474 87 414 103S286 126 225 102 89 78 0 108Z" fill="#c4c5a5" opacity=".78"/>
+<path d="M0 0H600V50C514 69 455 42 384 62S249 85 185 61 65 50 0 72Z" fill="#9fae91" opacity=".45"/>
+<path d="M0 285C91 260 145 282 211 300S352 307 421 287 533 277 600 295V380H0Z" fill="url(#bank)"/>
+<path d="M0 316C96 288 154 314 222 327S365 329 431 309 534 301 600 318" fill="none" stroke="#7e927a" stroke-width="3" opacity=".5"/>
+<!-- river: broad, continuous watercolor body -->
+<path d="M-18 126C70 144 108 176 181 163S302 145 365 169 489 187 618 157L618 278C521 301 467 270 390 284S247 305 178 277 63 269-18 251Z" fill="url(#water)"/>
+<path d="M-10 145C75 161 116 188 183 177S302 159 365 184 489 201 612 174" fill="none" stroke="#d5e0d5" stroke-width="13" opacity=".5" stroke-linecap="round"/>
+<path d="M-10 238C74 249 120 272 185 258S302 243 370 265 495 281 610 250" fill="none" stroke="#557f88" stroke-width="5" opacity=".38" stroke-linecap="round"/>
+<path d="M18 190C90 207 127 218 190 207S307 193 367 213 494 227 582 205" fill="none" stroke="#d4e3dc" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+<path d="M50 220C118 232 154 239 218 227S323 217 385 235 484 245 550 230" fill="none" stroke="#527d83" stroke-width="2" opacity=".38" stroke-linecap="round"/>
+<!-- shallow stones at the ford, kept visually quiet -->
+<g fill="#c7c2a7" stroke="#8b9587" stroke-width="2" opacity=".8">
+ <path d="M263 185q13-9 24 0l7 8q-9 10-25 6l-9-7z"/>
+ <path d="M290 202q12-8 24 0l5 8q-11 8-25 3l-7-5z"/>
+ <path d="M320 187q11-8 21 0l6 7q-8 9-22 5l-8-6z"/>
+</g>
+<!-- mist ribbons -->
+<g fill="#f7f3e8" opacity=".48" filter="url(#soft)">
+ <path d="M-20 88C88 53 170 111 266 86S456 70 620 92v31C476 102 388 133 277 119S91 106-20 132Z"/>
+ <path d="M-20 272C88 249 166 286 258 266S453 247 620 267v25C472 274 377 307 270 294S91 285-20 303Z"/>
+</g>
+<!-- reeds and soft tree silhouettes -->
+<g fill="none" stroke="#687c62" stroke-linecap="round" opacity=".75">
+ <path d="M34 300q-5-35 5-61m-4 45q-13-19-22-18m28 9q10-18 18-20M548 297q6-33-1-58m3 42q15-16 25-13m-27 0q-10-18-17-20" stroke-width="3"/>
+ <path d="M66 88l-7-28m7 28 12-25m-12 25-18-18M518 89l-6-30m6 30 13-25m-13 25-18-18" stroke-width="4"/>
+</g>
+<g fill="#667e65" opacity=".68">
+ <path d="M42 66l17-30 17 30zM493 68l18-34 18 34zM535 78l13-25 13 25z"/>
+</g>
+<!-- dry-brush bank edges -->
+<g fill="none" stroke-linecap="round">
+ <path d="M0 119q62 16 110 25t101 3m201 1q76 24 126 10t62-14" stroke="#657f78" stroke-width="3" opacity=".5"/>
+ <path d="M0 277q66-15 116 0t105 20m191-2q75-18 124-11t64 14" stroke="#667c68" stroke-width="3" opacity=".55"/>
+ <path d="M75 330q55-14 103 2m240-11q53-12 94 0" stroke="#d9d5bc" stroke-width="4" opacity=".65"/>
+</g>
+<rect width="600" height="380" filter="url(#grain)" opacity=".2"/>
+</svg>

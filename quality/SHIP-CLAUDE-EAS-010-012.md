@@ -2,10 +2,10 @@
 
 | Ticket | Commit | Status |
 |---|---|---|
-| EAS-010 | 8b48abe | done |
-| EAS-011 | 8e66aaf | done |
+| EAS-010 | 928ec3f | done |
+| EAS-011 | 0b9260e | done |
 | EAS-012 | none | blocked, see below |
-| replay tab fix | 7557223 | done, not ticketed |
+| replay tab fix | afb1a82 | done, not ticketed |
 
 Tests: `cd server && node test/run.js`, all 28 pass.
 Headless Chromium 390x844 at 0.5x: 0, 1, then 3 radio lines as the clock passed each spot; Replay cleared them.

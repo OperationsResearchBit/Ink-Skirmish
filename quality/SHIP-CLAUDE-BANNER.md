@@ -3,9 +3,9 @@
 | Ticket | Commit | Result |
 |---|---|---|
 | BANNER-01/02/03 | b2737b8 | done |
-| BANNER-06 | edcdc89 | done |
-| EAS-001 keys, cancel | 81bd1c3 | done |
-| EAS-006 dot id | e7381c7 | type id only |
+| BANNER-06 | b588559 | done |
+| EAS-001 keys, cancel | dbf84f3 | done |
+| EAS-006 dot id | f0e09af | type id only |
 | BANNER-05 | none | measured, no change |
 
 Tests: `cd server && node test/run.js`, all pass. Headless Chromium only.

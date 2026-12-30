@@ -1,6 +1,6 @@
 # Ship Claude: EAS-009 (Dec 30, 2026)
 
-Commit d6d12ea. Owner approved "if guardrails pass". Ten spots moved to y=255.
+Commit 2e4955d. Owner approved "if guardrails pass". Ten spots moved to y=255.
 
 The full move (all y>270) failed: new overlaps at 568x320, and spots in III and IV ended 75-80 apart. Only the moves that add no new problem were kept. Unchanged: South Ford, Riverside Track, Lower Trail.
 

@@ -79,7 +79,7 @@ Before coding, report current authoritative visibility/targeting behavior and re
 
 ## TICKET EAS-006 — Six-dot Units shelf
 
-**Priority:** P2 · **Status:** Ready for implementation
+**Priority:** P2 · **Status:** Built; one change needed, see [review](EAS-006-REVIEW.md)
 
 Build [the six-dot design](HUD-TRAY-UNITS-SHELF-REVISION.md). First reply with what the six change in battle today, and whether dots have a permanent ID. Do not invent XP, drift or identity data; do not change combat rules.
 

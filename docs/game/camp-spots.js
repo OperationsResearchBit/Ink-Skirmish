@@ -14,6 +14,6 @@ function drawSpots(c,sc,me,res,bleed){
   });
 }
 function campFrame(c,sc,me,res,now,t0,tr){
-  const p=Math.min(1,(now-t0)/1800);c.fillStyle='#fbf8f1';c.fillRect(0,0,600,380);
+  const p=Math.min(1,(now-t0)/3200);c.fillStyle='#fbf8f1';c.fillRect(0,0,600,380);
   const tip=drawMap(c,sc,p);if(p<1&&tip)markerHand(c,tip[0][0],tip[0][1],'#2b2b2b');else drawSpots(c,sc,me,res,res?Math.max(0,Math.min(1,(now-tr)/900)):0);
 }

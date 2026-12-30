@@ -17,3 +17,5 @@ Headless Chromium at 320x568, all 8 chapters opened with no page errors. Not a p
 P3: at 568x320 each chapter still scrolls 18px and the tap circle is about 38px.
 
 **Not reviewed:** chapters 1-7 results, a physical phone.
+
+Map text fix (`82e947a`): checked chapter 4 at 320x568, counts are readable.

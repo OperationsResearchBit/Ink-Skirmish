@@ -1,22 +1,74 @@
 # EAS-003: chapter map background spec (Easel)
 
-**Canvas:** 600x380 (30:19). Deliver 1200x760 WebP, about 60 KB each, no text, rings or arrows.
+**Canvas:** 600×380 (30:19). Deliver production candidates at 1200×760 WebP, target about 60 KB each, no baked-in text, rings, labels, counters or arrows.
 
-**Style:** pale parchment ink wash, lighter than labels. Match each card painting's place and weather (`docs/art/ch1-8.webp`). Red and blue stay reserved for teams.
+**Style:** pale parchment watercolor and flowing ink wash, lighter than the live objective/label layer. Match each chapter's place and weather (docs/art/ch1-8.webp). Red and blue stay reserved for team ownership and live tactical feedback.
 
-**Keep quiet:** flat, pale area within 70 units of every spot (x,y below). Vector fallback stays if the image fails.
+## Visual principles
 
-| Ch | Spots |
+- Water should read as water: broad connected washes, layered translucent current lines, soft banks, broken dry-brush edges and restrained reflected light. Avoid repeated thin CSS-like stripes or hard geometric polygons.
+- Ink should flow: variable-width brush edges, tapered strokes, imperfect joins and pigment blooms. Avoid uniform outlines around every object.
+- Terrain should feel painted into the paper, not assembled from interface primitives. Use a few coherent land masses, tree clusters, rock forms and landmarks rather than icon-like repeated symbols.
+- Keep the image quiet beneath the interaction layer. The map is still a tactical surface, not a poster.
+- Do not bake in red/blue banners, objective names, numbers, attack/defense marks, movement paths or result states. These are dynamic runtime information.
+- No HTML-looking controls in map artwork. The map background contains no buttons, dropdowns, tabs or faux controls.
+
+## Chapter I style sample
+
+See [EAS-003 Misty Ford background sample](EAS-003-MISTY-FORD-BACKGROUND-SAMPLE.svg).
+
+The sample establishes the intended material language: continuous river body, layered water color, soft mist, irregular bank washes, dry-brush edges, reeds and restrained grain. It is a design sample only, not hooked into the runtime.
+
+## Keep quiet around objectives
+
+The existing map is 600×380. Maintain a pale, low-detail region within approximately 70 map units of every live objective center so rings, names and order counts remain readable. Current Chapter I centers are 90,255; 300,190; 510,95. Recheck each chapter against the live sp arrays before painting final assets; do not rely on stale board coordinates.
+
+The vector map must remain the safe fallback if a background image fails. The background must not change tap targets, objective coordinates, hit radius, order placement or combat semantics.
+
+## Asset delivery proposal
+
+- One distinct background illustration per chapter.
+- Source art 1200×760; logical display 600×380.
+- WebP preferred for delivery; confirm actual loader support and fallback with Ship Claude before production export or runtime hookup.
+- Target about 60 KB per chapter; record actual file sizes in the handoff.
+- Keep a contact sheet for visual consistency review.
+- Export with no labels, rings, counters, paths or controls.
+
+## Chapter spot coordinates
+
+The following are the campaign data coordinates reviewed against current camp-c.js and camp-d.js on 2026-12-30. Treat the live mission data as authoritative if these ever differ.
+
+| Ch | Current spot centers |
 |---|---|
-| 1 | 90,255 · 300,190 · 510,95 |
-| 2 | 80,290 · 220,250 · 400,105 · 530,255 |
-| 3 | 85,185 · 280,185 · 485,185 · 280,315 |
-| 4 | 85,255 · 280,190 · 495,95 · 280,325 |
-| 5 | 85,255 · 245,115 · 425,255 · 520,105 |
-| 6 | 85,95 · 245,270 · 435,110 · 520,255 |
-| 7 | 80,255 · 260,190 · 440,90 · 520,255 |
-| 8 | 80,255 · 245,225 · 345,125 · 510,65 · 515,255 |
+| I | 90,255 · 300,190 · 510,95 |
+| II | 80,290 · 220,250 · 400,105 · 530,255 |
+| III | 85,185 · 280,185 · 485,185 · 280,315 |
+| IV | 85,255 · 280,190 · 495,95 · 280,325 |
+| V | 85,255 · 245,115 · 425,255 · 520,105 |
+| VI | 85,95 · 245,270 · 435,110 · 520,255 |
+| VII | 80,255 · 260,190 · 440,90 · 520,255 |
+| VIII | 80,255 · 245,225 · 345,125 · 510,65 · 515,255 |
 
-**Spots are current** as of `2e4955d` (EAS-009). Recheck before painting.
+Some label placements have deliberate exceptions (Lower Trail, Burning Quay, Stone Bridge). The art should leave those existing label lanes quiet as well. Chapter V docks and Chapter IV causeway are slightly offset from their painted features; do not redraw spot locations to force a match.
 
-**Accept when:** labels readable at 568x320 and 320x568, taps unchanged.
+## Menu and controls direction
+
+The campaign menu should feel like a field journal or campaign folio, not a web dashboard:
+- Replace generic filled rectangular controls with restrained paper tabs, ink-stamped actions and small engraved chapter seals.
+- Use typography, spacing and paper layers for hierarchy before adding borders or shadows.
+- Keep controls visually quiet; chapter title and painting should carry the card.
+- Avoid native-looking dropdowns where a small set of clear, direct choices can be presented as a compact paper selector.
+- Preserve unmistakable focus, disabled, selected and pressed states. Keep touch targets at least 44 CSS px and retain screen-reader labels and keyboard operation.
+- Do not turn decorative art into interactive controls or reduce contrast for the sake of texture.
+
+## Acceptance
+
+- All eight backgrounds match their chapter's geography and weather.
+- Objective rings, labels and order counts remain readable at 568×320, 320×568 and 390×844.
+- No image obscures a tap target or creates a false route/ownership cue.
+- Image failure falls back to the existing vector drawing.
+- No gameplay, save, visibility, resolver, objective or tap behavior changes.
+- Ship Claude confirms supported format, loader path, scaling and fallback before any runtime hook.
+- Physical-device checks are reported separately from emulation.
+
+**Status:** Chapter I style sample prepared for owner review. Production set and runtime hookup are not approved.

@@ -12,3 +12,13 @@
 All three files are kept under 2 KB. E2-001 uses only the existing Solar catalog name/glyph and makes the absent permanent identity explicit; it shows no fabricated XP, learning or drift. E2-002 is a style sample, not final production art, and does not assume spot positions are final. E2-003 is proposal-only: EAS-005 still needs owner approval and a server-owned sensing fact.
 
 No runtime files, `docs/`, `server/`, or `quality/easel/` files were changed. Easel may now record/review these completed tickets.
+
+## Ink / water refinement — 2026-12-29
+
+Owner direction: smoother ink, richer water texture, fewer web-form-looking controls.
+
+- E2-001 revised as an open parchment folio, with hand-drawn close mark: `61ec582`.
+- E2-002 revised with layered translucent water, soft bloom and fluid shore marks; objective halos remain quiet: `1dc30e9`.
+- E2-004 interaction direction and command-ribbon sample: `bae5706`, `8098a7f`.
+
+See [E2-004 direction](E2-004-INK-FIRST-DIRECTION.md). Design-only on `easel-2`; no runtime/gameplay files changed. Claude artifact URL was inaccessible here; this follows the owner's written direction, not a claimed reproduction. Visual studies only, not production-approved.

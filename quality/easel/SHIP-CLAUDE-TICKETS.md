@@ -85,11 +85,21 @@ Build [the six-dot design](HUD-TRAY-UNITS-SHELF-REVISION.md). First reply with w
 
 ## TICKET EAS-007 — Small presentation follow-ups
 
-**Priority:** P3 · **Status:** One P2 open, see [review](EAS-007-REVIEW.md)
+**Priority:** P3 · **Status:** Done, see [review](EAS-007-REVIEW.md); label spot moves await owner
 
 - Battle Report: legend for your lines vs opponent; keep rings visible over capture ink.
 - Chapter cards: stars on their own line; style Close like other buttons.
 - Campaign: one side for spot labels; fit 568x320 without scrolling.
+
+## TICKET EAS-008 — Keep the Bridge name readable after ordering
+
+**Priority:** P3 · **Status:** Ready for implementation
+
+At 390px the defence ink and dot cover "Bridge" (see `../SHIP-CLAUDE-QUICKPLAY.md`). Keep every spot name readable with orders placed. Presentation only.
+
+## Design team (`easel-2`)
+
+ChatGPT works there. Easel records completed items here; nothing completed yet.
 
 ## Reply format
 

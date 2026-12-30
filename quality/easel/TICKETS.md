@@ -4,9 +4,10 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 
 | Ticket | P | State |
 |---|---|---|
-| [017 no march tap](SHIP-EAS-017-HOLD.md) | 1 | done, redeploy Render |
+| [017 no march tap](EAS-017-018-REVIEW.md) | 1 | accepted, redeploy Render |
+| [033 Sneak stays silent](SHIP-EAS-033.md) | 2 | ready |
 | [015 Player vs ladder](SHIP-CLAUDE-TICKETS.md) | 1 | [plan in](../SHIP-CLAUDE-EAS-015-PLAN.md) |
-| [018 dot reports](SHIP-CLAUDE-TICKETS.md) | 2 | done, redeploy Render |
+| [018 dot reports](EAS-017-018-REVIEW.md) | 2 | accepted; gap in 033 |
 | [024 dots get requests](SHIP-EAS-024.md) | 2 | [plan in](../SHIP-CLAUDE-EAS-024-PLAN.md) |
 | [019 wax seals](SHIP-EAS-019.md) | 2 | ready |
 | [021 stretched field art](SHIP-EAS-021.md) | 2 | built, needs game check |

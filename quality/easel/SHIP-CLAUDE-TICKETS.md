@@ -123,26 +123,26 @@ Today: "Attack order replaced: Village". When the spot changes, say "Attack move
 
 ## TICKET EAS-013 — Explain the Chapter VI outcome mismatch
 
-**Priority:** P2 · **Status:** Closed, see [review](EAS-014-REVIEW.md)
+**Priority:** P2 · **Status:** Done: 420/231/49 confirmed; other figures have no source
 
 `../SHIP-CLAUDE-BANNER.md`: the resolver gives 700 = 420 win, 231 tie, 49 loss; a documented set reads 700/217/140/15. Find where that set comes from and what each number counts, then say which is right and why. Add a test that pins the current counts. No balance changes.
 
 ## TICKET EAS-014 — Replay screen leftovers
 
-**Priority:** P3 · **Status:** Done, [accepted](EAS-014-REVIEW.md)
+**Priority:** P3 · **Status:** Done (`c3ddf36`)
 
 - Sideways layout (`?landscape=1`): Replay tab still covered.
 - Header reads "Facing: · 0 HUMAN / 5 BOTS": remove the stray dot.
 
 ## TICKET EAS-017 — Remove the march tap
 
-**Priority:** P1 · **Status:** Done (`bbe9b76`), see [note](SHIP-EAS-017-HOLD.md)
+**Priority:** P1 · **Status:** Accepted, see [review](EAS-017-018-REVIEW.md)
 
 **Owner rule: no taps, automated.** After orders lock, the skirmish takes no player input that changes the fight (replay and view controls stay). Remove the sprint/brace tap: prompts, `tapmarch.js`, the server `tap` message, and any tutorial copy about it. Keep boosts that come from abilities. This changes combat (`rules.js` uses boost): run the balance tests and simulations, report before/after, and change no other rule.
 
 ## TICKET EAS-018 — Dots report what is near (words only)
 
-**Priority:** P2 · **Status:** Ready for implementation, after EAS-017 (owner approved Dec 30)
+**Priority:** P2 · **Status:** Accepted with one gap: [EAS-033](SHIP-EAS-033.md)
 
 After orders lock, if the enemy attacks your dot's spot, that dot says "Something is near". A veteran (300 XP) adds what it could do, e.g. "I could Rally". Automatic: no effect yet, nothing to tap or approve, one bubble at a time, owner only, plus one radio line. Server decides; never send enemy ID, count or path. See [the response](DOT-REQUESTS-RESPONSE.md). Permission settings and real effects are a later ticket.
 

@@ -2,7 +2,6 @@
 let pen=null,ghost=null;
 view.onpointerdown=e=>{
   const p=pick(e);
-  if(battleMarch&&!battleMarch.tap&&inside(p,30,245,660,500))return marchTap(p); // one tap per march
   if(state==='home'&&inside(p,100,702,520,112)){Sound.tap();play()}
   else if(state==='home'&&inside(p,35,390,315,108)){Sound.tap();campMenu()}
   else if(state==='home'&&inside(p,370,390,315,108)){Sound.tap();lessons()}

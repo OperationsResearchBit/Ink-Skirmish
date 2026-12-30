@@ -10,7 +10,6 @@ function mark(d,k,o,p,seats,scout){
   if(k==='atk'&&o.link!==undefined&&!o.knot)got.push('Leadership');
   if(k==='atk'&&o.link===undefined&&won(k,o))got.push('Lonewolf');
   if(o.hurt&&won(k,o))got.push('Resilient');
-  if(p.tap===k)got.push('Disciplined');
   if(k==='atk'){const s=o.style||'plain';if(d.style&&d.style!==s)got.push('Adaptive');d.style=s;if(scout)got.push('Scout')}
   d.marks??={};for(const l of got)d.marks[l]=(d.marks[l]||0)+1;
   d.labels=Object.keys(d.marks).filter(l=>d.marks[l]>=EARN);

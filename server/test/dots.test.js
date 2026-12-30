@@ -7,9 +7,9 @@ assert(D.equip(w,'atk','last_stand'));assert(!D.equip(w,'def','last_stand'));ass
 console.log('dots pass');
 {
   const w={},p={team:0,orders:{atk:{i:1,link:0,style:'charge',hurt:true},def:{i:0,did:true}}},m={team:0,name:'Bravo',orders:{atk:{i:1,link:0,knot:[1,1]}}},e={team:1,orders:{def:{i:1}}};
-  const first=D.record(w,p,[p,m,e]);assert.deepStrictEqual(first.map(s=>s.title),['???','???','???']);
+  const first=D.record(w,p,[p,m,e]);assert.deepStrictEqual(first.map(s=>s.title),['???','???','???','???']);
   assert.strictEqual(D.record(w,p,[p,m,e]).length,0);
-  assert.deepStrictEqual(D.record(w,p,[p,m,e]).map(s=>s.title).sort(),['Anvil & Hammer','Breakthrough','Rallying Bond']);
+  assert.deepStrictEqual(D.record(w,p,[p,m,e]).map(s=>s.title).sort(),['Anvil & Hammer','Breakthrough','Perfect Timing','Rallying Bond']);
   assert(w.dots.atk.labels.includes('Aggressive'));assert(w.dots.def.labels.includes('Steadfast'));assert.strictEqual(w.dots.synergies.breakthrough.n,3);
   console.log('synergy pass');
 }

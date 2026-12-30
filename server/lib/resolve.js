@@ -3,8 +3,6 @@ const {SPOTS,STEP}=require('./config'),{all,mates,send}=require('./net'),{captur
 module.exports=function resolve(r){
   if(r.phase!=='plan')return;
   r.phase='march';clearInterval(r.timer);
-  // Squads march first, so each player gets one tap: sprint the attacker or brace the guard.
-  r.seats.forEach(s=>{s.tap=s.bot&&Math.random()<.3?Object.keys(s.orders)[0]:null});
   const affinity=require('./strategy/affinity'),wallets=require('./state').wallets;
   affinity.prepare(r.seats,wallets,r.terrain);
   link.pairs(r.seats);
@@ -15,7 +13,6 @@ module.exports=function resolve(r){
 const spotLine=(took,t,i)=>`${SPOTS[i][0]}: ${took[t][i]?'“We took their position.”':'“No breakthrough.”'} ${took[1-t][i]?'“They overran our line!”':'“Our line is quiet.”'}`;
 function fight(r){
   r.phase='radio';
-  for(const s of r.seats)if(s.tap&&s.orders[s.tap])s.orders[s.tap].boost=true;
   war.mark(r.seats);
   link.share(r.seats);
   require('./dots').boost(r.seats,require('./state').wallets);

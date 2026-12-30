@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="t d">
+<title id="t">Ink Skirmish — flowing water and ink material study</title>
+<desc id="d">A continuous blue-green river wash with layered watercolor blooms, smooth tapered ink strokes, soft parchment banks and dry-brush edges. No controls, buttons, labels or tactical marks.</desc>
+<defs>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6f0df"/><stop offset="1" stop-color="#e8e0cd"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9fbfc0"/><stop offset=".42" stop-color="#7fa9ae"/><stop offset=".78" stop-color="#8eb7b2"/><stop offset="1" stop-color="#6e969f"/></linearGradient>
+ <radialGradient id="bloom"><stop stop-color="#e3eeDE" stop-opacity=".65"/><stop offset="1" stop-color="#e3eede" stop-opacity="0"/></radialGradient>
+ <filter id="wash" x="-20%" y="-30%" width="140%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency=".012 .045" numOctaves="2" seed="23" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <filter id="grain">
+  <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="12"/>
+  <feColorMatrix values="0 0 0 0 .3 0 0 0 0 .29 0 0 0 0 .24 0 0 0 .12 0"/>
+ </filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="900" height="360" fill="url(#paper)"/>
+<!-- distant, irregular land washes -->
+<path d="M0 0H900V75C826 103 758 81 689 91S566 119 490 91 351 76 278 101 112 121 0 89Z" fill="#c2c4a2" opacity=".78"/>
+<path d="M0 0H900V42C800 65 732 44 659 58S533 80 461 56 318 50 242 71 91 79 0 58Z" fill="#879c7d" opacity=".23"/>
+<path d="M0 271C104 240 186 262 267 286S414 312 497 286 670 253 747 278 841 285 900 266V360H0Z" fill="#b7bb9d"/>
+<path d="M0 309C117 278 192 298 271 321S417 337 507 313 674 285 751 306 840 315 900 297" fill="none" stroke="#788b70" stroke-width="4" opacity=".28"/>
+<!-- continuous river body with irregular soft edge -->
+<path d="M-24 119C71 106 129 143 199 153S324 165 389 144 524 105 604 135 742 190 817 171 887 145 924 158L924 270C838 284 790 305 711 286S576 253 497 278 343 311 260 281 115 241-24 270Z" fill="url(#water)" filter="url(#wash)"/>
+<!-- translucent overlapping washes -->
+<path d="M-20 148C73 131 123 166 205 172S335 184 407 158 540 124 611 157 751 209 824 190 890 169 925 179" fill="none" stroke="#dfe9d9" stroke-width="32" stroke-linecap="round" opacity=".23"/>
+<path d="M-15 227C87 199 154 232 234 250S378 273 457 244 599 215 683 245 811 275 923 235" fill="none" stroke="#4f7d87" stroke-width="27" stroke-linecap="round" opacity=".16"/>
+<path d="M40 183C115 165 167 194 239 202S359 214 434 185 573 157 641 187 773 226 862 203" fill="none" stroke="url(#water)" stroke-width="42" stroke-linecap="round" opacity=".65"/>
+<!-- smooth tapered current strokes -->
+<g fill="none" stroke-linecap="round">
+ <path d="M33 167C126 153 158 188 245 190S364 198 438 174 558 143 635 170 762 208 862 185" stroke="#eef0df" stroke-width="10" opacity=".62"/>
+ <path d="M91 218C162 208 208 231 272 239S390 258 468 230 598 207 661 228 765 253 833 240" stroke="#d7e3d7" stroke-width="5" opacity=".7"/>
+ <path d="M174 245C224 238 261 253 309 260M501 198C560 183 608 193 657 207" stroke="#4d7982" stroke-width="3.5" opacity=".46"/>
+ <path d="M279 145C327 134 359 137 397 147M676 152C720 166 756 174 792 168" stroke="#f4f0df" stroke-width="2.5" opacity=".6"/>
+</g>
+<!-- soft pigment blooms -->
+<g opacity=".7">
+ <ellipse cx="168" cy="181" rx="115" ry="54" fill="url(#bloom)"/>
+ <ellipse cx="514" cy="235" rx="145" ry="48" fill="url(#bloom)"/>
+ <ellipse cx="731" cy="160" rx="96" ry="37" fill="url(#bloom)"/>
+</g>
+<!-- broken bank edge: hand-drawn, varied and soft -->
+<g fill="none" stroke-linecap="round">
+ <path d="M0 112C72 101 120 131 185 143S323 155 394 132 523 97 599 124 748 177 820 159 886 134 900 140" stroke="#667e6a" stroke-width="3" opacity=".5"/>
+ <path d="M0 277C100 250 172 271 254 294S413 321 495 296 667 264 744 288 851 295 900 276" stroke="#687d68" stroke-width="3.2" opacity=".5"/>
+ <path d="M29 117q29-8 56 0m91 27q34 8 58 5m386-18q27 10 52 20m122 19q30-4 49-13" stroke="#f1ead8" stroke-width="7" opacity=".62"/>
+ <path d="M54 284q27-9 56-5m139 24q25 9 52 9m364-32q31-4 58 5" stroke="#e4dfc9" stroke-width="6" opacity=".67"/>
+</g>
+<!-- tiny shoreline reeds, painted rather than icon-like -->
+<g fill="none" stroke="#62785f" stroke-linecap="round" opacity=".64">
+ <path d="M63 299q-5-31 3-52m-2 37q-13-15-25-15m28 7q13-16 25-18M841 291q7-30 1-52m3 39q14-14 27-12m-28 0q-11-17-23-19" stroke-width="3"/>
+</g>
+<rect width="900" height="360" filter="url(#grain)" opacity=".2"/>
+</svg>

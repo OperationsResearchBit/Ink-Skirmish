@@ -39,3 +39,10 @@ See [E2-004 direction](E2-004-INK-FIRST-DIRECTION.md). Design-only on `easel-2`;
 - Develops the direction with broad layered river washes, pigment blooms, tapered continuous order strokes, tabletop-style squad tokens, handwritten map annotations and a painted command ledger.
 - Four supplied Claude artifact URLs were attempted but remain inaccessible; no claim is made that their contents were inspected or reproduced.
 - Design-only. No runtime, gameplay, server, balance, or production assets changed. Not production-approved.
+
+
+## E2-006 guardrail decision — 2026-12-30
+
+- Added E2-006-GUARDRAIL-REVIEW.md after checking quality/GATE.md, quality/PLAYTEST.md, architecture and current Ship activity.
+- Design-direction and no-gameplay-change checks pass; production gate is NOT CLEARED because integrated readability, real-device mobile/touch, performance, accessibility behavior and runtime regression evidence are not available.
+- Disposition: retain as a design-approved prototype candidate for Ship Claude review. No production/runtime paths changed; Ship retains runtime implementation and tests.

@@ -68,7 +68,7 @@ Please confirm the live file still contains the intended own/opponent contrast, 
 
 ## TICKET EAS-005 — Fog-of-war and direct-targeting design discovery
 
-**Priority:** P3 · **Status:** Proposal ready, [design](EAS-005-DESIGN.md); waiting for owner approval. No code.
+**Priority:** P3 · **Status:** Intercept dropped; see [dot requests](DOT-REQUESTS-RESPONSE.md). Waiting for owner. No code.
 
 The player-facing goals are:
 - Nearby enemy presence can be sensed when units are close, even when neither side has line of sight; reveal presence only, not hidden identity/count/position detail beyond what current rules permit.
@@ -99,7 +99,7 @@ At 390px the defence ink and dot cover "Bridge" (see `../SHIP-CLAUDE-QUICKPLAY.m
 
 ## TICKET EAS-009 — Raise low campaign spots
 
-**Priority:** P2 · **Status:** Waiting for owner approval; do not build
+**Priority:** P2 · **Status:** Done, [accepted](EAS-009-REVIEW.md)
 
 Move spots with y above 270 so names fit below them (estimate; retest all 8 chapters at 568x320 and 320x568). Campaign presentation only.
 

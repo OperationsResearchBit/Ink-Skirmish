@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+<title id="title">E2-005 — Water and ink battlefield surface study</title>
+<desc id="desc">A parchment battlefield with layered translucent river washes, smooth ink paths, and command choices written directly on a flowing brush ribbon instead of boxed buttons.</desc>
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f5efdf"/><stop offset="1" stop-color="#e8ddc6"/></linearGradient>
+ <linearGradient id="river" x2="1" y2=".3"><stop stop-color="#789b9b" stop-opacity=".22"/><stop offset=".48" stop-color="#729c9d" stop-opacity=".48"/><stop offset="1" stop-color="#8db4ad" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="wash" x2="0" y2="1"><stop stop-color="#a7c3b7" stop-opacity=".2"/><stop offset="1" stop-color="#5e8e91" stop-opacity=".35"/></linearGradient>
+ <filter id="soft" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .08 0"/></filter>
+</defs>
+<rect width="900" height="560" rx="18" fill="url(#paper)"/>
+<rect width="900" height="560" rx="18" filter="url(#grain)" opacity=".22"/>
+<!-- quiet map contours -->
+<g fill="none" stroke="#a28e6c" stroke-width="1.3" opacity=".23">
+ <path d="M-20 90C120 22 212 128 350 70S600 34 920 92"/>
+ <path d="M-20 115C120 47 212 153 350 95S600 59 920 117"/>
+ <path d="M-10 390C110 340 240 418 360 376S650 330 920 388"/>
+ <path d="M-10 414C110 364 240 442 360 400S650 354 920 412"/>
+</g>
+<!-- river: layered wet washes -->
+<path d="M-40 250C90 184 148 282 260 238S428 159 536 219 694 291 788 223 865 190 950 211L950 340C846 316 820 371 730 355S565 277 470 320 298 382 206 325 75 302 -40 365Z" fill="url(#river)" filter="url(#soft)"/>
+<path d="M-30 263C85 207 152 289 261 251S421 181 530 231 686 300 783 239 867 209 940 224" fill="none" stroke="#6d9b9a" stroke-width="44" opacity=".17" stroke-linecap="round"/>
+<path d="M-30 276C85 220 152 302 261 264S421 194 530 244 686 313 783 252 867 222 940 237" fill="none" stroke="#8eb8ad" stroke-width="20" opacity=".3" stroke-linecap="round"/>
+<path d="M-30 250C85 194 152 276 261 238S421 168 530 218 686 287 783 226 867 196 940 211" fill="none" stroke="#d3e0cb" stroke-width="8" opacity=".55" stroke-linecap="round"/>
+<path d="M-30 300C85 244 152 326 261 288S421 218 530 268 686 337 783 276 867 246 940 261" fill="none" stroke="#527f84" stroke-width="3" opacity=".22" stroke-linecap="round"/>
+<!-- soft banks and bloom -->
+<path d="M72 190C151 168 185 212 257 194S394 134 456 165" fill="none" stroke="#d8e4d1" stroke-width="23" opacity=".42" filter="url(#soft)"/>
+<path d="M512 300C600 276 660 343 742 322S843 274 907 290" fill="none" stroke="#d5e4d5" stroke-width="20" opacity=".45" filter="url(#soft)"/>
+<!-- restrained ripples -->
+<g fill="none" stroke="#f3f0df" stroke-width="2.2" stroke-linecap="round" opacity=".65">
+ <path d="M118 276q22-8 43 0m-28 12q15-5 29 0"/>
+ <path d="M604 253q25-9 48 0m-20 12q17-5 33 0"/>
+ <path d="M770 297q19-7 37 0"/>
+</g>
+<!-- map spots -->
+<g font-family="Georgia,serif" fill="#493d2e">
+ <g><circle cx="166" cy="125" r="22" fill="#e7d9b9" stroke="#806c4d" stroke-width="2"/><circle cx="166" cy="125" r="14" fill="none" stroke="#a18b65" stroke-width="1.2"/><text x="166" y="130" text-anchor="middle" font-size="12">I</text><text x="198" y="130" font-size="18">Ridge</text></g>
+ <g><circle cx="456" cy="405" r="22" fill="#e7d9b9" stroke="#806c4d" stroke-width="2"/><circle cx="456" cy="405" r="14" fill="none" stroke="#a18b65" stroke-width="1.2"/><text x="456" y="410" text-anchor="middle" font-size="12">II</text><text x="488" y="410" font-size="18">Bridge</text></g>
+ <g><circle cx="735" cy="125" r="22" fill="#e7d9b9" stroke="#806c4d" stroke-width="2"/><circle cx="735" cy="125" r="14" fill="none" stroke="#a18b65" stroke-width="1.2"/><text x="735" y="130" text-anchor="middle" font-size="12">III</text><text x="767" y="130" font-size="18">Village</text></g>
+</g>
+<!-- smooth order ink -->
+<path d="M184 151C240 194 292 207 356 235S434 281 472 350" fill="none" stroke="#3e3830" stroke-width="7" opacity=".15" stroke-linecap="round" filter="url(#soft)"/>
+<path d="M184 151C240 194 292 207 356 235S434 281 472 350" fill="none" stroke="#4a3c31" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M459 332l13 19 8-22" fill="none" stroke="#4a3c31" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 166C267 207 309 216 357 241" fill="none" stroke="#8d7857" stroke-width="1.1" opacity=".6" stroke-linecap="round"/>
+<!-- direct contextual command fan -->
+<g transform="translate(700 375)" font-family="Georgia,serif" fill="#493d2e">
+ <path d="M-8 22Q22-35 83-35M-8 22Q42 2 104 18M-8 22Q23 56 80 70" fill="none" stroke="#947d59" stroke-width="2.5" opacity=".65" stroke-linecap="round"/>
+ <path d="M4 18Q42-25 91-27" fill="none" stroke="#3f382e" stroke-width="4" stroke-linecap="round"/>
+ <text x="97" y="-24" font-size="17">Attack</text>
+ <text x="116" y="23" font-size="17">Hold</text>
+ <text x="94" y="75" font-size="17">Scout</text>
+ <circle cx="0" cy="22" r="8" fill="#e9dec7" stroke="#65553e" stroke-width="2"/>
+</g>
+<!-- command ribbon -->
+<path d="M42 482C166 451 250 505 368 480S588 451 700 482 814 505 858 474" fill="none" stroke="#8e7651" stroke-width="53" opacity=".13" stroke-linecap="round" filter="url(#soft)"/>
+<path d="M42 478C166 447 250 501 368 476S588 447 700 478 814 501 858 470" fill="none" stroke="#bca579" stroke-width="37" opacity=".75" stroke-linecap="round"/>
+<path d="M45 470C166 439 250 493 368 468S588 439 700 470 814 493 855 462" fill="none" stroke="#554632" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
+<path d="M72 467q56-15 112 1" fill="none" stroke="#302a23" stroke-width="5" stroke-linecap="round"/>
+<g font-family="Georgia,serif" font-size="22" fill="#302a23">
+ <text x="84" y="461">ATTACK</text><text x="330" y="468">ORDERS</text><text x="587" y="463">READY</text>
+</g>
+<path d="M78 477q54 7 111 1" fill="none" stroke="#302a23" stroke-width="2.3" stroke-linecap="round"/>
+<g font-family="Arial,sans-serif" font-size="10" fill="#756347" letter-spacing="1.8"><text x="42" y="536">E2-005 · WET PAPER / CONTINUOUS INK / MAP-NATIVE CHOICES</text><text x="728" y="536">STYLE STUDY</text></g>
+</svg>

@@ -22,3 +22,12 @@ Owner direction: smoother ink, richer water texture, fewer web-form-looking cont
 - E2-004 interaction direction and command-ribbon sample: `bae5706`, `8098a7f`.
 
 See [E2-004 direction](E2-004-INK-FIRST-DIRECTION.md). Design-only on `easel-2`; no runtime/gameplay files changed. Claude artifact URL was inaccessible here; this follows the owner's written direction, not a claimed reproduction. Visual studies only, not production-approved.
+
+
+## E2-005 — wet-paper battlefield study — 2026-12-29
+
+- Added `E2-005-WET-PAPER-BATTLEFIELD.svg` and `E2-005-WET-PAPER-BATTLEFIELD.md` as a paired visual study and implementation acceptance brief.
+- Water treatment: overlapping translucent flow bands, soft blooms, sparse ripples and quiet banks.
+- Interaction treatment: continuous ink order path, painted command ribbon and visible map-native contextual fan; selection uses pressure and underline rather than a box.
+- Four supplied Claude artifact URLs were inaccessible to this environment. This is based on written direction and existing repository style, not a claimed reproduction.
+- Design-only. No runtime, gameplay, server, or production assets changed.

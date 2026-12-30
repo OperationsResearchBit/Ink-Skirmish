@@ -12,6 +12,8 @@ a.equal(got(seat(0,1),900,null),null,'no report, no request');
 a.equal(got(seat(0,1),900,'def',299),null,'not a veteran');
 a.equal(got(seat(0,1),900,'def',300,false),null,'permission off');
 a.equal(got({team:0,token:'t',orders:{atk:{i:0}}},900,'atk'),null,'no line to carry the ability');
+for(const k of ['atk','def'])a.equal(request({...seat(1,1),cmd:'splash'},[],w(400),{near:k}),null,'picked Ink Splash is kept');
+a.equal(request({...seat(1,1),cmd:'splash'},[],w(200),{near:'def'}).cmd,'rally','a locked Splash pick does not block a request');
 const me={dots:{atk:{xp:300},def:{xp:10}}};
 a.equal(ask(me,'atk',true),true);a.equal(me.dots.atk.ask,true);
 a.equal(ask(me,'def',true),false,'recruits cannot');a.equal(ask(me,'__proto__',true),false);

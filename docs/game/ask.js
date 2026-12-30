@@ -4,5 +4,5 @@ function askToggle(add,x,k,done){
   const b=add('button',x.ask?'★ This dot may ask: on':'This dot may ask: off');
   b.disabled=x.xp<300;b.setAttribute('aria-pressed',!!x.ask);
   b.onclick=()=>{tx({t:'ask',k,on:!x.ask});done()};
-  add('div',x.xp<300?'Veterans only (300 XP).':'When it reports an attack, HQ may swap your ability for that match. You need a defense line.');
+  add('div',x.xp<300?'Veterans only (300 XP).':'When it reports an attack, HQ may swap your ability for that match. You need a defense line. A picked Ink Splash stays.');
 }

@@ -12,6 +12,6 @@ Files: `seal-art.js`, `seal.css`, `tabs.css`, `seal-board.js`.
 - Units and Options buttons stay as they are.
 
 Open for the owner:
-- What the Map tab shows is not defined.
+- Map tab: larger-map overview, see [EAS-020](EAS-020-MAP-TAB.md).
 - The concept image is not in the repo, so this was not compared with it.
 - River: follow EAS-016; not part of this board.

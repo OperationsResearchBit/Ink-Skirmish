@@ -3,7 +3,7 @@
 **Status:** waiting for the owner to approve the look. See
 [design](EAS-019-CODEX.md). EAS-017 and EAS-018 come first.
 
-- Seals only, in the live HUD. Tabs wait until Map is defined.
+- Seals only, in the live HUD. Tabs wait for EAS-020 (larger maps).
 - Copy `seal-art.js` into `docs/game/` and list it in `files.js`.
 - `hud-render.js` marks selection with `.on`, not `aria-pressed`.
   Set `aria-pressed` on Attack and Defend, or style `.on`.

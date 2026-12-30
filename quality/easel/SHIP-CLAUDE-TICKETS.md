@@ -123,13 +123,13 @@ Today: "Attack order replaced: Village". When the spot changes, say "Attack move
 
 ## TICKET EAS-013 — Explain the Chapter VI outcome mismatch
 
-**Priority:** P2 · **Status:** Ready for implementation (investigation only)
+**Priority:** P2 · **Status:** Closed, see [review](EAS-014-REVIEW.md)
 
 `../SHIP-CLAUDE-BANNER.md`: the resolver gives 700 = 420 win, 231 tie, 49 loss; a documented set reads 700/217/140/15. Find where that set comes from and what each number counts, then say which is right and why. Add a test that pins the current counts. No balance changes.
 
 ## TICKET EAS-014 — Replay screen leftovers
 
-**Priority:** P3 · **Status:** Ready for implementation
+**Priority:** P3 · **Status:** Done, [accepted](EAS-014-REVIEW.md)
 
 - Sideways layout (`?landscape=1`): Replay tab still covered.
 - Header reads "Facing: · 0 HUMAN / 5 BOTS": remove the stray dot.

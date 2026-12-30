@@ -8,3 +8,4 @@ Tickets: [SHIP-CLAUDE-TICKETS.md](SHIP-CLAUDE-TICKETS.md).
 - Owner approved dots requesting abilities; effects and permission settings are not cleared yet.
 - EAS-014 accepted, EAS-013 closed: [review](EAS-014-REVIEW.md).
 - New, after 017 and 018: [EAS-019 seals](SHIP-EAS-019.md).
+- All open tickets in one place: [TICKETS.md](TICKETS.md).

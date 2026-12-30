@@ -10,3 +10,5 @@ Source: `../SHIP-CLAUDE-DOT-REQUESTS.md`. It reports the owner's direction (skir
 - March tap (sprint or brace): remove it, if the skirmish takes no orders.
 
 **Owner approved (Dec 30):** run-itself skirmish, permission beforehand (off by default), tap removed, words first. Tickets EAS-017, EAS-018.
+
+**Owner (Dec 30):** no taps, automated. A dot never waits for approval.

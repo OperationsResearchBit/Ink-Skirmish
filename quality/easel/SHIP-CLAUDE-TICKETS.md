@@ -138,13 +138,13 @@ Today: "Attack order replaced: Village". When the spot changes, say "Attack move
 
 **Priority:** P1 · **Status:** Ready for implementation (owner approved Dec 30)
 
-The skirmish runs itself. Remove the sprint/brace tap: prompts, `tapmarch.js`, the server `tap` message, and any tutorial copy about it. Keep boosts that come from abilities. This changes combat (`rules.js` uses boost): run the balance tests and simulations, report before/after, and change no other rule.
+**Owner rule: no taps, automated.** After orders lock, the skirmish takes no player input that changes the fight (replay and view controls stay). Remove the sprint/brace tap: prompts, `tapmarch.js`, the server `tap` message, and any tutorial copy about it. Keep boosts that come from abilities. This changes combat (`rules.js` uses boost): run the balance tests and simulations, report before/after, and change no other rule.
 
 ## TICKET EAS-018 — Dots report what is near (words only)
 
 **Priority:** P2 · **Status:** Ready for implementation, after EAS-017 (owner approved Dec 30)
 
-After orders lock, if the enemy attacks your dot's spot, that dot says "Something is near". A veteran (300 XP) adds what it could do, e.g. "I could Rally". No effect, no button, one bubble at a time, owner only, plus one radio line. Server decides; never send enemy ID, count or path. See [the response](DOT-REQUESTS-RESPONSE.md). Permission settings and real effects are a later ticket.
+After orders lock, if the enemy attacks your dot's spot, that dot says "Something is near". A veteran (300 XP) adds what it could do, e.g. "I could Rally". Automatic: no effect yet, nothing to tap or approve, one bubble at a time, owner only, plus one radio line. Server decides; never send enemy ID, count or path. See [the response](DOT-REQUESTS-RESPONSE.md). Permission settings and real effects are a later ticket.
 
 ## Design team (`easel-2`)
 

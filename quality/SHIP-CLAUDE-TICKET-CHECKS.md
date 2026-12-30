@@ -29,5 +29,7 @@ Local server tests only. No phone or live Render check.
 | 031 ink fade | No change: keep .55, nothing calls it. |
 | 033 Sneak silent | `sneak-march.test.js` runs the real resolve step. |
 
-Still open: 019, 022, 023, 027, 032 (real device, screen or ears),
-003 (owner), 016, 020, 025, 026, 028, 029, 030 (design or later work).
+Closed by the owner as pushed, not checked on a device, screen or by ear:
+019, 022 (only with ?pixi=1), 023, 027, 032. Reopen if main looks wrong.
+
+Still open: 003 (owner), 016, 020, 025, 026, 028, 029, 030.

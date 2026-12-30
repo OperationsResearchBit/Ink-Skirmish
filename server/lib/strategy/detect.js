@@ -12,7 +12,7 @@ module.exports=function detect(p,seats){
     if(adv(a)&&a.link!==undefined&&!a.knot&&adv(b)&&b.link===undefined&&b.i!==a.i)hit.loose??=name(m);
     // Open Flank: a teammate is stopped at a guarded spot and I get through an unguarded one.
     if(adv(a)&&open(a)&&b&&!adv(b)&&!open(b)&&b.i!==a.i)hit.flank??=name(m);
-    if(linked&&adv(a)&&adv(b))hit.timing??=name(m);
+    if(linked&&p.tap==='atk'&&m.tap==='atk'&&adv(a)&&adv(b))hit.timing??=name(m);
     if(a&&!adv(a)&&mine.def?.did&&adv(b)&&b.i!==a.i)hit.flexible??=name(m);
     if(mine.def?.did&&adv(b)&&!seats.some(e=>e.team!==p.team&&e.orders.def?.i===b.i))hit.warning??=name(m);
   }

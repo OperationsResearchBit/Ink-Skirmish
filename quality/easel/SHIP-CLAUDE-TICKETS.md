@@ -50,7 +50,7 @@ Please provide the actual current runtime file list and commit SHA, confirm the 
 
 ## TICKET EAS-003 — Close campaign production-art and presentation gaps
 
-**Priority:** P2 · **Status:** Initial source inventory complete; awaiting runtime loader confirmation
+**Priority:** P2 · **Status:** Card art done, see [review](EAS-003-REVIEW.md); map backgrounds open
 
 The eight-chapter HTML boards are design references, not production artwork. Inventory the actual in-game chapter card/banner assets and loader hooks. Report which of the eight chapters currently have finished production art, which are placeholders/missing, and what dimensions/formats the runtime expects.
 

@@ -13,7 +13,7 @@ Headless Chromium at 320x568, all 8 chapters opened with no page errors. Not a p
 ## Second pass: chapter 8, orders placed and resolved
 320x568 and 390x844: orders, buttons and result fit; no page errors.
 
-**P1, landscape 844x390:** the chapter opens scrolled to the bottom. Title, briefing, scout report and the top of the map are hidden.
-Fix (tried on a scratch copy, no scrolling needed): `git apply quality/easel/fix-campaign-landscape.patch`
+**Landscape fix is live** (`1a0d8c9`). All 8 chapters fit at 844x390 and 667x375; tap circle 44px or more.
+P3: at 568x320 each chapter still scrolls 18px and the tap circle is about 38px.
 
-**Not reviewed:** chapters 1-7 results, landscape with that fix on other chapters, a physical phone.
+**Not reviewed:** chapters 1-7 results, a physical phone.

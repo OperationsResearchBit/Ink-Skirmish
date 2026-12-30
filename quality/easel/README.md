@@ -27,6 +27,9 @@ Nothing here is loaded by the game unless Ship Claude explicitly hooks approved 
 - [Save strategy](CAMPAIGN-SAVE-STRATEGY-PROPOSAL.md): separate save approved; Classic four remain playable.
 - [Balance tests](CAMPAIGN-BALANCE-TEST-PROPOSAL.md), [eight-mission plan](CAMPAIGN-EIGHT-MISSION-PLAN-PROPOSAL.md), and [candidate values](CAMPAIGN-MISSION-BALANCE-PROPOSALS.md).
 
+## Codex seals and tabs
+- [EAS-019 design](EAS-019-CODEX.md): proposal with preview board.
+
 ## Live counterparts / obsolete
 - `codex-copy-1..4.js` and `inspect-copy.js` mirror files in `docs/units/`.
 - `card-skin.js`, `reel.js`, and `reel-button.js` mirror files in `docs/game/`.

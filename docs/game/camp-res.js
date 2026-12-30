@@ -2,7 +2,8 @@
 let campKey='inkCamp';
 const campSum=a=>a.reduce((x,y)=>x+y,0);
 function campTap(e,cv,sc,me,mode){
-  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*380/r.height,k=sc.sp.findIndex(p=>Math.hypot(p[1]-x,p[2]-y)<44);
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*380/r.height,dist=sc.sp.map(p=>Math.hypot(p[1]-x,p[2]-y)),near=Math.min(...dist),
+    k=near<Math.max(44,22*600/r.width)?dist.indexOf(near):-1; // at least a 44px target on small screens
   if(k<0)return false;const cap=mode==='a'?sc.a:sc.d,arr=me[mode];if(campSum(arr)<cap)arr[k]++;else if(arr[k])arr[k]--;return true;
 }
 function campResolve(i,sc,me,info){

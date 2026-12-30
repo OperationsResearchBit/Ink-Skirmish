@@ -1,40 +1,57 @@
 # Campaign production-art inventory
 
-**Source audited:** `main` at `9825127bf661dcebe83133fbb159b6b9122ef4e1` (2026-12-29).  
-**Owner:** Easel / ChatGPT. Runtime confirmation and any asset-loader changes belong to Ship Claude.
+**Source audited:** public main, 2026-12-30. Runtime files checked: docs/game/camp-c.js, camp-d.js, camp-sets.js, camp-art.js and extra-files.js.  
+**Owner:** Easel / ChatGPT. Runtime confirmation, loader changes and tests belong to Ship Claude.
 
-## What the current runtime supports
+## Current campaign state
 
-- The loaded campaign data contains the four Classic missions only: chapters 1–2 in `docs/game/camp-a.js`, chapters 3–4 appended by `docs/game/camp-b.js`.
-- `docs/game/camp-menu.js` and `camp-play.js` iterate/use the single `CAMP` collection. The current progress reader/writer in `camp-play.js` and `camp-res.js` uses `localStorage.inkCamp`; this source does not show an independent `inkCamp8` journey.
-- Campaign maps are drawn procedurally. `camp-art.js` turns each mission's `art` line/terrain data into a 600×380 map; `camp-spots.js` overlays objective rings, names, order counts and result halos. These are not eight finished chapter illustrations.
-- `boot.js` loads `files.js` and `extra-files.js`. The campaign entries in the current game script list include `camp-a`, `camp-b`, `camp-art`, `camp-spots`, `camp-res`, `camp-play` and `camp-menu`. No `camp-c.js`, `camp-d.js` or `camp-sets.js` appears in the current tree/loader.
+- The eight-chapter story is present in CHRON, defined across camp-c.js and camp-d.js. camp-sets.js selects CHRON with the separate inkCamp8 save while preserving the Classic set and inkCamp.
+- All eight story records currently declare art: []. This is the direct map-art gap.
+- camp-art.js first checks for a board record in sc.art[0]. Otherwise it maps each art entry into line/terrain strokes. With art: [], the renderer has no strokes to draw. Objective overlays can still appear from the separate spot layer.
+- The eight chapter-card paintings are separate assets under docs/art/ch1-8.webp. They are not campaign map backgrounds and do not fill the map renderer's art array.
+- The live loader includes camp-c, camp-d, camp-sets, camp-board modules, camp-labels, camp-modes and campaign presentation modules through extra-files.js. No chapter-specific background-image hook is established by the inspected camp-art.js source.
+- The map logical size is 600×380. Objective centers are held in each record's sp array and must remain the source of truth.
 
 ## Existing shared raster artwork
 
-Current `docs/game/` image files include:
+Shared images previously inventoried under docs/game/ include:
+- Terrain / objects: art-bridge.png, art-hq.png, art-ridge.png, art-village.png
+- Effects / tools: art-splat-blue.png, art-splat-red.png, art-swirl.png, art-pen.png
+- General scenes: battlefield.jpg, desk.jpg
 
-- Terrain / objects: `art-bridge.png`, `art-hq.png`, `art-ridge.png`, `art-village.png`
-- Effects / tools: `art-splat-blue.png`, `art-splat-red.png`, `art-swirl.png`, `art-pen.png`
-- General scenes: `battlefield.jpg`, `desk.jpg`
+These are not presumed to be eight chapter-specific map backgrounds. Confirm active usage and avoid repurposing shared assets without a review.
 
-These assets exist in the repository, but the audited campaign renderer does not establish them as chapter-specific campaign art. Their current use elsewhere should be checked before reusing or repurposing them.
+## Easel direction
 
-## Easel production-art direction
+Keep the live map interactive and legible. A chapter background must sit under the existing objective and order overlays; never bake in objective names, order counts, arrows, winners or other changing UI.
 
-Keep the live map interactive and legible: chapter art should sit **under** the existing objective and order overlays, never bake in objective names, order counts, arrows, winners or other changing UI.
+The visual target is a field-journal / watercolor map rather than a web dashboard:
+- flowing, connected water washes with soft current lines and broken brush edges;
+- variable-width ink and irregular terrain silhouettes;
+- subtle parchment grain and atmospheric washes;
+- fewer hard polygons, repeated icon-like trees and uniformly outlined objects;
+- no faux buttons, dropdowns or interface elements in the map painting;
+- reserve red and blue for dynamic team/ownership signals.
 
-Recommended first asset contract (proposal, not a runtime requirement yet):
-- One restrained background illustration per chapter, designed for a 600×380 logical map; author at 1200×760 for crisp 2× rendering.
-- Match the ink-and-parchment style and terrain palette. Keep the center of each objective's 44-unit tap radius visually quiet enough for the runtime ring and labels.
-- Leave a safe text margin around the map edge; avoid high-contrast detail behind labels.
-- Deliver each chapter as a separate image and a small contact sheet for review. Do not hook assets into the runtime until Ship Claude confirms the loader path, format support, scaling and fallback behavior.
+See:
+- [EAS-003 background spec](EAS-003-BACKGROUND-SPEC.md)
+- [Misty Ford style sample](EAS-003-MISTY-FORD-BACKGROUND-SAMPLE.svg)
+
+## Proposed asset contract — not yet a runtime requirement
+
+- One restrained background illustration per chapter, designed for a 600×380 logical map.
+- Author at 1200×760 for crisp 2× rendering.
+- WebP is preferred for delivery, but Ship Claude must confirm runtime support before export/hookup.
+- Keep a pale, low-detail region around each current objective center and label lane.
+- Vector fallback remains available if an image fails.
+- Do not hook assets into runtime until Ship Claude confirms path, format, scaling, fallback and layer order.
 
 ## Ship Claude confirmation requested
 
-1. Confirm whether an eight-chapter implementation exists on another branch/PR/commit and provide its exact SHA; the current `main` source is still the four-mission Classic path.
-2. Confirm the production asset loader contract (path, format, logical dimensions, scaling and fallback).
-3. Inventory which existing shared images are actively used and whether any are safe to reuse.
-4. Keep runtime implementation, loader changes and runtime tests in Ship Claude's ownership.
+1. Confirm that empty art arrays are the sole cause of missing terrain strokes on the eight story maps; report any additional renderer/canvas issue.
+2. Confirm the production image loader contract: path, supported format, logical dimensions, scaling, caching and failure fallback.
+3. Confirm how the image layer can sit beneath objectives and orders without changing tap behavior.
+4. Identify whether the chapter-card paintings are loaded or used elsewhere and whether any existing shared images can safely be reused.
+5. Keep runtime implementation, loader changes and runtime tests in Ship Claude's ownership.
 
-**Review boundary:** this is a source-backed inventory and art proposal, not a claim that production art or the eight-chapter runtime exists.
+**Status:** Source-backed gap identified. One Chapter I background style sample is committed for owner review. The other seven production backgrounds and runtime hookup are not approved or implemented.

@@ -35,3 +35,15 @@ Closed by the owner as pushed, not checked on a device, screen or by ear:
 Still open: 003 (owner), 016, 020, 025, 026, 028, 029, 030.
 003: owner approved the sample; it is now Chapter I. II-VIII keep
 their painted boards.
+
+## Wash and seals (Dec 30, 2026)
+
+- 022: owner asked to ship it. The PixiJS wash is now on by default; `?pixi=0` turns it off.
+  It draws over tokens and the radio box, tinting both slightly. Suggest close after an owner look.
+- 034: seals copied from easel; wooden tray shows only while the seals do. Ready for Easel review.
+
+Tested: server suite, client module guard, easel test, local bot matches in headless Chromium
+at 390x844, 320x568 and 844x390 with PixiJS 8.24.0 served from npm; no page errors.
+Not tested: real phone, pen, 5v5, reduced motion, CDN load, live server.
+
+Rollback: `git revert` the wash or seal commit on its own.

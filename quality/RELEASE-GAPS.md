@@ -1,14 +1,14 @@
 # 1.0 release gap register
 
-Snapshot: `main` at `940d66625bb62f054a25695d942f8d58bdaa7142` (2026-12-31). This is a documentation-only assessment of quality/RELEASE.md, quality/GATE.md and current workflow evidence; it does not certify physical-device or live-match behavior.
+Snapshot: current `main` documentation refresh, based on runtime source baseline `940d66625bb62f054a25695d942f8d58bdaa7142` and workflow evidence on `c56d0b555bc5872c788d8ce85cf8c9fd8742a523` (2026-12-31). This is a documentation-only assessment; it does not certify physical-device or live-match behavior.
 
 ## Stop-ship gaps
 
 | Priority | Gap | Evidence required | Owner / boundary |
 |---|---|---|---|
-| P0 | Quick Play end-to-end stability | **Partial evidence:** Ship reports a headless Quick Play draw → Ready → Results pass at 390×844 with no page errors on `940d666`. Still required: physical phone, two-client 5v5, landscape drawn-order path, and live full match. | Ship owns runtime; parallel work stays in `quality/` documentation / disconnected proposals until the gate is cleared. |
-| P0 | Full server suite and client-module guard | **Server suite PASS:** Ship reports 33 passing tests; CI [52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286) succeeded on `940d666`. **Still open:** capture explicit same-SHA evidence for the 2,048-byte client-module guard. The earlier `b85c5fb` syntax failure is superseded. | Ship owns `server/` and `.github/`; no parallel runtime edits before gate clearance. |
-| P0 | Deployment matches tested SHA | GitHub Pages [52947452500](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947452500) and itch.io [52947454349](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454349) succeeded on `940d666`; still complete a live smoke match and confirm the result screen. | After physical-device / 5v5 evidence is scheduled and recorded. |
+| P0 | Quick Play end-to-end stability | **Partial evidence:** Ship reports a headless Quick Play draw → Ready → Results pass at 390×844 with no page errors on runtime baseline `940d666`. Documentation snapshot `c56d0b5` subsequently passed Server Tests, Pages and itch.io workflows. Still required: physical phone, two-client 5v5, landscape drawn-order path, and live full match. | Ship owns runtime; parallel work stays in `quality/` documentation / disconnected proposals until the gate is cleared. |
+| P0 | Full server suite and client-module guard | **Server suite PASS:** Ship reports 33 passing tests on runtime baseline `940d666`; CI [53018787937](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787937) succeeded on docs snapshot `c56d0b5`. **Guard still open:** `.github/workflows/tests.yml` invokes only `node server/test/run.js`; it does not run `quality/easel/test.js`, which enforces the 2,048-byte cap and checks Easel unit-copy / reel data. Capture explicit same-SHA evidence by running that script. The earlier `b85c5fb` syntax failure is superseded. | Ship owns `server/` and `.github/`; no parallel runtime edits before gate clearance. |
+| P0 | Deployment matches tested SHA | GitHub Pages [53018786648](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018786648) and itch.io [53018787841](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787841) succeeded on docs snapshot `c56d0b5` (itch attempt 2; first attempt raced with the previous channel build still processing). Still complete a live smoke match and confirm the result screen. | After physical-device / 5v5 evidence is scheduled and recorded. |
 | P0 | Real-device release validation | Complete the playtest on a physical phone; emulation is not a substitute. Confirm no console errors using remote debugging where available. | Release owner / device tester. |
 
 ## High-priority player-experience gaps
@@ -43,6 +43,7 @@ Snapshot: `main` at `940d66625bb62f054a25695d942f8d58bdaa7142` (2026-12-31). Thi
 - A passing server suite does not prove the browser match loop works.
 - A successful deployment workflow does not prove a live match works.
 - A passing Server Tests workflow does not replace the physical-phone, 5v5 or live-match checks; all must be tied to the release candidate SHA.
+- The Server Tests workflow does not run `quality/easel/test.js`; a green server CI result is not evidence that the 2 KB / copy guard passed.
 - A UI implementation or screenshot does not establish player comprehension.
 - The six-dot Vault shelf is a collection-selection feature; it is not proof that six selected dots deploy to the battlefield.
 

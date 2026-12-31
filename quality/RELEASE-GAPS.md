@@ -1,14 +1,14 @@
 # 1.0 release gap register
 
-Snapshot: b85c5fbcc816e3abceff4fa7711e72c4ae373bec. This is a documentation-only assessment of quality/RELEASE.md and quality/GATE.md; it does not certify runtime behavior.
+Snapshot: `main` at `940d66625bb62f054a25695d942f8d58bdaa7142` (2026-12-31). This is a documentation-only assessment of quality/RELEASE.md, quality/GATE.md and current workflow evidence; it does not certify physical-device or live-match behavior.
 
 ## Stop-ship gaps
 
 | Priority | Gap | Evidence required | Owner / boundary |
 |---|---|---|---|
-| P0 | Quick Play end-to-end stability | **Partial evidence:** Claude reports one human plus nine bots completed a match to results on `b85c5fb` in emulated 390px portrait and landscape, with no page errors; Ready was marked immediately without drawing orders. Still required: physical phone, drawn-order path, 5v5, and live full match. | Claude owns `docs/`, `server/`, `unity/`, and `.github/`; ChatGPT edits documentation only. |
-| P0 | Full server suite and client-module guard | **FAIL:** server tests fail locally and in CI; `muster.test.js` contains a literal escaped `\\n` between statements and throws `SyntaxError: Invalid or unexpected token`. Claude owns the fix and full rerun. Preserve the 2,048-byte docs/**/*.js guard. | Claude owns `server/` and `.github/`. |
-| P0 | Deployment matches tested SHA | Deploy that exact SHA, then complete a live smoke match and confirm the result screen. | After P0 test evidence exists. |
+| P0 | Quick Play end-to-end stability | **Partial evidence:** Ship reports a headless Quick Play draw → Ready → Results pass at 390×844 with no page errors on `940d666`. Still required: physical phone, two-client 5v5, landscape drawn-order path, and live full match. | Ship owns runtime; parallel work stays in `quality/` documentation / disconnected proposals until the gate is cleared. |
+| P0 | Full server suite and client-module guard | **Server suite PASS:** Ship reports 33 passing tests; CI [52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286) succeeded on `940d666`. **Still open:** capture explicit same-SHA evidence for the 2,048-byte client-module guard. The earlier `b85c5fb` syntax failure is superseded. | Ship owns `server/` and `.github/`; no parallel runtime edits before gate clearance. |
+| P0 | Deployment matches tested SHA | GitHub Pages [52947452500](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947452500) and itch.io [52947454349](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454349) succeeded on `940d666`; still complete a live smoke match and confirm the result screen. | After physical-device / 5v5 evidence is scheduled and recorded. |
 | P0 | Real-device release validation | Complete the playtest on a physical phone; emulation is not a substitute. Confirm no console errors using remote debugging where available. | Release owner / device tester. |
 
 ## High-priority player-experience gaps
@@ -25,10 +25,10 @@ Snapshot: b85c5fbcc816e3abceff4fa7711e72c4ae373bec. This is a documentation-only
 ## Balance and fairness gaps
 
 - Run the required 10,000-match trained-versus-new simulation and record the maximum trained win rate; release threshold is 52%.
-- Measure haste, synergy and doctrine interactions. Existing evidence in RELEASE.md reports a possible owner-harming arrival-speed effect; obtain an owner decision before changing combat.
+- Mountain / Breakthrough / veteran arrival-speed bonuses were removed by owner decision in commit `003012f`. Do not restore them. Any future maneuver mechanic needs a separate baseline-vs-new simulation including commander abilities.
 - Verify dot appearance never changes a match result.
 - Commander abilities are not included in the existing balance simulation evidence; explicitly record whether they are in scope for the final balance gate.
-- Keep all combat rules frozen for 1.0 except evidence-backed balance changes.
+- Keep all combat rules frozen for 1.0. The new tempo / counterplay sandbox is disconnected design evidence only and does not lift the freeze.
 
 ## Data and persistence gaps
 
@@ -42,7 +42,7 @@ Snapshot: b85c5fbcc816e3abceff4fa7711e72c4ae373bec. This is a documentation-only
 - Headless Chromium and emulated viewport checks are not physical-device tests.
 - A passing server suite does not prove the browser match loop works.
 - A successful deployment workflow does not prove a live match works.
-- A historical passing CI run on an older SHA does not validate the current SHA.
+- A passing Server Tests workflow does not replace the physical-phone, 5v5 or live-match checks; all must be tied to the release candidate SHA.
 - A UI implementation or screenshot does not establish player comprehension.
 - The six-dot Vault shelf is a collection-selection feature; it is not proof that six selected dots deploy to the battlefield.
 

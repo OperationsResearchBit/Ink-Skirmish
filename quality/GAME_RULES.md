@@ -26,7 +26,7 @@ Pillars: command with ink, personality-driven dots, tactical strategy.
 | Anvil & Hammer | A guard blocks while the partner gets through | Support | Small |
 | Breakthrough | A linked pair gets through a guarded spot | Aggression | Small |
 | Rallying Bond | A linked pair with a wounded dot both get through | Support | Small |
-| Perfect Timing | A linked pair both tap their attacks and get through | Aggression | None |
+| Perfect Timing | A linked pair whose attack dots both have a granted HQ request, and both get through | Aggression | None |
 | Flexible Formation | Your attack is stopped, your guard blocks, the partner gets through elsewhere | Independence | None |
 | Early Warning | Your guard blocks and the partner attacks an unguarded spot | Leadership | None |
 | Loose Command | You lead a link through, a teammate gets through alone elsewhere | Independence | None |

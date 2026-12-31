@@ -1,7 +1,7 @@
-/* Optional PixiJS layer, on with ?pixi=1: watercolour territory on each side of the front line (EAS-022).
+/* PixiJS layer, off with ?pixi=0: watercolour territory on each side of the front line (EAS-022).
    It sits over the game canvas and ignores taps. If PixiJS fails to load, the game is unchanged. */
 const PixiWash=(()=>{
-  if(new URLSearchParams(location.search).get('pixi')!=='1')return{set(){}};
+  if(new URLSearchParams(location.search).get('pixi')==='0')return{set(){}};
   let app,tex,cv,line=null,drawn='',last=0;
   const tag=document.createElement('script');tag.src='https://cdn.jsdelivr.net/npm/pixi.js@8.24.0/dist/pixi.min.js';
   tag.onload=async()=>{

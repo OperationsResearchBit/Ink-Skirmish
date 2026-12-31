@@ -1,5 +1,5 @@
 # Release checklist
-- [ ] `node server/test/run.js` passes — CURRENT STATUS: FAILING locally and in CI at `b85c5fb`; `muster.test.js` contains a literal `\\n` between statements and throws `SyntaxError: Invalid or unexpected token`. The pass on `2678e63` is historical only.
+- [x] `node server/test/run.js` passes — Ship report records 33 passing tests on current `main` at `940d666`; Server Tests CI run [52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286) succeeded on that SHA. The separate 2,048-byte client-module guard still needs explicit same-SHA evidence.
 - [ ] Every step in [quality/PLAYTEST.md](PLAYTEST.md) done on a real phone
 - [ ] GATE.md scored for each changed feature
 - [ ] No console errors
@@ -7,7 +7,7 @@
 
 ## Stabilization handoff — before parallel runtime changes resume
 
-This gate prevents concurrent pushes from invalidating a Quick Play test. Leave every box unchecked until evidence exists for the same commit SHA. Claude reports that on `b85c5fb`, one human and nine bots completed Quick Play through the result screen in emulated 390px portrait and landscape, with no page errors. The player marked Ready immediately without drawing orders. This is emulated evidence only: it does not satisfy the physical-phone, 5v5, or live full-match checks below.
+This gate prevents concurrent pushes from invalidating a Quick Play test. Latest recorded main is `940d66625bb62f054a25695d942f8d58bdaa7142`. Ship's Dec 31 report records a headless Quick Play draw → Ready → Results pass at 390×844 with no page errors. The same SHA has successful Server Tests, GitHub Pages and itch.io workflows. This is automated/emulated evidence only: physical-phone play, a two-client 5v5 match and a live full-match smoke test are still outstanding.
 
 - [ ] Record the exact `main` commit SHA selected for the test; pause other runtime pushes during the test.
 - [ ] Quick Play exits its countdown into planning and fills both five-seat teams within the configured wait limit; confirm each player is correctly identified as human or bot.
@@ -18,7 +18,7 @@ This gate prevents concurrent pushes from invalidating a Quick Play test. Leave 
 
 **Temporary ownership boundary:** while Claude owns Quick Play stabilization, parallel contributions stay in `quality/` documentation or disconnected visual proposals. Do not push changes to `docs/game/`, `docs/units/`, or `server/` until Claude confirms the stabilization gate is met. Keep each checkbox open until its specific evidence is recorded.
 
-**Current observed CI blocker:** Server tests are reported failing locally and in CI on the `b85c5fb` snapshot. `server/test/muster.test.js` contains a literal escaped newline between statements and throws `SyntaxError: Invalid or unexpected token`; the suite does not complete. The earlier passing run on `2678e63` is historical evidence, not a pass for current code. Claude owns the fix and the complete rerun. The separate client-visible `\\n` text apparently coming from `play.js` also remains open.
+**CI status refresh (2026-12-31):** the earlier `b85c5fb` server-test failure is superseded. Ship reports 33 server tests passing on `940d666`, and Server Tests CI run [52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286) succeeded on that SHA. GitHub Pages run [52947452500](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947452500) and itch.io run [52947454349](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454349) also succeeded on `940d666`. The source still contains double-escaped newline sequences in `docs/game/play.js`; their player-visible effect has not been independently reproduced in this refresh. No runtime fix is included here. Physical-phone, two-client 5v5, same-SHA client-module-guard and live-match checks remain open.
 
 ## Release target 1.0
 One sentence: a new player finishes a Quick play match on a phone without help, understands the result, and can start another.
@@ -63,15 +63,15 @@ Work in this order. A stage is done only when every line is checked. No new mech
 ## Deployment evidence
 | Target | Result | Evidence |
 |---|---|---|
-| GitHub Pages | PASS | [Build and deployment run 52422542699](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52422542699), commit `2678e63` |
-| itch.io | PASS | [Deploy run 52422544817](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52422544817), commit `2678e63` |
-| Server tests | FAILING on current snapshot | Literal escaped newline in `server/test/muster.test.js`; Claude to fix and rerun. Historical PASS on [CI run 52422544735](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52422544735), commit `2678e63`, does not validate current code |
+| GitHub Pages | PASS | Current main: [run 52947452500](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947452500), commit `940d666`; historical run 52422542699 also passed on `2678e63` |
+| itch.io | PASS | Current main: [run 52947454349](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454349), commit `940d666`; historical run 52422544817 also passed on `2678e63` |
+| Server tests | PASS | Ship report: 33 pass; [CI run 52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286), commit `940d666` |
 
 ## Ladder release evidence
 | Check | Result |
 |---|---|
-| Server tests | FAILING on current snapshot `b85c5fb`; historical PASS only on CI run 52422544735 (`2678e63`) |
-| Two-browser Quick play, bot match, 5v5 room (local server) | PASS |
+| Server tests | PASS — 33 reported; CI [52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286) on `940d666` |
+| Headless Quick Play draw → Ready → Results at 390×844 | PASS (Ship report; not a physical device) |
 | Emulated 390px portrait and landscape | PASS (headless Chrome) |
 | Real phone | NOT TESTED |
 | Live deployment match and Supabase persistence | NOT TESTED |
@@ -80,6 +80,6 @@ Work in this order. A stage is done only when every line is checked. No new mech
 | Check | Result |
 |---|---|
 | `node server/test/balance.js 10000`, 2v2 and 5v5 | Highest trained win rate 50.7% (limit 52%). Commander abilities not simulated |
-| Arrival-speed bonuses (Mountain, Breakthrough, trait speed) | Never change who takes a spot without commander abilities |
-| Do they hurt their owner? | YES: with 2%, the dot is stopped (wounded, loses a rank) 36.1% vs 32.5% in 5v5, 19.8% vs 19.1% in 2v2 (100,000 random matches). Owner decision needed |
+| Arrival-speed bonuses (Mountain, Breakthrough, veteran trait) | Removed by owner decision in commit `003012f`; no haste bonus remains in the approved baseline |
+| Prior speed-effect harm evidence | Superseded by the owner decision to remove those effects; do not reintroduce without a new decision and full balance evidence |
 | Doctrines | No battle effect |

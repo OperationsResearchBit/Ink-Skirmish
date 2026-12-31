@@ -47,3 +47,15 @@ at 390x844, 320x568 and 844x390 with PixiJS 8.24.0 served from npm; no page erro
 Not tested: real phone, pen, 5v5, reduced motion, CDN load, live server.
 
 Rollback: `git revert` the wash or seal commit on its own.
+
+## River wash and wash edge cases (Dec 30, 2026)
+
+- 016 (river only): the battle river is now a static blue-green wash on the same `RIVER`
+  path (`docs/game/river.js`). Menu river, controls and Campaign material are not done.
+- 022: local headless runs show the wash in a 5v5 room (one browser, bots) and with reduced
+  motion; `?pixi=0` hides it; with the CDN blocked a match still reaches results, no page errors.
+
+Tested: server suite, client module guard, easel test, bot matches at 390x844, 320x568, 844x390.
+Not tested: real phone, pen, two-person 5v5, real CDN load, live server.
+
+Rollback: `git revert` the river commit.

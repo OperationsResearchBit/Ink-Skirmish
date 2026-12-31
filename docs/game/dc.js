@@ -1,7 +1,7 @@
 /* System: UI. War Council synergy map and selection panel. */
 /* War Council: the Army tab's meta shelf. One personality's links at a time; tap a developed or forming one to make it active. */
 const LINKS={Leadership:['loose','rally'],Scout:['warning','flank'],Opportunist:['flank','breakthrough'],Aggressive:['anvil','breakthrough']};
-const META={anvil:['Anvil & Hammer'],breakthrough:['Breakthrough'],rally:['Rallying Bond','Weak to: sustained Breakthrough'],
+const META={anvil:['Anvil & Hammer'],breakthrough:['Breakthrough','No battle effect for now'],rally:['Rallying Bond'],
   warning:['Early Warning'],flank:['Open Flank','Weak to: Flexible Formation'],loose:['Loose Command']};
 const STYLES=[['loose','warning','Coordinated but cautious'],['anvil','breakthrough','Sustained pressure']];
 function warCouncil(d,got,pick){

@@ -22,7 +22,6 @@ function fight(r){
   war.mark(r.seats);
   link.share(r.seats);
   require('./dots').boost(r.seats,require('./state').wallets);
-  require('./dots').temper(r.seats,require('./state').wallets);
   require('./strategy/affinity').apply(r.seats);
   const {took,score}=capture(r.seats,Math.random,r.terrain?.find(t=>t.k==='hill')?.i);
   // Orders are locked now, so revealing them cannot be used to cheat.

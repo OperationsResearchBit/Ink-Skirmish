@@ -11,7 +11,7 @@ function meet(from){
   d.p=from;path=[];known=true;say('Stopped by the guard. Draw a new arrow: go round, or use an ability.');
 }
 function step(dt){
-  let v=80*($('A').value==='hill'&&inside(d.p,HILL)?1.02:1)*(d.sprint?1.5:1),left=v*dt;
+  let v=80*(d.sprint?1.5:1),left=v*dt;
   while(left>0&&path.length){const q=path[0],L=hyp(d.p,q),n=L<=left?q:[0,1].map(i=>d.p[i]+(q[i]-d.p[i])*left/L),from=d.p;d.p=n;trail.push(n);
     if(L<=left)path.shift();left-=L;if(!used&&cross(from,n,...GUARD))return meet(from)}
 }

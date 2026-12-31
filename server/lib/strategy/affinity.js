@@ -1,6 +1,6 @@
 /* System: Strategy. One chosen terrain affinity per player, open to new and veteran dots alike.
    Values are first tuning guesses. Familiarity is recorded for identity only and never adds strength. */
-const TUNE={forestStrong:.05,hillHaste:.02,roadReach:40,roadBoost:1.5},IDS=['forest','hill','road'];
+const TUNE={forestStrong:.05,roadReach:40,roadBoost:1.5},IDS=['forest','hill','road'];
 const {HQ,ROADS}=require('../config');
 const dist=([x,y],a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(a[0]+u*dx-x,a[1]+u*dy-y)};
 function onRoad(pts){
@@ -24,7 +24,6 @@ function apply(seats,rand=Math.random){
     if(!a?.aff)continue;
     if(a.aff==='road'&&a.link===undefined)delete a.aff;
     else if(a.aff==='forest'&&rand()<TUNE.forestStrong)a.strong=true;
-    else if(a.aff==='hill')a.haste=Math.max(a.haste||0,TUNE.hillHaste);
   }
 }
 function pick(w,id){if(!w?.dots||!IDS.includes(id))return false;w.dots.affinity=id;return true}

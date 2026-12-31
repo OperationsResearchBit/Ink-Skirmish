@@ -3,7 +3,7 @@ const {VETERAN,DOCTRINES,CAP}=require('./strategy/data');
 const {fixDots,applyDrift,equip}=require('./strategy/traits');
 const mark=require('./strategy/labels');
 const {synergies,active,choose}=require('./strategy/synergies');
-const {boost,temper}=require('./strategy/effects');
+const {boost}=require('./strategy/effects');
 /* One finished match. Drift and bonds come from squad linking. */
 function record(w,p,seats,loot=[]){
   // One lesson per trait per match: the link or solo lesson comes first, synergies only fill other traits.
@@ -28,4 +28,4 @@ function record(w,p,seats,loot=[]){
   for(const [t,v] of Object.entries(lesson))applyDrift(dots.atk,t,v);
   return found;
 }
-module.exports={temper,boost,active,choose,fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};
+module.exports={boost,active,choose,fixDots,applyDrift,equip,record,DOCTRINES,VETERAN,CAP};

@@ -19,7 +19,7 @@ console.log('dots pass');
   // only one synergy acts (the most practised by default), and it stays weak
   let s=mk(0);D.boost(s,W,()=>0);assert(s[0].orders.def.extra&&!s[0].orders.atk.vet&&!s[0].orders.atk.haste);
   s=mk(0);D.boost(s,W,()=>.06);assert(!s[0].orders.def.extra);
-  assert(D.choose(W.t,'breakthrough'));s=mk(0);D.boost(s,W,()=>0);assert.strictEqual(s[0].orders.atk.haste,.01);assert(!s[0].orders.def.extra);
+  assert(D.choose(W.t,'breakthrough'));s=mk(0);D.boost(s,W,()=>0);assert(!s[0].orders.atk.haste); // Breakthrough gives no speedassert(!s[0].orders.def.extra);
   assert(!D.choose(W.t,'nope'));assert(!D.choose({},'anvil'));assert.strictEqual(W.t.dots.active,'breakthrough');
   s=mk(undefined);D.boost(s,W,()=>0);assert(!s[0].orders.def.extra);
   console.log('boost pass');
@@ -58,12 +58,4 @@ console.log('dots pass');
   finish(room,[1,0]);const before=JSON.stringify(w);finish(room,[1,0]);
   assert.strictEqual(JSON.stringify(w),before);assert.strictEqual(w.dots.atk.xp,25);
   console.log('drift cleanup pass');
-}
-{
-  const go=(xp,drift,atk)=>{const w={t:{}};const d=D.fixDots(w.t).atk;d.xp=xp;Object.assign(d.drift,drift);const s=[{token:'t',orders:{atk,def:{i:0}}}];D.temper(s,w);return atk.haste};
-  assert.strictEqual(go(299,{independence:5},{i:0}),undefined);
-  assert.strictEqual(go(300,{independence:5},{i:0}),.01);
-  assert.strictEqual(go(9999,{independence:5},{i:0}),.03);
-  assert.strictEqual(go(900,{independence:5},{i:0,link:0}),undefined);
-  console.log('temper pass');
 }

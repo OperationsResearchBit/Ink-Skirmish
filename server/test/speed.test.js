@@ -1,4 +1,4 @@
-/* System: Strategy. Records what an arrival-speed bonus does today: it never changes who takes a spot without
+/* System: Strategy. Arrival speed was removed Dec 31. A bonus would never changes who takes a spot without
    commander abilities, but the faster dot reaches the guard first and can be the one stopped. */
 const a=require('assert'),{capture}=require('../lib/rules');
 const fight=haste=>{

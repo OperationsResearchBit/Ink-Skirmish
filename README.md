@@ -8,6 +8,8 @@ It is easy to learn: your first battle needs just two lines. Play right away wit
 
 **Play 5v5:** https://operationsresearchbit.github.io/Ink-Skirmish/5v5/
 
+**Official Game Wiki:** [Player guides, rules and multiplayer help](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki)
+
 ## How to play
 
 1. Tap **Play now**. Bots fill any empty seats.

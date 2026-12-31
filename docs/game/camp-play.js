@@ -15,7 +15,7 @@ function campPlay(i){
     const r=btn('Ready',go);r.disabled=!!left();btn('Back',()=>d.close());
   }
   const go=()=>{res=campResolve(i,sc,me,info);tr=performance.now();ui()};
-  info.innerHTML=`<b style="font-family:'Permanent Marker',cursive;font-size:20px">${i+1}. ${sc.n}</b><br>${sc.t}<br><small>${campHint(sc)}<br>Tap a spot to place an order; tap again when out to undo. Red is you, blue is them.</small>`;
+  info.innerHTML=`<b style="font-family:'Permanent Marker',cursive;font-size:20px">${i+1}. ${sc.n}</b><br>${sc.t}<br><small>${campHint(sc)}<br>Tap a spot to place an order; tap again when out to undo.<br>Red is you, blue is them.</small>`;
   cv.onclick=e=>{if(!res&&campTap(e,cv,sc,me,mode))ui()};
   (function loop(now){if(!on)return;campFrame(c,sc,me,res,now,t0,tr);requestAnimationFrame(loop)})(t0);
   d.onclose=()=>{on=false;d.remove()};d.append(info,cv,bar);document.body.append(d);ui();d.showModal();

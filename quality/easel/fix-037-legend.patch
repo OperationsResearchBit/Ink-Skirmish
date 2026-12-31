@@ -1,0 +1,7 @@
+diff --git a/docs/game/camp-play.js b/docs/game/camp-play.js
+index fcfcc04..9c0f647 100644
+--- a/docs/game/camp-play.js
++++ b/docs/game/camp-play.js
+@@ -18 +18 @@ function campPlay(i){
+-  info.innerHTML=`<b style="font-family:'Permanent Marker',cursive;font-size:20px">${i+1}. ${sc.n}</b><br>${sc.t}<br><small>${campHint(sc)}<br>Tap a spot to place an order; tap again when out to undo.<br>Red is you, blue is them.</small>`;
++  info.innerHTML=`<b style="font-family:'Permanent Marker',cursive;font-size:20px">${i+1}. ${sc.n}</b><br>${sc.t}<br><small>${campHint(sc)}<br>Tap a spot to place an order; tap again when out to undo.${innerHeight<340?' ':'<br>'}Red is you, blue is them.</small>`;

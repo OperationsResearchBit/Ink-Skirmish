@@ -1,10 +1,8 @@
 # Ready for Ship Claude (Dec 31, 2026)
 
-| Ticket | Copy or edit | Note |
+| Ticket | Apply or copy | Note |
 |---|---|---|
-| [029 battlefield](SHIP-EAS-029.md) | `field-art.js`, `scenery-art.js`, `token-art.js` | behind `?field=1` |
-| [037 landscape scroll](SHIP-EAS-037.md) | campaign layout | 14px at 568x320 |
-| [039 frame timing](SHIP-EAS-039.md) | `perf-probe.js` | behind `?perf=1` |
+| [037 landscape scroll](SHIP-EAS-037.md) | `git apply --unidiff-zero quality/easel/fix-037-legend.patch` | tested: no scroll, 8 chapters, 568x320, 844x390, 320x568 |
+| [029 battlefield](SHIP-EAS-029.md) | `field-art.js`, `scenery-art.js`, `token-art.js` | syntax and size checked only; keep live river; behind `?field=1` |
 
-Shipped: seals (034), lesson wording (035), rules wording (036).
-Rest: [tickets](TICKETS.md).
+Done: 035, 036. Already in the game: seals (034). Everything else in this folder is a proposal, review or older work: see [tickets](TICKETS.md).

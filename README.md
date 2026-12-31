@@ -117,11 +117,8 @@ Without those variables the server falls back to `wallets.json` (or the file nam
 
 On Render's free plan the server sleeps when idle, so the first visit can take about a minute. Wallets are not affected by sleeping or redeploys once Supabase is set up.
 
-## Roadmap
+## Player guide
 
-- Arrow paths and defense lines that affect the battle
-- A second wave of orders
-- Practice round
-- Teammates see each other's banners and painter names
-- Skins for crayon, pencil and powder
-- Accounts and connection limits
+The [Official Ink Skirmish Wiki](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki) is the player reference for controls, battle rules, fog of war, commander abilities, progression, terrain, linking, multiplayer and ladder play.
+
+Start with the [Getting Started guide](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki/Getting-Started) or look up a specific mechanic in the [Battle Rules](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki/Battle-Rules). The wiki is maintained separately from this repository README so player explanations can evolve without mixing them into developer setup notes.

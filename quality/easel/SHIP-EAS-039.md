@@ -1,3 +1,7 @@
-# TICKET EAS-039: keep landmarks with `?field=1` (P2, ready)
+# TICKET EAS-039 — Frame timing on the phone (P3)
 
-With the switch on, the Ridge peaks and Village houses seen on the normal board are barely visible. Draw them above the new paper, or keep the old scenery under it, so each place reads without its label. Keep spots, hitboxes and fog rules. Compare both links at 390x844 and sideways. Stays behind `?field=1`.
+**Status:** ready. For draft FP-01: its console harness needs DevTools.
+
+Copy `perf-probe.js` into `docs/game/` and load it from
+`extra-files.js`. Shows only with `?perf=1`. Reads frame gaps; changes
+nothing else. It times frames, not `FLOW.step()`.

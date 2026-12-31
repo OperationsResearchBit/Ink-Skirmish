@@ -121,4 +121,4 @@ On Render's free plan the server sleeps when idle, so the first visit can take a
 
 The [Official Ink Skirmish Wiki](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki) is the player reference for controls, battle rules, fog of war, commander abilities, progression, terrain, linking, multiplayer and ladder play.
 
-Start with the [Getting Started guide](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki/Getting-Started) or look up a specific mechanic in the [Battle Rules](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki/Battle-Rules). The wiki is maintained separately from this repository README so player explanations can evolve without mixing them into developer setup notes.
+Start with **Getting Started** for your first match, or use the wiki navigation to look up a specific mechanic. The wiki is maintained separately from this repository README so player explanations can evolve without mixing them into developer setup notes.

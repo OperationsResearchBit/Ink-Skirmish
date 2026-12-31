@@ -1,6 +1,6 @@
 /* Lessons: four short chapters, then a first battle with coaching. */
 const LESSONS=[
-  ['1. Attack','Drag an arrow onto a spot. It counts where the tip lands.'],
+  ['1. Attack','Drag an arrow onto a spot. The tip picks the spot. The side you come in from picks left, centre or right.'],
   ['Draw style','Flick fast to charge, draw slowly to sneak, or loop near the tip to hit from the other side.'],
   ['2. Defend','Tap Defend and draw a line. It stops one enemy attack on that spot, only from the side (left, centre or right) where you draw its middle. Clean strokes count double: see Drawing drills.'],
   ['3. Battle','Tap Ready. Orders play out and each taken spot fills with ink.'],

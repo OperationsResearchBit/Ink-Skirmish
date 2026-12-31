@@ -2,7 +2,7 @@
 
 | Ticket | Copy or edit | Note |
 |---|---|---|
-| [029 battlefield](SHIP-EAS-029.md) | `field-art.js`, `scenery-art.js`, `token-art.js` | keep live river |
+| [029 battlefield](SHIP-EAS-029.md) | `field-art.js`, `scenery-art.js`, `token-art.js` | keep live river; behind `?field=1` for the owner |
 | [035 lesson wording](SHIP-EAS-035.md) | text in ticket | words only |
 | [036 synergy wording](SHIP-EAS-036.md) | `quality/GAME_RULES.md` | confirm intent |
 

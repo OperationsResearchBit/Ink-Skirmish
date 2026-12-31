@@ -12,3 +12,5 @@ progression and card economy (owner decides), squad fan-out, new maps.
 
 **Number clash:** drafts also use EAS-033 to 039 for other work. Call
 those D-033 to D-039 here; this repo's 033 (Sneak) and 034 (seals) stay.
+
+**Audit, Dec 30:** a source search found no sprint or brace instruction in player text; one stale rules line (EAS-036).

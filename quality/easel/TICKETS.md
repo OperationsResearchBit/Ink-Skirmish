@@ -12,6 +12,7 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 | [019 wax seals](SHIP-EAS-019.md) | 2 | built; [review](EAS-REVIEW-019-032.md), phone check open |
 | [034 seals like concept](SHIP-EAS-034.md) | 2 | built; [review](EAS-034-REVIEW.md), owner look open |
 | [035 lesson names the side](SHIP-EAS-035.md) | 2 | ready |
+| [036 rules mention taps](SHIP-EAS-036.md) | 3 | ready |
 | [021 stretched field art](SHIP-EAS-021.md) | 2 | checked, no visible effect; suggest close |
 | [016 ink and water](SHIP-CLAUDE-TICKETS.md) | 2 | design direction |
 | [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | built ee8db76 behind ?pixi=1; [review](EAS-REVIEW-022-033.md), screen check open |

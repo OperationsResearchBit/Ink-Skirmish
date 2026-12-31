@@ -1,4 +1,4 @@
-# Ticket index (Dec 30, 2026)
+# Ticket index (Dec 31, 2026)
 
 Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 
@@ -14,12 +14,13 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 | [035 lesson names the side](SHIP-EAS-035.md) | 2 | done (`d0be110`) |
 | [036 rules mention taps](SHIP-EAS-036.md) | 3 | done (`9ff44c2`) |
 | [037 small landscape scroll](SHIP-EAS-037.md) | 3 | done (`e5ba816`), [review](EAS-029-REVIEW.md) |
-| [040 field landmarks](SHIP-EAS-040.md) | 2 | ready |
-| [039 frame timing](SHIP-EAS-039.md) | 3 | ready, `?perf=1` |
-| [021 stretched field art](SHIP-EAS-021.md) | 2 | checked, no visible effect; suggest close |
+| [040 field landmarks](SHIP-EAS-040.md) | 2 | done (`92a56cf`) |
+| [041 Muster footer style](SHIP-EAS-041.md) | 3 | ready |
+| [039 frame timing](SHIP-EAS-039.md) | 3 | done (`7204e9b`), `?perf=1` |
+| [021 stretched field art](SHIP-EAS-021.md) | 2 | closed, no code change |
 | [016 ink and water](SHIP-CLAUDE-TICKETS.md) | 2 | design direction |
 | [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | closed: [owner check](OWNER-CHECK-DEC31.md) |
-| [023 tray access checks](SHIP-EAS-023.md) | 3 | emulated pass; real screen reader and pen open |
+| [023 tray access checks](SHIP-EAS-023.md) | 3 | headless pass; screen reader, pen open |
 | [020 Map tab overview](EAS-020-MAP-TAB.md) | 3 | waits for larger maps |
 
 Older: 003 waits for the owner (spot moves). 001 shell, 002, 004-011,

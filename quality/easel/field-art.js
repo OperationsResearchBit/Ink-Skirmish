@@ -8,8 +8,8 @@ window.FIELD_ART=c=>{
   c.save();c.fillStyle='#f3e6c6';c.fillRect(30,245,660,500);c.beginPath();c.rect(30,245,660,500);c.clip();c.lineCap=c.lineJoin='round';
   for(const [x,y,r] of [[170,350,95],[550,350,95],[120,660,120],[600,700,110]]){
     const g=c.createRadialGradient(x,y,8,x,y,r);g.addColorStop(0,'rgba(150,150,80,.28)');g.addColorStop(1,'rgba(150,150,80,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
-  line(56,'#c9b184');line(44,'#9fc3cf');line(24,'#6f9fbb');
-  line(2,'#f6fbfa',-10,[34,26]);line(2,'#f6fbfa',8,[18,34]);
+  line(56,'#c9b184');line(44,'#c3dcda');line(24,'#a9cccc');
+  line(2,'#4f7c88',-10,[34,26]);line(2,'#4f7c88',8,[18,34]);
   c.setLineDash([]);
   SCENERY(c);
   c.strokeStyle='#8c7355';c.lineWidth=2;c.beginPath();c.arc(640,305,22,0,7);

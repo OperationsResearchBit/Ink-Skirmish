@@ -1,9 +1,11 @@
 # TICKET EAS-029 — Concept battlefield art (P2)
 
-**Status:** owner to approve the look. Preview: `field-board.html`.
+**Status:** ready. Owner approved if guardrails pass; see
+[gate](EAS-029-GATE.md). Preview: `field-board.html`.
 
-- `field-art.js` paints the 660x500 field: paper, river on the game's
-  RIVER path, bridge, compass. `token-art.js` draws one token per dot.
+- Keep the live river (`river.js`, EAS-016). Take the rest from
+  `field-art.js`: paper, bridge, compass, with `scenery-art.js`.
+- `token-art.js` draws one token per dot.
 - Keep the river horizontal and all spots, hitboxes and pointer mapping.
 - Token is 60 canvas units wide; keep the current tap area.
 - Map each dot type to a figure; extra types need new figures.

@@ -10,6 +10,6 @@ window.TOKEN_ART=(c,x,y,kind,team)=>{
   c.save();c.translate(x,y);c.lineCap=c.lineJoin='round';
   const disc=(r,f,dy=0)=>{c.fillStyle=f;c.beginPath();c.arc(0,dy,r,0,7);c.fill()};
   disc(30,'rgba(43,26,16,.35)',4);disc(30,team);disc(26,'#8a5d34');disc(23,'#d7a96b');
-  c.strokeStyle='#3b2413';c.lineWidth=2.6;c.stroke(new Path2D(FIG[kind]));c.restore();
+  c.strokeStyle='#3b2413';c.lineWidth=2.6;c.stroke(new Path2D(FIG[kind]||FIG.captain));c.restore();
 };
 })();

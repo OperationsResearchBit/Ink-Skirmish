@@ -8,6 +8,7 @@
 - `token-art.js` draws one token per dot.
 - Keep the river horizontal and all spots, hitboxes and pointer mapping.
 - Token is 60 canvas units wide; keep the current tap area.
-- Map each dot type to a figure; extra types need new figures.
+- The game has no spear, bow or rider types. Call `TOKEN_ART` with no
+  kind: every dot gets the helmet. Do not invent troop types.
 - Banner, tabs and wakes are other tickets (030, 025).
 - Test Quick Play, both fallback and WebGL, at 320x568 and sideways.

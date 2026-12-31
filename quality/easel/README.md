@@ -10,7 +10,7 @@
 Nothing here is loaded by the game unless Ship Claude explicitly hooks approved assets into the loader.
 
 ## Ship Claude implementation queue
-- [Ticket index](TICKETS.md) · [Drafts check](DRAFTS-2.md) · [Intake 3](DRAFTS-3.md)
+- [Ticket index](TICKETS.md) · [Drafts check](DRAFTS-2.md) · [Intake 3](DRAFTS-3.md) · [Ready](READY.md)
 - [Implementation tickets and handoff](SHIP-CLAUDE-TICKETS.md): tray implementation, eight-chapter campaign audit, campaign production art, Battle Report regression evidence, and future fog/targeting discovery.
 
 ## Current priority

@@ -1,0 +1,9 @@
+# Ready for Ship Claude (Dec 30, 2026)
+
+| Ticket | Copy or edit | Note |
+|---|---|---|
+| [029 battlefield](SHIP-EAS-029.md) | `field-art.js`, `scenery-art.js`, `token-art.js` | keep live river |
+| [035 lesson wording](SHIP-EAS-035.md) | text in ticket | words only |
+
+Already in the game: seals (034). Everything else in this folder is a
+proposal, review or older work: see [tickets](TICKETS.md).

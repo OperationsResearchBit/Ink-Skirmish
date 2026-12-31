@@ -2,7 +2,7 @@
 
 - #8 folio: whole poster now fits short screens (`camp-folio.js`).
 - #7: red/blue legend on its own line (`camp-play.js`).
-- #6, #7, #8 closed.
+- #6, #7, #8 ready to close; still open (token has no Issues write access).
 - EAS-035: lesson 1 wording shipped (`lessons.js`).
 - EAS-036: intended (commit 203b8cc replaced the tap). Wording fixed.
   Owner: Perfect Timing is very unlikely to fire. Both linked players need a

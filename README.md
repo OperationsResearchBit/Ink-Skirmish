@@ -17,7 +17,7 @@ It is easy to learn: your first battle needs just two lines. Play right away wit
 3. Draw one attack arrow and one defense line, then tap **Ready**.
 4. Watch the battle at the Ridge, Bridge and Village.
 
-A spot is captured when its attackers outnumber its defenders. Capture more spots than the other team to win.
+Attackers resolve in arrival order. Defenders stop attackers only on the same approach side, and in-match effects can change blocking strength. Any attacker that gets through captures the spot. Capture more spots than the other team to win. See the [Official Game Wiki](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki) for the full rules.
 
 | Result | Coins | XP |
 | --- | --- | --- |

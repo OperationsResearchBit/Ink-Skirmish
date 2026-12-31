@@ -2,8 +2,6 @@
 
 | Ticket | Apply or copy | Note |
 |---|---|---|
-| [039 frame timing](SHIP-EAS-039.md) | `perf-probe.js` | behind `?perf=1` |
-| [029 follow-up](EAS-029-037-REVIEW.md) | hide old scenery under `?field=1` | small |
+| [039 landmarks on new field](SHIP-EAS-039.md) | edit `field-art` / `field-scenery` | only with `?field=1` |
 
-Done: 035, 036, 037. Live: seals (034), battlefield (029, `?field=1`).
-Rest: [tickets](TICKETS.md).
+Done: 029 (behind `?field=1`), 035, 036, 037. Everything else in this folder is a proposal, review or older work: see [tickets](TICKETS.md).

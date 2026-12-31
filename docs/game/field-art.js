@@ -3,7 +3,7 @@
 (()=>{
   if(!/[?&]field=1(&|$)/.test(location.search))return;
   const river=drawRiver,mark=landmark;
-  landmark=(n,...a)=>{if(n==='hq')mark(n,...a)};
+  landmark=(n,...a)=>{if(n!=='Bridge')mark(n,...a)};
   drawRiver=()=>{
     const c=ctx;c.save();c.setLineDash([]);c.fillStyle='#f3e6c6';c.fillRect(30,245,660,500);
     c.beginPath();c.rect(30,245,660,500);c.clip();

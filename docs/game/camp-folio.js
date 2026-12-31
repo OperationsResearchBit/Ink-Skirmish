@@ -6,9 +6,9 @@
     const d=document.createElement('dialog'),box=document.createElement('div'),m=new Image();
     d.style.cssText='background:#fbf8f1;border:3px solid #2b2b2b;border-radius:14px;padding:8px;width:94vw;max-width:1000px';
     box.style.cssText='overflow:auto;max-height:70vh';
-    m.src=INK.base+'art/folio.webp';m.alt='Eight-chapter campaign folio';m.style.cssText='display:block;width:100%';
+    m.src=INK.base+'art/folio.webp';m.alt='Eight-chapter campaign folio';const fit='display:block;margin:auto;max-width:100%;max-height:70vh';m.style.cssText=fit;
     m.onerror=()=>box.textContent='The folio painting could not load.';
-    const z=btn('Zoom in',()=>{const big=m.style.width==='100%';m.style.width=big?'300%':'100%';z.textContent=big?'Fit':'Zoom in'});
+    const z=btn('Zoom in',()=>{const big=z.textContent==='Zoom in';m.style.cssText=big?'display:block;width:300%;max-width:none':fit;z.textContent=big?'Fit':'Zoom in'});
     box.append(m);d.append(box,z,btn('Close',()=>d.close()));
     d.onclose=()=>{d.remove();from.focus()};document.body.append(d);d.showModal();
   }

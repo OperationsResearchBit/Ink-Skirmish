@@ -11,9 +11,10 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 | [024 dots get requests](SHIP-EAS-024.md) | 2 | built 203b8cc; [review](EAS-REVIEW-015-024.md), owner decision open |
 | [019 wax seals](SHIP-EAS-019.md) | 2 | closed: [owner check](OWNER-CHECK-DEC31.md) |
 | [034 seals like concept](SHIP-EAS-034.md) | 2 | closed: [owner check](OWNER-CHECK-DEC31.md) |
-| [035 lesson names the side](SHIP-EAS-035.md) | 2 | ready |
-| [036 rules mention taps](SHIP-EAS-036.md) | 3 | ready |
+| [035 lesson names the side](SHIP-EAS-035.md) | 2 | built, see Ship report |
+| [036 rules mention taps](SHIP-EAS-036.md) | 3 | built, see Ship report |
 | [037 small landscape scroll](SHIP-EAS-037.md) | 3 | ready |
+| [038 cancelled stroke](SHIP-EAS-038.md) | 3 | owner decides |
 | [021 stretched field art](SHIP-EAS-021.md) | 2 | checked, no visible effect; suggest close |
 | [016 ink and water](SHIP-CLAUDE-TICKETS.md) | 2 | design direction |
 | [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | closed: [owner check](OWNER-CHECK-DEC31.md) |

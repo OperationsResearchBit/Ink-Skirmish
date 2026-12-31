@@ -3,6 +3,7 @@
 **Status:** ready. Owner approved if guardrails pass; see
 [gate](EAS-029-GATE.md). Preview: `field-board.html`.
 
+- Ship it behind `?field=1`; without the switch nothing changes.
 - Keep the live river (`river.js`, EAS-016). Take the rest from
   `field-art.js`: paper, bridge, compass, with `scenery-art.js`.
 - `token-art.js` draws one token per dot.

@@ -5,6 +5,7 @@ function drawMarch(){
   ctx.save();ctx.setTransform(2,0,0,2,Banner.X*2,Banner.Y*2);ctx.setLineDash([]);
   fxTide([0,1].map(k=>15+120*marchF()*.5));
   marchFog();
+  window.fxMarch?.(); // wakes and lock surge, under the tokens
   const tied=[];
   battleMarch.orders.forEach((o,n)=>{
     let [x,y]=o.k==='atk'?along(pathOf(o),marchF()):[SPOTS[o.i].x+((o.side??1)-1)*55,SPOTS[o.i].y+(o.team===side?77:-27)];

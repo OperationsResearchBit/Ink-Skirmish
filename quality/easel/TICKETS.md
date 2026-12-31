@@ -14,7 +14,7 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 | [035 lesson names the side](SHIP-EAS-035.md) | 2 | built, see Ship report |
 | [036 rules mention taps](SHIP-EAS-036.md) | 3 | built, see Ship report |
 | [037 small landscape scroll](SHIP-EAS-037.md) | 3 | ready |
-| [038 cancelled stroke](SHIP-EAS-038.md) | 3 | owner decides |
+| [039 frame timing](SHIP-EAS-039.md) | 3 | ready, `?perf=1` |
 | [021 stretched field art](SHIP-EAS-021.md) | 2 | checked, no visible effect; suggest close |
 | [016 ink and water](SHIP-CLAUDE-TICKETS.md) | 2 | design direction |
 | [022 watercolor opt-in](SHIP-EAS-022.md) | 3 | closed: [owner check](OWNER-CHECK-DEC31.md) |

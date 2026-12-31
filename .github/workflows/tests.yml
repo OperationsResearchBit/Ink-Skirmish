@@ -19,3 +19,5 @@ jobs:
         run: npm ci --prefix server
       - name: Run server test suite
         run: node server/test/run.js
+      - name: Check easel copy and 2 KB guard
+        run: node quality/easel/test.js

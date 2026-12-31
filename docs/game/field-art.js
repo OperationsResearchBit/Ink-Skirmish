@@ -1,7 +1,7 @@
-/* System: Presentation. Concept battlefield behind ?field=1 (EAS-029, from Easel).
+/* System: Presentation. Concept battlefield, off with ?field=0 (EAS-029, from Easel).
    Swaps paper and landmarks; the live river, spots, tokens and hitboxes stay. */
 (()=>{
-  if(!/[?&]field=1(&|$)/.test(location.search))return;
+  if(/[?&]field=0(&|$)/.test(location.search))return;
   const river=drawRiver,mark=landmark;
   landmark=(n,...a)=>{if(n!=='Bridge')mark(n,...a)};
   drawRiver=()=>{

@@ -1,4 +1,4 @@
-/* System: Presentation. Bridge sketch for ?field=1 (EAS-029, from Easel). Looks only. */
+/* System: Presentation. Bridge sketch for the concept field (EAS-029, from Easel). Looks only. */
 window.fieldScenery=c=>{
   const draw=(d,fill,col='#6e543c',w=2.5)=>{const p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}c.strokeStyle=col;c.lineWidth=w;c.stroke(p)};
   c.setLineDash([]);

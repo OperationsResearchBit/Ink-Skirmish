@@ -11,4 +11,5 @@
 | Simplicity | PASS | No new controls |
 | Regression | PASS | Server tests; 390x844 and 844x390, no page errors |
 
-No FAIL, but **not a release pass**: stays behind `?field=1`. After EAS-040, the owner compares both on a phone.
+Update: the owner reported it works; it is on by default since `1be3c21`,
+with `?field=0` for the old look. The rows above are not a release pass.

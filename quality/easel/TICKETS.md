@@ -15,6 +15,7 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 | [036 rules mention taps](SHIP-EAS-036.md) | 3 | done (`9ff44c2`) |
 | [037 small landscape scroll](SHIP-EAS-037.md) | 3 | done (`e5ba816`), [review](EAS-029-REVIEW.md) |
 | [040 field landmarks](SHIP-EAS-040.md) | 2 | done (`92a56cf`) |
+| [042 Muster hides targets](SHIP-EAS-042.md) | 1 | ready, `?muster=low` |
 | [041 Muster footer style](SHIP-EAS-041.md) | 3 | ready |
 | [039 frame timing](SHIP-EAS-039.md) | 3 | done (`7204e9b`), `?perf=1` |
 | [021 stretched field art](SHIP-EAS-021.md) | 2 | closed, no code change |

@@ -1,5 +1,5 @@
 # Release checklist
-- [x] `node server/test/run.js` passes — Ship report records 33 passing tests on current `main` at `940d666`; Server Tests CI run [52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286) succeeded on that SHA. The separate 2,048-byte client-module guard still needs explicit same-SHA evidence.
+- [x] `node server/test/run.js` passes — Ship reports 33 tests passing on runtime source baseline `940d666`; Server Tests CI run [53018787937](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787937) also passed on documentation snapshot `c56d0b5`. The separate `quality/easel/test.js` 2,048-byte / copy guard is not invoked by the current Server Tests workflow and still needs explicit same-SHA evidence.
 - [ ] Every step in [quality/PLAYTEST.md](PLAYTEST.md) done on a real phone
 - [ ] GATE.md scored for each changed feature
 - [ ] No console errors
@@ -7,18 +7,18 @@
 
 ## Stabilization handoff — before parallel runtime changes resume
 
-This gate prevents concurrent pushes from invalidating a Quick Play test. Latest recorded main is `940d66625bb62f054a25695d942f8d58bdaa7142`. Ship's Dec 31 report records a headless Quick Play draw → Ready → Results pass at 390×844 with no page errors. The same SHA has successful Server Tests, GitHub Pages and itch.io workflows. This is automated/emulated evidence only: physical-phone play, a two-client 5v5 match and a live full-match smoke test are still outstanding.
+This gate prevents concurrent pushes from invalidating a Quick Play test. Latest recorded runtime source baseline is `940d66625bb62f054a25695d942f8d58bdaa7142`; documentation-only release evidence updates are at `c56d0b555bc5872c788d8ce85cf8c9fd8742a523`. Ship's Dec 31 report records a headless Quick Play draw → Ready → Results pass at 390×844 with no page errors. Server Tests [53018787937](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787937), GitHub Pages [53018786648](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018786648), and itch.io [53018787841](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787841) passed on `c56d0b5`; itch.io succeeded on attempt 2 after its first attempt found the prior channel build still processing. This is automated/emulated evidence only: physical-phone play, a two-client 5v5 match and a live full-match smoke test are still outstanding.
 
 - [ ] Record the exact `main` commit SHA selected for the test; pause other runtime pushes during the test.
 - [ ] Quick Play exits its countdown into planning and fills both five-seat teams within the configured wait limit; confirm each player is correctly identified as human or bot.
 - [ ] Complete one Quick Play match from planning through results in portrait and landscape, with no browser console errors.
 - [ ] Complete a 5v5 match with two clients through the results screen.
-- [ ] Run the full server test suite and the 2,048-byte client-module guard against that same SHA.
+- [ ] Run the full server test suite and the separate `node quality/easel/test.js` 2,048-byte / copy guard against that same SHA. The current `.github/workflows/tests.yml` runs only `node server/test/run.js`; it does not invoke the Easel guard.
 - [ ] Deploy that tested SHA and perform a live smoke test before resuming runtime work.
 
 **Temporary ownership boundary:** while Claude owns Quick Play stabilization, parallel contributions stay in `quality/` documentation or disconnected visual proposals. Do not push changes to `docs/game/`, `docs/units/`, or `server/` until Claude confirms the stabilization gate is met. Keep each checkbox open until its specific evidence is recorded.
 
-**CI status refresh (2026-12-31):** the earlier `b85c5fb` server-test failure is superseded. Ship reports 33 server tests passing on `940d666`, and Server Tests CI run [52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286) succeeded on that SHA. GitHub Pages run [52947452500](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947452500) and itch.io run [52947454349](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454349) also succeeded on `940d666`. The source still contains double-escaped newline sequences in `docs/game/play.js`; their player-visible effect has not been independently reproduced in this refresh. No runtime fix is included here. Physical-phone, two-client 5v5, same-SHA client-module-guard and live-match checks remain open.
+**CI status refresh (2026-12-31):** the earlier `b85c5fb` server-test failure is superseded. Server Tests [53018787937](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787937), Pages [53018786648](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018786648), and itch.io [53018787841](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787841) all passed on documentation snapshot `c56d0b5`; the itch.io deployment required attempt 2 because the previous channel build was still processing. The server source remains at runtime baseline `940d666`. Inspection of `.github/workflows/tests.yml` confirms it runs the server suite only; `quality/easel/test.js` is not run by that workflow. The source still contains double-escaped newline sequences in `docs/game/play.js`; their player-visible effect has not been independently reproduced in this refresh. No runtime fix is included here. Physical-phone, two-client 5v5, explicit same-SHA Easel guard and live-match checks remain open.
 
 ## Release target 1.0
 One sentence: a new player finishes a Quick play match on a phone without help, understands the result, and can start another.
@@ -63,14 +63,14 @@ Work in this order. A stage is done only when every line is checked. No new mech
 ## Deployment evidence
 | Target | Result | Evidence |
 |---|---|---|
-| GitHub Pages | PASS | Current main: [run 52947452500](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947452500), commit `940d666`; historical run 52422542699 also passed on `2678e63` |
-| itch.io | PASS | Current main: [run 52947454349](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454349), commit `940d666`; historical run 52422544817 also passed on `2678e63` |
-| Server tests | PASS | Ship report: 33 pass; [CI run 52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286), commit `940d666` |
+| GitHub Pages | PASS | Documentation snapshot `c56d0b5`: [run 53018786648](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018786648) |
+| itch.io | PASS (retry) | Documentation snapshot `c56d0b5`: [run 53018787841](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787841), attempt 2; attempt 1 hit a transient "previous build still processing" response |
+| Server tests | PASS | [CI run 53018787937](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787937), documentation snapshot `c56d0b5`; Ship reported 33 tests on runtime baseline `940d666` |
 
 ## Ladder release evidence
 | Check | Result |
 |---|---|
-| Server tests | PASS — 33 reported; CI [52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286) on `940d666` |
+| Server tests | PASS — 33 reported; CI [53018787937](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787937) on `c56d0b5` |
 | Headless Quick Play draw → Ready → Results at 390×844 | PASS (Ship report; not a physical device) |
 | Emulated 390px portrait and landscape | PASS (headless Chrome) |
 | Real phone | NOT TESTED |

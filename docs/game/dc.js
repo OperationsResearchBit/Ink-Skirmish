@@ -12,11 +12,11 @@ function warCouncil(d,got,pick){
   const names=Object.keys(got).filter(grown).map(id=>got[id].title);
   el('div',style?`Army style: ${style[2]}`:names.length>1?`Army style: ${names.join(' + ')}`:'Develop two synergies to form an army style.');
   for(const [trait,ids] of Object.entries(LINKS)){
-    const box=el('details','');box.name='council';el('summary',trait,box); // one open at a time
+    const box=el('details','');box.name='council';el('summary',trait,box).style.cssText='min-height:44px;line-height:44px;cursor:pointer'; // one open at a time
     for(const id of ids){
       const [title,weak]=META[id];
       const n=got[id]?.n,b=el(n?'button':'div',`${wallet.dots?.active===id?'★ ':''}${title}: ${grown(id)?'developed':n?'forming':'undiscovered'}`,box);
-      if(n){b.style.display='block';b.onclick=()=>pick(id)}
+      if(n){b.style.cssText='display:block;min-height:44px';b.onclick=()=>pick(id)}
       if(weak)el('small',weak,box);
     }
   }

@@ -22,7 +22,7 @@ Attackers resolve in arrival order. Defenders stop attackers only on the same ap
 | Result | Coins | XP |
 | --- | --- | --- |
 | Win | 50 | 40 |
-| Draw | 25 | 20 |
+| Stalemate | 25 | 20 |
 | Loss | 10 | 10 |
 
 You must draw at least one order to earn rewards.

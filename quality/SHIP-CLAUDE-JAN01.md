@@ -44,3 +44,9 @@ switch; orders drawn, Muster opened and closed, matches to results, no errors.
   upright and 1280x800 (unchanged), matches to results, no page errors.
 - EAS-024: "They request on first come first serve abilities used
   automatically." No code change yet; one question open (see reply).
+
+## EAS-024: a picked ability is never replaced
+Dot requests now happen only when the player has picked no ability. The picker
+has no "none" choice, so a player who has picked once gets no more requests.
+Tested: server tests, both guards; permission button saved on a local server.
+Redeploy the server for this to reach live matches.

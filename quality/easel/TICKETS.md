@@ -10,6 +10,7 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 | [018 dot reports](EAS-017-018-REVIEW.md) | 2 | accepted; gap fix built in 114c5e6 |
 | [024 dots get requests](SHIP-EAS-024.md) | 2 | built 203b8cc; [review](EAS-REVIEW-015-024.md), owner decision open |
 | [037 small landscape scroll](SHIP-EAS-037.md) | 3 | done (`e5ba816`), [review](EAS-029-REVIEW.md) |
+| [046 landscape map](SHIP-EAS-046.md) | 2 | needs design |
 | [040 field landmarks](SHIP-EAS-040.md) | 2 | done (`92a56cf`) |
 | [045 march, Muster defaults](SHIP-EAS-045.md) | 1 | ready |
 | [044 march stands still](SHIP-EAS-044.md) | 1 | done (`fcaf1c6`), `?march=1` |

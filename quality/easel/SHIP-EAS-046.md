@@ -7,8 +7,8 @@ it but is off by default.
 **Patch:** `git apply quality/easel/fix-046-rail.patch`
 - `?rail=auto` turns the rail on when the short side is 500px or less and the
   player has never pressed `▭`. Without it, the default is unchanged.
-- Also fixes, **for current rail users too**, Muster landing off screen.
 - Removes an overwritten `onclick` to stay under 2 KB.
+- The Muster part landed separately in `dcb93ec`.
 
 **Checked (headless):** 844x390 drag from HQ draws, full match to results,
 rotation from upright, Muster opens and closes (also 667x375), upright and

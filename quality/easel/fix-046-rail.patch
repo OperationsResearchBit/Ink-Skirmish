@@ -26,13 +26,3 @@ index 6acd34f..5f9717e 100644
  const paint=()=>{show();q2.setAttribute('aria-pressed',on);q2.setAttribute('aria-label',t.textContent)};
  t.onclick=q2.onclick=()=>{on=!on;try{localStorage.setItem('inkLandscape',on?'1':'0')}catch(e){}paint();dispatchEvent(new Event('resize'))};paint();
  })(window);
-diff --git a/docs/game/ls.js b/docs/game/ls.js
-index 91694ff..001d3f7 100644
---- a/docs/game/ls.js
-+++ b/docs/game/ls.js
-@@ -10,4 +10,5 @@ html.battle #hdock{display:flex;flex-direction:column;justify-content:center}
- #hdock.open{width:min(330px,60vw);justify-content:flex-start}
- #hmore{flex:none}}
- #fsbtn{position:fixed;z-index:8;top:calc(6px + env(safe-area-inset-top));left:calc(6px + env(safe-area-inset-left));width:40px;height:40px;border:2px solid #b08935;border-radius:10px;background:#f4e8cb;color:#2b1a10;font-size:20px}
-+@media(orientation:landscape){html.battle #muster-layer{left:calc(clamp(96px,13vw,210px) + env(safe-area-inset-left));right:calc(clamp(96px,13vw,210px) + env(safe-area-inset-right));top:0!important;bottom:0!important}html.battle #muster-card{width:calc(100% - 12px)!important}}
- @media(orientation:portrait){#fsbtn{left:auto;right:6px}}`;

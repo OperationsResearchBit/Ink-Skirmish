@@ -2,9 +2,12 @@
 INK.musterBrief=function(teams,hint){
   let box=document.getElementById('muster-brief');
   if(!box){
-    const st=document.createElement('style');st.textContent='#muster-card.brief #muster-teams,#muster-card.brief .mb-more{display:none}';document.head.append(st);
+    const st=document.createElement('style');st.textContent='#muster-card.brief #muster-teams,#muster-card.brief .mb-more,#muster-reopen[hidden]~#muster-hint,#muster-card:not([hidden])~#muster-hint{display:none}';document.head.append(st);
     box=document.createElement('div');box.id='muster-brief';box.style.cssText='padding:6px 4px 0;font-size:13px;line-height:1.35';teams.before(box)}
   const scout=String(hint||'').replace(/^(Ranked match\. |Unranked\. )/,'');
+  let peek=document.getElementById('muster-hint'); // scout line stays visible while the card is folded
+  if(!peek){peek=document.createElement('div');peek.id='muster-hint';peek.style.cssText='position:absolute;top:6px;left:8px;right:86px;background:#f4e8cb;border-left:3px solid #b08935;padding:3px 8px;font-size:12px;line-height:1.25';document.getElementById('muster-layer').append(peek)}
+  peek.textContent=scout;peek.hidden=!scout;
   const tip=/all out on attack/.test(scout)?'These bots like to attack: guard a spot you cannot lose.'
     :/dig in and guard/.test(scout)?'These bots like to guard: vary the side you attack from.'
     :/spread their squads/.test(scout)?'These bots spread out: pick a spot to fight for.':'';

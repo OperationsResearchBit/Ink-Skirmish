@@ -1,8 +1,8 @@
-# Ready for Ship Claude (Dec 31, 2026)
+# Ready for Ship Claude (Jan 1, 2027)
 
-Nothing waiting.
+| Ticket | Apply | Switch |
+|---|---|---|
+| [046 landscape rail](SHIP-EAS-046.md) (P1) | `git apply quality/easel/fix-046-rail.patch` | `?rail=auto` |
 
-Done: 029 (on by default, `?field=0` for old), 035, 036, 037, 039
-(`?perf=1`), 040, 041, 042 (`?muster=low`), 043,
-044, 045 (march on, `?march=0` off; Muster folded, `?muster=open`). Everything else here is a proposal, review or older work:
-see [tickets](TICKETS.md).
+Done: 029, 035-037, 039-045. Everything else here is a proposal, review or
+older work: see [tickets](TICKETS.md).

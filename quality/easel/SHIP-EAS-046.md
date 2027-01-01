@@ -1,16 +1,20 @@
-# TICKET EAS-046: landscape HQ sits under the tray handle (P1, needs design)
+# TICKET EAS-046: landscape HQ sits under the tray handle (P1, ready)
 
-At 844x390 the map is about a third of the screen width, and the Field Tray
-handle covers the bottom of HQ. A drag starting there **opens the Units tray
-instead of drawing**. Measured with x=420: starts at y=250 and 265 draw; y=275
-and 285 open the tray (also x=360, y=275). The timer keeps running.
+At 844x390 the map is small and a drag from the bottom of HQ opens the Units
+tray instead of drawing. The existing rail layout (`▭`, `?landscape=1`) fixes
+it but is off by default.
 
-**Try:** in short landscape, put the tray controls in a side column so the map
-gets the full height. Behind a switch first. No patch: this touches layout next
-to pointer mapping.
+**Patch:** `git apply quality/easel/fix-046-rail.patch`
+- `?rail=auto` turns the rail on when the short side is 500px or less and the
+  player has never pressed `▭`. Without it, the default is unchanged.
+- Also fixes, **for current rail users too**, Muster landing off screen.
+- Removes an overwritten `onclick` to stay under 2 KB.
 
-**Accept:** HQ and all spots visible; a drag from anywhere on HQ draws; upright
-phones unchanged.
+**Checked (headless):** 844x390 drag from HQ draws, full match to results,
+rotation from upright, Muster opens and closes (also 667x375), upright and
+1280x800 unchanged, no page errors.
 
-**Seen in:** headless Chromium, local server, fallback fonts. Not on a phone.
-932x430 looks alike; taps there not tested.
+**Not checked:** phone, notches, 5v5. Result screen: the unlock card is cut at
+the bottom edge.
+
+**Rollback:** `git apply -R quality/easel/fix-046-rail.patch`

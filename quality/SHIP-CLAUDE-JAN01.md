@@ -30,3 +30,9 @@ In the default short-landscape layout the tray handle sat over HQ; it is now at
 the left (under 500px tall, landscape only). Drags starting around HQ that drew:
 844x390 6/9 before, 9/9 after; 932x430 3/9 before, 9/9 after. The handle still
 opens the tray. Map size is unchanged; use `?landscape=1` for the larger map.
+
+## EAS-046 rail switch
+Applied `fix-046-rail.patch`: `?rail=auto` turns the side columns on when the
+short side is 500px or less and the player never pressed the toggle. Default
+unchanged. Tested headless: 844x390 (off and on), upright and 1280x800 with the
+switch; orders drawn, Muster opened and closed, matches to results, no errors.

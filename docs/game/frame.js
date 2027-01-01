@@ -20,7 +20,7 @@ function frame(now){
     const t=battle.clock,end=battle.step*4;if(!Playback.paused&&t<end+500||(t<end+7000&&now-(frame.s||0)>100)){frame.s=now;refresh()}
   }
   if((state==='home'||state==='lobby')&&(!calm||tides.moving())&&now-(frame.t||0)>33){frame.t=now;tides.frame(now);dirty='paint'}
-  if(battleMarch&&!calm&&location.search.includes('march=1'))refresh();
+  if(battleMarch&&!calm&&!location.search.includes('march=0'))refresh();
   if(dirty&&!Live.fresh()){
     if(dirty==='paint')paintFallback();
     gl.texImage2D(3553,0,6408,6408,5121,src);dirty=false;

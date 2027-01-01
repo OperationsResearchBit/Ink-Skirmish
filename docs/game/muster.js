@@ -13,7 +13,7 @@
   function show({muster:roster,team:mine=0,hint}){
     if(!Array.isArray(roster))return;
     active=true;side=mine;INK.musterRender(teams,roster,side);INK.musterBrief(teams,hint);brief(true);
-    const low=innerHeight<(location.search.includes('muster=low')?800:501);card.hidden=low;reopen.hidden=!low; // short screens: the card would cover the map
+    const low=innerHeight<(location.search.includes('muster=open')?501:800);card.hidden=low;reopen.hidden=!low; // short screens: the card would cover the map
     if(!watch){watch=new ResizeObserver(place);for(const id of ['htop','hdock']){const e=document.getElementById(id);if(e)watch.observe(e)}}
     place();
   }

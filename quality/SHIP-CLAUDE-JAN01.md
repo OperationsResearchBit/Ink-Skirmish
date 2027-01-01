@@ -9,3 +9,10 @@ Tested: server tests, Easel guard, client module size. Headless Chromium 390x844
 with a seeded local wallet: picked a synergy (saved on the server), fielded a
 dot, no council during a match, no page errors. Not tested: real phone, live server.
 Rollback: revert the matching commit.
+
+## EAS-045 (owner approved)
+March animates unless `?march=0`; Muster starts folded under 800px unless
+`?muster=open`. Note: the scout hint is inside that folded card.
+Tested: server tests, both guards; headless 360x640 and 844x390, matches to
+results, march repaints 29 (2 with `?march=0`), no page errors.
+Not tested: phone frame time (`?perf=1`), 5v5, live server.

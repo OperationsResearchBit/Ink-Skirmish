@@ -20,3 +20,10 @@ raised at the same moment.
 Ship plan asks for a per-team cap: the owner said 1 per dot.
 
 Now (EAS-017): neither reward is awarded until this ticket is built.
+
+**Owner decided (Jan 1, 2027):** the commander selects abilities before the
+skirmish starts. Synergies and tactics are learned dot behavior; only some
+dots have them; each dot learns.
+
+Easel reading: a dot request must not replace the commander's ability (the
+`203b8cc` build does on the defense line). Ship: reply with a plan.

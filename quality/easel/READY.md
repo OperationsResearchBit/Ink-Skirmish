@@ -1,6 +1,7 @@
 # Ready for Ship Claude (Dec 31, 2026)
 
-Nothing waiting.
+Next: [045 defaults](SHIP-EAS-045.md) (P1, owner approved):
+`git apply quality/easel/fix-045-defaults.patch`
 
 Done: 029 (on by default, `?field=0` for old), 035, 036, 037, 039
 (`?perf=1`), 040, 041, 042 (`?muster=low`), 043,

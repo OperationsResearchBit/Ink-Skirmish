@@ -11,6 +11,7 @@ Ship order: by priority. Look and sound ideas: [more](TICKETS-FX.md).
 | [024 dots get requests](SHIP-EAS-024.md) | 2 | built 203b8cc; [review](EAS-REVIEW-015-024.md), owner decision open |
 | [037 small landscape scroll](SHIP-EAS-037.md) | 3 | done (`e5ba816`), [review](EAS-029-REVIEW.md) |
 | [040 field landmarks](SHIP-EAS-040.md) | 2 | done (`92a56cf`) |
+| [045 march, Muster defaults](SHIP-EAS-045.md) | 1 | ready |
 | [044 march stands still](SHIP-EAS-044.md) | 1 | done (`fcaf1c6`), `?march=1` |
 | [042 Muster hides targets](SHIP-EAS-042.md) | 1 | done (`7e6acff`), `?muster=low` |
 | [043 clipped progress](SHIP-EAS-043.md) | 2 | done (`7cf5fbe`) |

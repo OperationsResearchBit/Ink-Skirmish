@@ -13,3 +13,7 @@ report for consolidation.
 **Numbering clash:** the register reuses EAS-033 to EAS-039 for other work
 than the tickets in this folder (here 033 is Sneak, 039 is the frame probe).
 Please renumber there, for example with an E2- prefix.
+
+**Jan 1, headless evidence:** [two-client 5v5 and landscape](EASEL-2-5V5.md)
+(for the P0 rows in `RELEASE-GAPS.md`); [FP-01 gate](EASEL-2-FP01.md): no-go for
+FP-02, `FLOW.step` never runs in a match.

@@ -10,6 +10,8 @@ the bottom once the order bar takes the top.
 360x640 and 320x568; planning at 844x390. No page errors. Tests and guards
 pass. At 320x568 the moved hint covers the "HQ" label.
 
+Rechecked with the default rail at 844x390 and 667x375: fits.
+
 **Not tested:** phone, 5v5, live server.
 
 **Rollback:** revert the commit.

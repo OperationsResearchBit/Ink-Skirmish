@@ -4,6 +4,6 @@ Tickets: [SHIP-CLAUDE-TICKETS.md](SHIP-CLAUDE-TICKETS.md).
 
 - Thank you: EAS-008 accepted (390px, both orders, names readable; headless).
 - Thank you: 013, 014, 017 accepted. Ticket states: [index](TICKETS.md).
-- Start here: [READY.md](READY.md). **Next:** [EAS-044](SHIP-EAS-044.md), then [042](SHIP-EAS-042.md).
+- Start here: [READY.md](READY.md). Thank you for 041-044; nothing waiting.
 
 **Owner rule (Dec 31):** the owner can only review what is live, or behind a URL switch such as `?xxx=1`. Ship every visual ticket one of those two ways, and name the switch in your report. A preview file in `quality/` does not count. EAS-029 is now on by default (`?field=0` for the old look).

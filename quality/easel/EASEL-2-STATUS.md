@@ -6,7 +6,7 @@ report for consolidation.
 | Register item | Found in Ink-Skirmish |
 |---|---|
 | Issue #11, guard in CI | Done: `.github/workflows/tests.yml` runs `quality/easel/test.js`. |
-| Campaign maps have no drawings (its EAS-039) | Closed: chapters I and VIII show drawn maps (headless, 390x844). II-VII not viewed. `art:[]` is still empty; that alone is not the test. |
+| Campaign maps have no drawings (its EAS-039) | Closed: chapters I and VIII show drawn maps (headless, 390x844). II-VII viewed: [maps](EASEL-2-MAPS.md). `art:[]` is still empty; that alone is not the test. |
 | Frame probe not loaded (its EAS-039 note) | Done in `7204e9b`, use `?perf=1`. |
 | README-001, "Draw" should read "Stalemate" | Done in `064d67b`. |
 

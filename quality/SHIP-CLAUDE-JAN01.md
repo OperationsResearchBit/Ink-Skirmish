@@ -16,3 +16,11 @@ March animates unless `?march=0`; Muster starts folded under 800px unless
 Tested: server tests, both guards; headless 360x640 and 844x390, matches to
 results, march repaints 29 (2 with `?march=0`), no page errors.
 Not tested: phone frame time (`?perf=1`), 5v5, live server.
+
+## EAS-046
+The side-column layout already exists: Options > Landscape layout, or
+`?landscape=1` (off by default). At 844x390 it shows HQ and all spots with a
+much larger map; drags landed. Fixed inside it: the Muster button was off
+screen, and the button column was clipped. Default is unchanged.
+Tested: server tests, both guards, headless 844x390, match to results, no page
+errors. Not tested: phone, safe-area insets.

@@ -36,3 +36,11 @@ Applied `fix-046-rail.patch`: `?rail=auto` turns the side columns on when the
 short side is 500px or less and the player never pressed the toggle. Default
 unchanged. Tested headless: 844x390 (off and on), upright and 1280x800 with the
 switch; orders drawn, Muster opened and closed, matches to results, no errors.
+
+## Owner answers (Jan 1)
+- `?rail=auto` is now the default on small landscape screens; `?rail=off` turns
+  it off, and the toggle choice is still remembered. The result screen is zoomed
+  out a little so the codex tag is not cut. Headless: 844x390, 667x375 (rail),
+  upright and 1280x800 (unchanged), matches to results, no page errors.
+- EAS-024: "They request on first come first serve abilities used
+  automatically." No code change yet; one question open (see reply).

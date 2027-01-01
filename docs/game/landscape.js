@@ -1,7 +1,7 @@
 /* System: UI */
 (function(g){
 const q=location.search;if(/[?&]safe=1\b/.test(q)||typeof g.fit!=='function')return;
-let on=/[?&]landscape=1\b/.test(q),auto=false;try{const v=localStorage.getItem('inkLandscape');auto=!on&&v===null&&/[?&]rail=auto\b/.test(q)&&Math.min(innerWidth,innerHeight)<=500;on=on||auto||v==='1'}catch(e){}
+let on=/[?&]landscape=1\b/.test(q),auto=false;try{const v=localStorage.getItem('inkLandscape');auto=!on&&v===null&&!/[?&]rail=off\b/.test(q)&&Math.min(innerWidth,innerHeight)<=500;on=on||auto||v==='1'}catch(e){}
 const root=document.documentElement,css=document.createElement('style');
 if(auto)root.classList.add('autorail');
 css.textContent=LANDSCAPE_CSS;;
@@ -9,9 +9,9 @@ document.head.append(css);
 const base=g.fit,wide=matchMedia('(orientation:landscape)');
 g.fit=function(W,H){
 if(!on||!wide.matches||!root.classList.contains('battle'))return base(W,H);
-const rail=document.getElementById('htop')?.offsetWidth,s=Math.min((W-2*rail)/664,H/540);
+const rail=document.getElementById('htop')?.offsetWidth,d=state==='done',s=Math.min((W-2*rail)/664,H/(d?575:540));
 if(!(s>0))return base(W,H);
-return{s,sy:s,ox:W/2-(Banner.X+360)*s,oy:H/2-(Banner.Y+485)*s};
+return{s,sy:s,ox:W/2-(Banner.X+360)*s,oy:H/2-(Banner.Y+(d?500:485))*s};
 };
 addLandscapeFullscreen(root);
 const t=document.createElement('button');t.id='wide';

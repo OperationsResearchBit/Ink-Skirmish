@@ -4,4 +4,5 @@ const HUD_CSS_C=`#hrow button.atk.on::after,#hrow button.def.on::after{content:'
 @keyframes inkdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes inkpress{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){#hrow button.on::after{animation:none!important}}
 #hzoom{display:flex;gap:8px;justify-content:center;align-items:center;margin:0 0 10px}@media(orientation:landscape){#hzoom{display:none}}
-#hrow{display:flex;gap:7px;padding-bottom:5px;max-width:560px;margin:auto}@media(prefers-reduced-motion:reduce){#hmore{transition:none}}`;
+#hrow{display:flex;gap:7px;padding-bottom:5px;max-width:560px;margin:auto}@media(prefers-reduced-motion:reduce){#hmore{transition:none}}
+@media(orientation:landscape) and (max-height:500px){#hdock #htab{left:96px}}`;

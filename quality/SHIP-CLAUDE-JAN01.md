@@ -24,3 +24,9 @@ much larger map; drags landed. Fixed inside it: the Muster button was off
 screen, and the button column was clipped. Default is unchanged.
 Tested: server tests, both guards, headless 844x390, match to results, no page
 errors. Not tested: phone, safe-area insets.
+
+## EAS-046, updated ticket (P1)
+In the default short-landscape layout the tray handle sat over HQ; it is now at
+the left (under 500px tall, landscape only). Drags starting around HQ that drew:
+844x390 6/9 before, 9/9 after; 932x430 3/9 before, 9/9 after. The handle still
+opens the tray. Map size is unchanged; use `?landscape=1` for the larger map.

@@ -1,7 +1,7 @@
 # TICKET EAS-049: synergy card Close is a tiny unstyled button (P2) (ready)
 
 The after-match synergy card has a browser-default Close button. It now
-matches the card and is 44px tall, at least 120px wide ().
+matches the card and is 44px tall, at least 120px wide (`dots.js`).
 
 **Patch:** `git apply quality/easel/fix-049-close.patch`
 

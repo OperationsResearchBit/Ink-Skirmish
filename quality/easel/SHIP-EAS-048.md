@@ -1,7 +1,7 @@
 # TICKET EAS-048: award toast covers the result line (P2) (ready)
 
 After a first match the "First Splat" toast sits over "Victory/Stalemate".
-On the result screen it now starts at 96px; elsewhere unchanged ().
+On the result screen it now starts at 96px; elsewhere unchanged (`ui.js`).
 
 **Patch:** `git apply quality/easel/fix-048-toast.patch`
 

@@ -56,3 +56,9 @@ On portrait screens 340px wide or less, the moved hint now sits bottom left
 (`muster-style-b.js`). Live by default. Tested: server tests, headless Quick
 Play planning at 320x568, 390x844, 844x390, no page errors. Not tested: phone,
 match to results, 5v5.
+
+## EAS-048, 049, 028 (Jan 2)
+048/049 applied; 048 needed a `typeof state` guard or the toast test fails.
+028 pen ripple trial: `?ripple=1` (`docs/game/ripple.js`), off by default, no
+`FLOW.splat`. Headless 390x844: 6 rings mid-drag, order text matches ripple off,
+reduced motion shows none. Server and Easel tests pass. Not tested: phone, lag.

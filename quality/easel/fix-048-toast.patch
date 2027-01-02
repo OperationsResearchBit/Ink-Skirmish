@@ -1,0 +1,13 @@
+diff --git a/docs/banner/ui.js b/docs/banner/ui.js
+index 0077b78..a7ffbae 100644
+--- a/docs/banner/ui.js
++++ b/docs/banner/ui.js
+@@ -4,7 +4,7 @@ const queue=[];let shown=false;
+ function next(){
+   const q=queue.shift();shown=!!q;if(!q)return;
+   const d=document.createElement('div');d.textContent=q.text;d.setAttribute('role','status');
+-  d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9;background:#ffd23f;color:#16224a;font:900 15px Nunito,sans-serif;padding:8px 14px;border-radius:20px;max-width:90vw;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)';
++  d.style.cssText='position:fixed;left:50%;top:'+(state==='done'?96:14)+'px;transform:translateX(-50%);z-index:9;background:#ffd23f;color:#16224a;font:900 15px Nunito,sans-serif;padding:8px 14px;border-radius:20px;max-width:90vw;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)';
+   document.body.append(d);setTimeout(()=>{d.remove();next()},q.ms);
+ }
+ B.toast=function(list,text){

@@ -50,3 +50,9 @@ Dot requests now happen only when the player has picked no ability. The picker
 has no "none" choice, so a player who has picked once gets no more requests.
 Tested: server tests, both guards; permission button saved on a local server.
 Redeploy the server for this to reach live matches.
+
+## Scout hint no longer covers HQ at 320px (Jan 2)
+On portrait screens 340px wide or less, the moved hint now sits bottom left
+(`muster-style-b.js`). Live by default. Tested: server tests, headless Quick
+Play planning at 320x568, 390x844, 844x390, no page errors. Not tested: phone,
+match to results, 5v5.

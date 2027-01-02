@@ -1,0 +1,12 @@
+diff --git a/docs/game/dots.js b/docs/game/dots.js
+index 31f57dd..da1be7d 100644
+--- a/docs/game/dots.js
++++ b/docs/game/dots.js
+@@ -18,6 +18,6 @@ function synergyCard(list){
+   const d=document.createElement('dialog');d.className='synergy';d.style.cssText=INK_CARD+'width:min(85vw,340px);text-align:center;font:15px Nunito,sans-serif';
+   const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;d.append(e);return e};
+   for(const s of list){add('h3',s.n>=s.goal?`★ Mastered: ${s.title}`:s.title==='???'?'… Something is forming':`✦ Synergy discovered: ${s.title}`);add('p',`With ${s.partner}. Mastery ${'●'.repeat(s.n)}${'○'.repeat(s.goal-s.n)}`)}
+-  add('button','Close').onclick=()=>d.close();
++  const x=add('button','Close');x.style.cssText=INK_CARD+'min-width:120px;min-height:44px;font:900 15px Nunito,sans-serif';x.onclick=()=>d.close();
+   d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+ }
